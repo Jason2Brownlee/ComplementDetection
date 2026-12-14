@@ -40,7 +40,21 @@ The standard-library starter in `models/model.py` enumerates binary strings, obs
 
 ## 8.4 Opaque construction control
 
-Expose $N$ candidate IDs with a hidden validity subset of size $k$. The construction algorithm can query validity but not inspect the hidden set. Compare independent rejection and randomized enumeration without replacement at equal query budgets. The evaluator knows $k$; reveal it to algorithms only if equally permitted. The validity oracle deliberately does not model target coverage; its sole purpose is to verify the search analysis in Chapter 4. A later partial-structure extension must specify the information and its acquisition cost, and compare a search method that exploits that structure fairly.
+Expose $N$ candidate IDs with a hidden validity subset of size $k$. The construction algorithm can access candidate IDs and query deterministic validity but cannot inspect the hidden subset.
+
+Compare independent uniform rejection with randomized enumeration without replacement for the first-success objective established in §4.4.
+
+For the core comparison, evaluate success at matched candidate-attempt budgets, charging one oracle call per attempted candidate in the uncached implementations. Record candidate draws, distinct candidate IDs, actual oracle calls and auxiliary storage separately.
+
+If caching is introduced, distinguish its effect on oracle calls from its effect on candidate draws. Do not compare a cached oracle-call budget directly with an uncached draw budget as though they were identical resources.
+
+The evaluator knows $k$; reveal it to the construction algorithms only if equally permitted.
+
+Include the empty-valid-subset control with finite termination and the exact example $N=6$, $k=2$, $b=3$ from §4.4.
+
+The oracle does not model detector supports or target coverage. Its purpose is to verify the construction-access analysis, not comparative recognition performance.
+
+A partial-structure extension is justified only if it resolves a named uncertainty and specifies the additional information, its acquisition cost and a comparator exploiting that structure.
 
 ## 8.5 Optional local extension
 

@@ -36,9 +36,15 @@ Use repeated independent sample draws, seeds and uncertainty for empirical means
 
 **Question:** When does rejection become costly, and how does empirical access affect the construction choice?
 
-**Prediction:** For independent uniform candidate draws with replacement and positive survival probability $p$, the expected number of draws required to obtain $M$ survivors without a draw limit is $M/p$. Exact conditional sampling produces the same completed survivor law at matched replacement policy. Under a fixed draw budget, compare that law conditional on completion and report incomplete construction separately. Under the opaque oracle, the first-success query distribution follows the analysis in Chapter 4.
+**Prediction:** For independent uniform candidate draws with replacement and positive survival probability $p$, the expected number of draws required to obtain $M$ survivors without a draw limit is $M/p$, with variance $M(1-p)/p^2$. Completion probability within a draw budget follows the binomial-tail identity in §4.1. Exact conditional sampling produces the same completed survivor law at matched replacement policy. Under a fixed draw budget, compare that law conditional on completion and report incomplete construction separately. Under the opaque oracle, first-success probabilities and expected attempt counts follow §4.4 for independent rejection and randomized enumeration.
 
-**Protocol:** For known samples, enumerate valid chunks, then compare rejection, explicit conditional sampling and deterministic absent-set construction. Count candidate generation, tests, early exits, storage, preprocessing and output. Match repertoire sizes and policies, and separately compare exhaustive decisions. For the opaque control, vary $N,k$ and budget $b$; compare random enumeration and independent rejection with repeated trials. For $k=0$, terminate at a declared finite budget rather than loop indefinitely.
+**Protocol:** For shared education samples, compare rejection and explicit conditional sampling at matched requested repertoire size, uniform proposal distribution and replacement policy. Computing the valid set is part of the constructive method's cost. Record preprocessing, candidate generation, matching tests, early exits, auxiliary storage, retained output and incomplete construction.
+
+Separately compare deterministic absent-set construction and direct observed-pattern constraints under the same exhaustive recognition predicate. Do not compare exhaustive decisions against arbitrary finite-repertoire decisions as though they were necessarily equivalent.
+
+For the opaque control, vary $N$, $k$ and attempt budget $b$ under the access contract in §8.4. Verify the exact six-candidate example before repeated trials. Record actual oracle calls and repeated candidate IDs separately from attempts. For $k=0$, terminate at a declared finite budget rather than loop indefinitely.
+
+T09 specifies the parameter grid, repetitions, seeds, uncertainty and stopping rules before execution.
 
 **Interpretation:** A test-count improvement is not a universal runtime or lifecycle result. The opaque oracle verifies search behavior only.
 

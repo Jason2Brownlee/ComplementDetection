@@ -25,7 +25,9 @@ weight: 110
 | Direct recognition | Modeling known-class membership or constraints and deciding from that model |
 | One-class learning | Learning a recognition model from observations of one class without requiring representative labeled examples of the other class |
 | Constructive synthesis | Building valid mechanisms using available structure rather than rejecting proposals |
-| Implicit compilation | Representing decision behavior without explicitly enumerating the repertoire |
+| Conditional sampling | Sampling from the proposal distribution conditioned on candidate validity |
+| Opaque validity oracle | Access mechanism reporting individual candidate validity without exposing informative structure linking untested candidates |
+| Implicit compilation | Constructing a representation of a detector language or recognition predicate without explicitly enumerating every detector |
 | Structural hole | Target object not recognized by any truly tolerant detector in the language |
 | Proposal hole | Object recognizable by a truly valid detector, but with zero probability of recognition by a truly valid proposal |
 | Finite-repertoire hole | Object accessible to valid proposals but not recognized by any retained detector |

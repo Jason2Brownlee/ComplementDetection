@@ -6,9 +6,9 @@ weight: 120
 
 ## Reading status and citation policy
 
-Stable L-identifiers are preserved from the prior project. L02, L05 and L10 were reviewed in full in that project, as recorded in `archive/literature.md`. L05 and L10 retain their inherited review status pending independent verification during T04.
+Stable L-identifiers are preserved from the prior project. L02, L05 and L10 were reviewed in full in that project, as recorded in `archive/literature.md`.
 
-L06 and L07 were directly inspected during T01. L14 was selectively inspected during T02 using the supplied November 1999 technical report. L02 was independently reinspected for its relevant representation results during T03, and L15 was selectively inspected as a representation-language comparator.
+L06 and L07 were directly inspected during T01. L14 was selectively inspected during T02 using the supplied November 1999 technical report. L02 was independently reinspected for its relevant representation results during T03, and L15 was selectively inspected as a representation-language comparator. L05 and L10 were independently reinspected for their construction, complexity and classification results during T04.
 
 At each review replace or extend the entry with actual edition, access, coverage, exact locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. The archive remains historical evidence, not a second active bibliography.
 
@@ -44,15 +44,80 @@ Limitations: reduced-count optimality, the expected closure-size approximation a
 
 ### L05 — D'haeseleer, Forrest & Helman (1996)
 
-*An Immunological Approach to Change Detection: Algorithms, Analysis and Implications*. IEEE Symposium on Security and Privacy, 110–119. [DOI](https://doi.org/10.1109/SECPRI.1996.502674) · [Author manuscript](https://www.cs.unm.edu/~forrest/publications/ieee-sp-96-neg-selec.pdf).
+*An Immunological Approach to Change Detection: Algorithms, Analysis and Implications*. IEEE Symposium on Security and Privacy, 110–119. [DOI](https://doi.org/10.1109/SECPRI.1996.502674) · [Author manuscript](https://www.cs.unm.edu/~forrest/publications/ieee-sp-96-neg-selec.pdf) · [DBLP record](https://dblp.uni-trier.de/rec/conf/sp/DhaeseleerFH96.html).
 
-Prior review: supplied author manuscript pp. 1–10, §§1–5, figures and tables; published edition not separately inspected. §§2.1–2.2, pp. 2–4: rejection, counting and constructive rank sampling; §2.3, pp. 4–5: greedy coverage; §2.4, p. 5: structural holes; §§3.1–3.2, pp. 6–8: experiments including Emacs file. Greedy sizes are reported relative to independence-based predictions, not a matched measured random baseline. §5, p. 10: trade-offs and open positive/negative comparison. Prior theory identifies normalization and independence cautions; recheck before incorporating as corrections. No comprehensive lifecycle or direct recognition comparison.
+T04 review, 2026-12-15: supplied ten-page author prepublication manuscript. Reinspected §§1–5, the construction recurrences, complexity expressions, coverage analysis, Table 1 and Fig. 2. Publication metadata were independently corroborated and the public manuscript link was accessible. The final proceedings edition and cited technical reports were not separately inspected. Locators refer to the supplied manuscript's page sequence.
+
+Construction evidence:
+
+- §2.1, pp. 2–3, Eqs. 1–2: rejection generation and approximate repertoire-size and generation-cost analysis. The matching-probability and independence assumptions limit these estimates.
+- §2.2, pp. 3–4: dynamic-programming counting of valid full-length contiguous detectors and constructive sampling through enumeration ranks.
+- §2.3, pp. 4–5: coverage-oriented greedy construction with updated completion counts.
+- §5, p. 10: construction-memory and repertoire-size trade-offs; no established general superiority of positive or negative detection.
+
+The construction recurrence uses overlapping windows and has been independently derived in §4.2 of this book. Its dense table has $(\ell-r+1)2^r$ entries. The revised operation-counting formulation handles the boundary case $r=\ell$ explicitly rather than reproducing the manuscript's $\ell-r$ complexity factors. Integer widths, input processing and output costs must be accounted for separately.
+
+Coverage evidence for T05:
+
+- §2.4, p. 5: structural holes persist when the complete valid repertoire cannot recognize particular nonself strings. Independent repertoires using unchanged matching and tolerance constraints cannot remove these holes.
+- §3.1, pp. 6–7, Table 1: the reported 8–41% greedy repertoire reductions are relative to independence-based repertoire-size predictions, not a measured matched random-construction baseline.
+- §3.2, pp. 7–8, Fig. 2: the experiment uses a 3.2 MB Emacs binary, one generated repertoire for each tested matching width, and 1,000 nonself test strings. The nested repertoire prefixes produce dependent curve points. The results illustrate coverage saturation and parameter-dependent trade-offs; they do not establish generalization to unseen normal behavior or comparative deployment superiority.
+- §4.5, p. 9: operational schemes include exhaustive, intermittent, weighted and distributed checking. The authors acknowledge that conventional approaches may be preferable for exhaustive checking.
+
+Normalization caution: the paper introduces failure probability over nonself strings while its matching probability and several bounds use the full string universe. If failure is conditional on uniform sampling from $X\setminus S_n$, and $H_n$ is the set of structurally undetectable objects outside the distinct education set, its exhaustive miss probability is
+
+$$
+\frac{|H_n|}{|X\setminus S_n|},
+$$
+
+provided the denominator is nonzero. The manuscript's hole-count condition using $2^\ell$ is weaker than the corresponding conditional bound.
+
+Likewise, if each valid detector covers $P_m|X|$ objects, a repertoire achieving conditional failure probability $P_f$ must satisfy
+
+$$
+M\geq
+\frac{(1-P_f)|X\setminus S_n|}{P_m|X|}.
+$$
+
+This follows from the union bound on covered object counts. It does not require detector independence. The manuscript's Eq. 3 omits the universe-to-nonself normalization factor under this interpretation.
+
+For example, with exact full-string matching, one unobserved string and all other strings observed, one detector suffices for perfect conditional detection. A bound requiring $1/P_m=|X|$ detectors would be incorrect for this setting.
+
+These normalization observations concern the stated probability convention. They do not assert that every reported numerical result is incorrectly normalized. The experimental implementation was not reproduced.
+
+The manuscript's additional repertoire-size bounds and parameter heuristics are not adopted as independently established results.
+
+Implication: expensive rejection is not inherent to the full-length contiguous detector language. Constructive conditional sampling and coverage-oriented synthesis are substantive competitors. The study does not establish an advantage over matched direct recognition or provide a complete lifecycle comparison.
+
+Limitations: the published implementation, numerical experiments, technical-report proofs and additional repertoire-size bounds were not independently reproduced. T05 should use the recorded coverage findings without reopening this source unless a specific unresolved question requires it.
 
 ### L10 — Elberfeld & Textor (2011)
 
-*Negative selection algorithms on strings with efficient training and linear-time classification*. Theoretical Computer Science, 412(6), 534–542. [DOI](https://doi.org/10.1016/j.tcs.2010.09.022).
+*Negative selection algorithms on strings with efficient training and linear-time classification*. Theoretical Computer Science, 412(6), 534–542. [DOI](https://doi.org/10.1016/j.tcs.2010.09.022) · [University publication record](https://research.uni-luebeck.de/en/publications/negative-selection-algorithms-on-strings-with-efficient-training-/).
 
-Prior review: published §§1–5, proofs, figures and Table 1; cited works not separately reviewed. Theorem 3.1, pp. 537–538: r-chunk compilation. Theorem 4.1, pp. 538–540: DAG for valid contiguous detectors. Corollary 4.4 and Theorem 4.6, pp. 540–541: counting and classification; Corollary 4.7: finite-automaton alternative. Fig. 2, p. 536: matching-family distinction. Table 1 gives asymptotic comparisons, not empirical superiority. §5 leaves optimal time/space unresolved. Compilation preserves classification limitations. T04 rechecks arithmetic assumptions and the Fig. 7 caption caution recorded in the old ledger.
+T04 review, 2026-12-15: supplied nine-page published journal edition, including §§1–5, definitions, theorem statements, construction proofs, figures and Table 1. Publication metadata were independently corroborated through the publisher and university record. Direct retrieval of the public author PDF and DOI resolution through the web tool were unsuccessful; the supplied published PDF was readable and used for substantive verification. Cited works and the preliminary conference edition were not separately inspected.
+
+Evidence and scope:
+
+- §2.3, p. 537, Definitions 2.1–2.2: position-specific r-chunk detectors and full-length r-contiguous detectors, with different validity and matching constraints.
+- Fig. 2, p. 536: the complete detector families can induce different object classifications.
+- §3, Theorem 3.1 and Fig. 3, pp. 537–538: prefix-tree and failure-link construction of an exhaustive r-chunk classifier.
+- §4, Theorem 4.1, Lemma 4.2, Fact 4.3 and Figs. 4–5, pp. 538–540: pruning and graph construction for the valid full-length detector language.
+- §4, Corollary 4.4, p. 540: counting valid full-length detectors using dynamic programming over the compressed graph.
+- §4, Definition 4.5, Theorem 4.6 and Fig. 6, pp. 540–541: weighted failure links and threshold-language classification equivalent to exhaustive contiguous recognition.
+- §4, Corollary 4.7, p. 541: finite-automaton classification without integer-output accumulation, at an additional training factor $r$.
+- §1.2, p. 536, Table 1: asymptotic comparisons with earlier construction and classification algorithms. The explicitly generated repertoire size is a parameter of the earlier algorithms, whereas the compiled classifiers simulate the complete valid repertoire.
+- §5, pp. 541–542: polynomial-time valid-detector existence and an explicitly unresolved question concerning optimal time and space complexity.
+
+For nonempty training sets, the principal construction time is $O(|S_n|\ell r|\Sigma|)$. Here the source's training-set cardinality corresponds to the number of distinct education strings. Using the observation count gives a possibly looser bound.
+
+Classification takes $O(\ell)$ under the relevant transition-access and arithmetic assumptions. The weighted contiguous classifier assumes unit-cost integer addition; Corollary 4.7 avoids that accumulation assumption. Exact detector counts also require attention to integer width.
+
+Verified caption caution: Fig. 7, p. 541, identifies its threshold language as the valid contiguous-detector language. Theorem 4.6 and Fig. 6 instead specify the exhaustive contiguous-nonself classification language on fixed-length inputs. This is a caption inconsistency, not evidence that the two languages are equal.
+
+Implication: explicit detector generation is unnecessary for the exhaustive binary classification contracts studied in this paper. Compilation preserves the recognition predicate and therefore its structural limitations. It does not generally reproduce the decisions of a finite sampled repertoire, and does not establish operational equivalence where explicit detector instances or restricted local deployment are required.
+
+Limitations: the algorithmic constructions were inspected but not independently implemented or benchmarked. The paper does not establish optimal compilation complexity, comparative target accuracy, distributed deployment costs or universal superiority over small explicit repertoires and direct constraint implementations. No automaton reproduction is required for the current core model.
 
 ## Reviewed representation-language comparator
 

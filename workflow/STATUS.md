@@ -2,13 +2,13 @@
 
 - Version: working draft v0.1; G1 approved 2026-12-15.
 - Active objective: foundational synthesis and bounded reproduction; earlier novelty search stays closed.
-- Completed ordinary tasks: T00, T01, T02, T03.
+- Completed ordinary tasks: T00, T01, T02, T03, T04.
 - Completed gates: G1.
-- Next eligible task: T04 — Education, synthesis, and search.
-- Active chapter status: Chapters 1–3 scientifically reviewed and coherence-checked. Later chapters remain provisional. No chapters frozen.
-- Literature: L06 and L07 directly inspected during T01; L14 selectively inspected during T02; L02 independently reinspected and L15 selectively inspected during T03. G1 checked consistency against these evidence records without reinspecting the original source editions. L05 and L10 retain inherited review status pending T04.
-- Experiments: no E01–E03 results. All six existing starter unit tests independently passed during G1 on Python 3.13.5.
-- Hugo: rendering acceptance test completed successfully by the researcher at G1.
+- Next eligible task: T05 — Coverage, tolerance, and learning.
+- Active chapter status: Chapters 1–3 scientifically reviewed and G1 coherence-checked; Chapter 4 scientifically reviewed during T04. Later chapters remain provisional. No chapters frozen.
+- Literature: L06 and L07 directly inspected during T01; L14 selectively inspected during T02; L02 independently reinspected and L15 selectively inspected during T03; L05 and L10 independently reinspected during T04.
+- Experiments: no E01–E03 results. All six existing starter unit tests independently passed during G1 on Python 3.13.5. T04 conducted separate temporary exact analytical verification calculations, not formal experiment runs.
+- Hugo: rendering acceptance test completed successfully by the researcher at G1. F05 independently rendered and inspected during T04; revised Chapter 4 prose awaits local integration.
 
 ## Handoff convention
 
@@ -98,17 +98,50 @@ Actual Hugo rendering was subsequently verified by the researcher. The researche
 
 Final decision: APPROVED on 2026-12-15. All G1 approval blockers are resolved. No rendering deferral was required.
 
-T04 is eligible but has not commenced.
+At G1 approval, T04 became eligible.
+
+### T04 — Education, synthesis, and search
+
+All 13 active content files, four workflow files, relevant model files, F05 and its generator, and relevant historical records were inspected from the authoritative ZIP. The supplied L05 author manuscript and L10 published article were readable. No required T04 input was missing or unreadable. The snapshot correctly recorded G1 approval.
+
+Publication metadata were independently corroborated. The public L05 manuscript was accessible. Public L10 PDF retrieval and direct DOI resolution through the web tool were unsuccessful; the supplied published edition was used for substantive verification.
+
+The revised Chapter 4 establishes:
+
+- Exact rejection-sampling expectation, variance and finite-budget completion probability.
+- Distinction between candidate draws, validity tests, matching comparisons, preprocessing and output costs.
+- Constructive counting and rank sampling of full-length contiguous detectors.
+- Conditional proposal-distribution equivalence between rejection and matched constructive sampling.
+- Distinction between matched-distribution construction, coverage-oriented construction and exhaustive classification.
+- L10's detector-language and classification automata, including matching-family and arithmetic-model qualifications.
+- First-success query optimality under the opaque uniform-subset validity model, including a worst-case interpretation, expected query count and comparison with independent rejection.
+
+Temporary exact verification calculations checked dynamic-programming counts, lexicographic unranking and exhaustive recognition through extendable projections for all binary education subsets and matching widths at string lengths 1–3, totaling 804 cases. All checks passed.
+
+Separate exact enumeration verified the opaque search probability and expected first-success position for candidate counts 1–8, every positive valid count and every admissible query budget. All checks passed.
+
+These calculations verify the analytical formulations. They are not executions of E01–E03, reproductions of the published algorithms, or measured performance comparisons.
+
+Confirmed the L05 complexity-scope qualification and the L10 Fig. 7 caption inconsistency. Recorded L05 coverage results, normalization cautions and empirical limitations in its evidence-ledger entry for use during T05.
+
+F05 parsed and rendered successfully. Its source and generator agree. The caption now distinguishes the different output contracts; no SVG change is necessary.
+
+The existing r-chunk reference model remains consistent with the construction analysis. Updated the prospective opaque-control and E02 comparison contracts without changing implementation or freezing the experimental protocol.
+
+No additional primary source, model family or experimental protocol is justified by T04. Full implementations of L05 and L10 remain unnecessary unless a named unresolved question survives G2.
+
+Remaining construction uncertainty: no consequential real recognition system has yet been established in which useful candidate diversity, cheap screening, difficult deliberate synthesis and deployment restrictions jointly confer a construction-specific advantage.
+
+Outcome: T04 scientifically complete, subject to researcher application and review of the ordinary-task patches. Recommend continuing to T05. No formal gate approval is required at this transition.
 
 ## Current blockers / checks
 
 ### Subsequent scheduled checks
 
-1. Reinspect L05 and L10 during T04, preserving the r-chunk/full-length distinction and matched construction contracts. Record relevant L05 coverage findings for T05.
-2. Review L01 and L04 during T05. Revisit L14 only for a named unresolved statistical question.
-3. Establish matched architectural and lifecycle accounting during T06.
-4. Consolidate the suitability framework during T07.
-5. Reassess the complete foundation and retained model scope at G2 before proceeding to implementation and experimental preparation.
+1. Review L01 and L04 during T05. Use the L05 coverage findings and normalization cautions recorded during T04. Revisit L05 or L14 only for a named unresolved question.
+2. Establish matched architectural and lifecycle accounting during T06.
+3. Consolidate the suitability framework during T07.
+4. Reassess the complete foundation and retained model scope at G2 before proceeding to implementation and experimental preparation.
 
 ## Decisions
 
@@ -126,5 +159,8 @@ T04 is eligible but has not commenced.
 | 2026-12-15 | Keep the skewed-marginal verification within E01 and the full-length counterexample as an exact conceptual control. | T03 outcome; no new model family. |
 | 2026-12-15 | G1 approved following application and review of the coherence corrections. Retain chapter order, source budget and two core model families. | Approved. |
 | 2026-12-15 | Researcher confirmed successful completion of the Hugo rendering acceptance test. | Resolved; no deferral required. |
+| 2026-12-15 | Retain matched conditional sampling, coverage-oriented construction and exhaustive compilation as distinct construction alternatives. | T04 outcome; compare according to required output contract. |
+| 2026-12-15 | Retain the opaque validity-oracle control as verification of standard unstructured search, not evidence of recognition or lifecycle superiority. | T04 outcome; implement at T08 and freeze protocol at T09. |
+| 2026-12-15 | Do not implement L05 dynamic programming, L10 automata or greedy repertoire optimization without a specific unresolved question. | T04 outcome; retain existing model scope. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.
