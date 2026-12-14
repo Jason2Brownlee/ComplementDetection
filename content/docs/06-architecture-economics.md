@@ -479,20 +479,6 @@ A lifecycle comparison must therefore include the conditions that trigger renewa
 
 ## 6.4 Architectural suitability
 
-Distributed complementary recognition is a plausible engineering choice when:
+The local-witness, communication, amortization and renewal results establish distinct architectural mechanisms and their limitations. None requires negative education as its construction method.
 
-- Local observations support sufficiently informative and tolerant target witnesses.
-- Required local predicates can be represented and deployed economically.
-- The alert, clearance and escalation policies meet the actual decision requirements.
-- Communication or centralized access is consequentially constrained.
-- Useful operating life is sufficient to recover preparation and maintenance costs.
-
-These conditions favor an architectural arrangement, not necessarily negative education.
-
-The construction route must still be assessed using Chapter 4, and achievable recognition quality using Chapter 5.
-
-The strongest alternatives include direct local constraints, shared indexed predicates, constructive generation, replicated or routed direct models, and hybrid systems that escalate uncertain local outcomes.
-
-The exact examples in this chapter establish the mechanisms and their limitations without requiring a network simulator.
-
-No comparative architectural superiority has yet been established for a consequential real application.
+Chapter 7 integrates these results with the representation, construction and learning conditions established in Chapters 3–5. No comparative architectural superiority has been established for a consequential real application.

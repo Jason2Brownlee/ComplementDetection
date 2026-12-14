@@ -294,7 +294,9 @@ The second term is the proposal mass of detectors that recognize $x$ but were el
 
 This identity identifies the mechanism of generalization. Exposure to a known object can reduce recognition of an unseen object if the two objects share detectors. Whether this is desirable depends on the true class of the unseen object.
 
-For known-class objects, such shared recognition can extend tolerance beyond the education sample. For targets, the same mechanism can remove useful detectors.
+For known-class objects, such shared recognition can extend tolerance beyond the education sample. For targets, education can remove detectors that recognize both target and known-class objects.
+
+Under correctly labeled known-class exposure and strict matching, a truly valid detector cannot be eliminated by education. The lost target recognition therefore comes from detectors that also violate true tolerance. This distinguishes a reduction in unconstrained target coverage from a reduction in achievable sound coverage.
 
 Generalization is therefore a consequence of the geometry induced by detector supports and the education policy. It is not necessarily beneficial.
 

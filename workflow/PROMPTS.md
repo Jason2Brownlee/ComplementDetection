@@ -1,6 +1,6 @@
 # Reusable prompts
 
-Conduct each ordinary task or formal gate in a separate chat. Upload the latest project ZIP containing the active book, workflow files, models and figures, plus the actual source documents or run outputs required by the task. The archive is optional historical context, not a second working copy.
+Conduct each ordinary task or formal gate in a separate chat. Upload the latest project ZIP containing the active book, workflow files, models and figures, plus the actual source documents or run outputs required by the task. Superseded historical material is retained in repository history and is not required in ordinary task snapshots.
 
 Use STATUS.md and PLAN.md as the durable handoff between chats. A request to undertake the next ordinary task constitutes acceptance of the preceding ordinary task's patches. The current snapshot remains authoritative; disclose material inconsistencies instead of reconstructing missing content from memory.
 

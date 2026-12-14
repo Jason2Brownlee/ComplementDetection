@@ -339,6 +339,8 @@ Suppose $D$ contains $N$ individually accessible candidate IDs. An unknown subse
 
 A deterministic validity oracle reports whether a queried candidate is valid under a specified criterion.
 
+The objective is to return a candidate whose validity has been established by a successful oracle query. Returning an untested candidate does not count as success, even if it happens to be valid. The query budget counts attempts to obtain this verified result.
+
 The algorithm has no other informative access to the validity subset. Candidate IDs, previous failed queries and externally available information reveal no structure distinguishing the remaining untested candidates.
 
 For the following average-case analysis, the hidden valid subset is uniformly distributed over the $k$-element subsets of $D$.

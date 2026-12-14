@@ -1,14 +1,15 @@
 # Current work packet
 
-- Version: working draft v0.1; G1 approved 2026-12-15.
-- Active objective: foundational synthesis and bounded reproduction; earlier novelty search stays closed.
+- Version: conceptual foundation v1; G2 approved 2026-12-15.
+- Active objective: bounded computational verification and subsequent application synthesis. Earlier novelty search remains closed.
 - Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07.
-- Completed gates: G1.
-- Next eligible task: G2 — Foundation coherence gate.
-- Active chapter status: Chapters 1–3 scientifically reviewed and G1 coherence-checked; Chapters 4–6 scientifically reviewed during T04–T06; Chapter 7 suitability synthesis completed during T07. Chapters 8–10 remain provisional. No chapters frozen.
-- Literature: L06 and L07 inspected during T01; L14 selectively inspected during T02; L02 and L15 inspected during T03; L05 and L10 independently reinspected during T04; L01 and L04 directly inspected during T05; L03 and L16 selectively inspected during T06. T07 used the recorded evidence ledger without admitting or reinspecting primary sources.
-- Experiments: no E01–E03 results. All six existing starter unit tests passed again during T07. Temporary exact analytical verification calculations during T04–T07 are not formal experiment runs.
-- Hugo: rendering acceptance test completed successfully by the researcher at G1. F05–F09 independently rendered and inspected during their assigned reviews. Revised chapter prose and equations require local integration.
+- Completed gates: G1, G2.
+- Next eligible task: T08 — Audit and freeze the minimal computational model system.
+- Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapters 8–10 remain provisional. Glossary and references remain subject to consistency corrections.
+- Literature: Foundation review complete. Use the active evidence ledger; admit or reinspect sources only for a named consequential gap.
+- Experiments: E01 and E02 retained but unexecuted. E03 retired. G2 analytical and implementation checks are not formal experimental runs.
+- Models: Retain the finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
+- Archive: Historical material retired from the active working copy after preservation in Git history.
 
 ## Handoff convention
 
@@ -247,18 +248,63 @@ No additional literature review, model family or experimental program is justifi
 
 Outcome: T07 scientifically complete, subject to researcher application and review of the ordinary-task patches. Recommend proceeding to G2. The foundation is not frozen, and T08 is not authorized until G2 receives explicit approval.
 
-## Current blockers / checks
-
 ### G2 — Foundation coherence gate
 
-1. Red-team Chapters 1–7 as a coherent scientific foundation, including the diagnostic framework and all claimed comparative advantages.
-2. Audit remaining source limitations and determine whether any unresolved evidence gap undermines a retained conclusion. Narrow unsupported conclusions rather than expanding the review without justification.
-3. Check notation, cross-references, figure/math consistency, redundancy and stale development instructions across all active chapters.
-4. Determine the minimum retained model and exact verification scope for Phase B, including whether optional extensions resolve consequential uncertainties.
-5. Inspect integration and rendering of the revised foundation. Record any outstanding researcher-side rendering checks.
-6. Recommend approval, revision, narrowing or stopping. Freeze conceptual foundation v1 only following explicit researcher approval.
+Independent gate review completed on 2026-12-15. Researcher approval remains pending.
 
-T08 remains blocked pending explicit G2 approval.
+All 13 active content files, four workflow files, four model files, ten SVG figures and relevant historical records were inspected from the authoritative ZIP. The snapshot correctly reflects T07 completion and explicit G1 approval. No required active project file was missing or unreadable.
+
+Original primary-source editions were not bundled. The gate audited the recorded evidence ledger, source locators, claim scope and relevant historical provenance. It did not independently reinspect the original publications or reverify their external links.
+
+The scientific foundation survives critical review. No consequential unsupported conclusion, omitted comparator or unresolved source question was identified that requires further foundational research.
+
+Independent verification during G2:
+
+- All six existing unit tests passed under Python 3.13.5.
+- Independent finite enumeration verified closure, representation counts and full-length completion counts in 804 cases covering binary string lengths 1–3, every education subset and every admissible matching width.
+- Exact subset enumeration verified opaque first-success probabilities and expected query counts for candidate populations of size 1–8 and every positive valid count.
+- Exact repertoire enumeration verified incomplete-exposure coverage for repertoire sizes 1–6.
+- The integrated three-bit example confirmed survival probability 1/4, complete target coverage 3/5 and expected two-entry sampled target coverage 1/2.
+- The F04 and F08 analytical crossover values, skewed-marginal expected counts and zero-false-alarm confidence calculation were independently checked.
+- All ten SVG figures parsed and rendered successfully. Isolated regeneration reproduced every SVG byte-for-byte. The rendered diagrams and plots were visually inspected against their captions and mathematical interpretation.
+
+These checks are analytical and implementation verification, not approved experimental runs. E01–E02 remain unexecuted.
+
+Required coherence corrections:
+
+- Define the opaque search objective as verified first success rather than the return of a possibly valid untested candidate.
+- Clarify that correctly labeled strict negative education cannot eliminate truly valid detectors.
+- Distinguish finite-budget construction measurements from unbounded stopping-time expectations.
+- Clarify the information boundary illustrated in F10.
+- Remove duplicated architectural and application synthesis and obsolete development instructions.
+- Resolve optional model and experiment scope.
+
+Proposed Phase B scope:
+
+- Retain the finite position-specific r-chunk world and the opaque validity-oracle control.
+- Retain E01 and E02.
+- Retain mandatory exact structural-hole, incomplete-exposure, representation-equivalence and integrated count-survival-coverage controls.
+- Do not retain E03 as a separate experiment.
+- Keep full-length matching, constructive counting, implicit compilation, local communication and renewal as analytical or literature-supported results.
+- Do not implement a distributed simulator, continuous detector model, L05 dynamic program, L10 automaton or partial-structure oracle extension.
+
+These exclusions do not remove the corresponding conceptual comparators or foundational counterexamples. They limit executable verification to questions for which it adds useful evidence.
+
+Remaining scientific uncertainty: the book does not establish a consequential real application in which negative education offers a demonstrated comparative advantage under jointly justified recognition, construction, deployment and lifecycle constraints. The retained toy models cannot establish such premises.
+
+No additional literature review is required. The earlier novelty investigation remains closed.
+
+Proposed decision: REVISE, then APPROVE conceptual foundation v1 after application and review of the gate patches and successful integrated rendering verification. This is a recommendation, not a recorded approval.
+
+## Current blockers / checks
+
+G2 has been explicitly approved by the researcher.
+
+Apply and retain the agreed G2 corrections. Record any outstanding integrated Hugo rendering checks and their outcomes.
+
+T08 is authorized as the next ordinary task but has not been started.
+
+The conceptual foundation may be reopened only for a concrete error, failed verification, consequential missing constraint or material new evidence.
 
 ## Decisions
 
@@ -284,5 +330,9 @@ T08 remains blocked pending explicit G2 approval.
 | 2026-12-15 | Retain analytical locality and renewal examples. Do not implement a distributed simulator without a consequential unresolved comparison. | T06 outcome; reassess at G2 and T08. |
 | 2026-12-15 | Retain Chapter 7 as the canonical evidence-linked suitability framework. Assess representation, construction and deployment separately, then compare complete feasible architectures. Do not introduce an arbitrary suitability score. | T07 outcome; review at G2. |
 | 2026-12-15 | Retain the integrated r-chunk count, survival and coverage example within the existing exact controls. No additional source, model family or experimental protocol required. | T07 outcome; review model scope at G2. |
+| 2026-12-15 | G2 review finds the conceptual foundation adequate subject to bounded coherence corrections and integrated rendering. | Proposed; researcher approval required. |
+| 2026-12-15 | Retain E01 and E02 with mandatory exact coverage controls; omit E03 and additional executable model families. | Proposed G2 scope decision; researcher approval required. |
+| 2026-12-15 | G2 explicitly approved. Freeze conceptual foundation v1 and retain the narrowed model and experiment scope. | Approved by researcher. T08 eligible. |
+| 2026-12-15 | Retire the historical archive from the active project after preservation in Git history. The active chapters and evidence ledger supersede its scientific content. | Archive retirement at the Phase A–B transition. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

@@ -26,16 +26,12 @@ Identify which modeled properties transfer to the application and which depend o
 
 If a premise essential to the proposed advantage remains unverified, retain the corresponding conclusion as conditional or conjectural. Specify the smallest additional observation or test that would change the assessment.
 
-## 10.4 Provisional conclusion
+## 10.4 Limits of application transfer
 
-The foundational results establish conditional advantages and limitations of complementary representation, empirical screening and distributed recognition. Chapter 7 distinguishes their causes and the requirements for comparative preference.
+The suitability framework in Chapter 7 identifies the conditions under which complementary representation, empirical screening and distributed recognition may be useful.
 
-Negative education has a defensible construction rationale when empirical candidate testing is more accessible or economical than alternative ways of producing sufficiently useful recognizers. Whether those conditions hold in a consequential application remains unresolved.
-
-Logical complementation, biological inspiration, successful detector education and economical explicit representation do not independently establish complete system superiority.
-
-The remaining model checks examine selected foundational results. Application assessment must separately establish whether their assumptions transfer to the proposed systems.
+The finite model system examines selected components of these conditions. It does not establish that they hold jointly in any proposed application. Comparative application-level preference therefore remains conditional on evidence about the actual system and its feasible alternatives.
 
 ## 10.5 Final limitations and reopening rule
 
-At the final gate, replace this provisional section with what was actually verified, the sources inspected, experiments performed, assumptions left unresolved, and concrete reasons to reopen. A future application can be investigated without reopening the foundational chapters unless it exposes an error, important missing constraint or consequential new evidence. The goal is a stable reference, not an assertion of finality for the field.
+A future application can be investigated without reopening the foundational chapters unless it exposes an error, important missing constraint or consequential new evidence. The goal is a stable reference, not an assertion of finality for the field.

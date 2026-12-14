@@ -6,7 +6,7 @@ weight: 120
 
 ## Reading status and citation policy
 
-Stable L-identifiers are preserved from the prior project. L02, L05 and L10 were reviewed in full in that project, as recorded in `archive/literature.md`.
+Stable L-identifiers are preserved from the earlier investigation. L02, L05 and L10 were reviewed in full during that investigation and subsequently independently reinspected for the relevant foundational results. The evidence ledger below is the canonical record of their findings, reading coverage and limitations.
 
 L06 and L07 were directly inspected during T01. L14 was selectively inspected during T02 using the supplied November 1999 technical report. L02 was independently reinspected for its relevant representation results during T03, and L15 was selectively inspected as a representation-language comparator. L05 and L10 were independently reinspected for their construction, complexity and classification results during T04.
 
@@ -16,7 +16,7 @@ L03 was selectively inspected during T06 for distributed detection, scalability,
 
 T07 synthesizes the recorded T01–T06 findings into the suitability framework in Chapter 7. No primary source was independently reinspected or newly admitted during T07. Its integrated finite example follows from the established representation and rejection-sampling identities and was checked using the existing reference implementation.
 
-At each review replace or extend the entry with actual edition, access, coverage, exact locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. The archive remains historical evidence, not a second active bibliography.
+The entries below record the editions inspected, reading coverage, precise locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. Subsequent synthesis relies on these recorded findings unless independent reinspection is explicitly stated. Superseded literature records are preserved in repository history.
 
 ## Reviewed computational foundations
 
@@ -38,7 +38,7 @@ Evidence and scope:
 - §V-B and §VI-B, pp. 367–369: structural generalization, closure and limitations of the matching languages.
 - §VII-E, p. 371: implementation considerations for detector generation, storage and lookup.
 
-Verified correction: Theorem 4.1 extends detector-set complement duality to full-length rcb detectors. Under the stated definitions, this extension fails. The counterexample in §3.4 of this book independently confirms the caution recorded in the archived theory.
+Verified correction: Theorem 4.1 extends detector-set complement duality to full-length rcb detectors. Under the stated definitions, this extension fails. The independent counterexample in §3.4 of this book establishes the failure of this identity under the stated definitions.
 
 The inferred equality of the positive conjunctive and negative disjunctive full-length language classes also fails. Positive conjunctive full-length matching can represent every crossover-closed region, whereas negative disjunctive full-length matching cannot. Section 3.4 gives the construction and an exact three-bit counterexample. This also invalidates the associated claim of a strict expressive restriction for positive conjunctive full-length matching relative to r-chunks.
 
@@ -316,8 +316,6 @@ Limitations: the full safe-zone composition theory was not independently audited
 | L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Reserve; overlaps reviewed L03. Reopen only for a specific unresolved architectural question. |
 | L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Reserve; biological economics remains outside the computational foundation unless needed to resolve a specific question. |
 
-Read only the sources needed for the assigned questions. The initial reading set and planning ceiling are governed by workflow/PLAN.md; the leads above are not a mandatory reading list. Other candidates remain in the archive and may be admitted only for a specific unresolved gap. A dissertation may be read selectively with stated coverage. Recheck publication metadata, links, editions and exact locators during the assigned review.
+Read only the sources needed to resolve a named question. The planning ceiling is governed by workflow/PLAN.md. Unreviewed leads are not evidence. Recheck publication metadata, links, editions and exact locators whenever a new source is admitted.
 
-## Source entry format for each new review
 
-Record citation and verified link; actual version, access and sections read; problem and assumptions; strongest result with locator; what it does and does not support; implication for chapter and model; any necessary correction; one remaining material uncertainty. Keep synthesis in the relevant chapter, not duplicated here. Use no unverified citation as evidence.

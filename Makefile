@@ -1,10 +1,9 @@
 ZIP_FILE ?= complement-detection.zip
-ARCHIVE ?= archive/literature.md archive/theory.md
 EXTRA ?=
 
 SNAPSHOT_FILES = README.md PROJECT-INSTRUCTIONS.txt Makefile \
                  content/docs workflow models static/figures \
-                 $(ARCHIVE) $(EXTRA)
+                 $(EXTRA)
 
 .PHONY: zip server
 

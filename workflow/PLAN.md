@@ -33,8 +33,8 @@ Work only the requested task or gate. Identifying the next task does not authori
 
 | ID | Target | Work and inputs | Completion check |
 |---|---|---|---|
-| T08 | Ch. 8; models/ | Audit starter Python and exact checks, freeze model specification, derive test cases independently. Implement only necessary sampling, counting and opaque access controls. Optional local case only if meaningful. | Code/math agree; access boundary explicit; tests passed and actual output recorded. |
-| T09 | Ch. 9 §§9.1–9.5 | Freeze E01 and E02 protocols, E03 only as justified. Specify configs, seeds, sample counts, metrics, predictions, tolerance, stopping and output schema. | Run packet sufficient for researcher to execute locally; no tuning on evaluation labels. |
+| T08 | Ch. 8; models/ | Audit starter Python and exact checks, freeze the two retained model specifications, derive independent test cases. Implement necessary sampling, counting, indexed comparison and opaque verified-first-success controls. | Code/math agree; access boundary explicit; tests passed and actual output recorded. |
+| T09 | Ch. 9 §§9.1–9.5 | Freeze E01 and E02 protocols, including mandatory exact coverage controls. Specify configs, seeds, sample counts, metrics, predictions, tolerance, stopping and output schema. | Run packet sufficient for researcher to execute locally; no tuning on evaluation labels. |
 | G3 | Whole book and code | Pre-run gate: independently inspect protocol and code, distinguish verification vs reproduction vs exploratory comparisons. | Approval to run a bounded experiment set. |
 | T10 | Ch. 9; dependent chapters | Researcher executes approved packet; attach logs/raw data. Inspect results; reconcile discrepancies, generate reproducible SVG plots and update claims. | Each result traceable to run and assumptions; one repair cycle only if necessary. |
 | G4 | Whole book | Results gate: compare predictions and observed outcomes; prune failed or uninformative experiments, check all conclusions. | Retained results are adequate and reproducible, no invented measurements. |
@@ -55,16 +55,16 @@ Work only the requested task or gate. Identifying the next task does not authori
 - T03 establishes representation and matching-language distinctions. T04 builds on these definitions and examines construction alternatives. Record any L05 coverage findings needed by T05 during T04 to avoid unnecessary repeated reading.
 - T05 establishes the minimum coverage and generalization controls. T06 establishes the architectural constraints and lifecycle accounting. T07 synthesizes these results rather than introducing a new research program.
 - G2 determines which computational checks remain informative. T08 audits and freezes their implementation. T09 freezes the experiment protocols before G3 authorizes execution.
-- Structural holes, incomplete exposure and matched direct/complementary decisions require exact finite controls even if E03 is omitted. The optional E03 protocol concerns additional sensitivity or locality experiments, not the existence of these foundational checks.
-- Full-length contiguous matching and compilation require conceptual treatment in T03–T04, but executable reproduction is conditional on a specific unresolved question.
-- A missing archive file does not require reconstructing the previous investigation. Use the active evidence ledger, inspect the relevant primary source at its assigned task, and disclose any unavailable provenance.
+- Structural holes, incomplete exposure, the integrated count-survival-coverage example and matched direct/complementary decisions require exact finite controls within the retained string model.
+- Full-length contiguous matching, symbolic compilation, local communication and renewal retain their analytical treatment. Separate implementations are outside the approved model scope unless a concrete error or consequential unresolved comparison justifies reopening it.
+- Following G2 approval, the active evidence ledger and foundational chapters supersede the historical archive. Consult repository history only for a specific provenance question. Do not reconstruct or reopen the earlier novelty investigation.
 - A failed check requires correction, narrowing or an explicit limitation. It does not automatically justify expanding the project.
 
 ## Budget and stopping rules
 
 - Read to resolve named questions, not to satisfy a source quota. The initial reading set comprises L02, L05 and L10 from the earlier reviews; L06 and L07 for biology; L01 and L04 for learning; and one of L03 or L11 for architecture. Use L14 if needed for the one-class comparator. This is an initial set of eight or nine sources, not a minimum requirement.
 - Additional sources require a named unresolved gap and a recorded reason. Retain 15 substantive sources as the planning ceiling, exceeding it only with explicit researcher approval. Prefer relevant primary-source sections over redundant broad reading.
-- Retain two core model families: the finite string world and the opaque validity-oracle control. Include mandatory exact coverage controls within the string world. Additional stochastic coverage, locality or matching-language experiments require a question that the simpler model cannot resolve.
+- Retain two core model families: the finite string world and the opaque validity-oracle control. Retain E01 and E02 with their mandatory exact controls. E03 is not retained as a separate experiment. Do not add stochastic coverage, locality, continuous-space or matching-language extensions without an explicitly approved reopening decision.
 - Permit at most one justified experimental repair cycle after the first approved runs. Corrections necessary to avoid a false scientific claim remain mandatory; narrow or discard unreliable results rather than expanding the experiment program indefinitely.
 - Assess at most two applications. No application prototype, network simulator, agent framework, continuous model or benchmark suite is required.
 - Use no fixed page count. Prefer the shortest complete explanation; existing chapters are seeds, not lengths to maintain.

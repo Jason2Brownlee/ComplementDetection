@@ -26,7 +26,7 @@ weight: 110
 | One-class learning | Learning a recognition model from observations of one class without requiring representative labeled examples of the other class |
 | Constructive synthesis | Building valid mechanisms using available structure rather than rejecting proposals |
 | Conditional sampling | Sampling from the proposal distribution conditioned on candidate validity |
-| Opaque validity oracle | Access mechanism reporting individual candidate validity without exposing informative structure linking untested candidates |
+| Opaque validity oracle | Access mechanism reporting individual candidate validity without exposing informative structure linking untested candidates; verified first success requires a successful query |
 | Implicit compilation | Constructing a representation of a detector language or recognition predicate without explicitly enumerating every detector |
 | Structural hole | Target object not recognized by any truly tolerant detector in the language |
 | Proposal hole | Object recognizable by a truly valid detector, but with zero probability of recognition by a truly valid proposal |
@@ -81,4 +81,3 @@ weight: 110
 
 Chapter 2 establishes the canonical recognition notation. Additional symbols used in particular models or cited algorithms are defined locally. The symbol $N$ denotes candidate count in the opaque search model and encounter count in the lifecycle model; these uses have separate, explicitly stated contexts.
 
-Do not create a second glossary in model code or chapter prose.

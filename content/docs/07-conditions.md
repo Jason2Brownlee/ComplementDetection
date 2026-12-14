@@ -56,7 +56,7 @@ Decision consequence: determine whether the required recognition performance is 
 
 Representative or deliberately informative education can remove detectors that recognize unseen known-class objects through shared recognition supports.
 
-The same mechanism can also remove useful target detectors. Sample tolerance does not imply true tolerance, and the operational encounter distribution need not match the education distribution.
+The same mechanism can remove detectors that recognize targets as well as known-class objects. It cannot remove truly valid detectors under correctly labeled known-class exposure and strict matching (§5.4). Sample tolerance does not imply true tolerance, and the operational encounter distribution need not match the education distribution.
 
 The incomplete-exposure example in §5.2 demonstrates that increasing repertoire size can improve target coverage while retaining substantial false alarms. More education can also increase some conditional match probabilities by changing the surviving proposal distribution.
 
