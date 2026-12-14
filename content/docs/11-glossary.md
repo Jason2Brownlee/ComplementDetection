@@ -32,6 +32,10 @@ weight: 110
 | Proposal hole | Object recognizable by a truly valid detector, but with zero probability of recognition by a truly valid proposal |
 | Finite-repertoire hole | Object accessible to valid proposals but not recognized by any retained detector |
 | Deployment hole | Recognition unavailable at an encounter because useful detectors or their required observations are unavailable |
+| Local witness | Evidence available from a local observation that suffices for a specified recognition conclusion |
+| Sound local target witness | Local observation that cannot be produced by any object in the true known class |
+| Clearance | Final known-class decision under a specified decision policy; not automatically implied by an absence of alerts |
+| Renewal | Replacement, revalidation or updating of an installed recognition mechanism during its operating lifetime |
 | Sample tolerance / empirical tolerance | No match to any observed known-class example in the strict model |
 | True tolerance | No match to any object in the true known class in the strict model |
 | Recognition coverage | Fraction or encounter probability of a specified class matched by a recognition mechanism; state the measure |
@@ -61,6 +65,7 @@ weight: 110
 | $CC_r(C)$ | Crossover closure of object set $C$ at window length $r$ |
 | $p_{i,u}$ | Probability under the education distribution of observing pattern $u$ at window position $i$ |
 | $T^*$ | Maximum sound detection region under exact known-class knowledge |
+| $T_{\mathrm{loc}}^*$ | Maximum sound target recognition region obtainable through the union of unrestricted predicates over the specified local observations |
 | $P_D,p,q(x),M$ | Candidate proposal law, survival probability, conditional per-object match probability, number of retained detector entries |
 | $q_0(x)$ | Probability that a candidate drawn from the proposal law recognizes object $x$ before conditioning on education survival |
 | $a_d$ | Probability under the education distribution that candidate detector $d$ matches an education observation |
@@ -70,7 +75,9 @@ weight: 110
 | $\pi,FPR,FNR$ | Target prevalence, false-positive rate, false-negative rate |
 | $\bot$ | Abstention or unresolved terminal decision |
 | $Z,\omega,\Psi$ | Complete initial operational state, subsequent operational inputs and conditions, downstream trace |
-| $B_a,D_a,M_a,O_a,L_a$ | Construction, deployment, maintenance, operation and loss cost components for architecture $a$ |
+| $B_a,D_a,M_a,O_a,L_a$ | Initial construction, initial deployment, ongoing maintenance and storage, encounter operation, and decision-loss components for architecture $a$ |
+| $F_a,v_a$ | Fixed and incremental scalar costs in the stationary lifecycle model |
+| $w(x),f$ | Number of available witness sites for object $x$ and maximum number of site removals in the deterministic robustness model |
 
 Chapter 2 establishes the canonical recognition notation. Additional symbols used in particular models or cited algorithms are defined locally. The symbol $N$ denotes candidate count in the opaque search model and encounter count in the lifecycle model; these uses have separate, explicitly stated contexts.
 

@@ -62,7 +62,17 @@ A partial-structure extension is justified only if it resolves a named uncertain
 
 ## 8.5 Optional local extension
 
-Assign window observations to sites, define object encounter visibility, messages and a common alert/clearance deadline. Compare direct local violations with complementary local matches under the same observations and deployment budget. Use a centralized oracle only as a clearly labeled control. A single finite episode may suffice; no elaborate agent simulation is required unless a specific question survives T08.
+Section 6.1 establishes an exact two-site message-accounting example with matched final classifications, explicit observation access and a specified delivery deadline.
+
+Together with the correlated-bit structural-hole control, it distinguishes useful local witnesses from cases requiring joint observations or additional communication.
+
+These analytical examples are sufficient for the architectural foundation. They do not require an executable network model.
+
+Retain a local-deployment experiment only if T08 identifies a consequential unresolved question that cannot be answered by these exact examples.
+
+Any retained extension must match observation schedules, synchronization, reliability assumptions, decision deadlines and information access. Count alert, clearance, escalation and recovery traffic rather than alert messages alone.
+
+A centralized full-information oracle may serve as an explicitly labeled control, not an automatically equal-information comparator.
 
 ## 8.6 Open questions
 

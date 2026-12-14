@@ -62,6 +62,10 @@ Computing a valid detector set from shared education observations is an equal-in
 
 **Protocol:** Enumerate correlated and simple-constraint worlds; hold out normal cases and use prespecified target laws. Vary $r$, sample size, and repertoire budget. Measure false alarms, misses, coverage and abstentions separately. If a local-deployment extension is justified, count messages and deadline outcomes using the same observation schedule for all methods. Include the one-bit correlated-world negative control.
 
+The exact message-accounting example in §6.1 already establishes the relevant alert-only communication mechanism and its dependence on clearance guarantees. Reproducing its arithmetic in a network simulator would not resolve an additional scientific question.
+
+Retain the local-deployment component of E03 only if a specific unresolved comparison survives T08 and T09. Otherwise, keep the architectural results analytical and omit the distributed simulation.
+
 ## 9.5 Reporting template and stopping rule
 
 For each retained run record ID, purpose, code commit, Python version, configuration, seed(s), raw output path, sample sizes, metrics, uncertainty, prediction, comparison, result and limitations. Save the plot generator or underlying data. Use actual numerical results and figures only after inspecting outputs. Exact identities need exact verification, not arbitrary significance testing. Prespecify stochastic repetitions and tolerances at T09 before running; if a prediction fails, isolate the cause before rerunning.

@@ -12,6 +12,8 @@ L06 and L07 were directly inspected during T01. L14 was selectively inspected du
 
 L01 and L04 were directly inspected during T05 for learning, recognition geometry, exposure design and calibration. L05's previously verified coverage findings and L14's existing statistical qualifications were retained without further source review.
 
+L03 was selectively inspected during T06 for distributed detection, scalability, robustness and detector renewal. L16 was admitted and selectively inspected to establish a substantive direct distributed-monitoring comparator. L11 was not required because its architectural role overlaps L03.
+
 At each review replace or extend the entry with actual edition, access, coverage, exact locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. The archive remains historical evidence, not a second active bibliography.
 
 ## Reviewed computational foundations
@@ -255,14 +257,62 @@ The one-class SVM is a genuine one-class alternative, but its fitting guarantees
 
 Limitations: no original code, independent benchmark rerun or matched lifecycle comparison was inspected. The paper's broad complexity and biological claims are not adopted as established results; Chapters 1, 3 and 4 provide narrower supported formulations.
 
+## Reviewed distributed architecture and monitoring evidence
+
+### L03 — Hofmeyr (1999)
+
+*An Immunological Model of Distributed Detection and Its Application to Computer Security*. PhD dissertation, University of New Mexico, May 1999. [Full text](https://www.cs.unm.edu/~forrest/dissertations/hofmeyr-dissertation.pdf).
+
+T06 review, 2026-12-15: supplied 135-page dissertation PDF. Relevant portions of the abstract, §§3.1.1–3.1.6, 5.1.1–5.1.5 and 7.3 were inspected. Architectural assumptions, the robustness discussion, detector renewal and Fig. 5.1 were checked against the typeset pages. Dissertation metadata and public full-text access were independently corroborated.
+
+Relevant evidence:
+
+- §§3.1.1–3.1.3, pp. 23–26: finite recognition universe, fixed local memory, overlapping observations, memory-sharing communication model and complete known-class training assumption.
+- §3.1.5, pp. 26–27: scalability analysis under a fixed detection problem, nonincreasing global error counts and bounded communication-cost growth. Computational time complexity is excluded.
+- §3.1.6, pp. 27–28: robustness analysis under site removal, with failure defined to include any global false positive or complete loss of correct target detection.
+- §§5.1.1–5.1.4, pp. 72–76: confirmation, distributed tolerization, finite detector lifetimes and memory mechanisms.
+- §5.1.2, p. 73: conservative education based solely on the existing complementary recognition region cannot extend that region.
+- §5.1.5, pp. 76–78 and Fig. 5.1: broadcast-network architecture and retained detector state.
+- §7.3, pp. 104–105: limitations involving broadcast visibility, operator dependence, representation, ambiguous events and anomaly-detection assumptions.
+
+Scope qualification: the communication analysis concerns a particular memory-sharing architecture rather than arbitrary distributed protocols. The robustness criterion does not require complete target coverage. Local sound recognition and resilience to site removal are also available to direct predicates under equivalent information and deployment conditions.
+
+The displayed modified classification function on p. 28 apparently reverses the inequality in its communication-sufficiency condition. It gives normal classification when $C\geq k$, whereas the accompanying explanation requires normal classification when too few memories are available. The displayed function is not adopted as written.
+
+The descriptive-complexity argument in §3.1.4 is not used as an exact implementation-storage identity.
+
+The renewal mechanisms provide architectural motivation. Their stochastic analyses, including Eq. 5.3, and their experimental performance have not been independently reproduced. Chapter 6 instead uses a separately defined exact renewal-cycle accounting example.
+
+Implication: retain distributed recognition, local tolerance, redundancy and renewal as conditional engineering mechanisms. Do not attribute their advantages uniquely to negative education or infer superiority over matched direct architectures.
+
+Remaining uncertainty: comparative lifecycle performance under realistic observation access, communication, reliability and maintenance constraints.
+
+### L16 — Garofalakis & Samoladas (2017)
+
+*Distributed Query Monitoring through Convex Analysis: Towards Composable Safe Zones*. 20th International Conference on Database Theory (ICDT 2017), LIPIcs 68, Article 14, pp. 14:1–14:18. [DOI and published full text](https://doi.org/10.4230/LIPIcs.ICDT.2017.14).
+
+T06 review, 2026-12-15: supplied published 18-page article. Selective inspection of §1, pp. 14:1–14:4, including the geometric monitoring setup and Fig. 1. Publication metadata, DOI and public full-text access were independently verified.
+
+Reason for admission: L03 motivates avoiding communication between local recognition systems. L16 supplies a substantive non-immune-inspired comparator for local monitoring and communication triggered by constraint violations.
+
+The model represents the global stream state as a convex combination of local states. Local drift vectors maintain this relationship relative to a synchronized reference state.
+
+If every local drift vector belongs to a common convex safe zone contained in the global admissible region, the global state is also admissible (§1, p. 14:2).
+
+This is a sufficient global admissibility condition. A local safe-zone violation need not establish global inadmissibility.
+
+The paper develops additional safe-zone composition and quality results. The relevant geometric criteria are introduced in §1, p. 14:3. The authors explicitly distinguish such criteria from guarantees about communication cost on p. 14:4.
+
+Implication: direct distributed monitoring can use local sufficient conditions and conditional communication. Its monitored global condition and synchronized reference state constitute information that must be supplied and accounted for.
+
+Limitations: the full safe-zone composition theory was not independently audited or implemented. No comparison with negatively educated detectors is established. No continuous-space model or distributed monitoring simulator is required for the present book.
+
 ## Prioritized reading leads (not yet evidence)
 
 | ID | Work and access lead | Gap / task |
 |---|---|---|
-| L03 | Hofmeyr (1999), [An Immunological Model of Distributed Detection and Its Application to Computer Security](https://www.cs.unm.edu/~forrest/dissertations/hofmeyr-dissertation.pdf) | Distributed architecture, targeted chapters / T06 |
-| L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Shorter architecture alternative to overlapping dissertation / T06 |
-| L16 | Garofalakis & Samoladas (2017), [Distributed Query Monitoring through Convex Analysis: Towards Composable Safe Zones](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2017.14) | Local direct constraints / T06 if needed |
-| L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Reserve only; admit during T06 if a specific computational economics question requires biological evidence |
+| L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Reserve; overlaps reviewed L03. Reopen only for a specific unresolved architectural question. |
+| L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Reserve; biological economics remains outside the computational foundation unless needed to resolve a specific question. |
 
 Read only the sources needed for the assigned questions. The initial reading set and planning ceiling are governed by workflow/PLAN.md; the leads above are not a mandatory reading list. Other candidates remain in the archive and may be admitted only for a specific unresolved gap. A dissertation may be read selectively with stated coverage. Recheck publication metadata, links, editions and exact locators during the assigned review.
 

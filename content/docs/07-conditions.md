@@ -21,9 +21,9 @@ A useful assessment asks separately whether a target representation is desirable
 | Cheap proposals and empirical tests | Screening | Low survival probability, expensive tests, duplicates (Ch. 4). |
 | Difficult deliberate synthesis | Selection as a construction route | Symbolic structure, counting, compilation (Ch. 4; L05, L10). |
 | Useful recognition structure and informative education | Generalization and coverage at acceptable tolerance | Structural and proposal holes, shared recognition across classes, exposure bias, score/decision differences and calibration limitations (§§5.1–5.4; L01, L04). |
-| Local evidence and restricted communication | Autonomous recognition | Direct local constraint checks or local indistinguishability (Ch. 6). |
-| Reuse and sufficiently long useful life | Amortized preparation | Renewal, poor coverage, short horizon, cheaper preparation (Ch. 6). |
-| Stable or cheaply repairable known class | Reusable tolerance | Drift invalidates detectors; direct models may repair equally well (Ch. 6; open empirical question). |
+| Sound local evidence and restricted communication | Autonomous recognition or local escalation | Direct local constraints offer equivalent witnesses; global correlations, incomplete coverage and unreliable silence can prevent clearance (§6.1; L03, L16). |
+| Reuse and sufficiently long useful life | Amortized preparation | Compare fixed and incremental costs against the strongest feasible architecture; renewal and short operating horizons can eliminate savings (§6.2). |
+| Stable or cheaply repairable known class | Reusable tolerance | Drift can invalidate detectors; direct representations may repair equivalently. Renewal requires information, resources and potentially unavailable recognition capacity (§6.3; L03). |
 
 These are favorable diagnostics, not individually necessary or jointly sufficient. For example, even expensive synthesis need not make screening practical if almost no candidate survives. Conversely, cheap rejection may be economical for a small repertoire even when symbolic synthesis is available.
 

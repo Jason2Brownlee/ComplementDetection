@@ -2,13 +2,13 @@
 
 - Version: working draft v0.1; G1 approved 2026-12-15.
 - Active objective: foundational synthesis and bounded reproduction; earlier novelty search stays closed.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06.
 - Completed gates: G1.
-- Next eligible task: T06 — Architecture and lifecycle economics.
-- Active chapter status: Chapters 1–3 scientifically reviewed and G1 coherence-checked; Chapters 4–5 scientifically reviewed during T04–T05. Later chapters remain provisional. No chapters frozen.
-- Literature: L06 and L07 inspected during T01; L14 selectively inspected during T02; L02 and L15 inspected during T03; L05 and L10 independently reinspected during T04; L01 and L04 directly inspected during T05.
-- Experiments: no E01–E03 results. All six existing starter unit tests passed again during T05. Temporary exact analytical verification calculations during T04–T05 are not formal experiment runs.
-- Hugo: rendering acceptance test completed successfully by the researcher at G1. F05 and F06 independently rendered and inspected during their assigned reviews. Revised chapter prose and equations require local integration.
+- Next eligible task: T07 — A framework of suitability conditions.
+- Active chapter status: Chapters 1–3 scientifically reviewed and G1 coherence-checked; Chapters 4–6 scientifically reviewed during T04–T06. Later chapters remain provisional. No chapters frozen.
+- Literature: L06 and L07 inspected during T01; L14 selectively inspected during T02; L02 and L15 inspected during T03; L05 and L10 independently reinspected during T04; L01 and L04 directly inspected during T05; L03 and L16 selectively inspected during T06.
+- Experiments: no E01–E03 results. All six existing starter unit tests passed again during T06. Temporary exact analytical verification calculations during T04–T06 are not formal experiment runs.
+- Hugo: rendering acceptance test completed successfully by the researcher at G1. F05–F08 independently rendered and inspected during their assigned reviews. Revised chapter prose and equations require local integration.
 
 ## Handoff convention
 
@@ -169,13 +169,53 @@ Remaining uncertainty: whether a consequential application has recognition and e
 
 Outcome: T05 scientifically complete, subject to researcher application and review of the ordinary-task patches. Recommend continuing to T06. No formal gate approval is required at this transition.
 
+### T06 — Architecture and lifecycle economics
+
+All 13 active content files, four workflow files, relevant model files, F07 and F08 and their generator were inspected from the authoritative ZIP. The snapshot was consistent with application of the T05 patches. No required T06 input was missing or unreadable.
+
+The supplied L03 dissertation and L16 published article were selectively inspected. Publication metadata and public full-text access were independently corroborated.
+
+L03 was selected instead of the overlapping L11 architecture article. L16 was admitted to establish a substantive direct distributed-monitoring comparator, not to initiate a continuous-space modeling program.
+
+The revised Chapter 6 establishes:
+
+- The maximum sound local witness region and its projection-closure characterization.
+- Equivalent direct and complementary local predicates.
+- The distinction between partitioned known-class membership and conjunctive local constraints.
+- Exact message accounting for matched classifications under explicit observation and delivery guarantees.
+- The distinction between alert-only operation, justified clearance and abstention.
+- Conditional monotonicity of OR aggregation and an exact witness-redundancy result under site removal.
+- Direct safe-zone monitoring as a substantive architectural alternative.
+- Disjoint lifecycle accounting components and an unweighted resource and outcome record.
+- Binary and abstaining decision-loss formulations.
+- Conditional amortization of initial preparation costs.
+- The inability of conservative education using only an existing complementary recognition region to establish expanded coverage.
+- An exact equivalent local repair example and a simple renewal-cycle accounting model.
+
+L03's scalability and robustness conclusions are qualified by its memory-sharing communication model, fixed detection problem, complete training assumption, overlapping observations and permitted incomplete target detection.
+
+An apparent reversed inequality in the modified classification function on L03 p. 28 is documented in the evidence ledger. The displayed expression is not adopted as written.
+
+L03's stochastic turnover results and reported experimental performance were not independently reproduced.
+
+L16 establishes sufficient local admissibility conditions under an explicitly supplied global query and synchronized reference state. Its full composition theory was not audited. No general communication-cost guarantee is attributed to it.
+
+Temporary exact enumeration verified the two-site message counts and expected alert-only message count. The lifecycle crossover was independently checked. All six existing starter unit tests passed.
+
+F07 and F08 parsed and rendered successfully and agree with their generator and mathematical interpretation. No SVG or executable model change is required.
+
+The analytical architectural examples are sufficient for the foundation. A distributed simulator remains unnecessary unless a specific consequential comparison survives T08.
+
+Remaining uncertainty: whether a real application has recognition, access, deployment, reliability and renewal constraints that jointly favor negatively educated recognizers over the strongest feasible direct, constructive or hybrid alternatives.
+
+Outcome: T06 scientifically complete, subject to researcher application and review of the ordinary-task patches. Recommend continuing to T07. No formal gate approval is required at this transition.
+
 ## Current blockers / checks
 
 ### Subsequent scheduled checks
 
-1. Establish matched architectural and lifecycle accounting during T06 using L03 or L11, with additional sources only for a named unresolved question.
-2. Consolidate the suitability framework during T07.
-3. Reassess the complete foundation and retained model scope at G2 before proceeding to implementation and experimental preparation.
+1. Consolidate the evidence-linked suitability framework during T07, including explicit counterconditions and decision consequences.
+2. Reassess the complete foundation, remaining evidence gaps, figure consistency and retained model scope at G2 before proceeding to implementation and experimental preparation.
 
 ## Decisions
 
@@ -196,5 +236,8 @@ Outcome: T05 scientifically complete, subject to researcher application and revi
 | 2026-12-15 | Retain matched conditional sampling, coverage-oriented construction and exhaustive compilation as distinct construction alternatives. | T04 outcome; compare according to required output contract. |
 | 2026-12-15 | Retain the opaque validity-oracle control as verification of standard unstructured search, not evidence of recognition or lifecycle superiority. | T04 outcome; implement at T08 and freeze protocol at T09. |
 | 2026-12-15 | Do not implement L05 dynamic programming, L10 automata or greedy repertoire optimization without a specific unresolved question. | T04 outcome; retain existing model scope. |
+| 2026-12-15 | Retain L03 as the architectural source and L16 as the direct distributed-monitoring comparator. Do not duplicate the architectural review with L11 or expand into biological economics. | T06 outcome. |
+| 2026-12-15 | Attribute distributed recognition advantages to observation access, local evidence, representation, redundancy and communication policy rather than negative education alone. Require matched clearance semantics and lifecycle accounting. | T06 outcome. |
+| 2026-12-15 | Retain analytical locality and renewal examples. Do not implement a distributed simulator without a consequential unresolved comparison. | T06 outcome; reassess at G2 and T08. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.
