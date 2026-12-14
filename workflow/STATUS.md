@@ -1,13 +1,13 @@
 # Current work packet
 
-- Version: conceptual foundation v1; G2 approved 2026-12-15.
+- Version: conceptual foundation v1; G2 and G3 approved 2026-12-15.
 - Active objective: bounded computational verification and subsequent application synthesis. Earlier novelty search remains closed.
 - Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09.
-- Completed gates: G1, G2.
-- Next eligible task: G3 — Formal pre-run review of the frozen T09-v1 experiment packet. Explicit researcher approval is required before formal execution.
-- Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapter 8 model specification verified and frozen, subject to correction of concrete errors. Chapters 9–10 remain provisional. Glossary and references remain subject to consistency corrections.
+- Completed gates: G1, G2, G3.
+- Next eligible task: T10, assessment of R-T10-01 and integration of verified results.
+- Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapter 8 verified and frozen, subject to correction of concrete errors. Chapter 9 protocol approved; supplied results await assessment. Chapter 10 remains provisional. Glossary and references remain subject to consistency corrections.
 - Literature: Foundation review complete. Use the active evidence ledger; admit or reinspect sources only for a named consequential gap.
-- Experiments: E01 and E02 specified in protocol T09-v1 but not formally executed. E03 retired. R-T08-V01 and R-T09-V01 are implementation and deterministic protocol verification records, not stochastic experiment results.
+- Experiments: E01 and E02 run artifacts for R-T10-01 are present but have not undergone T10 assessment. E03 retired. R-T08-V01 and R-T09-V01 remain implementation and deterministic protocol verification records.
 - Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
 - Archive: Historical material retired from the active working copy after preservation in Git history.
 
@@ -41,7 +41,6 @@ The revised Chapter 3 establishes:
 
 - Exact same-output equivalence of complete observed and absent r-chunk representations.
 - The crossover-closed language characterization.
-- Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapter 8 model specification verified and frozen, subject to correction of concrete errors. Chapter 9 experimental protocols specified and awaiting G3 approval; measured results remain absent. Chapter 10 remains provisional. Glossary and references remain subject to consistency corrections.
 - The deterministic count comparison and iid uniform expected crossover.
 - The exact sampling-without-replacement distinction.
 - The iid nonuniform-marginal expectation and convexity comparison.
@@ -382,21 +381,70 @@ No changes to model.py, test_model.py, the conceptual foundation, glossary, evid
 
 Outcome: T09 protocol design complete, subject to application of the manual edits and G3 review. Recommend proceeding to G3 without expanding the experiment scope.
 
+### G3 — Independent pre-run gate
+
+Review completed on 2026-12-15.
+
+The authoritative ZIP passed its integrity check. All 13 active content files, four workflow files, relevant Python sources, verification records, ten SVG figures and their generator were inspected. No required active project file was missing or unreadable.
+
+Original primary-source editions were not bundled. Literature claims were assessed against the existing evidence ledger, without claiming fresh primary-source inspection. No consequential gap justifies additional reading.
+
+Independent verification under Python 3.13.5 established:
+
+- All ten reference implementation tests passed.
+- The model and test-suite SHA-256 hashes match R-T08-V01.
+- Deterministic plan mode passed all four exact recognition controls.
+- Independent weighted occupancy-state enumeration reproduced all 14 E01 rational count predictions exactly.
+- Independent retained-count state propagation reproduced all 12 E02 rational predictions exactly, including expected stopped matching-test counts.
+- All 69,635 scheduled seeds, including constructive comparator seeds, are distinct.
+- The 26 primary prediction comparisons, fixed repetition count, metric bounds and simultaneous Hoeffding tolerance agree with Chapter 9.
+- All ten SVGs parsed and rendered successfully. Isolated regeneration reproduced every SVG byte-for-byte.
+
+Verification commands from models/:
+
+    python -m unittest -v test_model.py
+    python run_experiments.py --plan
+
+The supplied run_experiments.py has SHA-256:
+
+    fd3bdb90065c60433acf5e8fd8c9ed676d5063ce1fffd68f90bf18387aa617cb
+
+The difference from the T09 verification hash is exactly one missing terminal newline. Appending that newline in memory reproduces the recorded T09 hash. No behavioral discrepancy was identified.
+
+The execution and serialization path was additionally exercised using a temporary deterministic scripted-rank control with two repetitions per configuration. It produced 34 synthetic records, verified the output structure, tolerance-failure reporting, nonzero exit status and overwrite refusal. This temporary check was not an approved experiment and its synthetic output was discarded.
+
+The formal E01 and E02 stochastic packet remains unexecuted.
+
+G3 finds the retained protocol scientifically adequate. E01 tests numerical reproduction and exposure sensitivity; E02 tests finite-budget screening behavior against equal-information conditional construction. Mandatory recognition, coverage and opaque-access controls retain their exact treatment.
+
+E01 count variability is descriptive. E02 does not match a common total-resource budget or compare all possible rejection implementations. These qualifications are made explicit in Chapter 9.
+
+The gate identifies no justification for additional stochastic coverage, opaque-search, compilation, locality, continuous-space or exploratory experiments.
+
+No change to the model, verification suite, experiment runner, configuration grid, seeds, scientific figures or conceptual foundation is required.
+
+Proposed decision: APPROVE G3 following researcher application and review of the minor documentation and provenance corrections. Explicit researcher approval remains pending.
+
+Researcher decision, 2026-12-15: all G3 corrections applied and G3 explicitly approved. T10 is authorized.
+
+The subsequent snapshot contains R-T10-01 configuration, metadata, raw trial records and summary. Recorded source hashes match the supplied code. The preceding verification log is empty; this provenance limitation requires assessment at T10. No experimental result has yet been accepted.
+
+The Makefile provides repeatable deterministic verification and guarded one-time execution targets.
+
 ## Current blockers / checks
 
-The frozen T09-v1 protocol is ready for formal G3 review.
+G3 is approved. No outstanding gate authorization requirement.
 
-The exact reference suite and deterministic plan mode have passed. The stochastic execution branch remains unexecuted.
+Assess the supplied R-T10-01 packet at T10. Verify source hashes, configuration, raw records, summaries, exact controls and prespecified prediction comparisons.
 
-G3 must independently review the experiment runner, configuration grid, information boundaries, predictions, counters, output schema, seed allocation, statistical tolerances and stopping rules.
+The preceding verification log is empty. Preserve it and distinguish any subsequent verification from verification recorded before execution.
 
-Explicit researcher approval of G3 is required before formal E01/E02 execution.
+Do not rerun the experiment merely to repair missing provenance or because a result is unfavorable. Preserve all original run artifacts.
 
-Following approval, execute the bounded packet locally and retain the actual run directory, verification log and source files for T10.
-
-No additional literature review, stochastic coverage experiment or opaque-search simulation is presently justified.
+At most one justified experimental repair cycle remains available under PLAN.md.
 
 The conceptual foundation may be reopened only for a concrete error, failed verification, consequential missing constraint or material new evidence.
+
 
 ## Decisions
 
@@ -429,5 +477,7 @@ The conceptual foundation may be reopened only for a concrete error, failed veri
 | 2026-12-15 | Assume the researcher-managed Hugo site works. Site verification is outside the research, gate and release workflow. Retain scientific figure and source-format checks. | Explicit researcher instruction. |
 | 2026-12-15 | All proposed changes must be supplied as specific manual edits inline, including complete code and SVG content where required. No downloadable patch files or replacement repositories. | Permanent workflow convention. |
 | 2026-12-15 | Specify T09-v1: retain bounded E01 count reproduction and exposure sensitivity, E02 finite-budget construction comparison, mandatory exact controls, 4,096 repetitions per stochastic configuration and 26 prespecified prediction checks. Exclude additional stochastic coverage, opaque-search and exploratory experiments. | T09 outcome; explicit G3 approval required before execution. |
+| 2026-12-15 | G3 independent review finds T09-v1 scientifically adequate for bounded execution. Retain the existing code, configuration grid, exact controls, statistical protocol and stopping rule. | Recommend approval after minor documentation and provenance corrections; explicit researcher approval pending. |
+| 2026-12-15 | G3 explicitly approved following application of the gate corrections. Add guarded Makefile execution and deterministic verification targets. Preserve the existing R-T10-01 artifacts. | Approved by researcher. T10 eligible. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

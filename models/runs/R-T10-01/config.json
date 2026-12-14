@@ -1,0 +1,1030 @@
+{
+  "E01": [
+    {
+      "cell": 0,
+      "expected_absent": "14",
+      "law": "uniform",
+      "length": 4,
+      "n": 1,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1000000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 3
+    },
+    {
+      "cell": 1,
+      "expected_absent": "16807/2048",
+      "law": "uniform",
+      "length": 4,
+      "n": 5,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1010000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 3
+    },
+    {
+      "cell": 2,
+      "expected_absent": "117649/16384",
+      "law": "uniform",
+      "length": 4,
+      "n": 6,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1020000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 3
+    },
+    {
+      "cell": 3,
+      "expected_absent": "13841287201/4294967296",
+      "law": "uniform",
+      "length": 4,
+      "n": 12,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1030000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 3
+    },
+    {
+      "cell": 4,
+      "expected_absent": "27/4",
+      "law": "uniform",
+      "length": 4,
+      "n": 2,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1040000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 2
+    },
+    {
+      "cell": 5,
+      "expected_absent": "81/16",
+      "law": "uniform",
+      "length": 4,
+      "n": 3,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1050000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 2
+    },
+    {
+      "cell": 6,
+      "expected_absent": "2187/1024",
+      "law": "uniform",
+      "length": 4,
+      "n": 6,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1060000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 2
+    },
+    {
+      "cell": 7,
+      "expected_absent": "6561/4096",
+      "law": "uniform",
+      "length": 4,
+      "n": 7,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1070000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 2
+    },
+    {
+      "cell": 8,
+      "expected_absent": "1594323/4194304",
+      "law": "uniform",
+      "length": 4,
+      "n": 12,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1080000,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "width": 2
+    },
+    {
+      "cell": 9,
+      "expected_absent": "20043/2500",
+      "law": "skew",
+      "length": 4,
+      "n": 2,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1090000,
+      "weights": [
+        1,
+        9,
+        9,
+        81,
+        9,
+        81,
+        81,
+        729,
+        9,
+        81,
+        81,
+        729,
+        81,
+        729,
+        729,
+        6561
+      ],
+      "width": 2
+    },
+    {
+      "cell": 10,
+      "expected_absent": "74529/10000",
+      "law": "skew",
+      "length": 4,
+      "n": 3,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1100000,
+      "weights": [
+        1,
+        9,
+        9,
+        81,
+        9,
+        81,
+        81,
+        729,
+        9,
+        81,
+        81,
+        729,
+        81,
+        729,
+        729,
+        6561
+      ],
+      "width": 2
+    },
+    {
+      "cell": 11,
+      "expected_absent": "1557949274523/250000000000",
+      "law": "skew",
+      "length": 4,
+      "n": 6,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1110000,
+      "weights": [
+        1,
+        9,
+        9,
+        81,
+        9,
+        81,
+        81,
+        729,
+        9,
+        81,
+        81,
+        729,
+        81,
+        729,
+        729,
+        6561
+      ],
+      "width": 2
+    },
+    {
+      "cell": 12,
+      "expected_absent": "5896788976017/1000000000000",
+      "law": "skew",
+      "length": 4,
+      "n": 7,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1120000,
+      "weights": [
+        1,
+        9,
+        9,
+        81,
+        9,
+        81,
+        81,
+        729,
+        9,
+        81,
+        81,
+        729,
+        81,
+        729,
+        729,
+        6561
+      ],
+      "width": 2
+    },
+    {
+      "cell": 13,
+      "expected_absent": "1148501886567490323792243/250000000000000000000000",
+      "law": "skew",
+      "length": 4,
+      "n": 12,
+      "population": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "seed_base": 1130000,
+      "weights": [
+        1,
+        9,
+        9,
+        81,
+        9,
+        81,
+        81,
+        729,
+        9,
+        81,
+        81,
+        729,
+        81,
+        729,
+        729,
+        6561
+      ],
+      "width": 2
+    }
+  ],
+  "E02": [
+    {
+      "budget": 16,
+      "cell": 0,
+      "conditional_seed": 3000000,
+      "length": 3,
+      "name": "high",
+      "prediction": {
+        "complete": "4294951047/4294967296",
+        "draws": "1431654313/268435456",
+        "match_tests": "1431654313/268435456",
+        "retained_entries": "4294962939/1073741824"
+      },
+      "requested": 4,
+      "sample": [
+        "000"
+      ],
+      "seed_base": 2000000,
+      "survival": "3/4",
+      "valid_count": 6,
+      "width": 2
+    },
+    {
+      "budget": 16,
+      "cell": 1,
+      "conditional_seed": 3000001,
+      "length": 3,
+      "name": "middle",
+      "prediction": {
+        "complete": "2555560903/4294967296",
+        "draws": "3569550331/268435456",
+        "match_tests": "32125952979/1073741824",
+        "retained_entries": "3569550331/1073741824"
+      },
+      "requested": 4,
+      "sample": [
+        "000",
+        "011",
+        "101"
+      ],
+      "seed_base": 2010000,
+      "survival": "1/4",
+      "valid_count": 2,
+      "width": 2
+    },
+    {
+      "budget": 16,
+      "cell": 2,
+      "conditional_seed": 3000002,
+      "length": 3,
+      "name": "low",
+      "prediction": {
+        "complete": "36636447412167/281474976710656",
+        "draws": "137013462193819/8796093022208",
+        "match_tests": "3425336554845475/70368744177664",
+        "retained_entries": "137013462193819/70368744177664"
+      },
+      "requested": 4,
+      "sample": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101"
+      ],
+      "seed_base": 2020000,
+      "survival": "1/8",
+      "valid_count": 1,
+      "width": 2
+    }
+  ],
+  "alpha": 0.05,
+  "comparisons": 26,
+  "exact_controls": [
+    {
+      "case": "correlated-r1",
+      "decisions": {
+        "00": false,
+        "01": false,
+        "10": false,
+        "11": false
+      },
+      "evaluation": {
+        "false_negatives": 2,
+        "false_positive_rate": 0.0,
+        "false_positives": 0,
+        "heldout_false_positive_rate": null,
+        "heldout_false_positives": 0,
+        "heldout_known_count": 0,
+        "known_count": 2,
+        "modeled_known_count": 4,
+        "target_count": 2,
+        "target_coverage": 0.0,
+        "true_positives": 0
+      },
+      "known": [
+        "00",
+        "11"
+      ],
+      "length": 2,
+      "probes": {
+        "absent": 8,
+        "bitmap": 8,
+        "observed": 8
+      },
+      "representations": {
+        "absent": {
+          "counters": {
+            "bitmap_copy_bytes": 0,
+            "bitmap_payload_bytes": 0,
+            "bitmap_workspace_bytes": 0,
+            "bitmap_zero_slots": 0,
+            "index_entries": 0,
+            "language_tests": 4,
+            "observed_workspace_entries": 4,
+            "window_updates": 4
+          },
+          "reachable_bytes": 216
+        },
+        "bitmap": {
+          "counters": {
+            "bitmap_copy_bytes": 4,
+            "bitmap_payload_bytes": 4,
+            "bitmap_workspace_bytes": 4,
+            "bitmap_zero_slots": 4,
+            "index_entries": 0,
+            "language_tests": 0,
+            "observed_workspace_entries": 0,
+            "window_updates": 4
+          },
+          "reachable_bytes": 37
+        },
+        "observed": {
+          "counters": {
+            "bitmap_copy_bytes": 0,
+            "bitmap_payload_bytes": 0,
+            "bitmap_workspace_bytes": 0,
+            "bitmap_zero_slots": 0,
+            "index_entries": 4,
+            "language_tests": 0,
+            "observed_workspace_entries": 0,
+            "window_updates": 4
+          },
+          "reachable_bytes": 612
+        }
+      },
+      "sample": [
+        "00",
+        "11"
+      ],
+      "width": 1
+    },
+    {
+      "case": "correlated-r2",
+      "decisions": {
+        "00": false,
+        "01": true,
+        "10": true,
+        "11": false
+      },
+      "evaluation": {
+        "false_negatives": 0,
+        "false_positive_rate": 0.0,
+        "false_positives": 0,
+        "heldout_false_positive_rate": null,
+        "heldout_false_positives": 0,
+        "heldout_known_count": 0,
+        "known_count": 2,
+        "modeled_known_count": 2,
+        "target_count": 2,
+        "target_coverage": 1.0,
+        "true_positives": 2
+      },
+      "known": [
+        "00",
+        "11"
+      ],
+      "length": 2,
+      "probes": {
+        "absent": 4,
+        "bitmap": 4,
+        "observed": 4
+      },
+      "representations": {
+        "absent": {
+          "counters": {
+            "bitmap_copy_bytes": 0,
+            "bitmap_payload_bytes": 0,
+            "bitmap_workspace_bytes": 0,
+            "bitmap_zero_slots": 0,
+            "index_entries": 2,
+            "language_tests": 4,
+            "observed_workspace_entries": 2,
+            "window_updates": 2
+          },
+          "reachable_bytes": 458
+        },
+        "bitmap": {
+          "counters": {
+            "bitmap_copy_bytes": 4,
+            "bitmap_payload_bytes": 4,
+            "bitmap_workspace_bytes": 4,
+            "bitmap_zero_slots": 4,
+            "index_entries": 0,
+            "language_tests": 0,
+            "observed_workspace_entries": 0,
+            "window_updates": 2
+          },
+          "reachable_bytes": 37
+        },
+        "observed": {
+          "counters": {
+            "bitmap_copy_bytes": 0,
+            "bitmap_payload_bytes": 0,
+            "bitmap_workspace_bytes": 0,
+            "bitmap_zero_slots": 0,
+            "index_entries": 2,
+            "language_tests": 0,
+            "observed_workspace_entries": 0,
+            "window_updates": 2
+          },
+          "reachable_bytes": 458
+        }
+      },
+      "sample": [
+        "00",
+        "11"
+      ],
+      "width": 2
+    },
+    {
+      "case": "incomplete",
+      "decisions": {
+        "00": false,
+        "01": true,
+        "10": true,
+        "11": true
+      },
+      "evaluation": {
+        "false_negatives": 0,
+        "false_positive_rate": 0.5,
+        "false_positives": 1,
+        "heldout_false_positive_rate": 1.0,
+        "heldout_false_positives": 1,
+        "heldout_known_count": 1,
+        "known_count": 2,
+        "modeled_known_count": 1,
+        "target_count": 2,
+        "target_coverage": 1.0,
+        "true_positives": 2
+      },
+      "known": [
+        "00",
+        "11"
+      ],
+      "length": 2,
+      "probes": {
+        "absent": 6,
+        "bitmap": 6,
+        "observed": 6
+      },
+      "representations": {
+        "absent": {
+          "counters": {
+            "bitmap_copy_bytes": 0,
+            "bitmap_payload_bytes": 0,
+            "bitmap_workspace_bytes": 0,
+            "bitmap_zero_slots": 0,
+            "index_entries": 2,
+            "language_tests": 4,
+            "observed_workspace_entries": 2,
+            "window_updates": 2
+          },
+          "reachable_bytes": 442
+        },
+        "bitmap": {
+          "counters": {
+            "bitmap_copy_bytes": 4,
+            "bitmap_payload_bytes": 4,
+            "bitmap_workspace_bytes": 4,
+            "bitmap_zero_slots": 4,
+            "index_entries": 0,
+            "language_tests": 0,
+            "observed_workspace_entries": 0,
+            "window_updates": 2
+          },
+          "reachable_bytes": 37
+        },
+        "observed": {
+          "counters": {
+            "bitmap_copy_bytes": 0,
+            "bitmap_payload_bytes": 0,
+            "bitmap_workspace_bytes": 0,
+            "bitmap_zero_slots": 0,
+            "index_entries": 2,
+            "language_tests": 0,
+            "observed_workspace_entries": 0,
+            "window_updates": 2
+          },
+          "reachable_bytes": 442
+        }
+      },
+      "sample": [
+        "00"
+      ],
+      "width": 1
+    },
+    {
+      "case": "integrated",
+      "decisions": {
+        "000": false,
+        "001": false,
+        "010": true,
+        "011": false,
+        "100": false,
+        "101": false,
+        "110": true,
+        "111": true
+      },
+      "evaluation": {
+        "false_negatives": 2,
+        "false_positive_rate": 0.0,
+        "false_positives": 0,
+        "heldout_false_positive_rate": null,
+        "heldout_false_positives": 0,
+        "heldout_known_count": 0,
+        "known_count": 3,
+        "modeled_known_count": 5,
+        "target_count": 5,
+        "target_coverage": 0.6,
+        "true_positives": 3
+      },
+      "known": [
+        "000",
+        "011",
+        "101"
+      ],
+      "length": 3,
+      "probes": {
+        "absent": 14,
+        "bitmap": 14,
+        "observed": 14
+      },
+      "representations": {
+        "absent": {
+          "counters": {
+            "bitmap_copy_bytes": 0,
+            "bitmap_payload_bytes": 0,
+            "bitmap_workspace_bytes": 0,
+            "bitmap_zero_slots": 0,
+            "index_entries": 2,
+            "language_tests": 8,
+            "observed_workspace_entries": 6,
+            "window_updates": 6
+          },
+          "reachable_bytes": 486
+        },
+        "bitmap": {
+          "counters": {
+            "bitmap_copy_bytes": 8,
+            "bitmap_payload_bytes": 8,
+            "bitmap_workspace_bytes": 8,
+            "bitmap_zero_slots": 8,
+            "index_entries": 0,
+            "language_tests": 0,
+            "observed_workspace_entries": 0,
+            "window_updates": 6
+          },
+          "reachable_bytes": 41
+        },
+        "observed": {
+          "counters": {
+            "bitmap_copy_bytes": 0,
+            "bitmap_payload_bytes": 0,
+            "bitmap_workspace_bytes": 0,
+            "bitmap_zero_slots": 0,
+            "index_entries": 6,
+            "language_tests": 0,
+            "observed_workspace_entries": 0,
+            "window_updates": 6
+          },
+          "reachable_bytes": 1426
+        }
+      },
+      "sample": [
+        "000",
+        "011",
+        "101"
+      ],
+      "width": 2
+    }
+  ],
+  "normalized_halfwidth": 0.029120774891646824,
+  "protocol": "T09-v1",
+  "repetitions": 4096
+}

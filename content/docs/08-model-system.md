@@ -62,11 +62,11 @@ For $\ell=2,r=1,S_n=S=\{00,11\}$, the observed sets at both positions contain bo
 
 With the same correlated known class but education restricted to $S_n=\{00\}$, uniform independent surviving one-bit detectors give expected target coverage $1-2^{-M}$ and expected false-positive rate $1/2$ for $M\geq1$, under uniform within-class evaluation (§5.2).
 
-Include the incomplete-exposure case in the exact reference checks. Enumerate the small repertoire space where needed rather than introducing a separate simulation family. Compare the complete absent-chunk repertoire with direct observed-pattern constraints, and distinguish those exhaustive decisions from the decisions of sampled finite repertoires.
+The exact reference checks enumerate small ordered repertoires in the incomplete-exposure case. They distinguish the exhaustive observed-pattern and absent-chunk decisions from those of sampled finite repertoires.
 
-Section 3.2 supplies a second exact r-chunk control with unequal, nonzero explicit representation counts. Its two classifiers agree despite their different list sizes. Include this case in the T08 reference checks.
+The three-bit example in §3.2 provides a second exact control with unequal, nonzero explicit representation counts but identical exhaustive decisions.
 
-Section 7.4 uses the same example to connect explicit representation counts, proposal survival and finite-repertoire coverage. Verify its survival probability of $1/4$ and the expected target coverage of $1/2$ by enumerating the four possible ordered repertoires of two independently sampled survivors. This extends the existing exact control, not the model family or experimental scope.
+Section 7.4 extends this example to connect representation count, proposal survival and finite-repertoire coverage. Its survival probability of $1/4$ and expected target coverage of $1/2$ follow from the complete detector language and enumeration of the four possible ordered repertoires of two independently sampled survivors.
 
 The full-length counterexample in §3.4 is a separate conceptual language control. It does not require implementing a full-length detector simulator: the candidate detectors can be enumerated directly from the stated three-bit example.
 

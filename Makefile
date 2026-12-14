@@ -1,13 +1,14 @@
 ZIP_FILE ?= complement-detection.zip
 EXTRA ?=
+PYTHON ?= python3
 
 SNAPSHOT_FILES = README.md PROJECT-INSTRUCTIONS.txt Makefile \
                  content/docs workflow models static/figures \
                  $(EXTRA)
 
-.PHONY: zip server
+.PHONY: zip server verify run
 
-# file to upload to chatgpt
+# Create project snapshot for ChatGPT.
 zip:
 	@set -eu; \
 	for path in $(SNAPSHOT_FILES); do \
@@ -24,3 +25,25 @@ zip:
 
 server:
 	@hugo server -D --disableFastRender --gc -p 8888
+
+# Repeatable deterministic verification.
+# Does not execute stochastic experiments.
+verify:
+	cd models && $(PYTHON) -m unittest -v test_model.py
+	cd models && $(PYTHON) run_experiments.py --plan
+
+# First approved execution of T09-v1.
+# Never overwrite prior evidence.
+run:
+	@set -eu; \
+	cd models; \
+	log=R-T10-01-verification.txt; \
+	out=runs/R-T10-01; \
+	if [ -e "$$out" ] || [ -L "$$out" ] || [ -e "$$log" ] || [ -L "$$log" ]; then \
+		echo "R-T10-01 already exists (output or verification log). Preserve it; do not rerun." >&2; \
+		exit 1; \
+	fi; \
+	(set -C; $(PYTHON) -m unittest -v test_model.py > "$$log" 2>&1) || { cat "$$log"; exit 1; }; \
+	cat "$$log"; \
+	$(PYTHON) run_experiments.py --approved-run R-T10-01 --output "$$out"
+

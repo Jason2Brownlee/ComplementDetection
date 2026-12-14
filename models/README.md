@@ -43,9 +43,7 @@ Protocol T09-v1 is specified in Chapter 9 and implemented in `run_experiments.py
 From the repository root:
 
 ```sh
-cd models
-python -m unittest -v test_model.py
-python run_experiments.py --plan
+make verify
 ```
 
 Plan mode performs no stochastic experiment. It verifies the configured exposure predictions against the reference expectation function, independently enumerates candidate validity and matching-test costs, and evaluates the mandatory exact recognition cases.
@@ -64,12 +62,12 @@ Expected plan structure:
 Do not execute the following command before explicit G3 approval.
 
 ```sh
-cd models
-python -m unittest -v test_model.py > R-T10-01-verification.txt 2>&1 && \
-python run_experiments.py \
-    --approved-run R-T10-01 \
-    --output runs/R-T10-01
+make run
 ```
+
+The Makefile runs the exact implementation tests before executing the approved packet. It preserves the verification log and refuses to overwrite an existing run directory or verification log.
+
+Use `make verify` for repeatable deterministic checks and `make zip` to package the results. Do not rerun an existing experiment to repair missing provenance.
 
 The run ID is reserved for the first approved execution of the combined E01/E02 packet.
 

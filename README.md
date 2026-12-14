@@ -6,8 +6,8 @@ A working monograph for personal scientific understanding. This is a new synthes
 
 1. Create a new ChatGPT project. Paste the full contents of `PROJECT-INSTRUCTIONS.txt` into its project instructions.
 2. Keep this folder as your authoritative local working copy, preferably in Git. Run `make zip` to package the active book, workflow files, models and figures. Upload the resulting ZIP for each new task, together with any source editions or run outputs required by that task. Use the supplied snapshot and `workflow/STATUS.md` as the durable handoff.
-3. Start with task T00 in `workflow/PLAN.md`, using the task prompt in `workflow/PROMPTS.md`. The status file identifies the next task. Apply the returned patches manually, review them, commit, and repeat. At each gate use the gate prompt and review the whole book.
-4. When ready to use the code, see `models/README.md`. Starter exact checks do not constitute an empirical research program. Do not claim the planned experiments have been run.
+3. Undertake only the next eligible task or gate identified in `workflow/STATUS.md`, using the corresponding prompt in `workflow/PROMPTS.md`. Apply the returned manual edits, review them, commit, and prepare the next snapshot. Formal gates require explicit researcher approval.
+4. See `models/README.md` for exact implementation verification, experiment protocols and execution instructions. Distinguish verification records, analytical predictions and formally executed experiments.
 
 ## Layout
 
@@ -25,4 +25,8 @@ The book uses YAML front matter with title and weight. Merge `content/docs/` and
 
 ## What is already established?
 
-The previous investigation reviewed L02, L05 and L10 and conducted a residual analytical feasibility audit. It found substantial prior art for complementary representation, constructive generation and implicit classification, with no justified original construction-specific question surviving. No experiments were executed in that investigation. The new monograph retains those results and distinguishes them from proposed synthesis, new derivations, unreviewed reading leads and experiments yet to be run. No new primary literature has been independently inspected while assembling this seed.
+The earlier novelty investigation is closed. The monograph retains its relevant findings within a broader scientific synthesis of biological abstraction, representation, construction, learning and architecture.
+
+The conceptual foundation, its evidence ledger, exact model checks and bounded experiment protocols form the active reference. Current completion status, gate decisions and unresolved checks are recorded in `workflow/STATUS.md`.
+
+No new claim of originality or universal comparative superiority is a project requirement.

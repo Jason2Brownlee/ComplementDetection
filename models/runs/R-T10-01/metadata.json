@@ -1,0 +1,18 @@
+{
+  "command": [
+    "run_experiments.py",
+    "--approved-run",
+    "R-T10-01",
+    "--output",
+    "runs/R-T10-01"
+  ],
+  "implementation": "cpython",
+  "platform": "macOS-13.7.8-x86_64-i386-64bit-Mach-O",
+  "python": "3.15.2",
+  "run_id": "R-T10-01",
+  "sha256": {
+    "model.py": "dfe864048680b7d36f493f56966f96d808b9c5c94ee41d09124bc35b069b1d72",
+    "run_experiments.py": "fd3bdb90065c60433acf5e8fd8c9ed676d5063ce1fffd68f90bf18387aa617cb",
+    "test_model.py": "70c06360d4e5720feec1aeed76f6efe082860cbc1f5a243c52e41415e4444d6e"
+  }
+}

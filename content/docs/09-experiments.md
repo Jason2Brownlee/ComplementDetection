@@ -76,6 +76,8 @@ Record:
 
 The primary stochastic metric is the absent count. The observed count follows exactly from the count identity and does not require a separate statistical test.
 
+Report count variability descriptively through the sample standard deviation. The prespecified prediction checks concern expected counts, not an independently specified variance model.
+
 Storage measurements are descriptive and implementation-specific. They do not estimate minimum representation size, exclusive allocation or peak memory.
 
 ### Exact recognition controls
@@ -203,6 +205,10 @@ No target recognition metric is used for construction selection.
 A declining valid fraction can reduce construction reliability even when a nonempty valid set exists.
 
 The comparison examines independent rejection against a feasible equal-information constructive route. The latter's preprocessing and workspace costs must remain visible.
+
+The proposal budget applies to independent rejection and is not a common total-resource budget for both construction methods. This experiment compares a specified scan-based rejection implementation with explicit conditional construction under equal education information and matched completed-repertoire laws.
+
+Indexed validity checks and cached rejection are also feasible with this information. They can change screening costs without changing the proposal survival probability. The experiment does not establish an ordering among all screening implementations.
 
 These counters do not establish a universal runtime ordering or lifecycle advantage. The methods' completed-output distributions agree, but an incomplete rejection output is not operationally equivalent to a complete constructive output.
 

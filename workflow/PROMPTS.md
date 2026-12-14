@@ -36,6 +36,10 @@ Audit result or figure ID [ID] in task Txx. Check definitions, assumptions, proo
 ## P04 — Gate / independent red team
 
 ```text
+Extract the attached project ZIP, inspect its directory structure, and read all active chapters and workflow files directly. Treat this snapshot as the authoritative working copy. Preserve relative paths when proposing manual patches. Report any missing or unreadable files before proceeding.
+
+This task is being conducted in a separate chat. Assume that the preceding ordinary task's patches were accepted and applied when I request the next task. Use the current snapshot and STATUS.md as the durable handoff. Report consequential inconsistencies, but do not require a separate acceptance exchange. Formal gates still require explicit approval.
+
 Conduct gate Gx using PLAN.md and the complete current book, status, source records and relevant model/results. Act as a skeptical reviewer, not the author's advocate. Check whether the gate's criteria are met, whether any conclusion is stronger than its evidence, whether counterexamples or strong alternatives are omitted, and whether notation, source locators, figures, code and prose agree. Review the entire book for repetition, stale tasks, scope creep and disconnected sections. Propose the smallest coherent patch set, including deletions, not a second report. Identify hard blockers separately from optional improvements. Recommend approve/revise/narrow/stop and update STATUS with the proposed decision; researcher approval is required. Do not begin the next phase automatically.
 ```
 
