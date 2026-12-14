@@ -28,26 +28,352 @@ For example, retain the true known class $S=\{00,11\}$ but educate using only $S
 
 The structural holes have not been removed under the soundness requirement. Instead, incomplete education has allowed a repertoire that violates that requirement.
 
+### The maximum achievable sound coverage
+
+For a nonempty target class and an encounter distribution $P_T$, the maximum sound target recognition coverage, ignoring deployment and resource restrictions, is
+
+$$
+P_T(T^*).
+$$
+
+Under uniform target encounters, the corresponding minimum miss probability is
+
+$$
+P_{f,\min}=\frac{|T\setminus T^*|}{|T|}.
+$$
+
+The denominator is the target-class size, not the size of the entire object universe.
+
+If even one structural hole exists, an encounter distribution concentrated on that hole gives zero sound target recognition. Thus there is no positive worst-case coverage guarantee over unrestricted target encounter distributions.
+
+If every truly valid detector covers at most $b>0$ target objects, then a repertoire of $M$ detectors covers at most $Mb$ distinct target objects. Achieving conditional target miss probability at most $P_f$ under uniform target encounters therefore requires
+
+$$
+M\geq\frac{(1-P_f)|T|}{b}.
+$$
+
+This is a necessary count bound, not a sufficient construction result. Overlap between detector supports may make the required repertoire larger.
+
+L05, §2.4 and Eq. 3, motivates such coverage bounds. When each valid detector has support size $P_m|X|$, the corresponding bound is
+
+$$
+M\geq
+\frac{(1-P_f)|T|}{P_m|X|}.
+$$
+
+Replacing $|T|$ by $|X|$ gives a sparse-known-class approximation rather than a generally valid conditional bound. The normalization issue is documented in the L05 evidence-ledger entry.
+
+For example, let $X=\{00,01,10,11\}$, let $S=\{00,01,10\}$, and use exact full-string matching. The single detector matching $11$ provides perfect sound target recognition. Here $P_m=1/4$, but four detectors are not necessary.
+
+When evaluating recognition relative to the education set rather than the true known class, use $X\setminus S_n$ as the reference population. Such evaluation can establish sample-relative coverage but must not be reported as true target coverage when $S_n\neq S$.
+
 ## 5.2 The probability of recognizing an object
 
-For a fixed education sample with positive survival probability $p$, define $q(x)=\Pr_{d\sim P_D}(x\in A_d\mid d\in V_n)$ under the proposal law. Conditional on that sample and $M$ independent surviving draws with replacement,
+### Coverage from independently sampled survivors
+
+Fix the education sample, detector language and proposal distribution. Let $p=P_D(V_n)>0$ be the survival probability defined in §4.1.
+
+Define the conditional per-object match probability
+
+$$
+q(x)=\Pr_{d\sim P_D}(x\in A_d\mid d\in V_n).
+$$
+
+For a completed repertoire containing $M$ independent surviving draws with replacement, the probability that every retained detector misses $x$ is $(1-q(x))^M$. Consequently,
 
 $$
 \Pr(h_R(x)=1)=1-(1-q(x))^M.
 $$
 
-The formula is an elementary independent-draw identity. Average over $P_T$ for expected target recognition coverage and over $P_S$ for expected known-class recognition coverage. Under the binary match-as-target policy of Chapter 2, these are the expected true-positive rate and false-positive rate, respectively. Do not substitute the mean of $q$ into this nonlinear expression. For a structural hole, the corresponding recognition probability under truly valid detectors is zero whenever the conditional proposal law over such detectors is defined. Adding more detectors subject to the same constraint does not remove the hole.
+Under the binary match-as-target policy of Chapter 2, the expected class-conditional rates are
 
-For a fixed detector with education-distribution matching probability $a=P_E(A_d)$, $n$ independent exposure tests are all passed with probability $(1-a)^n$. This is a probability concerning the education distribution, not necessarily the operational known-class encounter distribution $P_S$. Selecting many candidates changes the distribution of survivors; this single-detector probability is not a guarantee of population-level generalization. Evaluate on held-out known-class data representative of $P_S$, and specify the target evaluation law $P_T$ separately.
+$$
+\mathbb E_R[TPR]
+=\mathbb E_{x\sim P_T}[1-(1-q(x))^M],
+$$
+
+$$
+\mathbb E_R[FPR]
+=\mathbb E_{x\sim P_S}[1-(1-q(x))^M].
+$$
+
+The expectation over repertoires is conditional on the fixed education sample. Averaging over random education samples requires an additional expectation.
+
+These identities do not require recognition events for different objects to be independent. They do require independent retained draws for the fixed-object calculation.
+
+Deduplication, adaptive proposals, coverage-oriented construction and incomplete construction can change the repertoire distribution. If $p=0$, the conditional survivor law is undefined; an empty deployed repertoire recognizes nothing.
+
+For a fixed class encounter distribution, let $F(M)$ denote its expected miss probability. Then
+
+$$
+F(M)=\mathbb E_x[(1-q(x))^M].
+$$
+
+For the finite universe used here,
+
+$$
+\lim_{M\to\infty}F(M)=\Pr_x(q(x)=0).
+$$
+
+Increasing repertoire size can reduce finite-sampling misses but cannot recognize objects having zero conditional match probability.
+
+When sampling truly valid rather than merely sample-valid detectors, structural holes necessarily have zero match probability. Proposal restrictions can create additional zero-probability objects.
+
+### An exact incomplete-exposure example
+
+Return to the correlated-bit world in Fig. F06, with $S=\{00,11\}$, one-bit detectors and education restricted to $S_n=\{00\}$.
+
+Uniform proposals conditioned on survival select either the detector matching 1 at the first position or the detector matching 1 at the second position.
+
+| Object | True class | Conditional match probability |
+|---|---|---:|
+| 00 | Known | 0 |
+| 01 | Target | 1/2 |
+| 10 | Target | 1/2 |
+| 11 | Known | 1 |
+
+For uniform encounters within each class and $M\geq1$,
+
+$$
+\mathbb E_R[TPR]=1-2^{-M},
+$$
+
+$$
+\mathbb E_R[FPR]=\frac12.
+$$
+
+These are exact analytical predictions, not measured performance.
+
+The expected target coverage approaches one while the false-alarm rate remains one half. Under complete education, no one-bit detector survives and both targets remain structurally undetectable.
+
+### Exposure and generalization
+
+For a fixed candidate detector, let
+
+$$
+a_d=P_E(A_d)
+$$
+
+be its probability of matching an education observation.
+
+If the $n$ education observations are independent draws from a fixed education distribution, the probability that this candidate survives is
+
+$$
+\Pr(d\in V_n)=(1-a_d)^n.
+$$
+
+This follows from independence of the exposure tests for that candidate. It does not establish independence between the survival events of different candidates exposed to the same sample.
+
+The expected surviving proposal mass is therefore
+
+$$
+\mathbb E_{S_n}[p]
+=\mathbb E_{d\sim P_D}[(1-a_d)^n].
+$$
+
+Detectors frequently matching the education distribution tend to be removed. However, a detector with $a_d=0$ survives every such test, even if it recognizes known-class objects outside the support of $P_E$.
+
+The relevant operational false-alarm distribution is $P_S$, which need not equal $P_E$.
+
+For a finite detector language, independent exposure with full support on the finite known class eventually reveals every known object with probability one. In that limit, sample validity converges to true validity. Structural and proposal holes can nevertheless remain.
+
+### More education need not reduce conditional match probabilities
+
+For nested education samples, the sample-valid set can only shrink. Hence the exhaustive sample-valid recognition region can only shrink.
+
+But $q(x)$ is normalized by the surviving proposal mass. Both its numerator and denominator may decrease, so the conditional probability need not decrease.
+
+For example, change the true known class to $S=\{00,01\}$ while retaining uniform one-bit proposals. After education on $00$ alone, the conditional probability of matching target $10$ is one half.
+
+After adding the known object $01$ to education, only the detector matching 1 at the first position survives. The conditional probability of recognizing $10$ increases to one.
+
+Thus additional education can reduce the exhaustive recognition region while improving detection by a fixed-size sampled repertoire.
+
+Neither sample size, survivor count nor surviving detector fraction alone determines operational recognition quality.
 
 ## 5.3 Limits of replication and calibration
 
-For a fixed education sample and fixed proposal and deployment conditions, let $f(x)$ denote the probability that a randomly constructed repertoire misses object $x$. If $k$ repertoires have conditionally independent recognition outcomes given the object and these fixed conditions, their population miss probability is $\mathbb E_x[f(x)^k]$, which by Jensen's inequality is at least $(\mathbb E_x[f(x)])^k$. Here the expectation is over the specified encounter distribution. For target misses, use $P_T$. Shared hard-to-recognize objects limit the improvement. L05, §§1 and 4.5, motivates independently generated distributed repertoires, while §2.4 identifies structural holes that persist across repertoires using the same matching language and validity constraints. Exponential reduction of a fixed object's miss probability requires conditional independence and a nonzero chance of recognizing that object. It does not establish exponential reduction of population miss probability at the rate obtained by substituting the mean miss probability.
+### Independent repertoires
 
-Normal-only calibration can estimate false alarms on representative normal validation data but cannot, without additional assumptions, identify performance against all possible targets. Section 2.2 establishes this information limitation through an exact indistinguishability example. The direct one-class method described in §2.5 (L14) shares this information limitation.
+Fix the education sample, proposal law and deployment conditions.
 
-## 5.4 Open questions
+Let $f(x)$ denote the probability that one randomly constructed repertoire misses object $x$. Suppose $k$ identically distributed repertoires have conditionally independent recognition outcomes given that object and the fixed conditions.
 
-T05 examines learning evidence, class geometry, exposure bias and calibration. Use the L05 findings verified during T04 and revisit that source only for an unresolved coverage question. Revisit L14 only if a specific statistical question requires it.
+If a match by any repertoire produces recognition, the combined population miss probability is
 
-No distribution-free guarantee of nonzero worst-case sound target recognition exists when a structural hole is possible.
+$$
+F_k=\mathbb E_x[f(x)^k].
+$$
+
+By Jensen's inequality,
+
+$$
+F_k\geq(\mathbb E_x[f(x)])^k.
+$$
+
+For target misses, the expectation is over $P_T$.
+
+Independent construction does not establish independent failures after averaging over objects. The same difficult objects are encountered by every repertoire.
+
+For example, suppose half of the target encounter probability is assigned to objects that are always recognized and half to structural holes. Then
+
+$$
+F_1=\frac12,\qquad F_k=\frac12
+$$
+
+for every positive $k$, rather than $F_k=2^{-k}$.
+
+For a particular object with $0<f(x)<1$, independent replication does reduce its miss probability exponentially. Objects with $f(x)=1$ remain undetected.
+
+Shared random education, shared environmental limitations and correlated deployment failures can introduce further dependencies. Condition on the relevant shared variables before multiplying failure probabilities.
+
+L05, §§1 and 4.5, motivates independently generated distributed repertoires, while §2.4 of that source recognizes structural holes. Replication cannot remove these holes without changing the recognition language, accessible observations or tolerance requirements.
+
+Replication can also increase false alarms when a match by any repertoire produces an alert. It is therefore not sufficient to report only the reduction in target misses.
+
+### Calibration with known-class observations
+
+Representative held-out known-class observations can estimate operational false alarms. For a fixed binary classifier evaluated on $v$ independent observations from $P_S$, the number of false alarms has a binomial distribution with parameters $v$ and its true false-positive rate.
+
+Even zero observed false alarms does not establish a zero population false-positive rate.
+
+If the true false-positive rate is $\alpha$, the probability of observing no false alarms is
+
+$$
+(1-\alpha)^v.
+$$
+
+Inverting this expression gives the exact one-sided upper confidence bound
+
+$$
+\alpha_U=1-\delta^{1/v}
+$$
+
+after zero observed false alarms, at confidence level $1-\delta$.
+
+For example, 100 independent normal validation encounters with no false alarms give an upper 95% confidence bound of approximately 2.95%, under these assumptions.
+
+This calculation requires a fixed classifier independent of the validation sample. If validation observations are used to select thresholds, representations or repertoires, use separate evaluation data or an appropriate selection-adjusted analysis.
+
+The bound concerns $P_S$, not every member of the known class. It does not automatically transfer to another encounter distribution.
+
+### Target performance remains unidentified
+
+Normal-only calibration cannot establish recognition performance against arbitrary target distributions.
+
+Section 2.2 demonstrates the underlying information limitation through an exact indistinguishability example. The same limitation applies to direct one-class methods such as L14 (§2.5).
+
+Target examples used to choose a threshold, matching width, self-radius or detector language provide additional information, even when candidate education itself uses only known-class observations.
+
+Separate normal-only fitting, parameter calibration and final evaluation. Target-supervised calibration is a legitimate additional-information control, but it is not an equal-information comparison with a method denied those labels.
+
+Without representative target data or justified structural assumptions, report normal-class calibration, the assumed recognition region and the remaining uncertainty about target performance separately.
+
+## 5.4 When does negative education generalize?
+
+Negative education generalizes when exposure to known objects changes recognition of other objects in a useful way. Whether this occurs depends on which objects share detector supports.
+
+### Generalization through shared recognition
+
+For a fixed education sample, define the pre-education match probability
+
+$$
+q_0(x)=P_D(\{d:x\in A_d\}).
+$$
+
+The unnormalized surviving match probability is
+
+$$
+p\,q(x)
+=q_0(x)-P_D(\{d:x\in A_d,\ d\notin V_n\}),
+$$
+
+when $p>0$.
+
+The second term is the proposal mass of detectors that recognize $x$ but were eliminated during education.
+
+This identity identifies the mechanism of generalization. Exposure to a known object can reduce recognition of an unseen object if the two objects share detectors. Whether this is desirable depends on the true class of the unseen object.
+
+For known-class objects, such shared recognition can extend tolerance beyond the education sample. For targets, the same mechanism can remove useful detectors.
+
+Generalization is therefore a consequence of the geometry induced by detector supports and the education policy. It is not necessarily beneficial.
+
+### Evidence from sequence recognition
+
+Wortel et al. (L01) investigate this mechanism using complete repertoires of six-position motifs with aligned contiguous matching.
+
+Their language model distinguishes unseen English strings from Xhosa strings following education on English examples. Intermediate matching thresholds give better discrimination than the extreme thresholds tested (L01, §§2.2–2.3, Figs. 3–4).
+
+At the most specific threshold, removing detectors for observed strings does not generalize to distinct strings. At very broad matching thresholds, recognition is shared extensively across classes and education can remove nearly the entire repertoire.
+
+The modeled human and pathogen peptide sequences are more difficult to discriminate because of their shared recognition structure. Randomly selected education peptides produce relatively weak discrimination in these experiments (L01, §2.4, Fig. 5).
+
+These results establish favorable intermediate specificity in the studied sequence models, not a universal optimal matching threshold.
+
+An important distinction is the decision score. L01 counts surviving motifs recognizing each test sequence and assesses discrimination partly through the proportion of foreign sequences among the highest-scoring 10% of a balanced test set (Appendix A.5).
+
+For a nonempty complete repertoire and uniform proposals, its normalized recognition count corresponds to $q(x)$ in the notation of this book.
+
+This is not the binary any-match predicate $h_R(x)$. A score can discriminate between two classes even when at least one surviving detector recognizes nearly every object in both classes.
+
+Successful ranking does not, by itself, establish a useful binary operating threshold, low false-alarm rate or complete target recognition.
+
+### Education design and information access
+
+L01 also investigates whether choosing less redundant known-class education examples can improve generalization.
+
+Its greedy selection procedure uses a large collection of modeled self peptides and selects examples that eliminate many remaining self-reactive motifs. It obtains approximate coverage-oriented education subsets rather than proving global optimality (L01, §2.5, Fig. 6 and Appendix A.3).
+
+Such education improves discrimination in some of the reported peptide experiments. A sampling bias favoring peptides containing relatively rare amino acids also improves the reported discrimination metric (Fig. 7).
+
+The computational implication is conditional: access to informative or less redundant known-class examples can improve the usefulness of education. Obtaining that access and computing the sampling policy are additional requirements.
+
+The optimized subsets use information from a much larger self-peptide collection than the selected education subset alone. A comparison with passive sampling must account for that information access and preprocessing.
+
+L01, Fig. 7B, also reports discrimination when a randomly reserved group of self peptides is treated as foreign. This is a finite-population experiment in which education is restricted to the remaining group and education examples are excluded from testing.
+
+It does not establish discrimination between identical conditional encounter laws. For any fixed score, if two groups have identical feature distributions under the evaluation conditions, their score distributions are identical. No score-based decision can distinguish them better than those distributions permit.
+
+The authors' proposal that biological thymic presentation exploits a comparable education strategy remains a hypothesis. Their discussion explicitly identifies the absence of direct experimental validation (L01, §4).
+
+### Direct geometric recognition as a competing explanation
+
+Stibor et al. (L04) compare variable-sized real-valued negative detectors with a direct method that places known-class recognition regions around observed normal examples.
+
+Let $B(s,r_s)$ denote a ball centered at education observation $s$, with radius $r_s$. The direct method accepts the modeled known region
+
+$$
+\widehat S=\bigcup_{s\in S_n}B(s,r_s).
+$$
+
+Its binary target prediction is membership outside this union.
+
+A sound complementary detector repertoire relative to these balls recognizes only a subset of that complement. Unless it covers the entire complement, the two classifiers need not agree.
+
+L04, §§4–6 and Figs. 3–4, describes this difference between filling the modeled target space with detectors and directly representing the known region.
+
+For example, in the Biomedical data experiment using all available normal training observations and self-radius 0.05, the reported direct self-detector detection rate is 88.05%, compared with 40.51% for the variable-sized negative detector method. Both report zero false alarms in that setting (L04, Table 2).
+
+These are the authors' reported benchmark results, not independently reproduced measurements. The evaluation includes training observations.
+
+The comparison demonstrates a substantive reason to consider direct recognition: a finite target cover can introduce misses that are absent from direct exclusion of the modeled known region.
+
+The paper also uses both target detection and false-alarm rates to select some radius values (L04, §5.2, Eq. 2 and §8.1). Those calibrated settings are not strictly normal-only learning.
+
+The appropriate conclusion is that radius and geometry require justification. The experiments do not establish that all negative-selection methods necessarily require target examples, nor that one-class SVMs universally outperform them.
+
+### What is attributable to negative education?
+
+An observed learning effect must be distinguished from an advantage of the construction method.
+
+The surviving match score can be computed from the pre-education recognition mass minus the mass removed by education, without necessarily instantiating every surviving detector. Symbolic or indexed computation of that score is a competing representation when the required structure is available.
+
+Constructively sampling the same conditional survivor law also reproduces the recognition behavior of independent rejection, as established in §4.2.
+
+For r-chunks, the exhaustive direct observed-pattern classifier reproduces the complementary any-match decisions exactly (§3.2).
+
+Other direct one-class learners can exploit different geometric or statistical assumptions (§2.5). Their decisions need not agree with the negatively educated repertoire, so compare their actual errors and resource requirements under matched information.
+
+Negative education is therefore a viable learning mechanism under suitable conditions, but its learning capability does not establish a unique computational advantage.
+
+A favorable application requires independently justified class structure, useful detector supports, informative education, acceptable recognition performance and an economical construction and deployment arrangement. Chapter 6 examines the last of these requirements.

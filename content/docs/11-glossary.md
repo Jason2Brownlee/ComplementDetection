@@ -35,6 +35,10 @@ weight: 110
 | Sample tolerance / empirical tolerance | No match to any observed known-class example in the strict model |
 | True tolerance | No match to any object in the true known class in the strict model |
 | Recognition coverage | Fraction or encounter probability of a specified class matched by a recognition mechanism; state the measure |
+| Recognition score | Quantitative recognition measure, such as the number or conditional fraction of surviving detectors matching an object; not itself a final decision |
+| Generalization | Recognition behavior on objects absent from the education sample; useful generalization must be assessed against specified classes and encounter distributions |
+| Cross-reactivity | Ability of one detector to recognize multiple objects; its usefulness depends on the resulting shared recognition structure |
+| Calibration | Selection or assessment of recognition parameters and decision thresholds against stated performance objectives |
 | Recognition predicate | Raw match or modeled recognition outcome, distinguished from the final decision |
 | Decision policy | Rule mapping available evidence and operational state to a decision |
 | Abstention | Terminal unresolved decision, distinct from either class prediction |
@@ -58,6 +62,9 @@ weight: 110
 | $p_{i,u}$ | Probability under the education distribution of observing pattern $u$ at window position $i$ |
 | $T^*$ | Maximum sound detection region under exact known-class knowledge |
 | $P_D,p,q(x),M$ | Candidate proposal law, survival probability, conditional per-object match probability, number of retained detector entries |
+| $q_0(x)$ | Probability that a candidate drawn from the proposal law recognizes object $x$ before conditioning on education survival |
+| $a_d$ | Probability under the education distribution that candidate detector $d$ matches an education observation |
+| $TPR$ | True-positive rate; probability of a target prediction conditional on the true target class |
 | $N,k,b,Q$ | Candidate count, valid count, query budget, query/draw count in the search control |
 | $H,N$ | Lifecycle horizon and encounter count; $N$ is context-specific |
 | $\pi,FPR,FNR$ | Target prevalence, false-positive rate, false-negative rate |

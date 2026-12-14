@@ -10,6 +10,8 @@ Stable L-identifiers are preserved from the prior project. L02, L05 and L10 were
 
 L06 and L07 were directly inspected during T01. L14 was selectively inspected during T02 using the supplied November 1999 technical report. L02 was independently reinspected for its relevant representation results during T03, and L15 was selectively inspected as a representation-language comparator. L05 and L10 were independently reinspected for their construction, complexity and classification results during T04.
 
+L01 and L04 were directly inspected during T05 for learning, recognition geometry, exposure design and calibration. L05's previously verified coverage findings and L14's existing statistical qualifications were retained without further source review.
+
 At each review replace or extend the entry with actual edition, access, coverage, exact locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. The archive remains historical evidence, not a second active bibliography.
 
 ## Reviewed computational foundations
@@ -200,12 +202,63 @@ Implication: normal-only information access does not uniquely favor negative edu
 
 Limitations: the detailed statistical proofs, optimization implementation and empirical experiments were not audited or reproduced during T02. No comparative superiority over negative selection is established here. Revisit this source only if a specific unresolved statistical or representation question requires it.
 
+## Reviewed learning and calibration evidence
+
+### L01 — Wortel, Keşmir, de Boer, Mandl & Textor (2020)
+
+*Is T Cell Negative Selection a Learning Algorithm?* Cells, 9(3), 690. [DOI](https://doi.org/10.3390/cells9030690) · [Published full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC7140671/).
+
+T05 review, 2026-12-15: supplied 20-page published article. Inspected §§1–4 and Appendix A, with particular attention to the model, recognition metric, education selection and Figs. 3–7. Publication metadata and public full-text access were independently verified.
+
+Evidence and scope:
+
+- §2.1 and Fig. 2, pp. 3–4: aligned contiguous matching of six-position motifs.
+- §§2.2–2.3 and Figs. 3–4, pp. 4–7: discrimination of unseen language strings after incomplete education; dependence on recognition overlap and matching threshold.
+- §2.4 and Fig. 5, pp. 7–8: relatively weak modeled self-pathogen discrimination under random self-peptide education.
+- §2.5 and Figs. 6–7, pp. 8–10: improved discrimination in some settings using greedy education-subset construction and biased peptide sampling.
+- §3.2 and Appendix A.3, pp. 11, 15–16: training-set construction, reuse of optimized sets, and access to the larger modeled self-peptide collection.
+- Appendix A.5, pp. 17–18: normalized surviving-receptor match counts and balanced-test-set top-decile discrimination.
+- §4, pp. 11–13: interpretation as a possible biological learning mechanism and explicit absence of direct experimental validation.
+
+Implication: incomplete negative education can produce useful discrimination in an appropriate recognition language. Its generalization mechanism is shared detector recognition, conditioned on education.
+
+The reported ranking metric is not equivalent to the binary any-match classifier used in the core finite model of this book.
+
+The optimized education subsets require access beyond the selected training subset itself. The randomly partitioned self-peptide control in Fig. 7B also requires attention to education exclusion and conditional evaluation populations. It does not establish distinguishability of identical conditional feature distributions.
+
+Methodological caution: Figs. 4–5 describe graph adjacency using five shared motifs per million, whereas Appendix A.4 specifies absolute thresholds of 10,000 string motifs and 100 peptide motifs. These do not yield the stated common normalized threshold under the complete repertoire sizes in Appendix A.2. The discrepancy was not resolved through implementation inspection; no quantitative graph-statistic reproduction is claimed.
+
+Limitations: supplementary files, original implementation and numerical experiments were not independently reproduced. The study establishes model-based learning capability, not biological confirmation or superiority over matched direct or constructive alternatives.
+
+### L04 — Stibor, Mohr, Timmis & Eckert (2005)
+
+*Is Negative Selection Appropriate for Anomaly Detection?* Proceedings of the 2005 Genetic and Evolutionary Computation Conference (GECCO), 321–328. [DOI](https://doi.org/10.1145/1068009.1068061) · [Author-hosted full text](https://www.stibor.net/papers/2005/gecco2005c.pdf).
+
+T05 review, 2026-12-15: supplied eight-page conference manuscript. The first page lists Stibor, Mohr and Timmis; §10 identifies Eckert as an additional author. Publication metadata and author-hosted full-text access were independently corroborated. Locators below refer to the supplied manuscript's page sequence.
+
+Evidence and scope:
+
+- §3.3, p. 3, Figs. 1–2: holes, generalization and crossover-closure limitations of string matching.
+- §§4–5, pp. 3–5, Figs. 3–4: variable-sized complementary detectors and direct known-class ball recognition.
+- §5.2, p. 5, Eq. 2: radius selection using both target detection and false-alarm rates.
+- §§7.1 and 8.1, pp. 6–7: one-class SVM comparator, normalization, training fractions and evaluation procedure.
+- §8.2 and Tables 1–2, pp. 6–7: reported detection and false-alarm comparisons.
+- §9, p. 7: the authors' critical interpretation of real-valued negative selection and its calibration requirements.
+
+Implication: a direct known-region model is a substantive comparator to a finite complementary target cover. Geometry and calibration can dominate comparative recognition performance.
+
+The reported evaluation includes training observations. Some radius settings use target-class information through the ROC-based selection criterion. These settings do not establish matched normal-only learning performance on independent evaluation data.
+
+The claim that appropriate self-radii necessarily require target examples is stronger than the experiments establish. Normal-only calibration can target known-class probability coverage, while structural assumptions or additional information are required to justify target performance.
+
+The one-class SVM is a genuine one-class alternative, but its fitting guarantees should be interpreted according to L14 rather than as unconditional operational false-alarm guarantees.
+
+Limitations: no original code, independent benchmark rerun or matched lifecycle comparison was inspected. The paper's broad complexity and biological claims are not adopted as established results; Chapters 1, 3 and 4 provide narrower supported formulations.
+
 ## Prioritized reading leads (not yet evidence)
 
 | ID | Work and access lead | Gap / task |
 |---|---|---|
-| L01 | Wortel et al. (2020), [Is T Cell Negative Selection a Learning Algorithm?](https://pmc.ncbi.nlm.nih.gov/articles/PMC7140671/) | Learning interpretation and assumptions / T05 |
-| L04 | Stibor et al. (2005), [Is Negative Selection Appropriate for Anomaly Detection?](https://doi.org/10.1145/1068009.1068061) | Critical comparator and calibration / T05 |
 | L03 | Hofmeyr (1999), [An Immunological Model of Distributed Detection and Its Application to Computer Security](https://www.cs.unm.edu/~forrest/dissertations/hofmeyr-dissertation.pdf) | Distributed architecture, targeted chapters / T06 |
 | L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Shorter architecture alternative to overlapping dissertation / T06 |
 | L16 | Garofalakis & Samoladas (2017), [Distributed Query Monitoring through Convex Analysis: Towards Composable Safe Zones](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2017.14) | Local direct constraints / T06 if needed |

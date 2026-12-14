@@ -28,6 +28,10 @@ Keep representation-count verification distinct from recognition evaluation. Uni
 
 For recognition evaluation, use separately specified proper known classes, education laws, held-out known-class encounters and target encounter laws. Record counts, modeled closure size, true errors and storage accounting separately. Include the exact structural-hole and incomplete-exposure controls, whether or not E03 is retained.
 
+For the incomplete-exposure control, verify the exact conditional coverage prediction in §5.2 by enumerating small ordered repertoires with replacement. Record false-positive and true-positive rates separately. This is an exact identity check, not a stochastic generalization benchmark.
+
+Do not use evaluation labels to select the matching width, repertoire size or education policy. If a target-informed parameter-selection control is retained, identify its additional information explicitly.
+
 Use repeated independent sample draws, seeds and uncertainty for empirical means. Reproduce analytical curves and overlay measured means only after execution.
 
 **Interpretation:** Failure of exact equality indicates a code or definition error. A shifted count crossover under skew is a sensitivity result, not evidence against the uniform theorem. A smaller repertoire does not imply lower error.

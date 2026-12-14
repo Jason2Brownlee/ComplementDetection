@@ -14,7 +14,7 @@ An application should share the relevant access, representation, construction an
 
 **Distributed sensor or robotic monitoring.** A local detector may flag a deviation without contacting a central model. Compare direct local constraint checks, routing and hybrid escalation under the same information and deadlines. The advantage may belong entirely to locality. The correlated-bits example supplies a concrete failure case when local observations cannot distinguish normal and abnormal states.
 
-**Adaptive security monitoring.** Known-class training and unknown abnormal behavior motivate one-class methods broadly. Negative education may be feasible, but representative exposure, drift, rare-event errors and the strength of direct baselines are critical. L03, L04 and L11 are candidates for evidence. Do not infer deployment superiority from finite binary-string experiments.
+**Adaptive security monitoring.** Known-class training and unknown abnormal behavior motivate one-class methods broadly. Negative education may be feasible, but representative exposure, drift, rare-event errors and the strength of direct baselines are critical. Chapter 5 and L04 establish relevant learning and calibration cautions; L03 and L11 remain candidates for architectural evidence. Do not infer deployment superiority from finite binary-string experiments or the reported classification benchmarks.
 
 These are illustrative hypotheses. T11 chooses at most two cases for a compact assessment; the rest remain examples or are removed. No prototype or application study is required to close the foundational book.
 

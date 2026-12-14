@@ -30,6 +30,10 @@ The conceptual distinction between r-chunk and full-length contiguous matching i
 
 For $\ell=2,r=1,S_n=S=\{00,11\}$, the observed sets at both positions contain both bits. There are zero valid r-chunks and the closure is all four objects. Both direct and complementary exhaustive decisions miss the two target objects. For $r=2$, there are two valid full-window chunks and the exhaustive classifier recognizes both targets. The comparison illustrates a language limitation rather than a construction problem.
 
+With the same correlated known class but education restricted to $S_n=\{00\}$, uniform independent surviving one-bit detectors give expected target coverage $1-2^{-M}$ and expected false-positive rate $1/2$ for $M\geq1$, under uniform within-class evaluation (§5.2).
+
+Include the incomplete-exposure case in the exact reference checks. Enumerate the small repertoire space where needed rather than introducing a separate simulation family. Compare the complete absent-chunk repertoire with direct observed-pattern constraints, and distinguish those exhaustive decisions from the decisions of sampled finite repertoires.
+
 Section 3.2 supplies a second exact r-chunk control with unequal, nonzero explicit representation counts. Its two classifiers agree despite their different list sizes. Include this case in the T08 reference checks.
 
 The full-length counterexample in §3.4 is a separate conceptual language control. It does not require implementing a full-length detector simulator: the candidate detectors can be enumerated directly from the stated three-bit example.

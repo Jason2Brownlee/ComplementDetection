@@ -20,7 +20,7 @@ A useful assessment asks separately whether a target representation is desirable
 | Economical target supports under a required representation language | Complementary representation | Output negation or shared indexed constraints may eliminate the advantage. Explicit entry counts do not determine complete costs; different matching languages may also recognize different regions (§§3.1–3.5; L02, L15). |
 | Cheap proposals and empirical tests | Screening | Low survival probability, expensive tests, duplicates (Ch. 4). |
 | Difficult deliberate synthesis | Selection as a construction route | Symbolic structure, counting, compilation (Ch. 4; L05, L10). |
-| Useful diverse surviving detectors | Coverage at required tolerance | Empty supports, structural holes, sample bias (Ch. 5). |
+| Useful recognition structure and informative education | Generalization and coverage at acceptable tolerance | Structural and proposal holes, shared recognition across classes, exposure bias, score/decision differences and calibration limitations (§§5.1–5.4; L01, L04). |
 | Local evidence and restricted communication | Autonomous recognition | Direct local constraint checks or local indistinguishability (Ch. 6). |
 | Reuse and sufficiently long useful life | Amortized preparation | Renewal, poor coverage, short horizon, cheaper preparation (Ch. 6). |
 | Stable or cheaply repairable known class | Reusable tolerance | Drift invalidates detectors; direct models may repair equally well (Ch. 6; open empirical question). |

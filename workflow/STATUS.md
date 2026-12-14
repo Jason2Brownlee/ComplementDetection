@@ -2,13 +2,13 @@
 
 - Version: working draft v0.1; G1 approved 2026-12-15.
 - Active objective: foundational synthesis and bounded reproduction; earlier novelty search stays closed.
-- Completed ordinary tasks: T00, T01, T02, T03, T04.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05.
 - Completed gates: G1.
-- Next eligible task: T05 — Coverage, tolerance, and learning.
-- Active chapter status: Chapters 1–3 scientifically reviewed and G1 coherence-checked; Chapter 4 scientifically reviewed during T04. Later chapters remain provisional. No chapters frozen.
-- Literature: L06 and L07 directly inspected during T01; L14 selectively inspected during T02; L02 independently reinspected and L15 selectively inspected during T03; L05 and L10 independently reinspected during T04.
-- Experiments: no E01–E03 results. All six existing starter unit tests independently passed during G1 on Python 3.13.5. T04 conducted separate temporary exact analytical verification calculations, not formal experiment runs.
-- Hugo: rendering acceptance test completed successfully by the researcher at G1. F05 independently rendered and inspected during T04; revised Chapter 4 prose awaits local integration.
+- Next eligible task: T06 — Architecture and lifecycle economics.
+- Active chapter status: Chapters 1–3 scientifically reviewed and G1 coherence-checked; Chapters 4–5 scientifically reviewed during T04–T05. Later chapters remain provisional. No chapters frozen.
+- Literature: L06 and L07 inspected during T01; L14 selectively inspected during T02; L02 and L15 inspected during T03; L05 and L10 independently reinspected during T04; L01 and L04 directly inspected during T05.
+- Experiments: no E01–E03 results. All six existing starter unit tests passed again during T05. Temporary exact analytical verification calculations during T04–T05 are not formal experiment runs.
+- Hugo: rendering acceptance test completed successfully by the researcher at G1. F05 and F06 independently rendered and inspected during their assigned reviews. Revised chapter prose and equations require local integration.
 
 ## Handoff convention
 
@@ -134,14 +134,48 @@ Remaining construction uncertainty: no consequential real recognition system has
 
 Outcome: T04 scientifically complete, subject to researcher application and review of the ordinary-task patches. Recommend continuing to T05. No formal gate approval is required at this transition.
 
+### T05 — Coverage, tolerance, and learning
+
+All 13 active content files, four workflow files, relevant model files, F06 and its generator, and relevant archived theory were inspected from the authoritative ZIP. The snapshot was consistent with application of the T04 patches. No required T05 input was missing or unreadable.
+
+The supplied published L01 article and L04 conference manuscript were directly inspected. Publication metadata and public full-text access were independently corroborated. The supplied L14 PostScript was available, but further review was unnecessary because the existing evidence ledger resolves the relevant one-class comparison question.
+
+The revised Chapter 5 establishes:
+
+- Correct target-conditional normalization of structural-hole and repertoire-size bounds.
+- Exact conditional recognition probabilities and class-conditional coverage for independently sampled survivors.
+- The limiting recognition coverage imposed by zero-probability objects.
+- The distinction between fixed-detector survival, shared exposure and population-level generalization.
+- Nonmonotonic conditional match probabilities under increasing education.
+- Conditional independence requirements and the population replication bound.
+- Normal-only calibration, including an exact zero-event confidence bound and its evaluation assumptions.
+- Shared detector recognition as a mechanism for generalization.
+- The distinction between recognition scores, binary recognition and operational decisions.
+- Additional information requirements of optimized education and target-informed calibration.
+
+L01 demonstrates model-based generalization under appropriate recognition and education structure, without establishing biological confirmation or comparative computational superiority. Its finite-population self-versus-other-self experiment is qualified by conditional evaluation and education exclusion. A discrepancy between normalized graph-edge thresholds in the figure captions and absolute thresholds in Appendix A.4 remains unresolved; no quantitative conclusion relies on reproducing those graph statistics.
+
+L04 provides a substantive direct geometric comparator and evidence of radius sensitivity. Its calibration and evaluation limitations prevent a universal conclusion about the necessity of target examples or the superiority of a particular algorithm.
+
+The L05 normalization and replication cautions recorded during T04 were independently verified algebraically. No additional L05 or L14 review was required.
+
+Temporary exact enumeration verified the conditional match probabilities and correlated-bit incomplete-exposure recognition predictions for every ordered surviving repertoire of sizes 1–6. All six existing unit tests passed again. These checks are analytical and implementation verification, not approved experiment executions.
+
+F06 agrees with the exact structural-hole example and its generator. It rendered successfully without requiring modification. Actual Hugo integration of the revised equations remains a researcher check.
+
+The model contract and prospective E01 checks now include the exact incomplete-exposure coverage prediction. No executable model change, new stochastic experiment family, continuous-space model or additional literature source is required.
+
+Remaining uncertainty: whether a consequential application has recognition and education structure sufficient to achieve useful discrimination at acceptable operational cost. The biological education-design hypothesis and the reported source experiments have not been independently reproduced or experimentally validated by this project.
+
+Outcome: T05 scientifically complete, subject to researcher application and review of the ordinary-task patches. Recommend continuing to T06. No formal gate approval is required at this transition.
+
 ## Current blockers / checks
 
 ### Subsequent scheduled checks
 
-1. Review L01 and L04 during T05. Use the L05 coverage findings and normalization cautions recorded during T04. Revisit L05 or L14 only for a named unresolved question.
-2. Establish matched architectural and lifecycle accounting during T06.
-3. Consolidate the suitability framework during T07.
-4. Reassess the complete foundation and retained model scope at G2 before proceeding to implementation and experimental preparation.
+1. Establish matched architectural and lifecycle accounting during T06 using L03 or L11, with additional sources only for a named unresolved question.
+2. Consolidate the suitability framework during T07.
+3. Reassess the complete foundation and retained model scope at G2 before proceeding to implementation and experimental preparation.
 
 ## Decisions
 
