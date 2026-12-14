@@ -16,9 +16,13 @@ Equal-information comparisons share accessible data and queries. Equal-repertoir
 
 **Question:** Under the r-chunk language, how do modeled decisions and explicit counts change with sample size and structure?
 
-**Prediction:** The exhaustive direct and complementary classifiers agree on every object. Under iid uniform full-string draws, expected counts cross at the value in Chapter 3. For nonuniform samples, use the actual chunk marginal probabilities; do not assume the same threshold.
+**Prediction:** The exhaustive direct and complementary r-chunk classifiers agree on every object. The complete explicit counts always sum to $t2^r$. Under iid uniform full-string draws, expected counts cross at the value derived in §3.3. Under iid nonuniform exposure, use the exact chunk-marginal expectation derived in the same section. Uniform marginals minimize the expected absent count at fixed sample size; skew can delay or eliminate the expected count crossover. These predictions concern complete explicit representations, not minimum storage or lifecycle cost.
 
 **Protocol:** Exhaustively enumerate tiny universes and training subsets. For count verification, generate iid full-string observations from prespecified uniform and skewed laws and compare observed sets, absent sets and bitmaps.
+
+Use the uniform and independent skewed-bit examples in §3.3 as analytical reference cases. For the skewed case, record the generating bit probability and derive the window marginals from that law rather than estimating the predicted means from the same samples used for verification.
+
+Include the exact unequal-list example in §3.2 alongside the structural-hole and incomplete-exposure controls. Record the logical count of entries separately from actual representation storage, including bitmap allocation and indexing overhead.
 
 Keep representation-count verification distinct from recognition evaluation. Uniform sampling over the entire object universe corresponds to a full-support known-class distribution and therefore has no nonempty target complement. Do not report target-detection rates for that setting.
 

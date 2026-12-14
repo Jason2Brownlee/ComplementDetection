@@ -24,6 +24,10 @@ Implement the position-specific r-chunk family first. For the complete observed 
 
 For $\ell=2,r=1,S_n=S=\{00,11\}$, the observed sets at both positions contain both bits. There are zero valid r-chunks and the closure is all four objects. Both direct and complementary exhaustive decisions miss the two target objects. For $r=2$, there are two valid full-window chunks and the exhaustive classifier recognizes both targets. The comparison illustrates a language limitation rather than a construction problem.
 
+Section 3.2 supplies a second exact r-chunk control with unequal, nonzero explicit representation counts. Its two classifiers agree despite their different list sizes. Include this case in the T08 reference checks.
+
+The full-length counterexample in §3.4 is a separate conceptual language control. It does not require implementing a full-length detector simulator: the candidate detectors can be enumerated directly from the stated three-bit example.
+
 The two-world example in §2.2 supplies a separate information control: the same education sample can admit different correct classifications of an unseen object. This is distinct from a structural hole caused by a restricted detector language. The former concerns unavailable information; the latter can persist even when the true known class is completely known.
 
 The standard-library starter in `models/model.py` enumerates binary strings, observed and absent chunks, exhaustive classification, structural holes, and target coverage under uniform evaluation. It includes independently stated exact unit tests in `models/test_model.py`. It is a reference, not an optimized implementation. T08 audits and extends it, and records the run output before using results in this chapter.

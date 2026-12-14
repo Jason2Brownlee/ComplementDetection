@@ -18,7 +18,11 @@ For $p>0$, these expressions follow from the sum of $M$ independent geometric wa
 
 ## 4.2 Construct the survivors instead
 
-L05 §2.2 shows how to count and generate valid full-length r-contiguous detectors without rejection sampling. A detector $d\in\{0,1\}^\ell$ is valid when every position-specific chunk $g_i(d)$ is absent from $P_i$. The matching rule is that a detector matches an object if any aligned window agrees. The paper uses a recurrence over overlapping chunks and generates detectors by sampling valid enumeration ranks. For fixed string and matching lengths, the reported construction time is linear in the input and output counts, while its dependence on matching length is exponential. L05 §2.3 also develops greedy coverage-oriented construction.
+Section 3.4 establishes the validity condition for a full-length r-contiguous-bit detector: every position-specific chunk of the detector must be absent from its corresponding observed projection set. Consequently, valid full-length detectors correspond to compatible paths through absent window patterns.
+
+L05 §2.2 describes how to exploit this structure to count and generate valid full-length detectors without rejection sampling. The paper uses a recurrence over overlapping chunks and generates detectors by sampling valid enumeration ranks. For fixed string and matching lengths, the reported construction time is linear in the input and output counts, while its dependence on matching length is exponential. L05 §2.3 also develops greedy coverage-oriented construction.
+
+These inherited algorithmic findings remain subject to the independent source and complexity verification scheduled for T04.
 
 If the proposal is uniform, an accepted rejection draw is uniform over $V_n$. Uniform rank sampling from exactly enumerated $V_n$ produces the same distribution. With matched independent draws and replacement policy, the two methods produce the same repertoire law. Their operational expectations are therefore the same if implementation and deployment are matched. Constructive methods still incur preprocessing, memory and output costs; they do not universally dominate.
 

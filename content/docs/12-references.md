@@ -6,15 +6,41 @@ weight: 120
 
 ## Reading status and citation policy
 
-Stable L-identifiers are preserved from the prior project. L02, L05 and L10 were reviewed in full in that project, as recorded in `archive/literature.md`; this monograph has not yet independently reinspected their full texts. L06 and L07 were directly inspected during T01. L14 was selectively inspected during T02 using the supplied November 1999 technical report. At each review replace or extend the entry with actual edition, access, coverage, exact locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. The archive remains historical evidence, not a second active bibliography.
+Stable L-identifiers are preserved from the prior project. L02, L05 and L10 were reviewed in full in that project, as recorded in `archive/literature.md`. L05 and L10 retain their inherited review status pending independent verification during T04.
+
+L06 and L07 were directly inspected during T01. L14 was selectively inspected during T02 using the supplied November 1999 technical report. L02 was independently reinspected for its relevant representation results during T03, and L15 was selectively inspected as a representation-language comparator.
+
+At each review replace or extend the entry with actual edition, access, coverage, exact locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. The archive remains historical evidence, not a second active bibliography.
 
 ## Reviewed computational foundations
 
 ### L02 — Esponda, Forrest & Helman (2004)
 
-*A Formal Framework for Positive and Negative Detection Schemes*. IEEE Transactions on Systems, Man, and Cybernetics—Part B: Cybernetics, 34(1), 357–373. [DOI](https://doi.org/10.1109/TSMCB.2003.817026) · [Published full text](https://www.cs.unm.edu/~forrest/publications/PositiveAndNegativeDetectionAsPublished-02.pdf).
+*A Formal Framework for Positive and Negative Detection Schemes*. IEEE Transactions on Systems, Man, and Cybernetics—Part B: Cybernetics, 34(1), 357–373. [DOI](https://doi.org/10.1109/TSMCB.2003.817026) · [Published full text](https://www.cs.unm.edu/~forrest/publications/PositiveAndNegativeDetectionAsPublished-02.pdf) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/15369078/).
 
-Prior review: published §§I–VIII inspected, excluding biographies and references; supplied 2002 draft not separately reviewed beyond its title page because extraction was corrupted. §IV-D, Theorems 4.2–4.3 support the r-chunk crossover closure; §V-A, Eqs. 1–5 support the detector-count crossover and reduced-repertoire approximation. Representation counts and theoretical complexity do not imply matched lifecycle advantage. Prior ledger also records structural holes and matching-rule diversity. T03 verifies exact statements and the full-length-detector caution in the old theory.
+Prior review: published §§I–VIII inspected, excluding biographies and references.
+
+T03 review, 2026-12-15: supplied 17-page published article. Independently reinspected the relevant material in §§III-A, IV, V, VI-B and VII-E. Matching definitions, theorem statements, count equations and reduced-repertoire qualifications were checked against the typeset pages. Publication metadata, DOI and public full-text access were independently verified.
+
+Evidence and scope:
+
+- §III-A2, pp. 362–363: crossover closure and its relationship to projected relations and natural joins.
+- §§IV-A–C, pp. 364–365: matching-rule and decision-aggregation distinctions; expansion of full-length detectors into position-specific chunks.
+- §IV-D, p. 365, Theorems 4.2–4.3: the r-chunk observed/absent equivalence and crossover-closed language characterization. Independently derived in §3.2 of this book.
+- §V-A, pp. 366–367, Eqs. 1–3 and Fig. 2: expected complete-list counts under an independent-draw approximation for distinct uniformly sampled strings. The same expectation is exact for iid draws with replacement.
+- §V-A1–2, pp. 366–367, Eqs. 4–5: reduced detector counts using overlapping-window dependencies. The positive count comparison excludes information needed to identify implicit matches.
+- §V-B and §VI-B, pp. 367–369: structural generalization, closure and limitations of the matching languages.
+- §VII-E, p. 371: implementation considerations for detector generation, storage and lookup.
+
+Verified correction: Theorem 4.1 extends detector-set complement duality to full-length rcb detectors. Under the stated definitions, this extension fails. The counterexample in §3.4 of this book independently confirms the caution recorded in the archived theory.
+
+The inferred equality of the positive conjunctive and negative disjunctive full-length language classes also fails. Positive conjunctive full-length matching can represent every crossover-closed region, whereas negative disjunctive full-length matching cannot. Section 3.4 gives the construction and an exact three-bit counterexample. This also invalidates the associated claim of a strict expressive restriction for positive conjunctive full-length matching relative to r-chunks.
+
+The statement of Theorem 4.3 for r-chunks is correct; its proof contains an apparent PD/PC typographical substitution when invoking Theorem 4.2. The independent proof in §3.2 avoids reliance on that substitution.
+
+Implication: retain the exact r-chunk representation equivalence and complete-list count crossover. Do not transfer the detector-complement identity to full-length rcb detectors. The nonuniform-marginal expectation and convexity comparison in §3.3 are elementary derivations extending the uniform count benchmark.
+
+Limitations: reduced-count optimality, the expected closure-size approximation and all permutation results were not independently reproduced during T03. No general storage, construction, communication, accuracy or lifecycle advantage follows from the complete-list count result. The paper's implementation comparisons are not a matched comprehensive economic assessment.
 
 ### L05 — D'haeseleer, Forrest & Helman (1996)
 
@@ -28,7 +54,27 @@ Prior review: supplied author manuscript pp. 1–10, §§1–5, figures and tabl
 
 Prior review: published §§1–5, proofs, figures and Table 1; cited works not separately reviewed. Theorem 3.1, pp. 537–538: r-chunk compilation. Theorem 4.1, pp. 538–540: DAG for valid contiguous detectors. Corollary 4.4 and Theorem 4.6, pp. 540–541: counting and classification; Corollary 4.7: finite-automaton alternative. Fig. 2, p. 536: matching-family distinction. Table 1 gives asymptotic comparisons, not empirical superiority. §5 leaves optimal time/space unresolved. Compilation preserves classification limitations. T04 rechecks arithmetic assumptions and the Fig. 7 caption caution recorded in the old ledger.
 
-## Prioritized reading leads (not yet evidence)
+## Reviewed representation-language comparator
+
+### L15 — Darwiche & Marquis (2002)
+
+*A Knowledge Compilation Map*. Journal of Artificial Intelligence Research, 17, 229–264. [DOI](https://doi.org/10.1613/JAIR.989) · [Published full text](https://www.cril.univ-artois.fr/~marquis/darwiche-marquis-jair02.pdf).
+
+T03 review, 2026-12-15: supplied 36-page published article. Selectively inspected §§1–3, the query and transformation distinctions in §§4–5, Tables 3, 5 and 7, and the relevant succinctness example in Appendix A. Publication metadata, DOI and public full-text access independently verified.
+
+Evidence and scope:
+
+- §§1–2, pp. 229–234: offline compilation, representation languages, and restricted target compilation languages.
+- §3, Definition 3.1, p. 236, and Table 3, p. 237: succinctness is defined through the existence of polynomial-size equivalent representations, without requiring polynomial-time construction.
+- §4, pp. 238–240: tractability of specified queries is a separate property from representation size.
+- §5, Definition 5.2, p. 240, and Table 7, p. 242: efficient same-language negation is a transformation property that differs across representation languages.
+- Appendix A, p. 247, proof of Proposition 3.1: a family of conjunctive formulas with exponentially large disjunctive representations.
+
+Implication: distinguish inversion of an existing Boolean membership decision from explicit complement construction within a required language. Compactness, compilation cost, and the supported operations must be assessed separately.
+
+Limitations: this selective review does not establish the best compiled language for negative selection. The complete compilation map, its proofs, and developments subsequent to the 2002 paper were not audited. No additional knowledge-compilation implementation or experiment is required for the current book.
+
+## Reviewed biological foundations
 
 ### L06 — Klein, Kyewski, Allen & Hogquist (2014)
 
@@ -97,7 +143,6 @@ Limitations: the detailed statistical proofs, optimization implementation and em
 | L04 | Stibor et al. (2005), [Is Negative Selection Appropriate for Anomaly Detection?](https://doi.org/10.1145/1068009.1068061) | Critical comparator and calibration / T05 |
 | L03 | Hofmeyr (1999), [An Immunological Model of Distributed Detection and Its Application to Computer Security](https://www.cs.unm.edu/~forrest/dissertations/hofmeyr-dissertation.pdf) | Distributed architecture, targeted chapters / T06 |
 | L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Shorter architecture alternative to overlapping dissertation / T06 |
-| L15 | Darwiche & Marquis (2002), [A Knowledge Compilation Map](https://doi.org/10.1613/JAIR.989) | Representation and compilation / T03 or T04 if needed |
 | L16 | Garofalakis & Samoladas (2017), [Distributed Query Monitoring through Convex Analysis: Towards Composable Safe Zones](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2017.14) | Local direct constraints / T06 if needed |
 | L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Only if biological economics remains material / T01 or T06 |
 

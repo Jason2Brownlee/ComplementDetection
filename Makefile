@@ -6,9 +6,10 @@ SNAPSHOT_FILES = README.md PROJECT-INSTRUCTIONS.txt Makefile \
                  content/docs workflow models static/figures \
                  $(ARCHIVE) $(EXTRA)
 
-.PHONY: chatgpt server
+.PHONY: zip server
 
-chatgpt:
+# file to upload to chatgpt
+zip:
 	@set -eu; \
 	for path in $(SNAPSHOT_FILES); do \
 		test -e "$$path" || { echo "Missing: $$path" >&2; exit 1; }; \

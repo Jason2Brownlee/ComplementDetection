@@ -58,7 +58,7 @@ for neg,color,dash in [(False,K,None),(True,T,'8 5')]:
  for j in range(201):
   n=j/10;v=8*(7/8)**n;vals.append((xp(n),yp(v if neg else 8-v)))
  f.path(vals,color,3,dash)
-nstar=math.log(.5)/math.log(7/8);f.line(xp(nstar),y0,xp(nstar),yp(4),N,1,'4 4');f.circle(xp(nstar),yp(4),5,D);f.text(xp(nstar)+12,yp(4)-27,'n* ≈ 5.19','start',16);f.text(680,yp(7.6)-8,'Observed','end',17,color=K);f.text(680,yp(.65)-8,'Absent','end',17,color=T);f.save()
+nstar=math.log(.5)/math.log(7/8);f.line(xp(nstar),y0,xp(nstar),yp(4),N,1,'4 4');f.circle(xp(nstar),yp(4),5,D);f.text(xp(nstar)+12,yp(4)-45,'n* ≈ 5.19','start',16);f.text(680,yp(7.6)-8,'Observed','end',17,color=K);f.text(680,yp(.65)-8,'Absent','end',17,color=T);f.save()
 f=Fig('F05-construction','Alternative construction routes','Three ways to build a recognition policy.',300)
 f.box(26,110,146,72,['Education','sample'],K)
 for y,s in [(22,['Generate','and reject']),(112,['Construct','valid detectors']),(202,['Compile','decision rule'])]:

@@ -15,6 +15,10 @@ weight: 110
 | Encounter distribution | Operational evaluation law, distinguished from education exposure |
 | Detector | Element of a recognition language with a matching predicate and support |
 | Detector support | Set $A_d$ of modeled objects recognized by detector $d$ |
+| Position-specific r-chunk | Detector specifying a window position and an exact pattern of length $r$ |
+| Full-length r-contiguous-bit detector (rcb) | Full-length string detector matching an object when at least one aligned window of length $r$ agrees |
+| Crossover closure | Region containing exactly the objects whose patterns at every selected window position occur in the corresponding sample projection |
+| Representation succinctness | Relative ability of a language to express equivalent predicates compactly; distinct from construction cost |
 | Repertoire | Finite deployed detector collection $R$; order and multiplicity may matter operationally |
 | Negative education / negative selection | Construction by exposing candidate recognizers to known-class observations and rejecting those that violate a specified tolerance criterion; deployment is separate |
 | Complementary recognition | Representation of target membership, regardless of construction route |
@@ -44,6 +48,9 @@ weight: 110
 | $g_i,P_i,t$ | Local/window projection, observed projection set, number of windows |
 | $\ell,r,\Sigma$ | String length, matching/window length, alphabet |
 | $N_P,N_N$ | Explicit positive and negative chunk counts |
+| $W_P,W_N$ | Complete observed and absent position-specific chunk sets |
+| $CC_r(C)$ | Crossover closure of object set $C$ at window length $r$ |
+| $p_{i,u}$ | Probability under the education distribution of observing pattern $u$ at window position $i$ |
 | $T^*$ | Maximum sound detection region under exact known-class knowledge |
 | $P_D,p,q(x),M$ | Candidate proposal law, survival probability, conditional per-object match probability, number of retained detector entries |
 | $N,k,b,Q$ | Candidate count, valid count, query budget, query/draw count in the search control |

@@ -17,7 +17,7 @@ A useful assessment asks separately whether a target representation is desirable
 | Condition or diagnostic | What it favors | Countercondition / evidence |
 |---|---|---|
 | Known-class access, scarce target data | One-class learning generally | Direct one-class learning shares the information; target labels remain underdetermined without additional assumptions (§§2.2, 2.5; L14). |
-| Economical target supports under a restricted language | Complementary representation | General negation or indexed constraints close the gap (Ch. 3; L02). |
+| Economical target supports under a required representation language | Complementary representation | Output negation or shared indexed constraints may eliminate the advantage. Explicit entry counts do not determine complete costs; different matching languages may also recognize different regions (§§3.1–3.5; L02, L15). |
 | Cheap proposals and empirical tests | Screening | Low survival probability, expensive tests, duplicates (Ch. 4). |
 | Difficult deliberate synthesis | Selection as a construction route | Symbolic structure, counting, compilation (Ch. 4; L05, L10). |
 | Useful diverse surviving detectors | Coverage at required tolerance | Empty supports, structural holes, sample bias (Ch. 5). |
