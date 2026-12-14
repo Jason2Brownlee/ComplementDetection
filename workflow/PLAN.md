@@ -18,7 +18,7 @@ Work only the requested task or gate. Identifying the next task does not authori
 
 | ID | Target | Work and inputs | Completion check |
 |---|---|---|---|
-| T00 | Whole book | Read all active files, assess scope and terminology; check archive only for discrepancies. Approve chapter order, math/rendering test and research limits. | One coherent charter; no unsupported conclusions presented as settled. |
+| T00 | Whole book | Read all active files, assess scope and terminology; check archive only for discrepancies. Approve chapter order, mathematical conventions and research limits. | One coherent charter; no unsupported conclusions presented as settled. |
 | T01 | Ch. 1 §§1.1–1.5 | Read L06 and L07 (and L01 only where necessary); explain biological evidence, caveats and abstraction. Revise F01 if needed. | Mechanism mapped to model, documented source locators; no biological efficiency claim. |
 | T02 | Ch. 2; glossary | Verify object/detector distinction, information, decision semantics and matched-state identity. Inspect L14 as needed for one-class comparison. Work one exact indistinguishability example. | Canonical notation and matched-comparison rules unambiguous. |
 | T03 | Ch. 3 §§3.1–3.5 | Reinspect L02, check Theorems 4.1–4.3 and count crossover; derive one exact case and skewed-marginal expectation. Verify figure F04; decide if L15 adds a needed language distinction. | Same-output comparison, precise conditions, count vs cost separated. |

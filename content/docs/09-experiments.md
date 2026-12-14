@@ -26,7 +26,9 @@ Include the exact unequal-list example in §3.2. Record the logical count of ent
 
 Keep representation-count verification distinct from recognition evaluation. Uniform sampling over the entire object universe corresponds to a full-support known-class distribution and therefore has no nonempty target complement. Do not report target-detection rates for that setting.
 
-For recognition evaluation, use separately specified proper known classes, education laws, held-out known-class encounters and target encounter laws. Record counts, modeled closure size, true errors and storage accounting separately. Include the exact structural-hole and incomplete-exposure controls, whether or not E03 is retained.
+For recognition evaluation, use the separately specified proper known classes and education samples in §8.3. Evaluate the full known class, its held-out subset and the target complement separately under uniform finite-population encounters. Report their denominators, modeled closure size, false-positive counts, target recognition counts and storage accounting. Held-out known-class rates are conditional on objects absent from the education sample, not estimates from independent validation encounters.
+
+Include the exact structural-hole, incomplete-exposure and integrated count-survival-coverage controls. Run R-T08-V01 verifies the relevant deterministic identities; stochastic repetition of these identities is unnecessary.
 
 For the incomplete-exposure control, verify the exact conditional coverage prediction in §5.2 by enumerating small ordered repertoires with replacement. Record false-positive and true-positive rates separately. This is an exact identity check, not a stochastic generalization benchmark.
 
@@ -43,6 +45,19 @@ Use repeated independent sample draws, seeds and uncertainty for empirical means
 **Prediction:** For independent uniform candidate draws with replacement and positive survival probability $p$, the expected number of draws required to obtain $M$ survivors without a draw limit is $M/p$, with variance $M(1-p)/p^2$. Completion probability within a draw budget follows the binomial-tail identity in §4.1. Exact conditional sampling produces the same completed survivor law at matched replacement policy. Under a fixed draw budget, compare that law conditional on completion and report incomplete construction separately. Under the opaque oracle, first-success probabilities and expected attempt counts follow §4.4 for independent rejection and randomized enumeration.
 
 The unbounded expected draw count and variance must not be estimated by treating only successful budget-truncated trials as an unconditioned sample. Finite-budget completion, truncated construction effort and completed-repertoire distributions are separate quantities. The opaque-oracle success event likewise requires a successful validity query, not an unverified guess.
+
+For either search procedure, the expected stopped attempt count under a budget $b$ can be obtained from the corresponding first-success distribution:
+
+$$
+\mathbb E[\min(Q,b)]
+=\sum_{j=0}^{b-1}\Pr(Q>j).
+$$
+
+This follows by expressing the stopped count as the sum of indicators that each successive attempt is required.
+
+For the integrated r-chunk example in §7.4, requesting two survivors with a three-proposal budget gives completion probability $5/32$ and expected stopped draw count $47/16$. Run R-T08-V01 verifies these quantities by enumeration of all 512 equally probable proposal paths. It also verifies equality of the completed-repertoire distribution with exact conditional sampling.
+
+The comparison therefore distinguishes construction reliability, truncated construction effort and the distribution of successful outputs. Report all three rather than restricting the analysis to successful runs.
 
 **Protocol:** For shared education samples, compare rejection and explicit conditional sampling at matched requested repertoire size, uniform proposal distribution and replacement policy. Computing the valid set is part of the constructive method's cost. Record preprocessing, candidate generation, matching tests, early exits, auxiliary storage, retained output and incomplete construction.
 
@@ -61,6 +76,12 @@ Computing a valid detector set from shared education observations is an equal-in
 Structural holes, incomplete exposure and equivalent direct and complementary predicates are mandatory exact controls within the finite string model and E01.
 
 The analytical examples in Chapters 5–6 establish the additional limitations involving replication, local observations, communication and clearance. These results do not require a separate stochastic coverage experiment or distributed simulator.
+
+The exact controls already establish the required decision and coverage identities for their finite configurations. Do not introduce stochastic experiments solely to reconfirm those identities.
+
+Repeated trials are justified where they illustrate exposure-dependent count variation, finite-budget construction reliability or the distribution of construction effort. The opaque first-success comparison can be retained as an exact control unless an additional configuration illustrates a consequential resource distinction.
+
+No exploratory experiment is required.
 
 ## 9.5 Reporting template and stopping rule
 

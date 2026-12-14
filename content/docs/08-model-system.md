@@ -8,7 +8,15 @@ weight: 80
 
 The model system consists of a finite string world connecting the preceding mathematics to executable behavior, and an opaque validity-oracle control isolating construction access. These two model families address the retained computational questions. They are instruments for understanding, not biological simulations or claims of novelty.
 
-The environment owns $X=\{0,1\}^\ell$, the true known class $S$, the education law $P_E$ and the class-conditional encounter laws $P_S$ and $P_T$. The educator receives only $S_n$, declared feature and matching rules, and permitted oracle access. The evaluator uses ground truth to compute recognition performance; full-information controls must be explicitly identified. Start with $1\leq\ell\leq 8$ for exact enumeration and increase only where the reference computation remains tractable. Choose $1\leq r\leq\ell$. Include normal-class geometries with simple constraints, correlations and fragmented sets. Do not use evaluation labels to tune learners.
+The environment owns $X=\{0,1\}^\ell$, the true known class $S$, the education law $P_E$ and the class-conditional encounter laws $P_S$ and $P_T$. The educator receives only $S_n$, declared feature and matching rules, and permitted construction access. The evaluator uses ground truth to compute recognition performance; full-information controls must be explicitly identified.
+
+The reference implementation supports $1\leq\ell\leq8$ and $1\leq r\leq\ell$. Education is an ordered collection of known-class observations, including repeated values. Where exposure is random, independent draws from a declared finite distribution are used. Nonnegative integer weights specify that distribution exactly.
+
+Candidate proposals are independent and uniform over the complete position-specific r-chunk language. Repeated accepted detectors are retained. Recognition uses the binary match-as-target decision policy, without abstention or restricted deployment.
+
+Evaluation enumerates the complete modeled object universe. Known-class and target-class rates use uniform encounters within their respective classes. Held-out known-class evaluation additionally restricts the evaluation population to known objects absent from the education sample. An empty evaluation class has an undefined rate. These are exact finite-population evaluations, not estimates from independently sampled operational encounters.
+
+Neither the true class nor evaluation outcomes are used to select matching widths, repertoire sizes or construction policies.
 
 ## 8.2 State and algorithm interfaces
 
@@ -16,15 +24,37 @@ The environment owns $X=\{0,1\}^\ell$, the true known class $S$, the education l
 
 *Figure F10. Information flow for the finite string world. Ground truth is reserved for evaluation unless an explicitly declared full-information control is used. The separate validity-oracle access boundary is defined in §8.4.*
 
-The environment samples education observations and evaluation encounters. A construction method takes the same education sample and creates a representation or repertoire. A decision function evaluates an object or local observation. The evaluator computes errors, coverage and cost counters. An independent reference enumerates the complete modeled language for small cases.
+The reference implementation separates environment sampling, education, representation construction, recognition and evaluation through explicit function interfaces. These interfaces model information access; they are not security boundaries.
 
-Implement the position-specific r-chunk family first.
+Two output contracts are retained.
 
-For exhaustive recognition, compare direct observed-pattern constraints, the complete absent-chunk representation and a bitmap or indexed implementation of the same predicate.
+### Exhaustive recognition
 
-For finite-repertoire construction, compare random rejection with explicit conditional sampling from the sample-valid detector set. Match the proposal law, replacement policy and requested repertoire size. Account separately for incomplete construction under finite budgets.
+Construct the complete observed-pattern index, complete absent-pattern index or shared observed-pattern bitmap from the same education sample. All three implement the exhaustive predicate established in §3.2.
 
-The distinction between r-chunk and full-length contiguous matching is established in Chapters 3–4. The executable reference model uses position-specific r-chunks. Full-length construction and symbolic compilation remain analytical comparators, supported by exact examples and the reviewed literature. The reference implementation is not a reproduction of L05's dynamic program or L10's automaton.
+Each indexed classifier visits windows in ascending position order and stops at the first absent-pattern witness. A complete or finite explicit repertoire can alternatively be scanned in its supplied detector order. A finite repertoire can also be indexed without changing its recognition predicate.
+
+Count observed-window updates, candidate-language membership tests, visited-window probes and detector matching tests separately. Include representation conversion and indexing costs where applicable.
+
+### Finite repertoire construction
+
+Compare independent uniform rejection with explicit conditional sampling from the sample-valid detector set.
+
+Rejection stops when the requested number of entries is retained or the proposal budget is exhausted. Return the ordered retained repertoire, actual draw count, matching-test count and completion status, including partial outputs.
+
+Conditional sampling constructs the valid list directly from the same sample, then draws independent uniform survivor ranks. Count preprocessing, candidate-language tests, auxiliary entries and rank draws separately. An empty valid list establishes infeasibility for a positive repertoire request; an unsuccessful finite rejection run does not generally establish this.
+
+The two methods produce identically distributed completed repertoires under the assumptions of §4.2. Incomplete construction must remain visible in the comparison.
+
+### Resource accounting
+
+Report logical representation counts separately from implementation storage. The reference bitmap uses one byte per possible chunk, rather than a packed bit vector. Its initialization, temporary payload and final copy are accounted for separately.
+
+The implementation reports reachable Python object sizes, including container overhead and shared objects reachable from a representation. These measurements are not exclusive allocation costs, portable serialized sizes or peak-memory measurements.
+
+The operation counters describe specified logical operations. They exclude interpreter overhead, random-number internals and the detailed costs of hashing, string conversion and allocation. Heterogeneous counters must not be summed as though they were equivalent machine operations.
+
+The reference implementation is therefore suitable for verifying decisions, construction behavior and explicit accounting distinctions, not for establishing runtime or lifecycle superiority.
 
 ## 8.3 Exact control cases
 
@@ -42,23 +72,31 @@ The full-length counterexample in §3.4 is a separate conceptual language contro
 
 The two-world example in §2.2 supplies a separate information control: the same education sample can admit different correct classifications of an unseen object. This is distinct from a structural hole caused by a restricted detector language. The former concerns unavailable information; the latter can persist even when the true known class is completely known.
 
-The standard-library starter in `models/model.py` enumerates binary strings, observed and absent chunks, exhaustive classification, structural holes, and target coverage under uniform evaluation. It includes independently stated exact unit tests in `models/test_model.py`. It is a reference, not an optimized implementation. T08 audits and extends it, and records the run output before using results in this chapter.
+The standard-library reference implementation in `models/model.py` implements the retained recognition and construction contracts. Its independent verification suite in `models/test_model.py` includes all 804 education-subset and matching-width configurations for binary lengths 1–3, with evaluation of every object.
+
+Run R-T08-V01 passed all ten tests under Python 3.13.5. The checks include exact representation equivalence, operation counters, structural holes, incomplete exposure, the integrated count-survival-coverage example, conditional sampling, finite construction budgets, declared exposure laws and opaque search.
+
+The full-length language counterexample is verified by direct enumeration of its eight candidate strings, not by introducing an additional executable model family.
+
+The actual verification output and source hashes are retained in `models/verification/R-T08-V01.txt`. These are exact implementation checks, not executions of E01 or E02.
 
 ## 8.4 Opaque construction control
 
-Expose $N$ candidate IDs with a hidden validity subset of size $k$. The construction algorithm can access candidate IDs and query deterministic validity but cannot inspect the hidden subset.
+Expose $N$ candidate IDs with a hidden validity subset of size $k$. The construction algorithm receives the candidate count, an attempt budget, random inputs and access to a deterministic Boolean validity oracle. It receives neither the validity subset nor its size.
 
 Compare independent uniform rejection with randomized enumeration without replacement for the objective of obtaining a candidate verified as valid by a successful oracle query, as established in §4.4.
 
-For the core comparison, evaluate success at matched candidate-attempt budgets, charging one oracle call per attempted candidate in the uncached implementations. Record candidate draws, distinct candidate IDs, actual oracle calls and auxiliary storage separately.
+Both algorithms terminate at the first successful query or exhaustion of the specified attempt budget $b$, where $0\leq b\leq N$. Every attempted candidate incurs one oracle call, including repeated candidates. Returning an untested candidate does not count as success.
 
-If caching is introduced, distinguish its effect on oracle calls from its effect on candidate draws. Do not compare a cached oracle-call budget directly with an uncached draw budget as though they were identical resources.
+Randomized enumeration uses an explicit list of remaining candidate IDs. At each attempt it selects a uniformly random list position, removes the selected ID and queries its validity. Independent rejection instead selects a uniformly random candidate ID on every attempt.
 
-The evaluator knows $k$; reveal it to the construction algorithms only if equally permitted.
+Record candidate attempts, actual oracle calls, distinct and repeated IDs, initial candidate-list allocation and list updates separately. A diagnostic set records visited IDs but does not influence candidate selection. Its storage is reported separately from the search workspace.
 
-Include the empty-valid-subset control with finite termination and the exact example $N=6$, $k=2$, $b=3$ from §4.4.
+Return verified success, certified exhaustion of all candidate IDs, or unsuccessful budget termination. An unsuccessful run with untested candidates does not certify emptiness.
 
-The oracle does not model detector supports or target coverage. Its purpose is to verify the construction-access analysis, not comparative recognition performance.
+The exact controls include $N=6$, $k=2$, $b=3$ from §4.4 and empty-valid-subset cases. Independent enumeration of possible random rank paths verifies first-success probabilities, stopped attempt counts and the conditional distribution of successful candidate IDs.
+
+The oracle does not model detector supports or target coverage. Its purpose is to verify construction-access analysis, not comparative recognition performance.
 
 ## 8.5 Analytical controls outside the implementation
 
@@ -68,6 +106,4 @@ The full-length matching counterexample in §3.4, the local-witness example in �
 
 The retained model system verifies selected recognition and construction results. It does not measure physical screening costs, network performance, biological behavior or comparative application-level lifecycle costs.
 
-## 8.6 Open questions
 
-T08 freezes the model contract, chooses parameters, validates code against independent finite oracles and decides whether to retain the optional extensions. Keep Python, mathematical notation, diagrams and chapter definitions synchronized.

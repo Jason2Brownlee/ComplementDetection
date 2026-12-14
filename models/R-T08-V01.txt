@@ -1,0 +1,21 @@
+Run ID: R-T08-V01
+Purpose: exact implementation verification only; E01/E02 not run
+Command (from models/): python -m unittest -v test_model.py
+Python 3.13.5
+dfe864048680b7d36f493f56966f96d808b9c5c94ee41d09124bc35b069b1d72  models/model.py
+70c06360d4e5720feec1aeed76f6efe082860cbc1f5a243c52e41415e4444d6e  models/test_model.py
+test_correlated_bits (test_model.ReferenceChecks.test_correlated_bits) ... ok
+test_every_small_training_subset (test_model.ReferenceChecks.test_every_small_training_subset) ... ok
+test_exact_budgeted_rejection_and_conditional_law (test_model.ReferenceChecks.test_exact_budgeted_rejection_and_conditional_law) ... ok
+test_exposure_sampling_and_count_prediction (test_model.ReferenceChecks.test_exposure_sampling_and_count_prediction) ... ok
+test_full_length_language_counterexample_only (test_model.ReferenceChecks.test_full_length_language_counterexample_only) ... ok
+test_incomplete_exposure_all_repertoires (test_model.ReferenceChecks.test_incomplete_exposure_all_repertoires) ... ok
+test_integrated_example (test_model.ReferenceChecks.test_integrated_example) ... ok
+test_opaque_exhaustive_rank_paths (test_model.ReferenceChecks.test_opaque_exhaustive_rank_paths) ... ok
+test_sampling_and_boundaries (test_model.ReferenceChecks.test_sampling_and_boundaries) ... ok
+test_two_world_information_control (test_model.ReferenceChecks.test_two_world_information_control) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.565s
+
+OK

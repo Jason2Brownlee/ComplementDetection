@@ -4,6 +4,10 @@ Conduct each ordinary task or formal gate in a separate chat. Upload the latest 
 
 Use STATUS.md and PLAN.md as the durable handoff between chats. A request to undertake the next ordinary task constitutes acceptance of the preceding ordinary task's patches. The current snapshot remains authoritative; disclose material inconsistencies instead of reconstructing missing content from memory.
 
+All requested changes must be supplied as specific manual edits directly in the response. Identify the exact relative path, operation, anchor and complete replacement or insertion text in a fenced block. This applies equally to Markdown, Python, SVG and configuration files. Never supply downloadable patch files, unified diffs or replacement repositories.
+
+Assume the researcher-managed Hugo site works. Site verification is outside the task, gate and release workflow. Continue scientific figure and source-format checks.
+
 Formal gate approval remains explicit. Replace Txx or Gx with the requested task or gate ID. If a required source is unavailable, report the limitation and narrow the claim rather than pretending it was inspected.
 
 
@@ -38,7 +42,11 @@ Conduct gate Gx using PLAN.md and the complete current book, status, source reco
 ## P05 — Model / experiment design and code (T08/T09)
 
 ```text
-Work task Txx. Start with the mathematical contract in Chapters 8–9, the current Python, relevant theory and exact finite controls. Specify inputs, information boundaries, output semantics, comparators, operation counts, configurations, seeds, independent checks, metrics, uncertainty and stopping criteria. Prefer the smallest reproducible reference implementation. Provide complete code patches or files with runnable commands; label any unexecuted code. No target-label tuning. Separate identity verification, reproduction, sensitivity and exploratory tasks. Explain how each outcome changes our understanding, and remove experiments that merely restate an assumption. Do not report hypothetical data as a result. Return book and status patches as needed.
+Extract the attached project ZIP, inspect its directory structure, and read all active chapters and workflow files directly. Treat this snapshot as the authoritative working copy. Preserve relative paths when proposing manual patches. Report any missing or unreadable files before proceeding.
+
+This task is being conducted in a separate chat. Assume that the preceding ordinary task's patches were accepted and applied when I request the next task. Use the current snapshot and STATUS.md as the durable handoff. Report consequential inconsistencies, but do not require a separate acceptance exchange. Formal gates still require explicit approval.
+
+Work task Txx. Start with the mathematical contract in Chapters 8–9, the current Python, relevant theory and exact finite controls. Specify inputs, information boundaries, output semantics, comparators, operation counts, configurations, seeds, independent checks, metrics, uncertainty and stopping criteria. Prefer the smallest reproducible reference implementation. Provide complete manual code edits or inline file contents with runnable verification commands; label any unexecuted code. No target-label tuning. Separate identity verification, reproduction, sensitivity and exploratory tasks. Explain how each outcome changes our understanding, and remove experiments that merely restate an assumption. Do not report hypothetical data as a result. Return book and status patches as needed.
 ```
 
 ## P06 — Interpret returned run outputs (T10)
@@ -56,7 +64,7 @@ Use Chapter 7's suitability diagnostics to assess [candidate system]. Identify t
 ## P08 — Editorial cleanup (T12 or gate)
 
 ```text
-Edit the supplied active book for a technically educated reader. Preserve supported conclusions, stable IDs, notation and exact source locators. Remove duplication, stale open questions and unjustified elaboration; resolve contradictions and cross-references. Explain each substantive concept with prose, appropriate math and a purposeful figure where useful. Check illustration style, print legibility, math delimiters and Hugo paths. Return exact ordered manual patches. Do not quietly strengthen a claim or invent evidence to improve narrative flow. State remaining release blockers and optional work separately.
+Edit the supplied active book for a technically educated reader. Preserve supported conclusions, stable IDs, notation and exact source locators. Remove duplication, stale open questions and unjustified elaboration; resolve contradictions and cross-references. Explain each substantive concept with prose, appropriate math and a purposeful figure where useful. Check illustration style, print legibility, math delimiters and static figure paths. Return exact ordered manual patches. Do not quietly strengthen a claim or invent evidence to improve narrative flow. State remaining release blockers and optional work separately.
 ```
 
 ## Patch format example (not a real change)
@@ -73,3 +81,5 @@ Anchor: entire section `## 2.4 A matched-state identity` up to but not including
 ````
 
 Use ADD after a unique heading or sentence; DELETE with exact text or unambiguous section bounds; REPLACE FILE when a short file is easier to replace whole. For Python/SVG use code fences with the relevant language. Apply primary patches first and dependent changes second. Researcher reviews and commits before updating uploads.
+
+The term "patch" in these prompts means an explicit manual edit presented inline, never a patch file or machine-applicable diff. Complete file replacements must also be presented inline.

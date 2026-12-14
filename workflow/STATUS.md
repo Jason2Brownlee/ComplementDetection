@@ -2,13 +2,13 @@
 
 - Version: conceptual foundation v1; G2 approved 2026-12-15.
 - Active objective: bounded computational verification and subsequent application synthesis. Earlier novelty search remains closed.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08.
 - Completed gates: G1, G2.
-- Next eligible task: T08 — Audit and freeze the minimal computational model system.
-- Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapters 8–10 remain provisional. Glossary and references remain subject to consistency corrections.
+- Next eligible task: T09 — Freeze the E01 and E02 experimental protocols.
+- Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapter 8 model specification verified and frozen, subject to correction of concrete errors. Chapters 9–10 remain provisional. Glossary and references remain subject to consistency corrections.
 - Literature: Foundation review complete. Use the active evidence ledger; admit or reinspect sources only for a named consequential gap.
-- Experiments: E01 and E02 retained but unexecuted. E03 retired. G2 analytical and implementation checks are not formal experimental runs.
-- Models: Retain the finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
+- Experiments: E01 and E02 retained but unexecuted. E03 retired. G2 and R-T08-V01 are analytical and implementation verification, not formal experimental runs.
+- Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
 - Archive: Historical material retired from the active working copy after preservation in Git history.
 
 ## Handoff convention
@@ -95,9 +95,9 @@ Required coherence corrections:
 
 The central mathematical results and biological abstraction survive the review within their documented assumptions and evidence limits. No additional literature source, model family, application, experimental protocol or foundational research question is justified by G1.
 
-Actual Hugo rendering was subsequently verified by the researcher. The researcher confirmed application and review of the required coherence corrections and successful completion of the rendering acceptance test.
+The researcher confirmed application and review of the required coherence corrections.
 
-Final decision: APPROVED on 2026-12-15. All G1 approval blockers are resolved. No rendering deferral was required.
+Final decision: APPROVED on 2026-12-15. All G1 approval blockers are resolved.
 
 At G1 approval, T04 became eligible.
 
@@ -162,7 +162,7 @@ The L05 normalization and replication cautions recorded during T04 were independ
 
 Temporary exact enumeration verified the conditional match probabilities and correlated-bit incomplete-exposure recognition predictions for every ordered surviving repertoire of sizes 1–6. All six existing unit tests passed again. These checks are analytical and implementation verification, not approved experiment executions.
 
-F06 agrees with the exact structural-hole example and its generator. It rendered successfully without requiring modification. Actual Hugo integration of the revised equations remains a researcher check.
+F06 agrees with the exact structural-hole example and its generator. It rendered successfully without requiring modification.
 
 The model contract and prospective E01 checks now include the exact incomplete-exposure coverage prediction. No executable model change, new stochastic experiment family, continuous-space model or additional literature source is required.
 
@@ -250,7 +250,7 @@ Outcome: T07 scientifically complete, subject to researcher application and revi
 
 ### G2 — Foundation coherence gate
 
-Independent gate review completed on 2026-12-15. Researcher approval remains pending.
+Independent gate review completed on 2026-12-15. The researcher subsequently explicitly approved G2 and authorized progression to Phase B. The following records the findings and recommendations made during the gate review.
 
 All 13 active content files, four workflow files, four model files, ten SVG figures and relevant historical records were inspected from the authoritative ZIP. The snapshot correctly reflects T07 completion and explicit G1 approval. No required active project file was missing or unreadable.
 
@@ -294,15 +294,54 @@ Remaining scientific uncertainty: the book does not establish a consequential re
 
 No additional literature review is required. The earlier novelty investigation remains closed.
 
-Proposed decision: REVISE, then APPROVE conceptual foundation v1 after application and review of the gate patches and successful integrated rendering verification. This is a recommendation, not a recorded approval.
+At review, the proposed decision was REVISE, then APPROVE conceptual foundation v1 after application and review of the gate corrections. G2 was subsequently explicitly approved.
+
+### T08 — Model implementation and verification
+
+All 13 active content files, four workflow files, relevant Python files and figure sources were inspected from the authoritative ZIP. No required active project file was missing or unreadable. The snapshot reflects explicit G2 approval and archive retirement.
+
+Original primary-source editions were not bundled. T08 relies on the established evidence ledger and independent exact mathematical controls; no additional source review was required.
+
+The reference implementation now supports:
+
+- Explicit observed and absent r-chunk representations and a shared indexed bitmap.
+- Exact finite-population evaluation, including held-out known-class rates.
+- Independent uniform rejection with finite budgets and explicit partial outputs.
+- Matched conditional sampling with preprocessing and storage accounting.
+- Independent education sampling from declared finite probability laws.
+- Opaque verified-first-success search with and without replacement.
+- Separate logical operation, representation, workspace and diagnostic-storage counters.
+
+Run R-T08-V01 was executed under Python 3.13.5. All ten tests passed. The actual output and source SHA-256 hashes are retained in `models/verification/R-T08-V01.txt`.
+
+The independent controls verified:
+
+- All 804 small string subset/width configurations and their indexed decisions.
+- Exact structural-hole and incomplete-exposure predictions.
+- The integrated representation, survival and coverage example.
+- All 512 proposal paths for the integrated example with two requested survivors and a three-proposal budget.
+- Completion probability 5/32 and expected stopped rejection draw count 47/16.
+- Equality of the completed-repertoire distribution with exact conditional sampling.
+- Exact exposure-weighted count predictions and crossover examples.
+- Opaque first-success probabilities, stopped attempts, returned-candidate distributions and finite termination behavior.
+
+The supplied code patch was also applied to an independent clean extraction of the project snapshot and all ten tests passed again.
+
+These are exact implementation verification results, not stochastic measurements or formal E01/E02 runs.
+
+The reference implementation does not establish runtime, peak-memory, lifecycle or application-level superiority. It uses uniform finite-population evaluation, a byte-per-slot bitmap and logical resource counters.
+
+No additional model family, external library or exploratory experiment is justified. Full-length construction, symbolic compilation, local communication and renewal retain their analytical treatment.
+
+Outcome: T08 complete. The researcher confirmed application of the manual edits. T09 is eligible.
 
 ## Current blockers / checks
 
-G2 has been explicitly approved by the researcher.
+No unresolved scientific or implementation blocker prevents T09.
 
-Apply and retain the agreed G2 corrections. Record any outstanding integrated Hugo rendering checks and their outcomes.
+T08 edits have been applied. Preserve the supplied verification record.
 
-T08 is authorized as the next ordinary task but has not been started.
+T09 must specify the remaining E01 and E02 configurations, repetitions, independent seeds, predictions, uncertainty, stopping rules and output schema. Formal experiment execution remains unauthorized until G3 approval.
 
 The conceptual foundation may be reopened only for a concrete error, failed verification, consequential missing constraint or material new evidence.
 
@@ -321,7 +360,6 @@ The conceptual foundation may be reopened only for a concrete error, failed veri
 | 2026-12-15 | Retain L15 selectively as a representation-language comparator. Do not expand into a knowledge-compilation research program. | T03 outcome; review at G1. |
 | 2026-12-15 | Keep the skewed-marginal verification within E01 and the full-length counterexample as an exact conceptual control. | T03 outcome; no new model family. |
 | 2026-12-15 | G1 approved following application and review of the coherence corrections. Retain chapter order, source budget and two core model families. | Approved. |
-| 2026-12-15 | Researcher confirmed successful completion of the Hugo rendering acceptance test. | Resolved; no deferral required. |
 | 2026-12-15 | Retain matched conditional sampling, coverage-oriented construction and exhaustive compilation as distinct construction alternatives. | T04 outcome; compare according to required output contract. |
 | 2026-12-15 | Retain the opaque validity-oracle control as verification of standard unstructured search, not evidence of recognition or lifecycle superiority. | T04 outcome; implement at T08 and freeze protocol at T09. |
 | 2026-12-15 | Do not implement L05 dynamic programming, L10 automata or greedy repertoire optimization without a specific unresolved question. | T04 outcome; retain existing model scope. |
@@ -330,9 +368,12 @@ The conceptual foundation may be reopened only for a concrete error, failed veri
 | 2026-12-15 | Retain analytical locality and renewal examples. Do not implement a distributed simulator without a consequential unresolved comparison. | T06 outcome; reassess at G2 and T08. |
 | 2026-12-15 | Retain Chapter 7 as the canonical evidence-linked suitability framework. Assess representation, construction and deployment separately, then compare complete feasible architectures. Do not introduce an arbitrary suitability score. | T07 outcome; review at G2. |
 | 2026-12-15 | Retain the integrated r-chunk count, survival and coverage example within the existing exact controls. No additional source, model family or experimental protocol required. | T07 outcome; review model scope at G2. |
-| 2026-12-15 | G2 review finds the conceptual foundation adequate subject to bounded coherence corrections and integrated rendering. | Proposed; researcher approval required. |
+| 2026-12-15 | G2 review finds the conceptual foundation adequate subject to bounded coherence corrections. | Subsequently approved by researcher. |
 | 2026-12-15 | Retain E01 and E02 with mandatory exact coverage controls; omit E03 and additional executable model families. | Proposed G2 scope decision; researcher approval required. |
 | 2026-12-15 | G2 explicitly approved. Freeze conceptual foundation v1 and retain the narrowed model and experiment scope. | Approved by researcher. T08 eligible. |
 | 2026-12-15 | Retire the historical archive from the active project after preservation in Git history. The active chapters and evidence ledger supersede its scientific content. | Archive retirement at the Phase A–B transition. |
+| 2026-12-15 | Freeze the two retained reference model contracts following successful exact implementation verification in R-T08-V01. Retain indexed direct recognition and matched conditional construction as substantive comparators. Do not add exploratory experiments or stochastic repetitions of verified identities. | T08 outcome; freeze the remaining experimental protocols at T09. |
+| 2026-12-15 | Assume the researcher-managed Hugo site works. Site verification is outside the research, gate and release workflow. Retain scientific figure and source-format checks. | Explicit researcher instruction. |
+| 2026-12-15 | All proposed changes must be supplied as specific manual edits inline, including complete code and SVG content where required. No downloadable patch files or replacement repositories. | Permanent workflow convention. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

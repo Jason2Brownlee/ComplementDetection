@@ -29,21 +29,17 @@ All figures use editable SVG, white background for predictable screen/print cont
 
 Use 2-unit primary strokes, 1-unit guides, rounded corners only for processes, consistent arrowheads. Direct and complementary comparison lines differ in both color and dash; label them. Do not rely solely on red/green or hue. Maintain readable contrast; use dark text on light fills. A figure depicting the same concept should use the same symbols everywhere. Include `<title>` and `<desc>` in each SVG, and meaningful Markdown alt text. Caption specifies whether conceptual, exact example, analytical prediction or measured result; for plots give parameters, units, uncertainty and data/run provenance. Figures must not imply a probability, efficiency, or biological fact absent from the model. Prefer simple vector diagrams, state diagrams, geometry and analytical plots.
 
-Store stable names `static/figures/Fxx-short-name.svg`; use `![meaningful alt](/figures/Fxx-short-name.svg)` and an italic Markdown caption immediately below. For measured plots retain data and generator under models/ or the run folder. Verify SVG XML, visible labels, margins, grayscale and print scaling; render in the actual theme. Do not use images of equations; use LaTeX. The seed diagrams are editable and illustrative; update the whole SVG when a conceptual change requires it.
+Store stable names `static/figures/Fxx-short-name.svg`; use `![meaningful alt](/figures/Fxx-short-name.svg)` and an italic Markdown caption immediately below. For measured plots retain data and generator under models/ or the run folder. Verify SVG XML, visible labels, margins, grayscale and print scaling. Do not use images of equations; use LaTeX. The seed diagrams are editable and illustrative; update the whole SVG when a conceptual change requires it.
 
 ## Hugo and eventual PDF
 
-Use YAML front matter `title` and `weight`, standard Markdown headings, no raw theme-specific shortcodes in the core prose. The root-relative static image paths assume root deployment; a theme render hook can transform them to the deployed base path. Enable math passthrough in Hugo and load the theme's KaTeX/MathJax support. Example configuration fragment (merge into your existing config; not a complete theme setup):
+Assume the researcher-managed Hugo site works.
 
-```toml
-[markup.goldmark.extensions.passthrough]
-  enable = true
-  [markup.goldmark.extensions.passthrough.delimiters]
-    inline = [['$', '$']]
-    block = [['$$', '$$']]
-```
+Use YAML front matter `title` and `weight`, standard Markdown headings and no raw theme-specific shortcodes in the core prose. The root-relative static image paths assume root deployment; a theme render hook can transform them to the deployed base path.
 
-Hugo's passthrough alone does not render mathematics. Test inline and display math, tables, references and SVG printing in the actual site. Keep workflow and archive outside content. A later PDF pipeline can use the same chapter Markdown with a deliberate math/figure conversion and typography check; no PDF layout assumptions are baked into the text.
+Use standard LaTeX math delimiters and preserve Markdown compatibility. Keep workflow files outside the published content.
+
+A later PDF pipeline can use the same chapter Markdown with a deliberate math/figure conversion and typography check. No PDF layout assumptions are baked into the text.
 
 ### Rendering acceptance test
 
