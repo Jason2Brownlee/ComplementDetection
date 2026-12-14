@@ -1,0 +1,41 @@
+---
+title: "A minimal computational model system"
+weight: 80
+---
+
+
+## 8.1 Purpose and constraints
+
+Use one finite string world to connect the preceding mathematics to executable behavior. A second, opaque validity-oracle control isolates construction access. A local-deployment extension is optional. These are instruments for understanding, not proposed biological simulations or claims of novelty.
+
+The environment owns $X=\{0,1\}^\ell$, the true known class $S$, the education law $P_E$ and the class-conditional encounter laws $P_S$ and $P_T$. The educator receives only $S_n$, declared feature and matching rules, and permitted oracle access. The evaluator uses ground truth to compute recognition performance; full-information controls must be explicitly identified. Start with $1\leq\ell\leq 8$ for exact enumeration and increase only where the reference computation remains tractable. Choose $1\leq r\leq\ell$. Include normal-class geometries with simple constraints, correlations and fragmented sets. Do not use evaluation labels to tune learners.
+
+## 8.2 State and algorithm interfaces
+
+![Environment, educator, deployment and evaluator with access boundary](/figures/F10-model.svg)
+
+*Figure F10. Information flow for the toy system. Ground truth is reserved for evaluation unless the task explicitly declares a full-information control.*
+
+The environment samples education observations and evaluation encounters. A construction method takes the same education sample and creates a representation or repertoire. A decision function evaluates an object or local observation. The evaluator computes errors, coverage and cost counters. An independent reference enumerates the complete modeled language for small cases.
+
+Implement the position-specific r-chunk family first. For the complete observed and absent chunk sets, compare direct constraints, explicit complementary lists, random rejection, constructive conditional sampling and a bitmap/indexed check. Match the repertoire budget for sampling comparisons; match exhaustive decisions for complete classifiers. Full-length contiguous matching and L10-style compilation are optional follow-on tasks only if they add understanding beyond the r-chunk case. Do not label a simple lookup baseline as a reproduction of L10's automaton.
+
+## 8.3 Exact control cases
+
+For $\ell=2,r=1,S_n=S=\{00,11\}$, the observed sets at both positions contain both bits. There are zero valid r-chunks and the closure is all four objects. Both direct and complementary exhaustive decisions miss the two target objects. For $r=2$, there are two valid full-window chunks and the exhaustive classifier recognizes both targets. The comparison illustrates a language limitation rather than a construction problem.
+
+The two-world example in §2.2 supplies a separate information control: the same education sample can admit different correct classifications of an unseen object. This is distinct from a structural hole caused by a restricted detector language. The former concerns unavailable information; the latter can persist even when the true known class is completely known.
+
+The standard-library starter in `models/model.py` enumerates binary strings, observed and absent chunks, exhaustive classification, structural holes, and target coverage under uniform evaluation. It includes independently stated exact unit tests in `models/test_model.py`. It is a reference, not an optimized implementation. T08 audits and extends it, and records the run output before using results in this chapter.
+
+## 8.4 Opaque construction control
+
+Expose $N$ candidate IDs with a hidden validity subset of size $k$. The construction algorithm can query validity but not inspect the hidden set. Compare independent rejection and randomized enumeration without replacement at equal query budgets. The evaluator knows $k$; reveal it to algorithms only if equally permitted. The validity oracle deliberately does not model target coverage; its sole purpose is to verify the search analysis in Chapter 4. A later partial-structure extension must specify the information and its acquisition cost, and compare a search method that exploits that structure fairly.
+
+## 8.5 Optional local extension
+
+Assign window observations to sites, define object encounter visibility, messages and a common alert/clearance deadline. Compare direct local violations with complementary local matches under the same observations and deployment budget. Use a centralized oracle only as a clearly labeled control. A single finite episode may suffice; no elaborate agent simulation is required unless a specific question survives T08.
+
+## 8.6 Open questions
+
+T08 freezes the model contract, chooses parameters, validates code against independent finite oracles and decides whether to retain the optional extensions. Keep Python, mathematical notation, diagrams and chapter definitions synchronized.

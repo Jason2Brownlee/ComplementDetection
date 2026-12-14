@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+<title id="title">Three distinct design decisions</title><desc id="desc">Representation, architecture and construction inform comparative feasibility.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#182532"/></marker></defs>
+<rect width="720" height="300" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#182532">
+<rect x="24" y="30" width="208" height="76" rx="8" fill="#F5F7F8" stroke="#52677A" stroke-width="2"/>
+<text x="128.0" y="62.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Representation</text>
+<text x="128.0" y="84.0" text-anchor="middle" font-size="17" fill="#182532">Economical target cover?</text>
+<polyline points="128.00,106.00 128.00,143.00 360.00,143.00 360.00,185.00" fill="none" stroke="#182532" stroke-width="2"/>
+<rect x="256" y="30" width="208" height="76" rx="8" fill="#F5F7F8" stroke="#52677A" stroke-width="2"/>
+<text x="360.0" y="62.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Deployment</text>
+<text x="360.0" y="84.0" text-anchor="middle" font-size="17" fill="#182532">Useful local evidence?</text>
+<polyline points="360.00,106.00 360.00,143.00 360.00,143.00 360.00,185.00" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="488" y="30" width="208" height="76" rx="8" fill="#F5F7F8" stroke="#087F83" stroke-width="2"/>
+<text x="592.0" y="62.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Construction</text>
+<text x="592.0" y="84.0" text-anchor="middle" font-size="17" fill="#182532">Cheaper to screen?</text>
+<polyline points="592.00,106.00 592.00,143.00 360.00,143.00 360.00,185.00" fill="none" stroke="#182532" stroke-width="2"/>
+<rect x="210" y="185" width="300" height="70" rx="8" fill="#F5F7F8" stroke="#B75A1B" stroke-width="2"/>
+<text x="360.0" y="214.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Compare feasible alternatives</text>
+<text x="360.0" y="236.0" text-anchor="middle" font-size="17" fill="#182532">at matched requirements</text>
+</g></svg>

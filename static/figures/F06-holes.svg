@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+<title id="title">A structural hole under one-bit observation</title><desc id="desc">Known class 00 and 11; target 01 and 10. Both local values occur in self.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#182532"/></marker></defs>
+<rect width="720" height="300" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#182532">
+<text x="35" y="30" text-anchor="start" font-size="17" fill="#182532" font-weight="bold">Joint object space</text>
+<text x="480" y="30" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Local projections</text>
+<rect x="38" y="55" width="110" height="75" rx="4" fill="white" stroke="#52677A" stroke-width="2"/>
+<text x="93" y="81" text-anchor="middle" font-size="20" fill="#182532" font-weight="bold">00</text>
+<rect x="83" y="95" width="20" height="20" rx="0" fill="#52677A" stroke="#52677A" stroke-width="2"/>
+<rect x="160" y="55" width="110" height="75" rx="4" fill="white" stroke="#B75A1B" stroke-width="2"/>
+<text x="215" y="81" text-anchor="middle" font-size="20" fill="#182532" font-weight="bold">01</text>
+<path d="M215,95 L225,105 L215,115 L205,105Z" fill="#B75A1B"/>
+<rect x="38" y="146" width="110" height="75" rx="4" fill="white" stroke="#B75A1B" stroke-width="2"/>
+<text x="93" y="172" text-anchor="middle" font-size="20" fill="#182532" font-weight="bold">10</text>
+<path d="M93,186 L103,196 L93,206 L83,196Z" fill="#B75A1B"/>
+<rect x="160" y="146" width="110" height="75" rx="4" fill="white" stroke="#52677A" stroke-width="2"/>
+<text x="215" y="172" text-anchor="middle" font-size="20" fill="#182532" font-weight="bold">11</text>
+<rect x="205" y="186" width="20" height="20" rx="0" fill="#52677A" stroke="#52677A" stroke-width="2"/>
+<line x1="300" y1="135" x2="350" y2="135" stroke="#182532" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="368" y="62" width="312" height="62" rx="8" fill="#F5F7F8" stroke="#52677A" stroke-width="2"/>
+<text x="524.0" y="98.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Position 1: {0, 1}</text>
+<rect x="368" y="142" width="312" height="62" rx="8" fill="#F5F7F8" stroke="#52677A" stroke-width="2"/>
+<text x="524.0" y="178.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Position 2: {0, 1}</text>
+<text x="524" y="235" text-anchor="middle" font-size="17" fill="#B75A1B" font-weight="bold">No absent local value</text>
+<text x="360" y="282" text-anchor="middle" font-size="17" fill="#182532">Joint observation resolves the hole; one-bit detectors cannot.</text>
+</g></svg>

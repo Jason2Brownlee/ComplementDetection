@@ -1,0 +1,53 @@
+---
+title: "Predictions, reproduction, and experiments"
+weight: 90
+---
+
+
+## 9.1 Evidence types
+
+A unit test checks code against a known case. A mathematical reproduction independently implements a published or derived result. Sensitivity analysis changes assumptions to identify limits. An exploratory experiment can suggest a new relationship but does not establish it without suitable follow-up. Report these separately. The prior project ran no computational experiments; this chapter starts with protocols and exact expectations only.
+
+Unless a protocol explicitly declares another decision policy, the core finite-model classification experiments use the binary match-as-target convention of Chapter 2. Report raw recognition coverage separately where it differs from final decisions. An alert-only or abstaining extension must specify its terminal decision states, clearance or escalation rules, and class-conditional outcome probabilities before execution.
+
+Equal-information comparisons share accessible data and queries. Equal-repertoire comparisons additionally match the retained collection, including its multiplicity or distribution where relevant. Exhaustive-classifier comparisons match the modeled decision predicate. Do not infer equal operational costs from decision equivalence alone.
+
+## 9.2 E01 — Explicit representation and closure
+
+**Question:** Under the r-chunk language, how do modeled decisions and explicit counts change with sample size and structure?
+
+**Prediction:** The exhaustive direct and complementary classifiers agree on every object. Under iid uniform full-string draws, expected counts cross at the value in Chapter 3. For nonuniform samples, use the actual chunk marginal probabilities; do not assume the same threshold.
+
+**Protocol:** Exhaustively enumerate tiny universes and training subsets. For count verification, generate iid full-string observations from prespecified uniform and skewed laws and compare observed sets, absent sets and bitmaps.
+
+Keep representation-count verification distinct from recognition evaluation. Uniform sampling over the entire object universe corresponds to a full-support known-class distribution and therefore has no nonempty target complement. Do not report target-detection rates for that setting.
+
+For recognition evaluation, use separately specified proper known classes, education laws, held-out known-class encounters and target encounter laws. Record counts, modeled closure size, true errors and storage accounting separately. Include the exact structural-hole and incomplete-exposure controls, whether or not E03 is retained.
+
+Use repeated independent sample draws, seeds and uncertainty for empirical means. Reproduce analytical curves and overlay measured means only after execution.
+
+**Interpretation:** Failure of exact equality indicates a code or definition error. A shifted count crossover under skew is a sensitivity result, not evidence against the uniform theorem. A smaller repertoire does not imply lower error.
+
+## 9.3 E02 — Screening and construction
+
+**Question:** When does rejection become costly, and how does empirical access affect the construction choice?
+
+**Prediction:** For independent uniform candidate draws with replacement, expected draws for $M$ accepted candidates are $M/p$. Exact conditional sampling produces the same survivor law at matched replacement policy. Under the opaque oracle, the first-success query distribution matches Chapter 4.
+
+**Protocol:** For known samples, enumerate valid chunks, then compare rejection, explicit conditional sampling and deterministic absent-set construction. Count candidate generation, tests, early exits, storage, preprocessing and output. Match repertoire sizes and policies, and separately compare exhaustive decisions. For the opaque control, vary $N,k$ and budget $b$; compare random enumeration and independent rejection with repeated trials. For $k=0$, terminate at a declared finite budget rather than loop indefinitely.
+
+**Interpretation:** A test-count improvement is not a universal runtime or lifecycle result. The opaque oracle verifies search behavior only. If one algorithm has access to the valid set and the other does not, label the experiment as an access contrast, not an equal-information comparison.
+
+## 9.4 E03 — Coverage and local constraints (conditional)
+
+**Question:** How do exposure, language and locality constrain useful recognition?
+
+**Prediction:** Structural holes persist regardless of repertoire size. Incomplete exposure can admit false alarms. Direct local constraint violations and exhaustive complementary local detectors produce identical decisions for the same chunks.
+
+**Protocol:** Enumerate correlated and simple-constraint worlds; hold out normal cases and use prespecified target laws. Vary $r$, sample size, and repertoire budget. Measure false alarms, misses, coverage and abstentions separately. If a local-deployment extension is justified, count messages and deadline outcomes using the same observation schedule for all methods. Include the one-bit correlated-world negative control.
+
+## 9.5 Reporting template and stopping rule
+
+For each retained run record ID, purpose, code commit, Python version, configuration, seed(s), raw output path, sample sizes, metrics, uncertainty, prediction, comparison, result and limitations. Save the plot generator or underlying data. Use actual numerical results and figures only after inspecting outputs. Exact identities need exact verification, not arbitrary significance testing. Prespecify stochastic repetitions and tolerances at T09 before running; if a prediction fails, isolate the cause before rerunning.
+
+Stop after the core two experiment families and any small coverage control that resolves a remaining question. A full distributed or continuous model is not required. No run IDs, measured plots or experimental results have yet been entered here. T09 converts the protocols into a frozen run packet; T10 integrates inspected outputs and interpretations.

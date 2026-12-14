@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="title desc">
+<title id="title">Equivalent local evidence</title><desc id="desc">Local direct constraints and complementary detectors issue the same alert.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#182532"/></marker></defs>
+<rect width="720" height="270" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#182532">
+<rect x="28" y="90" width="156" height="72" rx="8" fill="#F5F7F8" stroke="#52677A" stroke-width="2"/>
+<text x="106.0" y="120.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Local</text>
+<text x="106.0" y="142.0" text-anchor="middle" font-size="17" fill="#182532">observation</text>
+<rect x="265" y="32" width="214" height="72" rx="8" fill="#F5F7F8" stroke="#52677A" stroke-width="2"/>
+<text x="372.0" y="62.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Direct model</text>
+<text x="372.0" y="84.0" text-anchor="middle" font-size="17" fill="#182532">constraint violated</text>
+<rect x="265" y="158" width="214" height="72" rx="8" fill="#F5F7F8" stroke="#087F83" stroke-width="2"/>
+<text x="372.0" y="188.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Target detector</text>
+<text x="372.0" y="210.0" text-anchor="middle" font-size="17" fill="#182532">positive match</text>
+<rect x="566" y="90" width="126" height="72" rx="8" fill="#FFF6EF" stroke="#B75A1B" stroke-width="2"/>
+<text x="629.0" y="131.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Alert</text>
+<polyline points="184.00,126.00 224.00,126.00 224.00,68.00 265.00,68.00" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="184.00,126.00 224.00,126.00 224.00,194.00 265.00,194.00" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="479.00,68.00 520.00,68.00 520.00,126.00 566.00,126.00" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="479.00,194.00 520.00,194.00 520.00,126.00 566.00,126.00" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)"/>
+</g></svg>

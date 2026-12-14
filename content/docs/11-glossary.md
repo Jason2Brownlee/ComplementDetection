@@ -1,0 +1,58 @@
+---
+title: "Glossary and notation"
+weight: 110
+---
+
+
+## Terminology
+
+| Term | Meaning in this book |
+|---|---|
+| Known class / self | True modeled class $S$; not a synonym for safe in biology |
+| Target / complement | $T=X\setminus S$, not necessarily harmful |
+| Education sample | Known-class observations $S_n$, potentially ordered and repeated |
+| Education distribution | Law $P_E$ governing exposure when modeled probabilistically; its support need not exhaust the known class |
+| Encounter distribution | Operational evaluation law, distinguished from education exposure |
+| Detector | Element of a recognition language with a matching predicate and support |
+| Detector support | Set $A_d$ of modeled objects recognized by detector $d$ |
+| Repertoire | Finite deployed detector collection $R$; order and multiplicity may matter operationally |
+| Negative education / negative selection | Construction by exposing candidate recognizers to known-class observations and rejecting those that violate a specified tolerance criterion; deployment is separate |
+| Complementary recognition | Representation of target membership, regardless of construction route |
+| Direct recognition | Modeling known-class membership or constraints and deciding from that model |
+| One-class learning | Learning a recognition model from observations of one class without requiring representative labeled examples of the other class |
+| Constructive synthesis | Building valid mechanisms using available structure rather than rejecting proposals |
+| Implicit compilation | Representing decision behavior without explicitly enumerating the repertoire |
+| Structural hole | Target object not recognized by any truly tolerant detector in the language |
+| Sample tolerance / empirical tolerance | No match to any observed known-class example in the strict model |
+| True tolerance | No match to any object in the true known class in the strict model |
+| Recognition coverage | Fraction or encounter probability of a specified class matched by a recognition mechanism; state the measure |
+| Recognition predicate | Raw match or modeled recognition outcome, distinguished from the final decision |
+| Decision policy | Rule mapping available evidence and operational state to a decision |
+| Abstention | Terminal unresolved decision, distinct from either class prediction |
+| Matched state | Complete operationally relevant state, not merely an equal detector set |
+| Viable / efficient / preferable | Meets requirements / meets stated resource budgets / offers justified comparative advantage |
+
+## Symbols
+
+| Symbol | Meaning |
+|---|---|
+| $X,S,T,S_n$ | Object universe, true known class, target complement, education observations |
+| $y(x),\widehat y(x)$ | True binary label and predicted decision |
+| $P_E,P_S,P_T$ | Education distribution, known-class encounter distribution, target encounter distribution |
+| $D,V_n,V,R$ | Detector language, sample-valid set, truly valid set, deployed repertoire |
+| $m(d,x),A_d,h_R$ | Match predicate, detector support, raw repertoire recognition predicate |
+| $g_i,P_i,t$ | Local/window projection, observed projection set, number of windows |
+| $\ell,r,\Sigma$ | String length, matching/window length, alphabet |
+| $N_P,N_N$ | Explicit positive and negative chunk counts |
+| $T^*$ | Maximum sound detection region under exact known-class knowledge |
+| $P_D,p,q(x),M$ | Candidate proposal law, survival probability, conditional per-object match probability, number of retained detector entries |
+| $N,k,b,Q$ | Candidate count, valid count, query budget, query/draw count in the search control |
+| $H,N$ | Lifecycle horizon and encounter count; $N$ is context-specific |
+| $\pi,FPR,FNR$ | Target prevalence, false-positive rate, false-negative rate |
+| $\bot$ | Abstention or unresolved terminal decision |
+| $Z,\omega,\Psi$ | Complete initial operational state, subsequent operational inputs and conditions, downstream trace |
+| $B_a,D_a,M_a,O_a,L_a$ | Construction, deployment, maintenance, operation and loss cost components for architecture $a$ |
+
+Chapter 2 establishes the canonical recognition notation. Additional symbols used in particular models or cited algorithms are defined locally. Use explicit definitions where conventional symbol reuse is unavoidable. Reconcile consequential conflicts at G1.
+
+Do not create a second glossary in model code or chapter prose.
