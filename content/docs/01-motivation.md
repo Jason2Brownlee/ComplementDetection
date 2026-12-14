@@ -8,8 +8,6 @@ weight: 10
 
 We often know what is ordinary without knowing every possible departure from it. An immune-inspired strategy generates candidate recognition mechanisms, exposes them to known-class objects, rejects mechanisms that respond inappropriately, and deploys the survivors against unfamiliar encounters. The question is not whether this can work in a toy world, but when it makes sense relative to other ways of using the same information.
 
-The earlier Complement Detection investigation sought an original computational contribution. According to its recorded assessment, three literature reviews and an analytical feasibility audit identified existing representational and construction results and a remaining construction rationale associated with unstructured search. The investigation ended without identifying a justified original research question or establishing universal inferiority or equivalence. Chapters 3 and 4 examine these inherited computational findings within their stated assumptions. The present book has a different goal: consolidate and understand the principles, reproduce selected results, and use them to reason about other systems.
-
 ## 1.2 Biological inspiration and its limits
 
 ### Experimental evidence for negative selection
@@ -93,13 +91,4 @@ A viable approach meets specified recognition requirements. An efficient approac
 The biological evidence establishes the existence of selective elimination as a mechanism of receptor repertoire formation. It also motivates examining incomplete education, recognition specificity and the distinction between recognition and response.
 
 It does not establish that the resulting repertoire is computationally optimal, that negative selection is the least expensive construction method, or that complementary representation is intrinsically preferable.
-
-For example, when the same detector validity conditions can be evaluated symbolically, a computational system may construct valid detectors directly rather than generate and reject candidates. Alternatively, a direct model of the known class may support the required decisions without constructing a complementary repertoire.
-
-These alternatives are not excluded by the biological evidence. Their comparison is the subject of the subsequent chapters.
-
-The organizing question is therefore not whether a computational system can imitate the thymus, but whether the retained mechanism offers an advantage under the system's actual information, representation, construction, deployment and decision constraints.
-
-
-
 

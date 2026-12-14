@@ -22,7 +22,7 @@ Equal-information comparisons share accessible data and queries. Equal-repertoir
 
 Use the uniform and independent skewed-bit examples in §3.3 as analytical reference cases. For the skewed case, record the generating bit probability and derive the window marginals from that law rather than estimating the predicted means from the same samples used for verification.
 
-Include the exact unequal-list example in §3.2 alongside the structural-hole and incomplete-exposure controls. Record the logical count of entries separately from actual representation storage, including bitmap allocation and indexing overhead.
+Include the exact unequal-list example in §3.2. Record the logical count of entries separately from actual representation storage, including bitmap allocation and indexing overhead.
 
 Keep representation-count verification distinct from recognition evaluation. Uniform sampling over the entire object universe corresponds to a full-support known-class distribution and therefore has no nonempty target complement. Do not report target-detection rates for that setting.
 
@@ -36,17 +36,19 @@ Use repeated independent sample draws, seeds and uncertainty for empirical means
 
 **Question:** When does rejection become costly, and how does empirical access affect the construction choice?
 
-**Prediction:** For independent uniform candidate draws with replacement, expected draws for $M$ accepted candidates are $M/p$. Exact conditional sampling produces the same survivor law at matched replacement policy. Under the opaque oracle, the first-success query distribution matches Chapter 4.
+**Prediction:** For independent uniform candidate draws with replacement and positive survival probability $p$, the expected number of draws required to obtain $M$ survivors without a draw limit is $M/p$. Exact conditional sampling produces the same completed survivor law at matched replacement policy. Under a fixed draw budget, compare that law conditional on completion and report incomplete construction separately. Under the opaque oracle, the first-success query distribution follows the analysis in Chapter 4.
 
 **Protocol:** For known samples, enumerate valid chunks, then compare rejection, explicit conditional sampling and deterministic absent-set construction. Count candidate generation, tests, early exits, storage, preprocessing and output. Match repertoire sizes and policies, and separately compare exhaustive decisions. For the opaque control, vary $N,k$ and budget $b$; compare random enumeration and independent rejection with repeated trials. For $k=0$, terminate at a declared finite budget rather than loop indefinitely.
 
-**Interpretation:** A test-count improvement is not a universal runtime or lifecycle result. The opaque oracle verifies search behavior only. If one algorithm has access to the valid set and the other does not, label the experiment as an access contrast, not an equal-information comparison.
+**Interpretation:** A test-count improvement is not a universal runtime or lifecycle result. The opaque oracle verifies search behavior only.
+
+Computing a valid detector set from shared education observations is an equal-information construction route, provided its preprocessing and storage costs are included. Supplying a hidden valid set externally, when it is not available through the shared information and permitted queries, is an additional-information control.
 
 ## 9.4 E03 — Coverage and local constraints (conditional)
 
 **Question:** How do exposure, language and locality constrain useful recognition?
 
-**Prediction:** Structural holes persist regardless of repertoire size. Incomplete exposure can admit false alarms. Direct local constraint violations and exhaustive complementary local detectors produce identical decisions for the same chunks.
+**Prediction:** Structural holes persist regardless of repertoire size when true tolerance and the detector language are preserved. Incomplete exposure can admit detectors that recognize previously unreachable targets while also introducing false alarms. Direct local constraint violations and exhaustive complementary local detectors produce identical raw recognition outcomes when they use the same chunk constraints. Their final decisions agree under matched decision policies.
 
 **Protocol:** Enumerate correlated and simple-constraint worlds; hold out normal cases and use prespecified target laws. Vary $r$, sample size, and repertoire budget. Measure false alarms, misses, coverage and abstentions separately. If a local-deployment extension is justified, count messages and deadline outcomes using the same observation schedule for all methods. Include the one-bit correlated-world negative control.
 

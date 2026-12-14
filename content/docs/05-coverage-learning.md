@@ -14,11 +14,19 @@ $$
 
 Perfect sound detection requires $T^*=T$ and a deployable covering repertoire. A detector with empty support survives every education test but recognizes nothing. With finite sample exposure, a detector can survive despite matching an unseen normal object. Sample tolerance is not true tolerance.
 
-Structural holes are $T\setminus T^*$: no valid detector in the language recognizes them. Proposal holes occur when a useful valid detector cannot be generated. Finite sampling or deployment holes occur when possible detectors are not retained or available at the encounter. These require different remedies.
+Structural holes are the objects in $T\setminus T^*$: no truly valid detector in the language recognizes them. They cannot be recognized by enlarging a repertoire that remains truly tolerant.
+
+Proposal holes occur when an object belongs to $T^*$ but the proposal law assigns zero probability to generating a truly valid detector that recognizes it. Finite-repertoire holes occur when such a detector is accessible in principle but none is retained. Deployment holes occur when useful retained detectors or their required observations are unavailable at an encounter.
+
+These distinctions concern sound recognition. A detector that is sample-valid but not truly valid may recognize a structural hole at the cost of violating true tolerance.
 
 ![Two correlated bits and the structural hole](/figures/F06-holes.svg)
 
 *Figure F06. Exact counterexample: $S=\{00,11\}$, $T=\{01,10\}$, with one-bit observations. Each bit value occurs in self at both positions. No sound one-bit target detector exists, even with exhaustive education. Joint observation can distinguish the classes.*
+
+For example, retain the true known class $S=\{00,11\}$ but educate using only $S_n=\{00\}$. The one-bit detectors matching value 1 at either position survive education. Together they recognize both target objects, $01$ and $10$, but also recognize the unseen known object $11$.
+
+The structural holes have not been removed under the soundness requirement. Instead, incomplete education has allowed a repertoire that violates that requirement.
 
 ## 5.2 The probability of recognizing an object
 
@@ -34,10 +42,12 @@ For a fixed detector with education-distribution matching probability $a=P_E(A_d
 
 ## 5.3 Limits of replication and calibration
 
-If $f(x)$ is the conditional miss probability for a repertoire and $k$ repertoires are independently generated under identical conditions, the population miss probability is $\mathbb E_x[f(x)^k]$, which by Jensen's inequality is at least $(\mathbb E_x[f(x)])^k$. Shared hard-to-recognize objects limit the improvement. L05 §2.4 discusses structural holes; its exponential-improvement statements must be read with detectability and independence assumptions (archive/theory.md contains the derivation).
+For a fixed education sample and fixed proposal and deployment conditions, let $f(x)$ denote the probability that a randomly constructed repertoire misses object $x$. If $k$ repertoires have conditionally independent recognition outcomes given the object and these fixed conditions, their population miss probability is $\mathbb E_x[f(x)^k]$, which by Jensen's inequality is at least $(\mathbb E_x[f(x)])^k$. Here the expectation is over the specified encounter distribution. For target misses, use $P_T$. Shared hard-to-recognize objects limit the improvement. L05 §2.4 discusses structural holes; its exponential-improvement statements must be read with detectability and independence assumptions (archive/theory.md contains the derivation).
 
-Normal-only calibration can estimate false alarms on representative normal validation data but cannot, without additional assumptions, identify performance against all possible targets. Section 2.2 establishes this information limitation through an exact indistinguishability example. The direct one-class method in L14 (§2.5) shares this limitation. L01 and L04 remain reading leads for the learning and calibration questions addressed at T05.
+Normal-only calibration can estimate false alarms on representative normal validation data but cannot, without additional assumptions, identify performance against all possible targets. Section 2.2 establishes this information limitation through an exact indistinguishability example. The direct one-class method described in §2.5 (L14) shares this information limitation.
 
 ## 5.4 Open questions
 
-T05 should integrate learning evidence, distinguish exact versus sample tolerance, examine class geometry and exposure bias, and decide whether any additional one-class comparator is needed for the toy system. Validate the prior L05 bound cautions before publishing them as corrections. No distribution-free guarantee of nonzero worst-case detection exists when a target hole is possible.
+T05 examines learning evidence, class geometry, exposure bias and calibration. Use the L05 findings verified during T04 and revisit that source only for an unresolved coverage question. Revisit L14 only if a specific statistical question requires it.
+
+No distribution-free guarantee of nonzero worst-case sound target recognition exists when a structural hole is possible.

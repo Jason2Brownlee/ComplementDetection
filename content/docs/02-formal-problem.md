@@ -163,7 +163,9 @@ The probabilities also average over decision randomness when applicable. A class
 
 For systems that abstain, report the probabilities of all three terminal decision states separately within each class. Do not count abstentions as successful classifications or silently exclude them when comparing error rates.
 
-Recognition coverage is the proportion or encounter probability of a specified class matched by the raw recognition predicate. Target recognition coverage equals the true-positive rate only when a match is the final target prediction and all nonmatches receive known-class predictions.
+Recognition coverage is the proportion or encounter probability of a specified class matched by the raw recognition predicate. When a match is exactly the event that produces a final target prediction, target recognition coverage equals the true-positive rate, and known-class recognition coverage equals the false-positive rate.
+
+This correspondence does not require every nonmatch to receive a known-class prediction: a nonmatch may instead produce abstention. In general, recognition coverage and final decision rates must be reported separately when their underlying events differ.
 
 Equal recognition coverage does not necessarily imply equal false-positive rates, decisions, losses or costs. Chapter 6 develops the lifecycle comparison.
 
@@ -196,7 +198,7 @@ This is a conditional identity, not a claim that all negative-selection and dire
 A comparison can therefore have several different strengths:
 
 - Equal recognition predicates establish equal raw recognition on the modeled objects.
-- Equal decision policies under matched observations establish equal decisions.
+- Equal decision policies with matched observations, decision-relevant state and random inputs establish equal decisions.
 - Equal complete states and operational rules establish equal downstream behavior and costs under matched conditions.
 
 When complete state matching is unnecessary or infeasible, compare the actual decisions, errors, abstentions and resources rather than claiming this stronger equivalence.

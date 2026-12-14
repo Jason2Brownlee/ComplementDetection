@@ -280,7 +280,9 @@ An absent chunk can therefore exist without any valid full-length detector conta
 
 L02, §IV-B, distinguishes positive and negative interpretations of window matches, and conjunctive and disjunctive aggregation.
 
-For a detector set $B$, let $M_i(B,x)$ be the proposition that some detector in $B$ matches object $x$ at window $i$.
+In this subsection, $D$ denotes the complete detector language for the scheme being considered: either the position-specific chunk language defined in §3.2 or the full-length detector language $D=\{0,1\}^{\ell}$. Although full-length detectors share the object encoding, their role remains distinct from that of objects.
+
+For a detector set $B\subseteq D$, let $M_i(B,x)$ be the proposition that some detector in $B$ matches object $x$ at window $i$.
 
 Using the paper's convention that each scheme describes the accepted known region:
 

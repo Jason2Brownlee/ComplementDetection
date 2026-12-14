@@ -1,14 +1,14 @@
 # Current work packet
 
-- Version: working draft v0.1; T03 review completed, 2026-12-15.
+- Version: working draft v0.1; G1 approved 2026-12-15.
 - Active objective: foundational synthesis and bounded reproduction; earlier novelty search stays closed.
-- Completed ordinary tasks: T00, T01, T02, T03, subject to application of the latest patch set.
-- Next eligible task: G1.
-- Next ordinary task after explicit G1 approval: T04.
-- Active chapter status: Chapters 1–3 scientifically reviewed. Consequential consistency patches prepared for Chapters 4–9, glossary, references and F04. Later scientific findings remain provisional. No chapters frozen.
-- Literature: L06 and L07 directly inspected during T01; L14 selectively inspected during T02; L02 independently reinspected and L15 selectively inspected during T03. L05 and L10 retain inherited review status pending T04.
-- Experiments: no E01–E03 results. Starter unit tests not independently repeated during T03.
-- Hugo: rendering acceptance procedure defined; actual site rendering remains unverified.
+- Completed ordinary tasks: T00, T01, T02, T03.
+- Completed gates: G1.
+- Next eligible task: T04 — Education, synthesis, and search.
+- Active chapter status: Chapters 1–3 scientifically reviewed and coherence-checked. Later chapters remain provisional. No chapters frozen.
+- Literature: L06 and L07 directly inspected during T01; L14 selectively inspected during T02; L02 independently reinspected and L15 selectively inspected during T03. G1 checked consistency against these evidence records without reinspecting the original source editions. L05 and L10 retain inherited review status pending T04.
+- Experiments: no E01–E03 results. All six existing starter unit tests independently passed during G1 on Python 3.13.5.
+- Hugo: rendering acceptance test completed successfully by the researcher at G1.
 
 ## Handoff convention
 
@@ -63,14 +63,52 @@ The finite examples were checked using temporary exact enumeration calculations.
 
 The existing r-chunk model is consistent with the revised Chapter 3. No executable model change is required by T03.
 
+### G1 — First coherence gate
+
+Independent review completed and researcher approval received on 2026-12-15.
+
+All 13 active content files, four workflow files, four model files, ten SVG figures and relevant historical records were inspected from the authoritative ZIP. The snapshot was consistent with application of the T03 patches. No active project file required for the gate was unreadable.
+
+The original source editions from T01–T03 were not bundled. Source claims and locators were checked against the recorded evidence ledger, not represented as newly inspected primary evidence.
+
+Independent exact enumeration confirmed the §3.2 closure and recognition result, the uniform count crossover, the skewed-marginal expectations and the full-length language counterexample in §3.4.
+
+All six existing unit tests passed using Python 3.13.5:
+
+    cd models
+    python -m unittest -v test_model.py
+
+All ten SVGs parsed and rendered locally. Regenerating the unmodified figures in an isolated directory reproduced all ten files byte-for-byte. The proposed F02 metadata correction was tested separately; it changes only F02.
+
+These checks are gate verification, not approved experimental runs. E01–E03 remain unexecuted.
+
+Required coherence corrections:
+
+- Qualify recognition coverage versus final decisions.
+- Distinguish sound structural holes from recognition obtained by violating true tolerance.
+- Clarify proposal, finite-repertoire and deployment holes.
+- Distinguish completed survivor distributions from budget-truncated construction.
+- Distinguish computed intermediate representations from additional externally supplied information.
+- Correct F02's assertion of independent configurability.
+- Remove redundant introductions, stale instructions and obsolete reading assignments.
+
+The central mathematical results and biological abstraction survive the review within their documented assumptions and evidence limits. No additional literature source, model family, application, experimental protocol or foundational research question is justified by G1.
+
+Actual Hugo rendering was subsequently verified by the researcher. The researcher confirmed application and review of the required coherence corrections and successful completion of the rendering acceptance test.
+
+Final decision: APPROVED on 2026-12-15. All G1 approval blockers are resolved. No rendering deferral was required.
+
+T04 is eligible but has not commenced.
+
 ## Current blockers / checks
 
-1. Conduct G1 as the independent coherence review of T01–T03. Verify application of the latest patches and reconcile foundational definitions, notation, claims and figure semantics.
-2. Complete the Hugo rendering acceptance test, or explicitly approve its deferral at G1. The actual site, theme and configuration are excluded from the current ZIP, and Hugo is unavailable in the T03 execution environment. Successful actual rendering remains mandatory before final release.
-3. Obtain explicit researcher approval of G1 before beginning T04.
-4. Reinspect L05 and L10 during T04, preserving the r-chunk/full-length distinction established in T03.
-5. Review L01 and L04 during T05. Revisit L14 only for a named unresolved statistical question.
-6. Confirm model constraints, essential exact coverage controls, analytical count predictions and cost accounting before experiment approval.
+### Subsequent scheduled checks
+
+1. Reinspect L05 and L10 during T04, preserving the r-chunk/full-length distinction and matched construction contracts. Record relevant L05 coverage findings for T05.
+2. Review L01 and L04 during T05. Revisit L14 only for a named unresolved statistical question.
+3. Establish matched architectural and lifecycle accounting during T06.
+4. Consolidate the suitability framework during T07.
+5. Reassess the complete foundation and retained model scope at G2 before proceeding to implementation and experimental preparation.
 
 ## Decisions
 
@@ -86,5 +124,7 @@ The existing r-chunk model is consistent with the revised Chapter 3. No executab
 | 2026-12-15 | Retain the r-chunk equivalence and complete-list count crossover while correcting the unsupported full-length duality in L02. | T03 outcome; review at G1. |
 | 2026-12-15 | Retain L15 selectively as a representation-language comparator. Do not expand into a knowledge-compilation research program. | T03 outcome; review at G1. |
 | 2026-12-15 | Keep the skewed-marginal verification within E01 and the full-length counterexample as an exact conceptual control. | T03 outcome; no new model family. |
+| 2026-12-15 | G1 approved following application and review of the coherence corrections. Retain chapter order, source budget and two core model families. | Approved. |
+| 2026-12-15 | Researcher confirmed successful completion of the Hugo rendering acceptance test. | Resolved; no deferral required. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

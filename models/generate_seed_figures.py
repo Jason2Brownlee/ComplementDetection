@@ -31,7 +31,7 @@ f.box(522,155,170,62,['Encounter','objects'],T)
 f.line(444,186,522,186,arrow=True)
 f.text(28,258,'Education selects recognizers; deployment evaluates objects.','start',17)
 f.save()
-f=Fig('F02-axes','Independent comparison axes','Five axes may be varied independently.',290)
+f=Fig('F02-axes','Distinct comparison axes','Five analytically distinct axes; feasible choices can constrain one another.',290)
 rows=[('Information','Sample • oracle • target labels'),('Representation','Known class • target • constraints'),('Construction','Rejection • synthesis • compilation'),('Deployment','Central • local • distributed'),('Decision','Binary • alert • abstain')]
 for i,(a,b) in enumerate(rows):
  y=22+i*50;f.rect(30,y,176,40,K,'#F5F7F8',5);f.text(118,y+26,a,bold=True);f.line(206,y+20,236,y+20,arrow=True);f.rect(236,y,454,40,G,'white',5,1);f.text(252,y+26,b,'start')

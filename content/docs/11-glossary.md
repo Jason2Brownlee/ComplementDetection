@@ -21,12 +21,15 @@ weight: 110
 | Representation succinctness | Relative ability of a language to express equivalent predicates compactly; distinct from construction cost |
 | Repertoire | Finite deployed detector collection $R$; order and multiplicity may matter operationally |
 | Negative education / negative selection | Construction by exposing candidate recognizers to known-class observations and rejecting those that violate a specified tolerance criterion; deployment is separate |
-| Complementary recognition | Representation of target membership, regardless of construction route |
+| Complementary recognition | Representing a modeled target region, regardless of construction route; the modeled region need not equal the true complement |
 | Direct recognition | Modeling known-class membership or constraints and deciding from that model |
 | One-class learning | Learning a recognition model from observations of one class without requiring representative labeled examples of the other class |
 | Constructive synthesis | Building valid mechanisms using available structure rather than rejecting proposals |
 | Implicit compilation | Representing decision behavior without explicitly enumerating the repertoire |
 | Structural hole | Target object not recognized by any truly tolerant detector in the language |
+| Proposal hole | Object recognizable by a truly valid detector, but with zero probability of recognition by a truly valid proposal |
+| Finite-repertoire hole | Object accessible to valid proposals but not recognized by any retained detector |
+| Deployment hole | Recognition unavailable at an encounter because useful detectors or their required observations are unavailable |
 | Sample tolerance / empirical tolerance | No match to any observed known-class example in the strict model |
 | True tolerance | No match to any object in the true known class in the strict model |
 | Recognition coverage | Fraction or encounter probability of a specified class matched by a recognition mechanism; state the measure |
@@ -60,6 +63,6 @@ weight: 110
 | $Z,\omega,\Psi$ | Complete initial operational state, subsequent operational inputs and conditions, downstream trace |
 | $B_a,D_a,M_a,O_a,L_a$ | Construction, deployment, maintenance, operation and loss cost components for architecture $a$ |
 
-Chapter 2 establishes the canonical recognition notation. Additional symbols used in particular models or cited algorithms are defined locally. Use explicit definitions where conventional symbol reuse is unavoidable. Reconcile consequential conflicts at G1.
+Chapter 2 establishes the canonical recognition notation. Additional symbols used in particular models or cited algorithms are defined locally. The symbol $N$ denotes candidate count in the opaque search model and encounter count in the lifecycle model; these uses have separate, explicitly stated contexts.
 
 Do not create a second glossary in model code or chapter prose.

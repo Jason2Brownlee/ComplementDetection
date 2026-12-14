@@ -5,7 +5,7 @@ A working monograph for personal scientific understanding. This is a new synthes
 ## Start here
 
 1. Create a new ChatGPT project. Paste the full contents of `PROJECT-INSTRUCTIONS.txt` into its project instructions.
-2. Keep this folder as your authoritative local working copy (preferably in Git). Upload the active Markdown chapters, `workflow/PLAN.md`, `workflow/STATUS.md`, `workflow/STYLE.md`, and `workflow/PROMPTS.md` at each step; attach the relevant source PDFs, SVG, code, or run outputs as needed. Replace stale uploads rather than retaining competing versions.
+2. Keep this folder as your authoritative local working copy, preferably in Git. Run `make zip` to package the active book, workflow files, models, figures and selected historical records. Upload the resulting ZIP for each new task, together with any source editions or run outputs required by that task. Use the supplied snapshot and `workflow/STATUS.md` as the durable handoff.
 3. Start with task T00 in `workflow/PLAN.md`, using the task prompt in `workflow/PROMPTS.md`. The status file identifies the next task. Apply the returned patches manually, review them, commit, and repeat. At each gate use the gate prompt and review the whole book.
 4. When ready to use the code, see `models/README.md`. Starter exact checks do not constitute an empirical research program. Do not claim the planned experiments have been run.
 

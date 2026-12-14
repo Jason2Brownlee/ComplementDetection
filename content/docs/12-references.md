@@ -144,7 +144,7 @@ Limitations: the detailed statistical proofs, optimization implementation and em
 | L03 | Hofmeyr (1999), [An Immunological Model of Distributed Detection and Its Application to Computer Security](https://www.cs.unm.edu/~forrest/dissertations/hofmeyr-dissertation.pdf) | Distributed architecture, targeted chapters / T06 |
 | L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Shorter architecture alternative to overlapping dissertation / T06 |
 | L16 | Garofalakis & Samoladas (2017), [Distributed Query Monitoring through Convex Analysis: Towards Composable Safe Zones](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2017.14) | Local direct constraints / T06 if needed |
-| L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Only if biological economics remains material / T01 or T06 |
+| L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Reserve only; admit during T06 if a specific computational economics question requires biological evidence |
 
 Read only the sources needed for the assigned questions. The initial reading set and planning ceiling are governed by workflow/PLAN.md; the leads above are not a mandatory reading list. Other candidates remain in the archive and may be admitted only for a specific unresolved gap. A dissertation may be read selectively with stated coverage. Recheck publication metadata, links, editions and exact locators during the assigned review.
 

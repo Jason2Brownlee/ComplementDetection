@@ -24,7 +24,11 @@ L05 §2.2 describes how to exploit this structure to count and generate valid fu
 
 These inherited algorithmic findings remain subject to the independent source and complexity verification scheduled for T04.
 
-If the proposal is uniform, an accepted rejection draw is uniform over $V_n$. Uniform rank sampling from exactly enumerated $V_n$ produces the same distribution. With matched independent draws and replacement policy, the two methods produce the same repertoire law. Their operational expectations are therefore the same if implementation and deployment are matched. Constructive methods still incur preprocessing, memory and output costs; they do not universally dominate.
+For a fixed education sample, a uniform proposal over a finite detector language $D$ with nonempty $V_n$ produces accepted rejection draws that are uniform over $V_n$. Uniform rank sampling from an exact enumeration of $V_n$ produces the same conditional distribution.
+
+With independent draws, the same replacement policy and the same number of retained entries, the completed repertoires have the same distribution. For rejection subject to a fixed draw budget, this equivalence holds conditional on obtaining the requested number of entries. Incomplete construction remains a separate outcome whose probability and cost must be included in the comparison.
+
+The matched-state identity of §2.4 establishes when equivalent repertoire distributions also give equivalent downstream outcomes. Constructive methods still incur preprocessing, memory and output costs; they do not universally dominate.
 
 ## 4.3 Do not generate a repertoire at all
 

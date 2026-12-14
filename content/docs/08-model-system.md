@@ -18,7 +18,13 @@ The environment owns $X=\{0,1\}^\ell$, the true known class $S$, the education l
 
 The environment samples education observations and evaluation encounters. A construction method takes the same education sample and creates a representation or repertoire. A decision function evaluates an object or local observation. The evaluator computes errors, coverage and cost counters. An independent reference enumerates the complete modeled language for small cases.
 
-Implement the position-specific r-chunk family first. For the complete observed and absent chunk sets, compare direct constraints, explicit complementary lists, random rejection, constructive conditional sampling and a bitmap/indexed check. Match the repertoire budget for sampling comparisons; match exhaustive decisions for complete classifiers. Full-length contiguous matching and L10-style compilation are optional follow-on tasks only if they add understanding beyond the r-chunk case. Do not label a simple lookup baseline as a reproduction of L10's automaton.
+Implement the position-specific r-chunk family first.
+
+For exhaustive recognition, compare direct observed-pattern constraints, the complete absent-chunk representation and a bitmap or indexed implementation of the same predicate.
+
+For finite-repertoire construction, compare random rejection with explicit conditional sampling from the sample-valid detector set. Match the proposal law, replacement policy and requested repertoire size. Account separately for incomplete construction under finite budgets.
+
+The conceptual distinction between r-chunk and full-length contiguous matching is required by Chapters 3–4. Executable full-length matching and L10-style compilation are optional only if they resolve a question not answered by the simpler model. Do not label a simple lookup baseline as a reproduction of L10's automaton.
 
 ## 8.3 Exact control cases
 

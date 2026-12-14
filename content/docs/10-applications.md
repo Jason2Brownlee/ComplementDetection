@@ -28,8 +28,6 @@ The working hypothesis is that complementary representations may be useful under
 
 The complement operation, immune inspiration and candidate survival alone do not establish a comparative advantage. The final conclusion will identify which more specific claims survive the foundational analysis and selected computational checks.
 
-The earlier novelty-seeking investigation remains closed. This monograph succeeds when it gives a coherent, evidence-supported account of the conditional principles, shows them in exact and selected computational cases, and supports a reader's independent application judgments. It need not establish new science.
-
 ## 10.5 Final limitations and reopening rule
 
 At the final gate, replace this provisional section with what was actually verified, the sources inspected, experiments performed, assumptions left unresolved, and concrete reasons to reopen. A future application can be investigated without reopening the foundational chapters unless it exposes an error, important missing constraint or consequential new evidence. The goal is a stable reference, not an assertion of finality for the field.
