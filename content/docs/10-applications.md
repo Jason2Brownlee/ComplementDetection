@@ -20,13 +20,21 @@ These are illustrative hypotheses. T11 chooses at most two cases for a compact a
 
 ## 10.3 Application assessment record
 
-For each retained case specify: required decision; known and unknown information; actual candidate-generation mechanism; test access and cost; alternative synthesis and direct representation; target coverage and false-alarm requirements; local observation and communication; reuse horizon and renewal; evidence for constraints; smallest test that would change the decision. Use the diagnostic framework in Chapter 7. Mark each premise as observed, assumed or unknown. If the premise that favors screening is unverified, the application remains conjectural.
+Apply the suitability diagnostics in §§7.2–7.4 and the assessment record in §7.5 to each retained application.
+
+Identify which modeled properties transfer to the application and which depend on unverified empirical premises. Report recognition feasibility, representation suitability, construction suitability and architectural preference separately.
+
+If a premise essential to the proposed advantage remains unverified, retain the corresponding conclusion as conditional or conjectural. Specify the smallest additional observation or test that would change the assessment.
 
 ## 10.4 Provisional conclusion
 
-The working hypothesis is that complementary representations may be useful under restricted languages and access conditions, and that negative education may be a suitable construction route when generating and empirically screening candidates is more accessible or economical than deliberate synthesis. Direct recognition, constructive generation and implicit compilation are competing explanations and alternatives that must be assessed.
+The foundational results establish conditional advantages and limitations of complementary representation, empirical screening and distributed recognition. Chapter 7 distinguishes their causes and the requirements for comparative preference.
 
-The complement operation, immune inspiration and candidate survival alone do not establish a comparative advantage. The final conclusion will identify which more specific claims survive the foundational analysis and selected computational checks.
+Negative education has a defensible construction rationale when empirical candidate testing is more accessible or economical than alternative ways of producing sufficiently useful recognizers. Whether those conditions hold in a consequential application remains unresolved.
+
+Logical complementation, biological inspiration, successful detector education and economical explicit representation do not independently establish complete system superiority.
+
+The remaining model checks examine selected foundational results. Application assessment must separately establish whether their assumptions transfer to the proposed systems.
 
 ## 10.5 Final limitations and reopening rule
 

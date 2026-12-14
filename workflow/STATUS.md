@@ -2,13 +2,13 @@
 
 - Version: working draft v0.1; G1 approved 2026-12-15.
 - Active objective: foundational synthesis and bounded reproduction; earlier novelty search stays closed.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07.
 - Completed gates: G1.
-- Next eligible task: T07 — A framework of suitability conditions.
-- Active chapter status: Chapters 1–3 scientifically reviewed and G1 coherence-checked; Chapters 4–6 scientifically reviewed during T04–T06. Later chapters remain provisional. No chapters frozen.
-- Literature: L06 and L07 inspected during T01; L14 selectively inspected during T02; L02 and L15 inspected during T03; L05 and L10 independently reinspected during T04; L01 and L04 directly inspected during T05; L03 and L16 selectively inspected during T06.
-- Experiments: no E01–E03 results. All six existing starter unit tests passed again during T06. Temporary exact analytical verification calculations during T04–T06 are not formal experiment runs.
-- Hugo: rendering acceptance test completed successfully by the researcher at G1. F05–F08 independently rendered and inspected during their assigned reviews. Revised chapter prose and equations require local integration.
+- Next eligible task: G2 — Foundation coherence gate.
+- Active chapter status: Chapters 1–3 scientifically reviewed and G1 coherence-checked; Chapters 4–6 scientifically reviewed during T04–T06; Chapter 7 suitability synthesis completed during T07. Chapters 8–10 remain provisional. No chapters frozen.
+- Literature: L06 and L07 inspected during T01; L14 selectively inspected during T02; L02 and L15 inspected during T03; L05 and L10 independently reinspected during T04; L01 and L04 directly inspected during T05; L03 and L16 selectively inspected during T06. T07 used the recorded evidence ledger without admitting or reinspecting primary sources.
+- Experiments: no E01–E03 results. All six existing starter unit tests passed again during T07. Temporary exact analytical verification calculations during T04–T07 are not formal experiment runs.
+- Hugo: rendering acceptance test completed successfully by the researcher at G1. F05–F09 independently rendered and inspected during their assigned reviews. Revised chapter prose and equations require local integration.
 
 ## Handoff convention
 
@@ -210,12 +210,55 @@ Remaining uncertainty: whether a real application has recognition, access, deplo
 
 Outcome: T06 scientifically complete, subject to researcher application and review of the ordinary-task patches. Recommend continuing to T07. No formal gate approval is required at this transition.
 
+### T07 — A framework of suitability conditions
+
+All 13 active content files, four workflow files, relevant model files, F09 and its generator were inspected from the authoritative ZIP. No required T07 project file was missing or unreadable. The snapshot was consistent with application of the T06 patches.
+
+Original primary-source documents were not bundled. T07 synthesizes the established evidence ledger rather than independently reinspecting primary sources. No additional literature was required.
+
+The revised Chapter 7 establishes an evidence-linked assessment framework covering:
+
+- Information access and identifiability.
+- Recognition geometry, tolerance and achievable coverage.
+- Education and generalization.
+- Representation economy.
+- Construction access and screening economics.
+- Local evidence and communication.
+- Operating lifetime and renewal.
+- The distinction between viability, efficiency and comparative preference.
+
+Each diagnostic identifies its scope, competing explanations or alternatives, failure conditions, supporting evidence and decision consequences.
+
+The synthesis explicitly distinguishes favorable conditions for one design choice from evidence favoring the complete architecture.
+
+Combining the established complete r-chunk count identity with uniform proposal survival gives the exact relationship that a smaller complementary list corresponds to survival probability below one half. The existing three-bit example demonstrates the resulting distinction between explicit representation economy, construction effort, finite-repertoire coverage and structural holes.
+
+Temporary enumeration using the existing reference implementation confirmed the example's survival probability of 1/4 and expected target coverage of 1/2 for two independent surviving entries with replacement.
+
+All six existing starter unit tests passed under Python 3.13.5. These checks are analytical and implementation verification, not approved experimental runs.
+
+F09 parsed and rendered successfully and agrees with its generator. No SVG or executable model change is required.
+
+The existing exact control in Chapter 8 has been extended to include the integrated example. Chapter 10 now refers to the canonical assessment framework instead of maintaining a parallel rubric.
+
+Remaining uncertainty: no consequential real application has been established in which the recognition, information-access, construction, deployment and lifecycle premises jointly justify preferring negative education over the strongest feasible alternatives.
+
+No additional literature review, model family or experimental program is justified by T07.
+
+Outcome: T07 scientifically complete, subject to researcher application and review of the ordinary-task patches. Recommend proceeding to G2. The foundation is not frozen, and T08 is not authorized until G2 receives explicit approval.
+
 ## Current blockers / checks
 
-### Subsequent scheduled checks
+### G2 — Foundation coherence gate
 
-1. Consolidate the evidence-linked suitability framework during T07, including explicit counterconditions and decision consequences.
-2. Reassess the complete foundation, remaining evidence gaps, figure consistency and retained model scope at G2 before proceeding to implementation and experimental preparation.
+1. Red-team Chapters 1–7 as a coherent scientific foundation, including the diagnostic framework and all claimed comparative advantages.
+2. Audit remaining source limitations and determine whether any unresolved evidence gap undermines a retained conclusion. Narrow unsupported conclusions rather than expanding the review without justification.
+3. Check notation, cross-references, figure/math consistency, redundancy and stale development instructions across all active chapters.
+4. Determine the minimum retained model and exact verification scope for Phase B, including whether optional extensions resolve consequential uncertainties.
+5. Inspect integration and rendering of the revised foundation. Record any outstanding researcher-side rendering checks.
+6. Recommend approval, revision, narrowing or stopping. Freeze conceptual foundation v1 only following explicit researcher approval.
+
+T08 remains blocked pending explicit G2 approval.
 
 ## Decisions
 
@@ -239,5 +282,7 @@ Outcome: T06 scientifically complete, subject to researcher application and revi
 | 2026-12-15 | Retain L03 as the architectural source and L16 as the direct distributed-monitoring comparator. Do not duplicate the architectural review with L11 or expand into biological economics. | T06 outcome. |
 | 2026-12-15 | Attribute distributed recognition advantages to observation access, local evidence, representation, redundancy and communication policy rather than negative education alone. Require matched clearance semantics and lifecycle accounting. | T06 outcome. |
 | 2026-12-15 | Retain analytical locality and renewal examples. Do not implement a distributed simulator without a consequential unresolved comparison. | T06 outcome; reassess at G2 and T08. |
+| 2026-12-15 | Retain Chapter 7 as the canonical evidence-linked suitability framework. Assess representation, construction and deployment separately, then compare complete feasible architectures. Do not introduce an arbitrary suitability score. | T07 outcome; review at G2. |
+| 2026-12-15 | Retain the integrated r-chunk count, survival and coverage example within the existing exact controls. No additional source, model family or experimental protocol required. | T07 outcome; review model scope at G2. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

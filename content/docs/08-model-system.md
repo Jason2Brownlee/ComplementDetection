@@ -36,6 +36,8 @@ Include the incomplete-exposure case in the exact reference checks. Enumerate th
 
 Section 3.2 supplies a second exact r-chunk control with unequal, nonzero explicit representation counts. Its two classifiers agree despite their different list sizes. Include this case in the T08 reference checks.
 
+Section 7.4 uses the same example to connect explicit representation counts, proposal survival and finite-repertoire coverage. Verify its survival probability of $1/4$ and the expected target coverage of $1/2$ by enumerating the four possible ordered repertoires of two independently sampled survivors. This extends the existing exact control, not the model family or experimental scope.
+
 The full-length counterexample in §3.4 is a separate conceptual language control. It does not require implementing a full-length detector simulator: the candidate detectors can be enumerated directly from the stated three-bit example.
 
 The two-world example in §2.2 supplies a separate information control: the same education sample can admit different correct classifications of an unseen object. This is distinct from a structural hole caused by a restricted detector language. The former concerns unavailable information; the latter can persist even when the true known class is completely known.

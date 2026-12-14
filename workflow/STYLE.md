@@ -53,7 +53,7 @@ Inspect the rendered site for:
 
 - Inline mathematics and set notation in §2.1.
 - Display equations, fractions, subscripts and logical operators in §§2.1 and 3.2–3.3.
-- Tables in §7.2 and the glossary.
+- Tables in §6.2 and the glossary.
 - SVG loading, label legibility, alt text and captions for F01, F04 and F06.
 - Figure paths under the actual deployment base URL.
 - Equation wrapping, figure legibility and table layout in print preview at the intended reading width.

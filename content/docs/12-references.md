@@ -14,6 +14,8 @@ L01 and L04 were directly inspected during T05 for learning, recognition geometr
 
 L03 was selectively inspected during T06 for distributed detection, scalability, robustness and detector renewal. L16 was admitted and selectively inspected to establish a substantive direct distributed-monitoring comparator. L11 was not required because its architectural role overlaps L03.
 
+T07 synthesizes the recorded T01–T06 findings into the suitability framework in Chapter 7. No primary source was independently reinspected or newly admitted during T07. Its integrated finite example follows from the established representation and rejection-sampling identities and was checked using the existing reference implementation.
+
 At each review replace or extend the entry with actual edition, access, coverage, exact locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. The archive remains historical evidence, not a second active bibliography.
 
 ## Reviewed computational foundations
