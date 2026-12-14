@@ -363,6 +363,8 @@ For a fully observed object, either recognition scheme can use the same table, i
 
 The two implementations can therefore share the same representation and query mechanism. A smaller absent list does not imply an advantage over this comparator.
 
+The E01 results in §9.2 reproduce the exposure-dependent count relationship and illustrate this distinction using matched observed and absent indexes and a shared byte table.
+
 Alternatively, when bitmaps are too large or explicit detector instances are required, sparse lists, sorted indexes, hash tables, or other compiled structures may be preferable. Their complete storage and operational costs must be compared.
 
 L02, §V-A1–2, Eqs. 4–5, also describes reductions in explicit detector counts that exploit dependencies between overlapping windows. The corresponding positive representation may require additional information to distinguish implicit matches. The paper explicitly excludes this information from its reduced positive detector-count plot.

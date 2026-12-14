@@ -1,13 +1,14 @@
 # Current work packet
 
 - Version: conceptual foundation v1; G2 and G3 approved 2026-12-15.
-- Active objective: bounded computational verification and subsequent application synthesis. Earlier novelty search remains closed.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09.
+- Active objective: results coherence review and subsequent bounded application synthesis. Earlier novelty search remains closed.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10.
 - Completed gates: G1, G2, G3.
-- Next eligible task: T10, assessment of R-T10-01 and integration of verified results.
-- Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapter 8 verified and frozen, subject to correction of concrete errors. Chapter 9 protocol approved; supplied results await assessment. Chapter 10 remains provisional. Glossary and references remain subject to consistency corrections.
+- Next eligible task: G4, independent results gate. Explicit researcher approval is required before T11.
+- Active chapter status: Chapters 1–7 retain conceptual foundation v1, with references to verified experimental results. Chapter 8 remains verified and frozen, subject to concrete corrections. Chapter 9 contains audited R-T10-01 results. Chapter 10 remains provisional. Glossary and references remain subject to final consistency corrections.
 - Literature: Foundation review complete. Use the active evidence ledger; admit or reinspect sources only for a named consequential gap.
-- Experiments: E01 and E02 run artifacts for R-T10-01 are present but have not undergone T10 assessment. E03 retired. R-T08-V01 and R-T09-V01 remain implementation and deterministic protocol verification records.
+- Experiments: Retain E01 and E02 from R-T10-01. All 26 prespecified prediction comparisons and four exact recognition controls passed T10 assessment. No repair cycle was used. E03 remains retired.
+- Provenance: Preserve the empty original pre-run verification log and separate post-run verification record. Original runtime-specific storage measurements and random-number streams were not independently reproduced.
 - Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
 - Archive: Historical material retired from the active working copy after preservation in Git history.
 
@@ -431,19 +432,84 @@ The subsequent snapshot contains R-T10-01 configuration, metadata, raw trial rec
 
 The Makefile provides repeatable deterministic verification and guarded one-time execution targets.
 
+### T10 — Experimental results assessment
+
+Assessment completed on 2026-12-15.
+
+The supplied project ZIP passed its integrity check. All 13 active content files, four workflow files, relevant Python sources, experiment records, and existing scientific figures were present and readable.
+
+R-T10-01 was selected as the requested run because it is the sole supplied formal experimental run and is identified in the current work packet.
+
+G3 authorization is explicitly recorded. The recorded source hashes match the supplied model.py, test_model.py, and run_experiments.py.
+
+The recorded runtime is CPython 3.15.2 on macOS 13.7.8, x86-64. The original runtime was not independently reproduced.
+
+Independent assessment established:
+
+- All 14 E01 analytical predictions agree exactly with direct weighted marginal calculations.
+- All 12 E02 analytical predictions agree exactly with independent finite-state probability propagation.
+- The parameter grid, exposure laws, repetition counts, seed schedule, metric bounds, and simultaneous tolerance agree with T09-v1.
+- All 69,632 stochastic trial identifiers are present and unique.
+- All 69,635 scheduled seed identifiers, including the three constructive comparator seeds, are distinct.
+- Every E01 recorded count and logical representation-construction counter agrees with independent reconstruction from its education sample.
+- Every E02 retained detector is sample-valid. Completion status, repertoire length, proposal count, and matching-test totals satisfy the construction contract and attainable test-cost constraints.
+- All three constructive comparators return four valid entries and agree with the predicted logical preprocessing and sampling counters.
+- All primary and descriptive summary statistics agree with independent reconstruction from the raw records.
+- All 26 prespecified prediction comparisons pass.
+- All four exact recognition controls agree in decisions, evaluation counts, and logical probe counts.
+
+The largest prediction discrepancy relative to its permitted half-width is approximately 0.602, for intermediate-survival completion probability. This does not justify a repair or change to the theory.
+
+The original run artifact SHA-256 hashes are:
+
+    6a3d6cc4f2050e90444a623640a1f0e48eaba72d34b9f129c5839e829572de39  config.json
+    be03f965e9de36fef8c2984789c15ba3f240b478e26e8b8288ec2993db8eec51  metadata.json
+    ce0b0e2782a7b9610a3e19d023844dc42b2bae6e914bc5f3a1a92017ad47935a  summary.json
+    93b483401aa7738cd346d0493c99a06e46dec18d821e44b98099f11656454d2b  trials.jsonl.gz
+
+The pre-run verification log is empty. The supplied post-run verification log records ten passing tests and a deterministic plan identical to the recorded configuration.
+
+Additional deterministic verification during T10 used Python 3.13.5:
+
+    cd models
+    python -m unittest -v test_model.py
+    python run_experiments.py --plan
+
+All ten tests passed. The regenerated plan matches the original configuration apart from seven reachable-byte measurements. The logical predictions, operation counters, and exact recognition outputs agree.
+
+Later verification does not establish successful verification immediately before execution. Original random-number streams were not replayed. Individual rejected candidate identities are not preserved, so rejected-proposal test histories were checked for consistency rather than reconstructed exactly.
+
+No stochastic experiment was rerun. No configuration, seed, or stopping rule was changed.
+
+E01 reproduces the exposure-dependent representation-count relationship. The shared byte table has the smallest recorded mean reachable size in all tested configurations, illustrating that an explicit count advantage does not establish superiority over stronger representations.
+
+E02 verifies finite-budget rejection behavior and the relevance of equal-information conditional construction. It does not compare common total-resource budgets or isolate survival probability from education-sample testing costs.
+
+The retained results establish neither operational generalization nor comparative application-level performance.
+
+F11 and F12 are generated exclusively from the verified R-T10-01 summaries. The proposed standard-library generator was executed successfully; both SVGs parsed, rendered, remained legible in grayscale, and regenerated byte-for-byte.
+
+The conceptual foundation requires no mathematical revision. Chapter 9 contains the canonical numerical findings, with concise dependent references in Chapters 3, 4, and 7.
+
+Original primary-source editions were not supplied. No new literature gap was identified, and no inherited source claim was represented as newly independently inspected.
+
+Outcome: RETAIN R-T10-01 and complete T10 after application of the manual edits. No repair cycle used. Recommend proceeding to G4 without expanding experimental scope.
+
 ## Current blockers / checks
 
-G3 is approved. No outstanding gate authorization requirement.
+G3 is approved. T10 assessment supports retaining the original E01 and E02 results.
 
-Assess the supplied R-T10-01 packet at T10. Verify source hashes, configuration, raw records, summaries, exact controls and prespecified prediction comparisons.
+No experimental correctness blocker has been identified. No experimental repair cycle has been used or is currently justified.
 
-The preceding verification log is empty. Preserve it and distinguish any subsequent verification from verification recorded before execution.
+Preserve the original empty pre-run verification log and separate post-run verification record. The provenance limitation is disclosed in Chapter 9 and does not justify rerunning the experiments.
 
-Do not rerun the experiment merely to repair missing provenance or because a result is unfavorable. Preserve all original run artifacts.
+Apply the T10 manual edits and generate F11 and F12 from the retained run summaries before preparing the G4 snapshot.
 
-At most one justified experimental repair cycle remains available under PLAN.md.
+G4 must independently assess whether the retained experiments resolve their named questions, whether all results are properly qualified, and whether the book remains coherent without unnecessary experimental expansion.
 
-The conceptual foundation may be reopened only for a concrete error, failed verification, consequential missing constraint or material new evidence.
+Explicit G4 approval is required before T11.
+
+The conceptual foundation may be reopened only for a concrete error, failed verification, consequential missing constraint, or material new evidence.
 
 
 ## Decisions
@@ -479,5 +545,6 @@ The conceptual foundation may be reopened only for a concrete error, failed veri
 | 2026-12-15 | Specify T09-v1: retain bounded E01 count reproduction and exposure sensitivity, E02 finite-budget construction comparison, mandatory exact controls, 4,096 repetitions per stochastic configuration and 26 prespecified prediction checks. Exclude additional stochastic coverage, opaque-search and exploratory experiments. | T09 outcome; explicit G3 approval required before execution. |
 | 2026-12-15 | G3 independent review finds T09-v1 scientifically adequate for bounded execution. Retain the existing code, configuration grid, exact controls, statistical protocol and stopping rule. | Recommend approval after minor documentation and provenance corrections; explicit researcher approval pending. |
 | 2026-12-15 | G3 explicitly approved following application of the gate corrections. Add guarded Makefile execution and deterministic verification targets. Preserve the existing R-T10-01 artifacts. | Approved by researcher. T10 eligible. |
+| 2026-12-15 | Retain R-T10-01 E01 and E02 results following successful independent assessment of configuration, raw records, exact controls, and all 26 prediction comparisons. Preserve provenance limitations and original artifacts. No repair cycle or additional experiment justified. | T10 outcome; G4 eligible after application of manual edits. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

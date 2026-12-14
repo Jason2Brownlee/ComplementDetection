@@ -56,6 +56,10 @@ Work task Txx. Start with the mathematical contract in Chapters 8–9, the curre
 ## P06 — Interpret returned run outputs (T10)
 
 ```text
+Extract the attached project ZIP, inspect its directory structure, and read all active chapters and workflow files directly. Treat this snapshot as the authoritative working copy. Preserve relative paths when proposing manual patches. Report any missing or unreadable files before proceeding.
+
+This task is being conducted in a separate chat. Assume that the preceding ordinary task's patches were accepted and applied when I request the next task. Use the current snapshot and STATUS.md as the durable handoff. Report consequential inconsistencies, but do not require a separate acceptance exchange. Formal gates still require explicit approval.
+
 Inspect the supplied actual code version, configuration, raw outputs and logs for run [ID]. Verify that they correspond to the approved protocol. Check exact controls, reproducibility, dependencies, uncertainty, anomalies and comparator matching. Separate measured data from theoretical predictions. If a result is surprising, diagnose possible implementation, sampling and modeling explanations before revising theory. Make publication-ready prose, tables and reproducible SVG plots only from verified data. Patch Chapter 9 and all consequential dependent claims. Clearly state what was not executed or cannot be verified. Do not rerun or change the protocol silently. Recommend retain, repair once, or discard.
 ```
 

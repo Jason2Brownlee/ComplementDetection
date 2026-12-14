@@ -6,7 +6,7 @@ SNAPSHOT_FILES = README.md PROJECT-INSTRUCTIONS.txt Makefile \
                  content/docs workflow models static/figures \
                  $(EXTRA)
 
-.PHONY: zip server verify run
+.PHONY: zip server verify run figures
 
 # Create project snapshot for ChatGPT.
 zip:
@@ -47,3 +47,9 @@ run:
 	cat "$$log"; \
 	$(PYTHON) run_experiments.py --approved-run R-T10-01 --output "$$out"
 
+
+# Regenerate measured figures from retained experimental summaries.
+# Does not execute or modify an experiment.
+figures:
+	$(PYTHON) models/generate_seed_figures.py
+	$(PYTHON) models/generate_result_figures.py

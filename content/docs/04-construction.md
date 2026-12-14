@@ -203,6 +203,8 @@ With independent proposals, the same replacement policy and the same number of r
 
 For a fixed draw budget, the equivalence remains true conditional on completing the requested number of entries, because the accepted candidate identities have the same conditional law independently of their acceptance waiting times. Incomplete construction and its costs must still be included in the comparison.
 
+The E02 results in §9.3 verify the finite-budget construction predictions and compare independent rejection with explicit conditional sampling in the position-specific chunk language. The comparison retains incomplete outputs and separates preprocessing from sampling costs.
+
 The matched-state identity of §2.4 specifies when equivalent repertoire distributions also imply equivalent downstream behavior.
 
 ### Constructing for coverage rather than sampling

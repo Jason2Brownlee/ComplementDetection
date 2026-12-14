@@ -112,3 +112,31 @@ No formal stochastic experiments were executed during T08 or T09.
 Do not implement L05 dynamic programming, L10 automata, distributed or continuous models, or a separate E03.
 
 `generate_seed_figures.py` regenerates the initial editable SVG diagrams and analytical plots. Update it only when retained figure changes require synchronization. Do not overwrite analytical figures with unverified measurements.
+
+
+## Retained experimental results
+
+R-T10-01 is the first approved execution of T09-v1. The T10 audit reconstructed all primary and descriptive summary statistics from the 69,632 raw stochastic trial records. All 26 prespecified prediction comparisons and four exact recognition controls passed.
+
+The original pre-run verification log is empty. Preserve it unchanged. The separately supplied post-run verification log records ten passing tests and the matching deterministic plan.
+
+Subsequent deterministic verification under Python 3.13.5 confirmed the logical configuration and exact controls. Seven reachable-byte measurements differed from the recorded runtime, consistent with the implementation-dependent storage metric. The original CPython 3.15.2 macOS environment was not reproduced.
+
+The original stochastic experiment was not rerun during T10. Random-number streams were not replayed. Rejected candidate identities are not individually preserved in the raw trial records.
+
+From the repository root, regenerate the measured SVG figures with:
+
+    make figures
+
+Alternatively:
+
+    python3 models/generate_result_figures.py
+
+The generator reads the retained configuration, metadata, and summary of R-T10-01 and writes:
+
+- `static/figures/F11-e01-counts.svg`
+- `static/figures/F12-e02-completion.svg`
+
+It uses only the Python standard library and does not execute experiments or modify the retained run data.
+
+Do not substitute these measured figures for the analytical seed figures. Keep the original run directory, figure generator, and generated SVGs together in future project snapshots.

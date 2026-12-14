@@ -74,7 +74,7 @@ The relevant constraint must be operationally consequential. If an existing Bool
 
 The complete r-chunk count crossover in §3.3 establishes a precise condition for fewer complementary entries. It does not establish smaller minimum storage, cheaper construction, or improved recognition.
 
-Evidence: §§3.1–3.5; L02, §IV-D, Theorems 4.2–4.3 and §V-A; L15, §§3–5.
+Evidence: §§3.1–3.5; L02, §IV-D, Theorems 4.2–4.3 and §V-A; L15, §§3–5; E01 numerical reproduction and representation comparison in §9.2 (R-T10-01).
 
 Decision consequence: compare equivalent decisions using the strongest feasible representations, including shared bitmaps, indexed constraints and compiled predicates. Retain a representation advantage only if it survives the relevant complete storage and operation accounting.
 
@@ -86,7 +86,7 @@ For independent proposals, the survival probability $p$ determines the expected 
 
 Accessible symbolic structure can permit direct conditional sampling or coverage-oriented construction. When only exhaustive recognition decisions are required, compilation may remove the need to generate individual detectors at all.
 
-Evidence: §§4.1–4.3; L05, §§2.1–2.3; L10, Theorems 3.1 and 4.6.
+Evidence: §§4.1–4.3; L05, §§2.1–2.3; L10, Theorems 3.1 and 4.6; E02 finite-budget construction verification in §9.3 (R-T10-01).
 
 The opaque-oracle control in §4.4 establishes a narrower positive result. Under its unstructured access assumptions, testing candidates is a justified search mechanism. Randomized enumeration without replacement is optimal for the stated first-success query objective; independent rejection with replacement need not be.
 
