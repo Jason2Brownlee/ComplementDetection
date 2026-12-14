@@ -7,7 +7,7 @@ cd models
 python -m unittest -v test_model.py
 ```
 
-Run R-T08-V01 used Python 3.13.5; the actual test log and source SHA-256 hashes are in `verification/R-T08-V01.txt`. Ten tests passed. This is implementation verification, not an E01 or E02 experiment. The exact tests have no sampling uncertainty; their acceptance tolerance is zero disagreement in integer counts, decisions and rational probabilities. Fixed-seed smoke tests use seeds 9 and 3; their exact sequences are not experimental findings. Stop after the finite test suite; diagnose any failure before proceeding.
+Run R-T08-V01 used Python 3.13.5; the actual test log and source SHA-256 hashes are in `R-T08-V01.txt`. Ten tests passed. This is implementation verification, not an E01 or E02 experiment. The exact tests have no sampling uncertainty; their acceptance tolerance is zero disagreement in integer counts, decisions and rational probabilities. Fixed-seed smoke tests use seeds 9 and 3; their exact sequences are not experimental findings. Stop after the finite test suite; diagnose any failure before proceeding.
 
 ## Interfaces and information boundary
 
@@ -34,8 +34,83 @@ Common input validation, random-number internals, object allocation, hash operat
 
 `test_model.py` uses independent integer-mask matching for all 804 subset/width cases at lengths 1–3; tests every object, complete explicit counts, indexed and scan decisions and actual probes. The correlated-bit controls include every ordered repertoire for sizes 1–6. The integrated example checks four ordered two-entry repertoires and all 512 length-three proposal paths, including failure, partial output and conditional-on-completion equality with all four conditional rank paths. Exposure checks use exact weighted enumeration for lengths 2, widths 1–2, n=0–3, with uniform, skewed and zero-mass weights; the crossover checks use the declared laws. Opaque verification enumerates every valid subset and budget for N=1–4, plus N=6, valid IDs (0,1) or empty, budgets 3 and 6. It checks first-success probability, stopped attempt count, winner distribution, query trace and empty/budget distinctions. The full-length counterexample and two-world control are exact checks, not additional model families.
 
-## Future experiments
+## Frozen experiment packet
 
-T09 freezes the bounded E01/E02 configurations, per-repetition seeds, sample counts, prediction tolerances, uncertainty and output schema; G3 must approve them before execution. Keep raw per-trial rows with configuration and seeds. Preserve `config.json`, exact commands, Python version, code commit or file hashes, raw CSV/JSON, and figure provenance for each approved run. No stochastic experiments have been executed in T08. Do not implement L05 dynamic programming, L10 automata, distributed or continuous models, or a separate E03.
+Protocol T09-v1 is specified in Chapter 9 and implemented in `run_experiments.py`.
 
-`generate_seed_figures.py` regenerates the initial editable SVG diagrams and analytical plots; it uses only the standard library and overwrites seed figures. Update it only when retained figure changes require synchronization.
+### Deterministic verification
+
+From the repository root:
+
+```sh
+cd models
+python -m unittest -v test_model.py
+python run_experiments.py --plan
+```
+
+Plan mode performs no stochastic experiment. It verifies the configured exposure predictions against the reference expectation function, independently enumerates candidate validity and matching-test costs, and evaluates the mandatory exact recognition cases.
+
+Expected plan structure:
+
+- 14 E01 configurations.
+- Three E02 configurations.
+- 4,096 repetitions per stochastic configuration.
+- 26 primary stochastic prediction comparisons.
+- Four exact recognition control configurations.
+- Normalized simultaneous uncertainty half-width approximately 0.0291207749.
+
+### Formal execution
+
+Do not execute the following command before explicit G3 approval.
+
+```sh
+cd models
+python -m unittest -v test_model.py > R-T10-01-verification.txt 2>&1 && \
+python run_experiments.py \
+    --approved-run R-T10-01 \
+    --output runs/R-T10-01
+```
+
+The run ID is reserved for the first approved execution of the combined E01/E02 packet.
+
+The runner refuses to overwrite an existing output directory. The command-line approval flag records the requested execution mode; it cannot independently establish researcher approval.
+
+Preserve unsuccessful runs and partial output. A nonzero exit status indicates a failed verification, execution error or prediction outside the prespecified tolerance. Investigate before rerunning.
+
+### Output schema
+
+| File | Contents |
+|---|---|
+| `R-T10-01-verification.txt` | Exact reference test output preceding the run |
+| `runs/R-T10-01/config.json` | Protocol version, complete parameter grid, exposure weights, seed bases, rational predictions, uncertainty and exact recognition outputs |
+| `runs/R-T10-01/metadata.json` | Run ID, execution command, Python implementation and version, platform and source SHA-256 hashes |
+| `runs/R-T10-01/trials.jsonl.gz` | Gzip-compressed JSON Lines, one record per stochastic trial |
+| `runs/R-T10-01/summary.json` | Empirical summaries, predictions, tolerance checks and constructive comparator outputs |
+
+The expected raw record count is 69,632: 57,344 E01 education trials and 12,288 E02 rejection trials.
+
+The three conditional-construction outputs are stored separately in `summary.json`, not counted as repeated stochastic comparisons.
+
+Every raw record identifies the experiment, zero-based configuration index, repetition index and random seed. Configuration indexes are resolved against `config.json`.
+
+E01 records contain the ordered education sample, absent count and representation-specific logical counters and reachable sizes.
+
+E02 records contain the ordered retained repertoire, including duplicates and partial outputs, actual construction counters and reachable output size.
+
+The exact recognition records include object-level decisions, class denominators, error counts, held-out known-class rates and total indexed probes over the complete object universe.
+
+Primary stochastic summaries contain sample size, mean, sample standard deviation, standard error, exact rational prediction, bounded-variable interval and tolerance outcome.
+
+Storage summaries are descriptive. Heterogeneous resource counters must not be summed as equivalent machine operations.
+
+### Handoff and stopping
+
+Return the run directory, preceding verification log and actual source files in the project ZIP for T10.
+
+Do not execute a second run merely because the first result is unfavorable. Preserve the original configuration, seeds and outputs. PLAN.md permits at most one justified repair cycle.
+
+No formal stochastic experiments were executed during T08 or T09.
+
+Do not implement L05 dynamic programming, L10 automata, distributed or continuous models, or a separate E03.
+
+`generate_seed_figures.py` regenerates the initial editable SVG diagrams and analytical plots. Update it only when retained figure changes require synchronization. Do not overwrite analytical figures with unverified measurements.

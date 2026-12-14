@@ -2,12 +2,12 @@
 
 - Version: conceptual foundation v1; G2 approved 2026-12-15.
 - Active objective: bounded computational verification and subsequent application synthesis. Earlier novelty search remains closed.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09.
 - Completed gates: G1, G2.
-- Next eligible task: T09 — Freeze the E01 and E02 experimental protocols.
+- Next eligible task: G3 — Formal pre-run review of the frozen T09-v1 experiment packet. Explicit researcher approval is required before formal execution.
 - Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapter 8 model specification verified and frozen, subject to correction of concrete errors. Chapters 9–10 remain provisional. Glossary and references remain subject to consistency corrections.
 - Literature: Foundation review complete. Use the active evidence ledger; admit or reinspect sources only for a named consequential gap.
-- Experiments: E01 and E02 retained but unexecuted. E03 retired. G2 and R-T08-V01 are analytical and implementation verification, not formal experimental runs.
+- Experiments: E01 and E02 specified in protocol T09-v1 but not formally executed. E03 retired. R-T08-V01 and R-T09-V01 are implementation and deterministic protocol verification records, not stochastic experiment results.
 - Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
 - Archive: Historical material retired from the active working copy after preservation in Git history.
 
@@ -41,7 +41,7 @@ The revised Chapter 3 establishes:
 
 - Exact same-output equivalence of complete observed and absent r-chunk representations.
 - The crossover-closed language characterization.
-- An exact finite example with unequal nonzero representation counts and structural holes.
+- Active chapter status: Chapters 1–7 frozen as conceptual foundation v1. Chapter 8 model specification verified and frozen, subject to correction of concrete errors. Chapter 9 experimental protocols specified and awaiting G3 approval; measured results remain absent. Chapter 10 remains provisional. Glossary and references remain subject to consistency corrections.
 - The deterministic count comparison and iid uniform expected crossover.
 - The exact sampling-without-replacement distinction.
 - The iid nonuniform-marginal expectation and convexity comparison.
@@ -312,7 +312,7 @@ The reference implementation now supports:
 - Opaque verified-first-success search with and without replacement.
 - Separate logical operation, representation, workspace and diagnostic-storage counters.
 
-Run R-T08-V01 was executed under Python 3.13.5. All ten tests passed. The actual output and source SHA-256 hashes are retained in `models/verification/R-T08-V01.txt`.
+Run R-T08-V01 was executed under Python 3.13.5. All ten tests passed. The actual output and source SHA-256 hashes are retained in `models/R-T08-V01.txt`.
 
 The independent controls verified:
 
@@ -335,13 +335,66 @@ No additional model family, external library or exploratory experiment is justif
 
 Outcome: T08 complete. The researcher confirmed application of the manual edits. T09 is eligible.
 
+### T09 — Frozen experiment protocols
+
+The authoritative snapshot was inspected, including all active chapters, workflow files and relevant Python sources. No required active scientific file was missing or unreadable.
+
+The supplied model and test-suite SHA-256 hashes match R-T08-V01. All ten reference tests passed again under Python 3.13.5.
+
+Two snapshot inconsistencies were identified and corrected in the proposed edits: the documented location of the existing T08 verification log and the obsolete rendering acceptance section in STYLE.md.
+
+Protocol T09-v1 retains:
+
+- E01 numerical reproduction of the uniform-exposure count expectation and sensitivity analysis under skewed exposure.
+- E02 finite-budget rejection effort and reliability, compared with equal-information conditional construction.
+- All mandatory exact finite recognition, coverage, representation and opaque-access controls.
+
+The protocol contains 14 E01 configurations and three E02 configurations, with 4,096 repetitions per stochastic configuration. Three additional conditional-construction executions record the deterministic logical comparator counters.
+
+The planned raw trial count is 69,632. There are 26 prespecified primary stochastic prediction comparisons.
+
+Use simultaneous bounded-variable Hoeffding intervals with a Bonferroni correction at familywise alpha 0.05. The normalized half-width is approximately 0.0291207749. Exact identities require zero disagreement.
+
+The expected stopped matching-test count is derived independently from the mean matching-test cost per candidate and the expected stopped proposal count. All primary predictions are retained as exact rational values.
+
+Run R-T09-V01 is deterministic protocol verification, performed under Python 3.13.5:
+
+- Command from models/: python run_experiments.py --plan
+- Protocol: T09-v1
+- E01 configurations: 14
+- E02 configurations: 3
+- Primary stochastic comparisons: 26
+- Normalized half-width: 0.029120774891646824
+- Exact recognition controls: four configurations, all passed.
+- Independent exposure expectation and candidate-validity checks: passed.
+
+The tested proposed runner had SHA-256:
+
+5c6a4831d17404b65c6f9ba7d1efb252fed86504b02b80f17a897244ee676404
+
+The stochastic execution branch was not executed. The recorded verification establishes the deterministic plan behavior, not the correctness of every future execution or the numerical experiment outcomes.
+
+The opaque first-success comparison remains an exact control. Repeated stochastic coverage and opaque-search experiments would not resolve an additional consequential question.
+
+No target-label tuning, additional model family, application experiment or exploratory study is admitted.
+
+No changes to model.py, test_model.py, the conceptual foundation, glossary, evidence ledger or scientific figure sources are required.
+
+Outcome: T09 protocol design complete, subject to application of the manual edits and G3 review. Recommend proceeding to G3 without expanding the experiment scope.
+
 ## Current blockers / checks
 
-No unresolved scientific or implementation blocker prevents T09.
+The frozen T09-v1 protocol is ready for formal G3 review.
 
-T08 edits have been applied. Preserve the supplied verification record.
+The exact reference suite and deterministic plan mode have passed. The stochastic execution branch remains unexecuted.
 
-T09 must specify the remaining E01 and E02 configurations, repetitions, independent seeds, predictions, uncertainty, stopping rules and output schema. Formal experiment execution remains unauthorized until G3 approval.
+G3 must independently review the experiment runner, configuration grid, information boundaries, predictions, counters, output schema, seed allocation, statistical tolerances and stopping rules.
+
+Explicit researcher approval of G3 is required before formal E01/E02 execution.
+
+Following approval, execute the bounded packet locally and retain the actual run directory, verification log and source files for T10.
+
+No additional literature review, stochastic coverage experiment or opaque-search simulation is presently justified.
 
 The conceptual foundation may be reopened only for a concrete error, failed verification, consequential missing constraint or material new evidence.
 
@@ -375,5 +428,6 @@ The conceptual foundation may be reopened only for a concrete error, failed veri
 | 2026-12-15 | Freeze the two retained reference model contracts following successful exact implementation verification in R-T08-V01. Retain indexed direct recognition and matched conditional construction as substantive comparators. Do not add exploratory experiments or stochastic repetitions of verified identities. | T08 outcome; freeze the remaining experimental protocols at T09. |
 | 2026-12-15 | Assume the researcher-managed Hugo site works. Site verification is outside the research, gate and release workflow. Retain scientific figure and source-format checks. | Explicit researcher instruction. |
 | 2026-12-15 | All proposed changes must be supplied as specific manual edits inline, including complete code and SVG content where required. No downloadable patch files or replacement repositories. | Permanent workflow convention. |
+| 2026-12-15 | Specify T09-v1: retain bounded E01 count reproduction and exposure sensitivity, E02 finite-budget construction comparison, mandatory exact controls, 4,096 repetitions per stochastic configuration and 26 prespecified prediction checks. Exclude additional stochastic coverage, opaque-search and exploratory experiments. | T09 outcome; explicit G3 approval required before execution. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

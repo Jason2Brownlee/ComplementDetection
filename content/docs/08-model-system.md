@@ -78,7 +78,7 @@ Run R-T08-V01 passed all ten tests under Python 3.13.5. The checks include exact
 
 The full-length language counterexample is verified by direct enumeration of its eight candidate strings, not by introducing an additional executable model family.
 
-The actual verification output and source hashes are retained in `models/verification/R-T08-V01.txt`. These are exact implementation checks, not executions of E01 or E02.
+The actual verification output and source hashes are retained in `models/R-T08-V01.txt`. These are exact implementation checks, not executions of E01 or E02.
 
 ## 8.4 Opaque construction control
 

@@ -3,91 +3,267 @@ title: "Predictions, reproduction, and experiments"
 weight: 90
 ---
 
-
 ## 9.1 Evidence types
 
-A unit test checks code against a known case. A mathematical reproduction independently implements a published or derived result. Sensitivity analysis changes assumptions to identify limits. An exploratory experiment can suggest a new relationship but does not establish it without suitable follow-up. Report these separately. The prior project ran no computational experiments; this chapter starts with protocols and exact expectations only.
+A unit test checks an implementation against a known result. Mathematical reproduction independently implements a published or derived prediction. Sensitivity analysis changes assumptions to examine their consequences. Exploratory experiments seek relationships not already specified by the model.
 
-Unless a protocol explicitly declares another decision policy, the core finite-model classification experiments use the binary match-as-target convention of Chapter 2. Report raw recognition coverage separately where it differs from final decisions. An alert-only or abstaining extension must specify its terminal decision states, clearance or escalation rules, and class-conditional outcome probabilities before execution.
+These activities provide different kinds of evidence. Agreement with an exact identity verifies an implementation; it does not independently establish the empirical usefulness of its assumptions.
 
-Equal-information comparisons share accessible data and queries. Equal-repertoire comparisons additionally match the retained collection, including its multiplicity or distribution where relevant. Exhaustive-classifier comparisons match the modeled decision predicate. Do not infer equal operational costs from decision equivalence alone.
+Run R-T08-V01 verifies the exact finite controls and reference implementation. The remaining experiments examine exposure-dependent representation counts and finite-budget construction behavior. No exploratory experiment is required.
+
+The reference implementation uses the information boundaries, matching language, binary decision policy and resource-accounting conventions of Chapter 8. Equal-information comparisons share accessible observations and permitted queries. Equal-repertoire comparisons additionally match the required repertoire distribution or collection. Exhaustive-classifier comparisons match the modeled decision predicate.
+
+Neither E01 nor E02 uses target labels to select parameters or construction policies.
 
 ## 9.2 E01 — Explicit representation and closure
 
-**Question:** Under the r-chunk language, how do modeled decisions and explicit counts change with sample size and structure?
+**Question:** How do the expected size and variability of complete explicit r-chunk representations depend on education exposure?
 
-**Prediction:** The exhaustive direct and complementary r-chunk classifiers agree on every object. The complete explicit counts always sum to $t2^r$. Under iid uniform full-string draws, expected counts cross at the value derived in §3.3. Under iid nonuniform exposure, use the exact chunk-marginal expectation derived in the same section. Uniform marginals minimize the expected absent count at fixed sample size; skew can delay or eliminate the expected count crossover. These predictions concern complete explicit representations, not minimum storage or lifecycle cost.
+### Predictions
 
-**Protocol:** Exhaustively enumerate tiny universes and training subsets. For count verification, generate iid full-string observations from prespecified uniform and skewed laws and compare observed sets, absent sets and bitmaps.
+The direct and complementary exhaustive r-chunk classifiers agree on every object (§3.2).
 
-Use the uniform and independent skewed-bit examples in §3.3 as analytical reference cases. For the skewed case, record the generating bit probability and derive the window marginals from that law rather than estimating the predicted means from the same samples used for verification.
+Their complete explicit entry counts satisfy
 
-Include the exact unequal-list example in §3.2. Record the logical count of entries separately from actual representation storage, including bitmap allocation and indexing overhead.
+$$
+N_P+N_N=t2^r.
+$$
 
-Keep representation-count verification distinct from recognition evaluation. Uniform sampling over the entire object universe corresponds to a full-support known-class distribution and therefore has no nonempty target complement. Do not report target-detection rates for that setting.
+For independent uniform education observations, the expected absent count is
 
-For recognition evaluation, use the separately specified proper known classes and education samples in §8.3. Evaluate the full known class, its held-out subset and the target complement separately under uniform finite-population encounters. Report their denominators, modeled closure size, false-positive counts, target recognition counts and storage accounting. Held-out known-class rates are conditional on objects absent from the education sample, not estimates from independent validation encounters.
+$$
+\mathbb E[N_N]=t2^r(1-2^{-r})^n.
+$$
 
-Include the exact structural-hole, incomplete-exposure and integrated count-survival-coverage controls. Run R-T08-V01 verifies the relevant deterministic identities; stochastic repetition of these identities is unnecessary.
+This reproduces the complete-list count relationship in L02, §V-A, Eqs. 1–3, under the independent-draw assumptions of §3.3.
 
-For the incomplete-exposure control, verify the exact conditional coverage prediction in §5.2 by enumerating small ordered repertoires with replacement. Record false-positive and true-positive rates separately. This is an exact identity check, not a stochastic generalization benchmark.
+For independent nonuniform education observations,
 
-Do not use evaluation labels to select the matching width, repertoire size or education policy. If a target-informed parameter-selection control is retained, identify its additional information explicitly.
+$$
+\mathbb E[N_N]=
+\sum_{i=1}^{t}\sum_u(1-p_{i,u})^n.
+$$
 
-Use repeated independent sample draws, seeds and uncertainty for empirical means. Reproduce analytical curves and overlay measured means only after execution.
+Window dependencies do not invalidate this expectation, but they affect count variability.
 
-**Interpretation:** Failure of exact equality indicates a code or definition error. A shifted count crossover under skew is a sensitivity result, not evidence against the uniform theorem. A smaller repertoire does not imply lower error.
+Uniform chunk marginals minimize the expected absent count at a fixed sample size. The skewed-exposure comparison is a sensitivity analysis of this relationship.
+
+### Fixed configurations
+
+Use binary strings of length four.
+
+| Width | Education law | Sample sizes |
+|---|---|---|
+| 3 | Uniform full-string draws | 1, 5, 6, 12 |
+| 2 | Uniform full-string draws | 2, 3, 6, 7, 12 |
+| 2 | Independent bits, probability of one equal to 0.9 | 2, 3, 6, 7, 12 |
+
+Draw independently with replacement. The uniform distribution assigns every string integer weight one. The skewed distribution assigns a string containing $h$ ones integer weight $9^h$.
+
+Both distributions have full support on the object universe. Thus these count experiments have no nonempty target class and do not estimate target recognition accuracy.
+
+Use 4,096 independent sample repetitions per configuration. The widths, distributions and sample sizes are fixed before execution.
+
+For every sampled education sequence, independently build the complete observed-pattern index, complete absent-pattern index and shared observed-pattern bitmap. The three methods receive the same ordered sample.
+
+Record:
+
+- Ordered education observations, configuration and random seed.
+- Complete observed and absent entry counts.
+- Window updates, language membership tests and logical workspace counts.
+- Bitmap initialization, temporary payload and final-copy counts.
+- Reachable Python object sizes for each representation.
+
+The primary stochastic metric is the absent count. The observed count follows exactly from the count identity and does not require a separate statistical test.
+
+Storage measurements are descriptive and implementation-specific. They do not estimate minimum representation size, exclusive allocation or peak memory.
+
+### Exact recognition controls
+
+Recognition evaluation is separate from the full-support count experiments.
+
+Use the proper known classes and education samples of §8.3. Evaluate the complete observed index, absent index and bitmap on every object. Record all class denominators, modeled closure size, false positives, true positives, false negatives, held-out known-class errors and indexed window probes.
+
+Retain the structural-hole controls at widths one and two, the incomplete-exposure control and the integrated example of §7.4.
+
+Held-out known-class evaluation is conditional on absence from the education sample. It is not an independent operational validation sample.
+
+The exact ordered-repertoire enumeration in R-T08-V01 verifies incomplete-exposure coverage and the integrated two-entry repertoire prediction. No additional stochastic coverage experiment is required.
+
+### Interpretation
+
+The uniform comparison reproduces an analytical count relationship. The skewed comparison illustrates its dependence on the exposure law.
+
+A measured count mean outside its prespecified tolerance requires diagnosis. It does not by itself invalidate the mathematical expectation.
+
+The analytical crossover remains the canonical crossover result. The stochastic means need not resolve the exact side of the boundary at nearby sample sizes.
+
+A smaller explicit representation does not imply lower recognition error or lower implementation storage than every equivalent alternative.
 
 ## 9.3 E02 — Screening and construction
 
-**Question:** When does rejection become costly, and how does empirical access affect the construction choice?
+**Question:** How do survival probability and finite construction budgets affect screening effort and construction reliability relative to direct conditional construction?
 
-**Prediction:** For independent uniform candidate draws with replacement and positive survival probability $p$, the expected number of draws required to obtain $M$ survivors without a draw limit is $M/p$, with variance $M(1-p)/p^2$. Completion probability within a draw budget follows the binomial-tail identity in §4.1. Exact conditional sampling produces the same completed survivor law at matched replacement policy. Under a fixed draw budget, compare that law conditional on completion and report incomplete construction separately. Under the opaque oracle, first-success probabilities and expected attempt counts follow §4.4 for independent rejection and randomized enumeration.
+### Predictions
 
-The unbounded expected draw count and variance must not be estimated by treating only successful budget-truncated trials as an unconditioned sample. Finite-budget completion, truncated construction effort and completed-repertoire distributions are separate quantities. The opaque-oracle success event likewise requires a successful validity query, not an unverified guess.
+For independent proposals with replacement and survival probability $p$, the unbounded number of draws required to obtain $M$ survivors has expectation $M/p$ and variance $M(1-p)/p^2$, provided $p>0$ (§4.1).
 
-For either search procedure, the expected stopped attempt count under a budget $b$ can be obtained from the corresponding first-success distribution:
+Let $K_j$ denote the number of valid proposals in $j$ independent draws, including hypothetical draws after an implementation would stop.
+
+Then
+
+$$
+K_j\sim\operatorname{Binomial}(j,p).
+$$
+
+For a budget $b$, completion probability is
+
+$$
+\Pr(Q\leq b)=\Pr(K_b\geq M).
+$$
+
+The expected actual proposal count is
 
 $$
 \mathbb E[\min(Q,b)]
-=\sum_{j=0}^{b-1}\Pr(Q>j).
+=\sum_{j=0}^{b-1}\Pr(K_j<M).
 $$
 
-This follows by expressing the stopped count as the sum of indicators that each successive attempt is required.
+The expected number of retained entries is
 
-For the integrated r-chunk example in §7.4, requesting two survivors with a three-proposal budget gives completion probability $5/32$ and expected stopped draw count $47/16$. Run R-T08-V01 verifies these quantities by enumeration of all 512 equally probable proposal paths. It also verifies equality of the completed-repertoire distribution with exact conditional sampling.
+$$
+\mathbb E[\min(K_b,M)]
+=\sum_{a=1}^{M}\Pr(K_b\geq a).
+$$
 
-The comparison therefore distinguishes construction reliability, truncated construction effort and the distribution of successful outputs. Report all three rather than restricting the analysis to successful runs.
+These identities follow by expressing each stopped count as a sum of indicators.
 
-**Protocol:** For shared education samples, compare rejection and explicit conditional sampling at matched requested repertoire size, uniform proposal distribution and replacement policy. Computing the valid set is part of the constructive method's cost. Record preprocessing, candidate generation, matching tests, early exits, auxiliary storage, retained output and incomplete construction.
+Let $c(d)$ be the number of education-observation matching tests required by candidate $d$, using the specified sample order and early rejection. Under uniform proposals, define
 
-Separately compare deterministic absent-set construction and direct observed-pattern constraints under the same exhaustive recognition predicate. Do not compare exhaustive decisions against arbitrary finite-repertoire decisions as though they were necessarily equivalent.
+$$
+\bar c=\frac{1}{|D|}\sum_{d\in D}c(d).
+$$
 
-For the opaque control, vary $N$, $k$ and attempt budget $b$ under the access contract in §8.4. Verify the exact six-candidate example before repeated trials. Record actual oracle calls and repeated candidate IDs separately from attempts. For $k=0$, terminate at a declared finite budget rather than loop indefinitely.
+Whether another proposal is required depends only on previous proposals. Its expected matching-test count, conditional on being required, is therefore $\bar c$.
 
-T09 specifies the parameter grid, repetitions, seeds, uncertainty and stopping rules before execution.
+The expected total number of matching tests is consequently
 
-**Interpretation:** A test-count improvement is not a universal runtime or lifecycle result. The opaque oracle verifies search behavior only.
+$$
+\bar c\,\mathbb E[\min(Q,b)].
+$$
 
-Computing a valid detector set from shared education observations is an equal-information construction route, provided its preprocessing and storage costs are included. Supplying a hidden valid set externally, when it is not available through the shared information and permitted queries, is an additional-information control.
+This prediction counts logical matching tests, not elapsed time.
 
-## 9.4 Coverage and locality controls
+The exact integrated example with two requested survivors and a three-proposal budget has completion probability $5/32$ and expected stopped draw count $47/16$. R-T08-V01 verifies these quantities and the conditional distribution of completed repertoires.
 
-Structural holes, incomplete exposure and equivalent direct and complementary predicates are mandatory exact controls within the finite string model and E01.
+### Fixed configurations
 
-The analytical examples in Chapters 5–6 establish the additional limitations involving replication, local observations, communication and clearance. These results do not require a separate stochastic coverage experiment or distributed simulator.
+Use three-bit objects, width two, four requested retained entries and a rejection budget of 16 proposals.
 
-The exact controls already establish the required decision and coverage identities for their finite configurations. Do not introduce stochastic experiments solely to reconfirm those identities.
+| Configuration | Ordered education sample | Valid entries | Survival probability |
+|---|---|---:|---:|
+| High | 000 | 6 | 3/4 |
+| Intermediate | 000, 011, 101 | 2 | 1/4 |
+| Low | 000, 001, 010, 011, 100, 101 | 1 | 1/8 |
 
-Repeated trials are justified where they illustrate exposure-dependent count variation, finite-budget construction reliability or the distribution of construction effort. The opaque first-success comparison can be retained as an exact control unless an additional configuration illustrates a consequential resource distinction.
+Each configuration receives 4,096 rejection repetitions. The education sample remains fixed within a configuration.
 
-No exploratory experiment is required.
+The construction algorithms receive only the ordered education sample, matching language, requested output size, permitted budget where applicable and random inputs.
 
-## 9.5 Reporting template and stopping rule
+The evaluator independently enumerates candidate validity and first-match test costs to establish the analytical predictions.
 
-For each retained run record ID, purpose, code commit, Python version, configuration, seed(s), raw output path, sample sizes, metrics, uncertainty, prediction, comparison, result and limitations. Save the plot generator or underlying data. Use actual numerical results and figures only after inspecting outputs. Exact identities need exact verification, not arbitrary significance testing. Prespecify stochastic repetitions and tolerances at T09 before running; if a prediction fails, isolate the cause before rerunning.
+The constructive comparator builds the complete valid list from the same education sample and independently samples uniform survivor ranks with replacement. It receives no externally supplied validity set.
 
-The computational program is limited to E01, E02 and their required exact controls. Stop when these checks adequately verify the implementation and illustrate the stated analytical predictions.
+The completed-repertoire laws agree under the assumptions of §4.2. Completion probabilities need not agree. Rejection retains and reports partial output when its budget expires.
 
-A failed verification requires diagnosis and correction, or an explicit limitation. It does not justify expanding the experiment program. No experimental measurements or measured plots have yet been entered here.
+Execute the constructive comparator once per configuration to record its deterministic logical preprocessing and sampling counters. Repeated stochastic estimation of its completed-repertoire law is unnecessary because the law is established analytically and checked exactly in R-T08-V01.
 
+### Metrics
+
+For every rejection trial, retain the ordered output, including duplicates and incomplete repertoires, and record:
+
+- Completion status.
+- Actual candidate proposals.
+- Actual education matching tests.
+- Retained entries.
+- Reachable output-repertoire bytes.
+
+For the constructive comparator, record window updates, candidate-language tests, observed workspace entries, valid-list entries, rank draws, retained output and reachable output bytes.
+
+The primary stochastic metrics are completion, stopped proposal count, matching-test count and retained-entry count.
+
+Compare all rejection trials with the exact finite-budget predictions. Do not estimate unbounded construction effort by discarding unsuccessful trials.
+
+The constructive comparator's logical preprocessing and sampling counters are deterministic for each fixed sample. Its single recorded output size is illustrative rather than an estimate of a storage distribution.
+
+No target recognition metric is used for construction selection.
+
+### Interpretation
+
+A declining valid fraction can reduce construction reliability even when a nonempty valid set exists.
+
+The comparison examines independent rejection against a feasible equal-information constructive route. The latter's preprocessing and workspace costs must remain visible.
+
+These counters do not establish a universal runtime ordering or lifecycle advantage. The methods' completed-output distributions agree, but an incomplete rejection output is not operationally equivalent to a complete constructive output.
+
+## 9.4 Coverage and opaque-access controls
+
+R-T08-V01 establishes the mandatory exact finite controls:
+
+- Exhaustive direct and complementary decision equivalence.
+- Structural holes and matching-width dependence.
+- Incomplete-exposure false-positive and target-coverage behavior.
+- Integrated representation, survival and coverage relationships.
+- Conditional sampling and budgeted rejection identities.
+- Empty-valid-set termination.
+- Opaque verified-first-success search.
+
+The opaque comparison retains the access contract in §8.4. Randomized enumeration avoids repeated candidate queries but requires an explicit candidate pool in the reference implementation. Independent rejection requires no such pool.
+
+Exact finite enumeration already verifies success probabilities, stopped attempt counts, returned-candidate distributions and termination states. Another opaque stochastic experiment would not resolve a remaining scientific question.
+
+The analytical locality, communication and renewal controls remain in Chapter 6. There is no separate E03, distributed simulator or stochastic coverage experiment.
+
+## 9.5 Execution, uncertainty and stopping rule
+
+The frozen protocol is implemented in `models/run_experiments.py`, with execution instructions in `models/README.md`.
+
+The deterministic plan mode verifies the configured predictions and exact recognition controls without executing the stochastic experiments.
+
+Use the following seed schedules, with zero-based configuration index $c$ and repetition index $j$:
+
+| Procedure | Seed |
+|---|---|
+| E01 education sampling | 1000000 + 10000c + j |
+| E02 rejection | 2000000 + 10000c + j |
+| E02 constructive comparator | 3000000 + c |
+
+The schedules allocate distinct deterministic seeds. Reproducibility requires recording the Python implementation and version. Statistical interpretation assumes independent sampling under the specified laws.
+
+There are 14 E01 count comparisons and 12 E02 construction comparisons. Each uses 4,096 repetitions.
+
+For a primary metric bounded between zero and $A$, use the simultaneous Hoeffding half-width
+
+$$
+A\sqrt{\frac{\ln(2K/\alpha)}{2R}},
+$$
+
+where $K=26$, $\alpha=0.05$ and $R=4096$.
+
+The normalized half-width is approximately 0.02912. The union bound gives simultaneous coverage of at least 95 percent under the independent-sampling assumptions.
+
+Use the complete language size as the E01 count bound. The E02 bounds are one for completion, the proposal budget for draws, the budget times sample length for matching tests, and the requested repertoire size for retained entries.
+
+Report empirical means, sample standard deviations and standard errors. The bounded-variable intervals provide the prespecified prediction checks; storage summaries are descriptive.
+
+Exact identities require zero disagreement. Numerical predictions are retained as exact rational values in the run configuration.
+
+Preserve the run ID, source hashes, Python version, platform, configuration, seeds, exact control outputs, raw trial records and summary statistics.
+
+Execute the frozen packet once following G3 approval. Stop after the fixed repetitions. Do not increase sample sizes, change seeds or tune configurations in response to the observed results.
+
+If an exact check fails, diagnose the implementation or definition error. If a stochastic prediction falls outside its tolerance, preserve the original output and investigate sampling, implementation and prediction assumptions before considering a repair.
+
+At most one justified experimental repair cycle is permitted under PLAN.md. Narrow or discard an unreliable result rather than indefinitely extending the experiment program.
+
+No formal E01 or E02 stochastic results have yet been obtained. F04 remains an analytical prediction figure. Measured plots and numerical findings will be added only after approved execution and inspection of the returned outputs.
