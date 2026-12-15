@@ -9,7 +9,7 @@ weight: 30
 
 If a model must enumerate the states of a finite universe, representing a class with five elements can be cheaper than representing its complement with ninety-five. This difference concerns the chosen representation, not logical negation itself.
 
-![A 100-state universe with five target states](/figures/F03-enumeration.svg)
+![A 100-state universe with five target states](/ComplementDetection/figures/F03-enumeration.svg)
 
 *Figure F03. Illustrative exact enumeration: five target states versus ninety-five known states. Both lists describe the same partition when membership negation is allowed. This is a count example, not a universal memory comparison.*
 
@@ -197,7 +197,7 @@ This holds for $0\leq n\leq2^\ell$, with a zero numerator when insufficient nonm
 
 Window overlap introduces dependence between chunk occurrences, but linearity of expectation does not require independence between windows. Dependencies matter for the variance and joint distribution of the counts.
 
-![Expected positive and negative list counts as a function of sample size](/figures/F04-crossover.svg)
+![Expected positive and negative list counts as a function of sample size](/ComplementDetection/figures/F04-crossover.svg)
 
 *Figure F04. Analytical prediction for $r=3$, normalized per window. Independent uniform full-string draws with replacement. The curves interpolate between integer sample sizes; no experimental measurements are shown.*
 

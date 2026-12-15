@@ -12,6 +12,7 @@ Assume previous ordinary editorial patches were accepted and applied when I requ
 Return specific manual edits inline, each with exact relative path, stable section/ID, ADD/DELETE/REPLACE/REPLACE FILE operation, unique exact anchor/range and complete new content in a fenced block. Include complete SVG and generator edits where required. No patch files or replacement repo. Preserve unrelated content. If a task needs two bounded passes, state precisely what is complete and what remains; do not pretend to finish work not done. End with findings, remaining uncertainty/blockers, status edits in workflow/edition2/STATUS.md, next eligible task and recommendation. Do not advance automatically.
 
 Follow the source text formatting rules in edition2 STYLE: one continuous source line per prose paragraph or list item, with no artificial hard wrapping in replacement or insertion content.
+
 ```
 
 ## ED01 — Reader architecture, bibliography and cleanup

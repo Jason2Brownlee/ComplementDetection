@@ -75,7 +75,7 @@ A candidate may recognize several different objects. This abstraction permits ge
 
 The computational target is the complement of a specified known class, not a literal representation of pathogens or harmful objects. Nonself is not synonymous with harmful, nor self with harmless. A recognition event is not necessarily an immune response.
 
-![Candidate generation, education-sample testing, rejection and deployment](/figures/F01-education.svg)
+![Candidate generation, education-sample testing, rejection and deployment](/ComplementDetection/figures/F01-education.svg)
 
 *Figure F01. Conceptual abstraction of strict negative detector education. Candidates matching any education example are rejected. Survivors are retained for subsequent encounters. Passing education establishes sample tolerance only. This is not a biological pathway diagram.*
 

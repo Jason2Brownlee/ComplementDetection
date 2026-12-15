@@ -118,7 +118,7 @@ A fair comparison supplies methods with the same permissible information, includ
 
 ## 2.3 Separate comparison axes
 
-![Separate axes for information, representation, construction, deployment and decisions](/figures/F02-axes.svg)
+![Separate axes for information, representation, construction, deployment and decisions](/ComplementDetection/figures/F02-axes.svg)
 
 *Figure F02. Five analytically distinct comparison axes. Isolate an axis when testing a specific explanation; compare complete configurations when assessing system-level preference.*
 

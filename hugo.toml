@@ -20,3 +20,5 @@ theme = 'hugo-book'
     url = "/docs"
     weight = 10
 
+[params]
+  BookPortableLinks = true

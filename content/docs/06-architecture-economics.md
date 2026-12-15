@@ -69,7 +69,7 @@ A local witness can be implemented in several ways:
 
 These mechanisms can produce identical local recognition outcomes.
 
-![Local constraint and local detector architectures](/figures/F07-locality.svg)
+![Local constraint and local detector architectures](/ComplementDetection/figures/F07-locality.svg)
 
 *Figure F07. Conceptual equivalence under matched local predicates: a direct constraint violation and a complementary detector match supply the same local alert. The figure does not establish a clearance rule, equivalent implementation costs or true tolerance.*
 
@@ -346,7 +346,7 @@ The complementary architecture is cheaper for $N>N^*$.
 
 If its incremental cost is no smaller, a larger initial cost cannot be recovered within this stationary model.
 
-![Illustrative lifecycle cost crossover](/figures/F08-lifecycle.svg)
+![Illustrative lifecycle cost crossover](/ComplementDetection/figures/F08-lifecycle.svg)
 
 *Figure F08. Hypothetical scalar accounting: $C_d=500+2N$ and $C_c=5000+0.5N$, giving equal costs of 6,500 chosen units at 3,000 encounters. Equal decisions and the cost parameters are assumptions. The curves illustrate amortization, not a measured advantage of educated detectors.*
 

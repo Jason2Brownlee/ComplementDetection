@@ -17,7 +17,7 @@ Three design decisions are particularly important:
 
 The available information and required decision policy constrain all three choices. They must be specified before attributing an advantage to any mechanism.
 
-![Three distinct design choices contributing to comparison at matched requirements](/figures/F09-conditions.svg)
+![Three distinct design choices contributing to comparison at matched requirements](/ComplementDetection/figures/F09-conditions.svg)
 
 *Figure F09. Conceptual assessment framework. The three choices are analytically distinct but may constrain one another. The diagram is not a necessary-and-sufficient decision tree.*
 

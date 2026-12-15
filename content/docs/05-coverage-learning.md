@@ -25,7 +25,7 @@ Proposal holes occur when an object belongs to $T^*$ but the proposal law assign
 
 These distinctions concern sound recognition. A detector that is sample-valid but not truly valid may recognize a structural hole at the cost of violating true tolerance.
 
-![Two correlated bits and the structural hole](/figures/F06-holes.svg)
+![Two correlated bits and the structural hole](/ComplementDetection/figures/F06-holes.svg)
 
 *Figure F06. Exact counterexample: $S=\{00,11\}$, $T=\{01,10\}$, with one-bit observations. Each bit value occurs in self at both positions. No sound one-bit target detector exists, even with exhaustive education. Joint observation can distinguish the classes.*
 

@@ -116,7 +116,7 @@ All 14 mean absent-count comparisons satisfied the prespecified simultaneous pre
 
 Table: E01 complete absent-pattern counts. Predictions are analytical expectations; measured means, sample standard deviations (SD), and standard errors (SE) are reconstructed from R-T10-01. Values are rounded for presentation. The prespecified simultaneous half-widths are approximately 0.4659 entries for width three and 0.3494 entries for width two.
 
-![Measured normalized absent-pattern counts and analytical predictions for three exposure and width combinations](/figures/F11-e01-counts.svg)
+![Measured normalized absent-pattern counts and analytical predictions for three exposure and width combinations](/ComplementDetection/figures/F11-e01-counts.svg)
 
 *Figure F11. E01 results from R-T10-01. Binary strings of length four, with 4,096 education samples per point. Counts are divided by the complete language size. Dashed segments connect analytical predictions at the tested sample sizes; symbols show measured means. Error bars show the prespecified simultaneous Hoeffding intervals, clipped to the valid range. The horizontal guide at one half marks equal explicit list counts.*
 
@@ -272,7 +272,7 @@ All 12 primary mean comparisons satisfied the prespecified simultaneous predicti
 
 Table: E02 finite-budget rejection results. Predictions follow from the exact stopped-count identities. Measured summaries use all 4,096 trials per configuration, including incomplete outputs. Values are rounded for presentation. In the high-survival configuration, the predicted retained-entry mean is approximately 3.999996 before rounding.
 
-![Predicted and measured probabilities of completing the requested repertoire within 16 proposals](/figures/F12-e02-completion.svg)
+![Predicted and measured probabilities of completing the requested repertoire within 16 proposals](/ComplementDetection/figures/F12-e02-completion.svg)
 
 *Figure F12. E02 completion results from R-T10-01. Each configuration requests four retained entries within 16 independent proposals. Open diamonds show exact analytical probabilities; filled circles show measured completion fractions. Error bars show the prespecified simultaneous Hoeffding intervals, with half-width approximately 0.02912 before clipping to the probability range.*
 

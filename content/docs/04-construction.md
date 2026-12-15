@@ -310,7 +310,7 @@ These are established algorithmic results for particular symbolic string languag
 
 ### Match the required output
 
-![Three construction routes with different possible output contracts](/figures/F05-construction.svg)
+![Three construction routes with different possible output contracts](/ComplementDetection/figures/F05-construction.svg)
 
 *Figure F05. Conceptual comparison of rejection, explicit synthesis and implicit compilation. All can produce a deployed recognition policy, but the common endpoint does not imply identical decisions or operational states. Compare explicit construction routes at matched repertoire distributions, and exhaustive classifiers at matched recognition predicates and decision policies.*
 

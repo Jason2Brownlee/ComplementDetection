@@ -31,7 +31,7 @@ Neither the true class nor evaluation outcomes are used to select matching width
 
 ## 8.2 State and algorithm interfaces
 
-![Environment, educator, deployment and evaluator with access boundary](/figures/F10-model.svg)
+![Environment, educator, deployment and evaluator with access boundary](/ComplementDetection/figures/F10-model.svg)
 
 *Figure F10. Information flow for the finite string world. The educator receives known-class observations and declared recognition rules. The deployed recognizer receives encounter inputs without their true labels. Ground truth is reserved for evaluation unless an explicitly declared full-information control is used. The separate validity-oracle access boundary is defined in §8.4.*
 
