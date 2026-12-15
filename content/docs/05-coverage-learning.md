@@ -3,6 +3,7 @@ title: "Coverage, tolerance, and learning"
 weight: 50
 ---
 
+*What determines whether surviving detectors recognize useful targets without incorrectly recognizing known objects?*
 
 ## 5.1 Surviving is not detecting
 
@@ -58,7 +59,7 @@ $$
 
 This is a necessary count bound, not a sufficient construction result. Overlap between detector supports may make the required repertoire larger.
 
-L05, §2.4 and Eq. 3, motivates such coverage bounds. When each valid detector has support size $P_m|X|$, the corresponding bound is
+D'haeseleer et al. (1996, §2.4 and Eq. 3) motivate such coverage bounds. When each valid detector has support size $P_m|X|$, the corresponding bound is
 
 $$
 M\geq
@@ -203,7 +204,7 @@ Neither sample size, survivor count nor surviving detector fraction alone determ
 
 A repertoire may contain enough detectors to recognize every target and still allocate its recognition capacity poorly. The relevant distinction arises when recognition depends on which detector is available or queried, rather than on exhaustive access to every retained detector.
 
-Mayer et al. (L08, p. 5951, Eq. 1 and Fig. 1) develop a complementary perspective in which a finite receptor population is allocated to minimize the expected cost of delayed pathogen recognition. Their objective depends on the encounter distribution, cross-reactivity and the harm associated with delayed recognition.
+Mayer et al. (2015, p. 5951, Eq. 1 and Fig. 1) develop a complementary perspective in which a finite receptor population is allocated to minimize the expected cost of delayed pathogen recognition. Their objective depends on the encounter distribution, cross-reactivity and the harm associated with delayed recognition.
 
 For a computational specialization, let $w(d)$ be the probability of selecting detector identity $d$ during an operational recognition attempt. These weights describe deployment or querying, not the candidate proposal distribution $P_D$.
 
@@ -215,7 +216,7 @@ $$
 
 where the weights are nonnegative, sum to one and are supported on retained detector identities.
 
-This quantity corresponds to the recognition coverage used in L08 when receptor–antigen recognition is specialized to a binary matching predicate. It need not equal the conditional proposal match probability $q(x)$ or the exhaustive repertoire predicate $h_R(x)$.
+This quantity corresponds to the recognition coverage used by Mayer et al. (2015) when receptor–antigen recognition is specialized to a binary matching predicate. It need not equal the conditional proposal match probability $q(x)$ or the exhaustive repertoire predicate $h_R(x)$.
 
 Suppose a persistent target object is tested against independently selected detectors until a match occurs. For $q_w(x)>0$, the number of tests to recognition has a geometric distribution with mean $1/q_w(x)$.
 
@@ -277,11 +278,11 @@ The second derivative is positive. Setting the first derivative to zero gives th
 
 All three repertoires have the same size, satisfy true tolerance and recognize the complete target class under exhaustive access. Their expected recognition delays differ under the specified operational policy.
 
-The result illustrates the square-root allocation described in L08, pp. 5951–5952 and Table 1. Allocating resources in proportion to threat frequency need not minimize recognition delay, because additional resources can provide diminishing improvements for already well-recognized targets.
+The result illustrates the square-root allocation described by Mayer et al. (2015, pp. 5951–5952 and Table 1). Allocating resources in proportion to threat frequency need not minimize recognition delay, because additional resources can provide diminishing improvements for already well-recognized targets.
 
-L08 also shows that the preferred allocation depends on the loss function. When the cost of delayed recognition saturates, or when recognition must occur before a specified threshold, the optimum can omit sufficiently low-priority threats.
+Mayer et al. (2015) also show that the preferred allocation depends on the loss function. When the cost of delayed recognition saturates, or when recognition must occur before a specified threshold, the optimum can omit sufficiently low-priority threats.
 
-Cross-reactivity further changes the allocation problem. Receptors recognizing several antigens can reduce the number of distinct receptor types required, and different receptor populations can provide similar functional coverage (L08, pp. 5952–5954, Figs. 2–4). These are results of the source's specified models, not universal optimality claims for negatively educated detectors.
+Cross-reactivity further changes the allocation problem. Receptors recognizing several antigens can reduce the number of distinct receptor types required, and different receptor populations can provide similar functional coverage (Mayer et al., 2015, pp. 5952–5954, Figs. 2–4). These are results of the source's specified models, not universal optimality claims for negatively educated detectors.
 
 In the computational setting, broader target supports can improve recognition opportunities, provided the tolerance requirements remain satisfied. Overlapping supports may provide useful repeated recognition opportunities or redundancy, but can also consume capacity that would otherwise serve poorly recognized targets.
 
@@ -290,6 +291,8 @@ The allocation problem is distinct from constructing valid detectors. The exampl
 The expected test count is conditional on target encounters; it is not a complete classification-loss measure. Normal encounters require a separate clearance or deadline rule, and a direct indexed classifier may avoid repeated random querying altogether.
 
 This is an analytical illustration, not an additional executable model or experimental result. It establishes that equal repertoire size and exhaustive recognition coverage need not imply equal recognition delay.
+
+Appendix C, §C.7.1, examines the broader allocation model, including its cross-reactivity assumptions, cost-function dependence and the distinction between an optimum and the ability of population dynamics to reach it.
 
 ## 5.3 Limits of replication and calibration
 
@@ -327,7 +330,7 @@ For a particular object with $0<f(x)<1$, independent replication does reduce its
 
 Shared random education, shared environmental limitations and correlated deployment failures can introduce further dependencies. Condition on the relevant shared variables before multiplying failure probabilities.
 
-L05, §§1 and 4.5, motivates independently generated distributed repertoires, while §2.4 of that source recognizes structural holes. Replication cannot remove these holes without changing the recognition language, accessible observations or tolerance requirements.
+D'haeseleer et al. (1996, §§1 and 4.5) motivate independently generated distributed repertoires, while §2.4 of that source recognizes structural holes. Replication cannot remove these holes without changing the recognition language, accessible observations or tolerance requirements.
 
 Replication can also increase false alarms when a match by any repertoire produces an alert. It is therefore not sufficient to report only the reduction in target misses.
 
@@ -361,7 +364,7 @@ The bound concerns $P_S$, not every member of the known class. It does not autom
 
 Normal-only calibration cannot establish recognition performance against arbitrary target distributions.
 
-Section 2.2 demonstrates the underlying information limitation through an exact indistinguishability example. The same limitation applies to direct one-class methods such as L14 (§2.5).
+Section 2.2 demonstrates the underlying information limitation through an exact indistinguishability example. The same limitation applies to direct one-class methods such as the method of Schölkopf et al. (1999) discussed in §2.5 of this book.
 
 Target examples used to choose a threshold, matching width, self-radius or detector language provide additional information, even when candidate education itself uses only known-class observations.
 
@@ -402,17 +405,17 @@ Generalization is therefore a consequence of the geometry induced by detector su
 
 ### Evidence from sequence recognition
 
-Wortel et al. (L01) investigate this mechanism using complete repertoires of six-position motifs with aligned contiguous matching.
+Wortel et al. (2020) investigate this mechanism using complete repertoires of six-position motifs with aligned contiguous matching.
 
-Their language model distinguishes unseen English strings from Xhosa strings following education on English examples. Intermediate matching thresholds give better discrimination than the extreme thresholds tested (L01, §§2.2–2.3, Figs. 3–4).
+Their language model distinguishes unseen English strings from Xhosa strings following education on English examples. Intermediate matching thresholds give better discrimination than the extreme thresholds tested (Wortel et al., 2020, §§2.2–2.3, Figs. 3–4).
 
 At the most specific threshold, removing detectors for observed strings does not generalize to distinct strings. At very broad matching thresholds, recognition is shared extensively across classes and education can remove nearly the entire repertoire.
 
-The modeled human and pathogen peptide sequences are more difficult to discriminate because of their shared recognition structure. Randomly selected education peptides produce relatively weak discrimination in these experiments (L01, §2.4, Fig. 5).
+The modeled human and pathogen peptide sequences are more difficult to discriminate because of their shared recognition structure. Randomly selected education peptides produce relatively weak discrimination in these experiments (Wortel et al., 2020, §2.4, Fig. 5).
 
 These results establish favorable intermediate specificity in the studied sequence models, not a universal optimal matching threshold.
 
-An important distinction is the decision score. L01 counts surviving motifs recognizing each test sequence and assesses discrimination partly through the proportion of foreign sequences among the highest-scoring 10% of a balanced test set (Appendix A.5).
+An important distinction is the decision score. Wortel et al. (2020) count surviving motifs recognizing each test sequence and assesses discrimination partly through the proportion of foreign sequences among the highest-scoring 10% of a balanced test set (Wortel et al., 2020, their Appendix A.5).
 
 For a nonempty complete repertoire and uniform proposals, its normalized recognition count corresponds to $q(x)$ in the notation of this book.
 
@@ -422,9 +425,9 @@ Successful ranking does not, by itself, establish a useful binary operating thre
 
 ### Education design and information access
 
-L01 also investigates whether choosing less redundant known-class education examples can improve generalization.
+Wortel et al. (2020) also investigate whether choosing less redundant known-class education examples can improve generalization.
 
-Its greedy selection procedure uses a large collection of modeled self peptides and selects examples that eliminate many remaining self-reactive motifs. It obtains approximate coverage-oriented education subsets rather than proving global optimality (L01, §2.5, Fig. 6 and Appendix A.3).
+Its greedy selection procedure uses a large collection of modeled self peptides and selects examples that eliminate many remaining self-reactive motifs. It obtains approximate coverage-oriented education subsets rather than proving global optimality (Wortel et al., 2020, §2.5, Fig. 6 and their Appendix A.3).
 
 Such education improves discrimination in some of the reported peptide experiments. A sampling bias favoring peptides containing relatively rare amino acids also improves the reported discrimination metric (Fig. 7).
 
@@ -432,15 +435,15 @@ The computational implication is conditional: access to informative or less redu
 
 The optimized subsets use information from a much larger self-peptide collection than the selected education subset alone. A comparison with passive sampling must account for that information access and preprocessing.
 
-L01, Fig. 7B, also reports discrimination when a randomly reserved group of self peptides is treated as foreign. This is a finite-population experiment in which education is restricted to the remaining group and education examples are excluded from testing.
+Wortel et al. (2020, Fig. 7B) also report discrimination when a randomly reserved group of self peptides is treated as foreign. This is a finite-population experiment in which education is restricted to the remaining group and education examples are excluded from testing.
 
 It does not establish discrimination between identical conditional encounter laws. For any fixed score, if two groups have identical feature distributions under the evaluation conditions, their score distributions are identical. No score-based decision can distinguish them better than those distributions permit.
 
-The authors' proposal that biological thymic presentation exploits a comparable education strategy remains a hypothesis. Their discussion explicitly identifies the absence of direct experimental validation (L01, §4).
+The authors' proposal that biological thymic presentation exploits a comparable education strategy remains a hypothesis. Their discussion explicitly identifies the absence of direct experimental validation (Wortel et al., 2020, §4).
 
 ### Direct geometric recognition as a competing explanation
 
-Stibor et al. (L04) compare variable-sized real-valued negative detectors with a direct method that places known-class recognition regions around observed normal examples.
+Stibor et al. (2005) compare variable-sized real-valued negative detectors with a direct method that places known-class recognition regions around observed normal examples.
 
 Let $B(s,r_s)$ denote a ball centered at education observation $s$, with radius $r_s$. The direct method accepts the modeled known region
 
@@ -452,17 +455,19 @@ Its binary target prediction is membership outside this union.
 
 A sound complementary detector repertoire relative to these balls recognizes only a subset of that complement. Unless it covers the entire complement, the two classifiers need not agree.
 
-L04, §§4–6 and Figs. 3–4, describes this difference between filling the modeled target space with detectors and directly representing the known region.
+Stibor et al. (2005, §§4–6 and Figs. 3–4) describe this difference between filling the modeled target space with detectors and directly representing the known region.
 
-For example, in the Biomedical data experiment using all available normal training observations and self-radius 0.05, the reported direct self-detector detection rate is 88.05%, compared with 40.51% for the variable-sized negative detector method. Both report zero false alarms in that setting (L04, Table 2).
+For example, in the Biomedical data experiment using all available normal training observations and self-radius 0.05, the reported direct self-detector detection rate is 88.05%, compared with 40.51% for the variable-sized negative detector method. Both report zero false alarms in that setting (Stibor et al., 2005, Table 2).
 
 These are the authors' reported benchmark results, not independently reproduced measurements. The evaluation includes training observations.
 
 The comparison demonstrates a substantive reason to consider direct recognition: a finite target cover can introduce misses that are absent from direct exclusion of the modeled known region.
 
-The paper also uses both target detection and false-alarm rates to select some radius values (L04, §5.2, Eq. 2 and §8.1). Those calibrated settings are not strictly normal-only learning.
+The paper also uses both target detection and false-alarm rates to select some radius values (Stibor et al., 2005, §5.2, Eq. 2 and §8.1). Those calibrated settings are not strictly normal-only learning.
 
 The appropriate conclusion is that radius and geometry require justification. The experiments do not establish that all negative-selection methods necessarily require target examples, nor that one-class SVMs universally outperform them.
+
+Appendix C, §§C.4.1 and C.5.3, provides the detailed methodological assessments of these sequence-learning and geometric-recognition studies, including their evaluation conditions, additional information requirements and unresolved source-specific qualifications.
 
 ### What is attributable to negative education?
 

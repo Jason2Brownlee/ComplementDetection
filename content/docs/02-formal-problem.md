@@ -3,6 +3,7 @@ title: "The recognition problem"
 weight: 20
 ---
 
+*What does a recognition system actually know, and what can it infer about objects it has never encountered?*
 
 ## 2.1 Objects and recognizers
 
@@ -201,7 +202,7 @@ For randomized construction, equality in distribution of the complete deployed s
 
 Construction costs are not included in this identity. Nor does it establish equality of renewal costs if the systems subsequently invoke different construction procedures.
 
-This is a conditional identity, not a claim that all negative-selection and direct-recognition systems are equivalent. Chapters 3 and 4 examine particular representation and construction equivalences using L02, L05 and L10.
+This is a conditional identity, not a claim that all negative-selection and direct-recognition systems are equivalent. Chapters 3 and 4 examine particular representation and construction equivalences drawing on Esponda et al. (2004), D'haeseleer et al. (1996), and Elberfeld and Textor (2011).
 
 A comparison can therefore have several different strengths:
 
@@ -215,7 +216,7 @@ When complete state matching is unnecessary or infeasible, compare the actual de
 
 Learning from normal observations without representative target examples is not distinctive to negative selection.
 
-Schölkopf et al. (L14, technical report §2, pp. 2–5, and §3, pp. 5–7) develop a direct method for estimating a region containing most of an underlying distribution's probability mass. Their method is a one-class support vector algorithm.
+Schölkopf et al. (1999, technical report §2, pp. 2–5, and §3, pp. 5–7) develop a direct method for estimating a region containing most of an underlying distribution's probability mass. Their method is a one-class support vector algorithm.
 
 The approach maps observations into a feature space and fits a regularized separating hyperplane relative to the origin. In the original object space, the resulting boundary can be nonlinear.
 
@@ -227,7 +228,7 @@ $$
 
 where $k$ is a kernel, $\alpha_j$ are fitted coefficients and $\rho$ is a fitted offset.
 
-The coefficients are found by constrained quadratic optimization. The score is computed from the training observations with nonzero coefficients, without constructing a repertoire of negatively educated detectors (L14, §3, Eqs. 5–13).
+The coefficients are found by constrained quadratic optimization. The score is computed from the training observations with nonzero coefficients, without constructing a repertoire of negatively educated detectors (Schölkopf et al., 1999, technical report §3, Eqs. 5–13).
 
 For a binary comparison, one may define the modeled known region and its complementary prediction as
 
@@ -241,7 +242,7 @@ $$
 
 The inclusion of boundary points in the known region is an explicit decision convention for this book.
 
-The algorithm includes a parameter $\nu$ that controls the fitting trade-off. Proposition 4 of L14 (§5, pp. 12–13) establishes, under its stated conditions, an upper bound on the fraction of training outliers and a lower bound on the fraction of support vectors.
+The algorithm includes a parameter $\nu$ that controls the fitting trade-off. Proposition 4 of Schölkopf et al. (1999, technical report §5, pp. 12–13) establishes, under its stated conditions, an upper bound on the fraction of training outliers and a lower bound on the fraction of support vectors.
 
 These are not unconditional guarantees about future false alarms. The asymptotic part of the proposition also has assumptions that do not apply directly to the finite discrete model in this book.
 
@@ -255,4 +256,7 @@ Second, a fair comparison must match information and decision requirements while
 
 Third, learning a region that contains most normal probability mass does not establish its coverage of the target class. The indistinguishability example in §2.2 applies to both approaches.
 
-L14 establishes a substantive direct alternative, not a universal performance ranking. For the finite model in Chapter 8, exact direct constraint checks provide the primary matched-language comparator. A kernel-based model is relevant only when its additional representational flexibility addresses a specified comparison question.
+The method of Schölkopf et al. (1999) establishes a substantive direct alternative, not a universal performance ranking. For the finite model in Chapter 8, exact direct constraint checks provide the primary matched-language comparator. A kernel-based model is relevant only when its additional representational flexibility addresses a specified comparison question.
+
+Appendix C, §C.5.2, identifies the statistical results and assumptions in the original technical report, including the limits of interpreting probability-coverage guarantees as operational recognition performance.
+

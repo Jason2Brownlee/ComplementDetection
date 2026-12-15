@@ -499,3 +499,37 @@ been checked as recorded in v1; no new substantive inspection is claimed.
 The five conditional application candidates and their comparative
 assessment remain published in Chapter 10. Moving the reading leads
 does not remove an established scientific finding.
+
+## ED01 second pass — Preservation and citation reconciliation
+
+Date: 2026-12-16.
+
+The first 43,327 bytes of this file were checked against the recorded original ledger SHA-256 and matched exactly:
+
+`34355c40dfb5ec13c73cb2d8e5040acea15681d3e2437c2afafb5a35db73a957`
+
+The applied first-pass manuscript contained all thirteen thematic Appendix C source sections but omitted substantial source-specific scientific assessments. The second-pass editorial reconciliation restores those assessments to their existing canonical sections, retaining main-text derivations and counterexamples in their original homes.
+
+| Original ID | Published home | Reconciled scientific content |
+|---|---|---|
+| L01 | C.4.1; §5.4 | Sequence-recognition results, education access, ranking metric, conditional evaluation populations, graph-threshold discrepancy and reproduction limits |
+| L02 | C.2.1; §§3.2–3.5 | Formal result locators, full-length corrections, PD/PC proof-notation caution, reduced-count qualifications and unverified approximation/permutation results |
+| L03 | C.6.1; §§6.1, 6.3, 10.2 | Architectural assumptions, application details, robustness scope, reversed-inequality caution, descriptive-complexity qualification and renewal-analysis limitations |
+| L04 | C.5.3; §5.4 | Direct geometry comparison, evaluation and target-calibration qualifications, statistical comparator scope and manuscript authorship qualification |
+| L05 | C.3.1; §§4.1–4.2, 5.1 | Rejection and constructive algorithms, operation-count boundary case, reported coverage studies, conditional normalization equations, exact counterexample and reproduction limits |
+| L06 | C.1.2; §1.2 | Thymic selection mechanisms, source locators, incomplete exposure, regulatory outcomes and biological abstraction boundaries |
+| L07 | C.1.1; §1.2 | Experimental controls and developmental interpretation, population measurements, strain variation and limits of the receptor marker |
+| L08 | C.7.1; §5.2 | Allocation mathematics, cost-function dependence, cross-reactivity, population dynamics, zero-population consequence and supplementary limitations |
+| L10 | C.3.2; §4.3 | Algorithmic results, precise theorem mapping, training/classification assumptions, integer widths, caption correction and output-contract boundaries |
+| L11 | C.8.1; §§6.3, 10.2 | Architecture and experimental evidence, numerical findings, implementation scope, nonreplication and relationship to L03 |
+| L14 | C.5.2; §2.5 | Direct one-class alternative, original report edition, fitting guarantees, statistical theorem scope and unverified proofs |
+| L15 | C.5.1; §§3.1, 3.5 | Succinctness, query and transformation distinctions, precise source appendix locator and review limitations |
+| L16 | C.6.2; §6.1 | Convex sufficient condition, synchronization information, local versus global violations and communication-cost qualifications |
+
+The supplied main chapters contained 100 L-ID occurrences across 92 lines. The second-pass manual edit set converts these to author-year references in grammatical context, retaining their source-specific locators. References to the appendices of Wortel et al. (2020) and Darwiche and Marquis (2002) explicitly identify the source publication.
+
+The existing bibliography and thirteen-source internal crosswalk are retained. No new publication, substantive source inspection, source-derived scientific claim, computational experiment or model family is introduced.
+
+The original publications and Git metadata were not bundled in the second-pass snapshot. The preservation audit relies on the inherited full-text inspection record and the original ledger's recorded integrity hash. External publication links and source locators were not independently reverified against every original edition.
+
+This record describes the proposed second-pass manual edits. Their application is to be confirmed from the next supplied authoritative snapshot.

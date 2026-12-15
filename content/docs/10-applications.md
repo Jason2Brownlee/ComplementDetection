@@ -3,6 +3,8 @@ title: "Application conjectures and conclusions"
 weight: 100
 ---
 
+*Which properties of complement detection might transfer to real engineering systems, and what evidence would justify that transfer?*
+
 ## 10.1 Transfer by properties, not analogy
 
 An application should share the relevant information, representation, construction and deployment constraints of the model, not merely resemble an immune system.
@@ -15,9 +17,9 @@ The following assessment examines a documented implementation rather than assumi
 
 ### The recognition requirement
 
-Hofmeyr's distributed intrusion detection system, LISYS, is a historical implementation of immune-inspired negative education (L03 and L11). LISYS implements part of the more general artificial immune system architecture called ARTIS. The distinction matters because some mechanisms proposed for ARTIS were not incorporated into the evaluated LISYS implementation.
+Hofmeyr's distributed intrusion detection system, LISYS, is a historical implementation of immune-inspired negative education (Hofmeyr, 1999; Hofmeyr and Forrest, 2000). LISYS implements part of the more general artificial immune system architecture called ARTIS. The distinction matters because some mechanisms proposed for ARTIS were not incorporated into the evaluated LISYS implementation.
 
-The system monitors TCP connection initiation. Its base representation encodes communicating computers, their roles and the service category in a 49-bit string. Individual detectors are full-length binary strings, and the matching rules include Hamming and aligned contiguous-bit matching (L03, §§3.2.1 and 4.1–4.1.1, pp. 30, 45–46).
+The system monitors TCP connection initiation. Its base representation encodes communicating computers, their roles and the service category in a 49-bit string. Individual detectors are full-length binary strings, and the matching rules include Hamming and aligned contiguous-bit matching (Hofmeyr, 1999, §§3.2.1 and 4.1–4.1.1, pp. 30, 45–46).
 
 The intended distinction is between legitimate and illegitimate connection behavior. For the present assessment, let $X$ contain the modeled connection observations and $S$ contain those admitted by the operational normality criterion. The target complement is $T=X\setminus S$.
 
@@ -29,17 +31,17 @@ A complete security decision may therefore require additional observations, inci
 
 ### Established system properties
 
-The original architecture assumes a broadcast local network and a common policy domain. Local monitors can observe the same traffic while retaining different detector collections. Initial detector generation occurs centrally before deployment (L03, §4.1, p. 45).
+The original architecture assumes a broadcast local network and a common policy domain. Local monitors can observe the same traffic while retaining different detector collections. Initial detector generation occurs centrally before deployment (Hofmeyr, 1999, §4.1, p. 45).
 
-The implementation also uses secondary representations, temporal activation criteria and changing detector sensitivity. The later architecture introduces confirmation, local tolerization, detector replacement and memory (L03, §§4.1.2–4.1.3 and 5.1.1–5.1.5).
+The implementation also uses secondary representations, temporal activation criteria and changing detector sensitivity. The later architecture introduces confirmation, local tolerization, detector replacement and memory (Hofmeyr, 1999, §§4.1.2–4.1.3 and 5.1.1–5.1.5).
 
-The experiments described in §4.2 used collected network traffic and simulated multiple computers on a single computer. Consequently, these experiments do not directly measure the communication, scheduling and failure behavior of an actual distributed deployment.
+The experiments described by Hofmeyr (1999, §4.2) used collected network traffic and simulated multiple computers on a single computer. Consequently, these experiments do not directly measure the communication, scheduling and failure behavior of an actual distributed deployment.
 
 Limited observation access and incomplete normal exposure are real concerns in this application. However, the necessity of explicit individual detectors, the comparative cost of constructing them and the superiority of distributed negative detection over other local monitoring arrangements are not independently established requirements.
 
 ### Reported application performance and its scope
 
-The related article by Hofmeyr and Forrest (L11, §4.2, PDF pp. 15–19) reports an evaluation of LISYS using recorded network incidents and simulated normal traffic.
+The related article by Hofmeyr and Forrest (2000, §4.2, manuscript PDF pp. 15–19) reports an evaluation of LISYS using recorded network incidents and simulated normal traffic.
 
 The normal traffic trace was collected over 50 days from a network of 50 computers. After filtering, approximately 1.5 million connection observations and 3,900 distinct represented strings remained.
 
@@ -47,7 +49,7 @@ The simulation generated normal observations using the empirical frequencies of 
 
 This procedure approximates the empirical distribution of represented normal events, but does not preserve their complete temporal dependence or establish generalization to future changes in normal behavior.
 
-The reported configuration used 50 simulated detection nodes, each containing 100 detector entries. The parameters included a 49-bit representation, match length 12, an activation threshold of 10 matches, a four-day tolerization period and a 14-day expected ordinary detector lifetime (L11, Table 3).
+The reported configuration used 50 simulated detection nodes, each containing 100 detector entries. The parameters included a 49-bit representation, match length 12, an activation threshold of 10 matches, a four-day tolerization period and a 14-day expected ordinary detector lifetime (Hofmeyr and Forrest, 2000, Table 3).
 
 Table 4 summarizes 30 simulation repetitions:
 
@@ -65,11 +67,11 @@ These results establish useful behavior of the combined architecture under the s
 
 The simulation repetitions do not provide independent new intrusion incidents, and the normal traffic model does not constitute prospective validation against a changing operational environment.
 
-The source also distinguishes the general ARTIS architecture from the implemented system. Although an online prototype existed, the reported experimental results concern offline simulation. Detector mobility, replication and automated response remained extensions rather than evaluated LISYS mechanisms (L11, §§4.1–4.2 and 4.4).
+The source also distinguishes the general ARTIS architecture from the implemented system. Although an online prototype existed, the reported experimental results concern offline simulation. Detector mobility, replication and automated response remained extensions rather than evaluated LISYS mechanisms (Hofmeyr and Forrest, 2000, §§4.1–4.2 and 4.4).
 
 The detector count alone does not establish total system storage or operating cost. No matched comparison with a direct, constructive or hybrid architecture establishes comparative economic preference.
 
-L11 is a related primary account of the L03 research program, not an independent empirical replication. Its mechanism-specific observations in §4.3 explicitly summarize results reported in the dissertation.
+Hofmeyr and Forrest (2000) provide a related primary account of the research described by Hofmeyr (1999), not an independent empirical replication. The article's mechanism-specific observations in §4.3 explicitly summarize results reported in the dissertation.
 
 ### Information and education
 
@@ -77,7 +79,7 @@ Map the presumed normal training observations to $S_n$. During initial education
 
 The corresponding exposure law $P_E$ describes how the training traffic is obtained. Its relationship to subsequent known-class encounters must be established rather than assumed.
 
-L03, §4.2.1, p. 50, reports previously unseen normal connection patterns in the later test period. This directly illustrates the distinction between sample tolerance and true tolerance.
+Hofmeyr (1999, §4.2.1, p. 50) reports previously unseen normal connection patterns in the later test period. This directly illustrates the distinction between sample tolerance and true tolerance.
 
 The reported observation does not establish the probability that a surviving detector will match unseen normal traffic. That probability depends on the detector supports and the encounter distribution, as explained in Chapter 5.
 
@@ -114,7 +116,7 @@ This supports several construction alternatives:
 | Negative education | Generate candidates and reject those matching the education observations. |
 | Hybrid recognition | Combine local anomaly indicators with direct constraints, incident correlation and additional evaluation. |
 
-The full-length contiguous construction results of L05, §2.2, and L10, Theorems 4.1 and 4.6, are relevant to the corresponding symbolic matching variant.
+The full-length contiguous construction results of D'haeseleer et al. (1996, §2.2) and Elberfeld and Textor (2011, Theorems 4.1 and 4.6) are relevant to the corresponding symbolic matching variant.
 
 They must not be transferred unchanged to Hamming matching or to the complete adaptive architecture.
 
@@ -136,11 +138,11 @@ This may allow local recognition without transferring every encounter to a centr
 
 The local-witness result in §6.1 identifies the underlying architectural condition. Its benefits cannot be attributed uniquely to negative education.
 
-The original architecture distinguishes detector matching from temporal activation and confirmation. Match accumulation, decay and local sensitivity modify whether and when recognition produces an alert (L11, §§3.2 and 3.5).
+The original architecture distinguishes detector matching from temporal activation and confirmation. Match accumulation, decay and local sensitivity modify whether and when recognition produces an alert (Hofmeyr and Forrest, 2000, §§3.2 and 3.5).
 
-The reported mechanism comparisons indicate that temporal activation thresholds can reduce false alarms, while local sensitivity can improve recognition of temporally clustered anomalous observations (L11, §4.3, PDF pp. 19–20).
+The reported mechanism comparisons indicate that temporal activation thresholds can reduce false alarms, while local sensitivity can improve recognition of temporally clustered anomalous observations (Hofmeyr and Forrest, 2000, §4.3, manuscript PDF pp. 19–20).
 
-These benefits are conditional on encounter timing. The authors also identify reduced sensitivity to sufficiently infrequent anomalous observations as a limitation of accumulated-match thresholds (L11, §4.6, PDF p. 22).
+These benefits are conditional on encounter timing. The authors also identify reduced sensitivity to sufficiently infrequent anomalous observations as a limitation of accumulated-match thresholds (Hofmeyr and Forrest, 2000, §4.6, manuscript PDF p. 22).
 
 These are properties of the operational recognition and decision policy rather than of negative education alone. A direct or hybrid recognizer can also accumulate evidence and apply temporal thresholds.
 
@@ -148,13 +150,13 @@ A raw match is not necessarily a final incident decision, and the absence of a m
 
 An appropriate comparison must retain the same observation availability, aggregation rules, confirmation information, reliability assumptions and decision deadlines.
 
-Where a direct local observation is insufficient, conditional escalation is a substantive alternative. L16, §1, provides an established example of direct distributed monitoring using sufficient local conditions, although its particular geometric monitoring problem differs from intrusion detection.
+Where a direct local observation is insufficient, conditional escalation is a substantive alternative. Garofalakis and Samoladas (2017, §1) provide an established example of direct distributed monitoring using sufficient local conditions, although its particular geometric monitoring problem differs from intrusion detection.
 
 ### Operating lifetime
 
 Changing legitimate traffic can invalidate previously tolerant detectors. Detector replacement may vary finite-repertoire coverage, while confirmation can supply information unavailable during initial education.
 
-L11, §4.3, PDF p. 20, reports a separate memory experiment using 1,000 synthetically generated nonself strings representing new internal connections.
+Hofmeyr and Forrest (2000, §4.3, manuscript PDF p. 20) report a separate memory experiment using 1,000 synthetically generated nonself strings representing new internal connections.
 
 The initial challenge produced recognition of 25 percent of those strings. After allowing up to 10 percent of detectors to become memory detectors, with their activation thresholds reduced from 10 to one, the authors repeated the challenge 20 simulated days later and reported recognition of 75 percent.
 
@@ -167,6 +169,8 @@ These mechanisms do not remove the need to assess maintenance costs, temporary r
 The lifecycle framework in §§6.2–6.3 applies to these costs. Its illustrative crossover and renewal models are not measurements of this network architecture.
 
 The comparative operating lifetime, communication requirements and resource budgets remain undetermined for any proposed new deployment.
+
+Appendix C, §§C.6.1 and C.8.1, records the precise source evidence, inspected editions, experimental limitations and relationship between the dissertation and article underlying this application assessment.
 
 ## 10.3 Application assessment record
 

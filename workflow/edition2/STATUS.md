@@ -1,16 +1,13 @@
 # Second-edition status and handoff
 
-Initialized 2026-12-15; revised to include the researcher-approved
-appendix preservation approach. ED01 first-pass manual edits and the
-preservation inventory were proposed on 2026-12-16. ED01 remains in
-progress pending citation reconciliation and final migration review.
+Initialized 2026-12-15; revised to include the researcher-approved appendix preservation approach. ED01 was conducted in two bounded editorial passes. The first established the publication architecture and preservation inventory; the second reconciled the citations, completed the substantive Appendix C migration and audited the retained scientific evidence.
 
 Baseline: researcher reports the completed v1 manuscript is tagged. The supplied ZIP contains explicit G5 approval and version 1.0 dated 2026-12-15; no Git metadata/tag name is supplied. Preserve the actual tag. No manuscript changes were made by the workflow package. The old scientific workflow remains closed.
 
 | Task | State |
 |---|---|
-| ED01 | In progress — first-pass preservation, architecture and migration edits proposed; second pass required |
-| ED02 | Pending ED01 |
+| ED01 | Complete upon application of second-pass manual edits — preservation, architecture, bibliography and citation reconciliation |
+| ED02 | Eligible — not started |
 | ED03 | Pending ED02 |
 | ED04 | Pending ED03 |
 | ED05 | Pending ED04 |
@@ -29,22 +26,13 @@ Ten chapters plus glossary and references; thirteen reviewed publications record
 
 ## Pending decisions and checks
 
-- Researcher adoption of the workflow, branch name, and actual v1 tag name (if desired; do not guess).
-- ED01 first pass: preservation inventory, verbatim ledger-copy
-  instructions, Appendix C migration, alphabetical bibliography,
-  publication ordering, landing page and identified administrative
-  cleanup proposed.
-- ED01 second pass: inspect the applied snapshot; complete context-sensitive
-  author-year citation conversion in all main chapters; verify every
-  locator and bibliography correspondence; resolve ambiguous references
-  to source appendices; confirm the complete Appendix C migration and
-  original ledger prefix; perform a final administrative-language and
-  cross-reference sweep. Only then mark ED01 complete and make ED02
-  eligible.
-- ED02: settle recurring visual grammar and exact running example; identify and resolve any biological evidence gaps. Allocate additional figure IDs only as needed.
+- Preserve the actual v1 tag. The tag name and branch name have not been supplied and are not inferred.
+- ED01 second-pass manual edits complete the proposed publication architecture, author-year citation conversion, substantive Appendix C migration, bibliography reconciliation and administrative cleanup. Confirm their application against the next authoritative snapshot.
+- ED02: settle the recurring visual grammar and exact running example; identify and resolve named biological evidence gaps. Allocate additional figure IDs only as needed.
 - ED03: develop Appendix A selectively; preserve core mathematics and material limitations in the chapters.
-- ED04: develop Appendix B, decide whether Appendix D improves the application narrative, and record any additional Appendix A material. If split into ED04a and ED04b, record each pass before marking task complete.
-- ED05: resolve or narrow named evidence gaps and integrate the full reader experience, including all appendices and preservation audit. EG1 final independent review and explicit approval.
+- ED04: develop Appendix B, decide whether Appendix D improves the application narrative, and record any additional Appendix A material. If split into ED04a and ED04b, record each pass before marking the task complete.
+- ED05: resolve or narrow named evidence gaps and integrate the full reader experience, including all appendices and a preservation audit.
+- EG1: final independent reader/scientific review and explicit researcher approval. No second-edition release or tag before approval.
 
 ## Result-home inventory
 
@@ -114,11 +102,9 @@ locators and evidence identifiers through subsequent editorial tasks.
 | Chs. 8–10 administrative narration | Remove or condense | Main-text replacements | All scientific methods, provenance, results and boundaries remain |
 | Landing page completion narrative | Replace | content/docs/_index.md | Reader-facing problem, reading route and scientific scope |
 
-No mathematical, computational or empirical result has been intentionally
-deleted. No scientific model or experiment has been changed.
+The ED01 second-pass audit identified incomplete substantive migration in the applied first-pass Appendix C. The reconciliation edit set restores the missing source-specific findings, locators, corrections, derivations, critiques and limitations to the thirteen existing thematic sections. Main-text canonical results and exact examples remain in place.
 
-The first-pass transfers are proposed manual edits. A fresh snapshot is
-required for the final ED01 preservation and reference reconciliation.
+No mathematical, computational or empirical result is intentionally deleted by the second-pass edits. No scientific model or experiment is changed. Confirm the applied edits against the next authoritative snapshot and retain this inventory for the subsequent preservation checks in ED05 and EG1.
 
 ## Evidence gaps
 
@@ -224,3 +210,52 @@ ED02 remains pending. Do not reopen the v1 scientific workflow.
 
 Next eligible work: ED01 second pass only.
 
+## ED01 second-pass handoff — 2026-12-16
+
+State: complete upon application of the supplied second-pass manual edits. ED02 is the next eligible task and has not started.
+
+### Findings
+
+The applied first-pass snapshot retained ten main chapters, the glossary, one alphabetical bibliography, all thirteen thematic Appendix C source sections and the planned publication ordering. The original evidence ledger prefix matches its recorded integrity hash.
+
+The consequential deficiency was incomplete substantive migration into Appendix C. The existing source sections contained inspection descriptions but omitted important scientific findings, qualifications, exact locators, corrections and methodological critiques.
+
+The second-pass edit set restores all thirteen source assessments to their published canonical homes. It explicitly preserves the L01 graph-threshold discrepancy, L02 full-length corrections and PD/PC proof-notation caution, L03 inequality inconsistency, L05 conditional-coverage normalization derivation and counterexample, L08 zero-population consequence, and L10 caption inconsistency.
+
+Main-text citation replacements cover the 100 L-ID occurrences across 92 lines found in the supplied snapshot. The replacement references retain exact source locators, correct grammatical attribution and inspected-edition distinctions. References to other publications' appendices explicitly identify their source.
+
+The thirteen-source bibliography and evidence crosswalk remain unchanged in their substantive mappings. The evidence record contains an additional source-by-source preservation reconciliation.
+
+### Publication architecture
+
+Chapters 1–10 remain the main narrative. Appendix A is reserved for extended mathematics at weight 102; Appendix B for computational methods and reproducibility at weight 104; Appendix C contains the published scientific evidence and critical literature review at weight 106; Appendix D remains conditional at weight 108. The glossary and bibliography retain weights 110 and 120. No empty appendix files are introduced.
+
+The landing page contains the reader contract and reading route. Short chapter-opening questions establish the purpose of each chapter without rewriting its scientific treatment. The stale first-edition declaration is removed from the working manuscript; the actual v1 tag is preserved and the new edition declaration awaits explicit EG1 approval.
+
+### Verification performed
+
+- Checked ZIP archive integrity and active manuscript/workflow file readability.
+- Calculated the SHA-256 of the original 43,327-byte evidence ledger prefix and confirmed its exact match to the recorded original hash.
+- Audited all thirteen original source assessments against their proposed published scientific homes.
+- Checked bibliography entries and internal citation mappings against the inherited ledger and recorded metadata checks.
+- Inventoried remaining main-text L-ID occurrences and source-appendix references; supplied context-sensitive manual replacements.
+- Swept published content for administrative narration and ambiguous source/book cross-references.
+- Parsed all twelve existing SVGs as XML.
+- Counted 69,632 records in the compressed R-T10-01 trial archive.
+- Verified the recorded execution source hashes for model.py, test_model.py and run_experiments.py against the supplied source files.
+
+### Verification boundaries
+
+The second-pass edits are manual instructions, not changes made directly to the researcher's working copy. A zero-L-ID and final migration check on the actual applied text remains part of the next snapshot inspection.
+
+The original source publications and Git metadata were not supplied. The audit therefore relies on recorded source inspections and the preserved ledger hash. No fresh substantive source inspection, independent verification of every external link, stochastic execution, model test execution, original-runtime replay or figure-generator execution was conducted.
+
+The empty original pre-run verification log, runtime-dependent storage measurements and all previously documented scientific and reproducibility limitations remain unchanged.
+
+### Remaining editorial work
+
+The ED02 biological orientation and visual grammar, ED03 mathematical explanation and Appendix A, ED04 engineering explanation and Appendix B, conditional Appendix D, ED05 integration and bounded source strengthening, and EG1 final preservation review remain outstanding.
+
+No new scientific uncertainty requiring reopening of the frozen v1 investigation was identified.
+
+Recommendation: complete ED01 by applying the second-pass edits, then continue to ED02 in a separate task. Do not reopen the v1 scientific workflow or begin ED02 automatically.

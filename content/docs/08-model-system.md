@@ -3,6 +3,7 @@ title: "A minimal computational model system"
 weight: 80
 ---
 
+*How can small computational models isolate and verify the mechanisms developed in the preceding chapters?*
 
 ## 8.1 Purpose and constraints
 

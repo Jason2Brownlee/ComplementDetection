@@ -3,6 +3,8 @@ title: "Architecture and lifecycle economics"
 weight: 60
 ---
 
+*When can local recognition, preparation and renewal improve the economics of an operating system?*
+
 ## 6.1 Local evidence
 
 A distributed recognition system may benefit from acting on locally available evidence rather than transferring every encounter to a central classifier.
@@ -153,7 +155,7 @@ Even with reliable delivery, a nonmatch establishes true known-class membership 
 
 ### Architectural evidence and robustness
 
-Hofmeyr (L03, §§3.1.2–3.1.6, pp. 24–28) develops a distributed recognition framework based on local detection systems, limited memory and shared observations.
+Hofmeyr (1999, §§3.1.2–3.1.6, pp. 24–28) develops a distributed recognition framework based on local detection systems, limited memory and shared observations.
 
 The framework models communication as memory sharing between locations. Its scalability criterion requires nonincreasing global error counts and at most linear growth in communication cost as locations are added to a fixed detection problem.
 
@@ -173,9 +175,9 @@ Consequently, target recognition cannot decrease, but known-class false alerts c
 
 If every local predicate is truly tolerant, their union remains truly tolerant. These properties do not depend on how the local predicates were constructed.
 
-The scalability argument in L03 identifies a possible all-to-all memory-sharing burden when local classifiers depend on other locations to correct their errors. It is not a general communication lower bound: routing, replication, indexing and other coordination policies fall outside that particular argument.
+The scalability argument of Hofmeyr (1999) identifies a possible all-to-all memory-sharing burden when local classifiers depend on other locations to correct their errors. It is not a general communication lower bound: routing, replication, indexing and other coordination policies fall outside that particular argument.
 
-L03's robustness criterion also permits partial target detection. It requires the remaining system to avoid false positives and retain some correct target detection after locations are removed. It does not require every target object to remain detectable.
+Hofmeyr's (1999) robustness criterion also permits partial target detection. It requires the remaining system to avoid false positives and retain some correct target detection after locations are removed. It does not require every target object to remain detectable.
 
 For a particular object $x$, let $w(x)$ be the number of independently removable sites providing a positive witness at its encounter.
 
@@ -195,7 +197,7 @@ The result also does not cover malicious reports, correlated infrastructure fail
 
 ### A stronger distributed comparator
 
-Garofalakis and Samoladas (L16, §1, pp. 14:1–14:4) describe geometric monitoring of global conditions over distributed streams.
+Garofalakis and Samoladas (2017, §1, pp. 14:1–14:4) describe geometric monitoring of global conditions over distributed streams.
 
 Suppose local drift states $u_i$ combine to form the global state
 
@@ -223,13 +225,15 @@ For example, suppose the global state is the mean of two scalar local states and
 
 The violation is a reason to coordinate or reevaluate, not necessarily a final target decision.
 
-L16 therefore supplies an established direct architectural alternative based on sufficient local safety conditions and conditional communication.
+Garofalakis and Samoladas (2017) therefore supply an established direct architectural alternative based on sufficient local safety conditions and conditional communication.
 
 Its information assumptions differ from normal-only learning: the monitored global condition is specified, and the local monitoring constraints depend on a synchronized reference state.
 
-The paper's safe-zone quality criteria do not themselves establish communication-cost optimality (L16, §1, p. 14:4).
+The paper's safe-zone quality criteria do not themselves establish communication-cost optimality (Garofalakis and Samoladas, 2017, §1, p. 14:4).
 
 The comparison demonstrates that useful local computation and deferred communication are not specific to immune-inspired recognition.
+
+Appendix C, §§C.6.1–C.6.2, examines the assumptions and limitations of the original distributed detection and geometric monitoring studies, including the scope of their communication and robustness arguments.
 
 ## 6.2 Cost accounting over a lifetime
 
@@ -364,7 +368,7 @@ These cases require separate assessments.
 
 ### Local renewal in the distributed immune-inspired model
 
-L03, §§5.1.1–5.1.5, pp. 72–78, describes several mechanisms for maintaining its distributed intrusion detection system:
+Hofmeyr (1999, §§5.1.1–5.1.5, pp. 72–78) describes several mechanisms for maintaining its distributed intrusion detection system:
 
 - Removing activated detectors that do not receive timely confirmation.
 - Generating and tolerizing new detectors from local operational exposure.
@@ -373,7 +377,7 @@ L03, §§5.1.1–5.1.5, pp. 72–78, describes several mechanisms for maintainin
 
 The mechanisms address changing normal behavior, incomplete coverage and the recognition of repeated anomalies.
 
-The related ARTIS architecture in L11, §§3.3–3.7, PDF pp. 6–11 and Fig. 4, describes asynchronous detector tolerization, temporal activation, confirmation, finite lifetimes and memory retention.
+The related ARTIS architecture described by Hofmeyr and Forrest (2000, §§3.3–3.7, manuscript PDF pp. 6–11 and Fig. 4) includes asynchronous detector tolerization, temporal activation, confirmation, finite lifetimes and memory retention.
 
 During local tolerization, an immature detector is exposed to operational observations and is removed if it matches one of them. This exposure can contain both known-class and target observations.
 
@@ -385,7 +389,7 @@ This can correct some inappropriate recognition, but absent confirmation need no
 
 Human confirmation introduces additional information and operational costs. It is not an equal-information comparison against a static normal-only classifier.
 
-Confirmed detectors can also become memory detectors. L11, §§3.4 and 3.7, describes enhanced sensitivity for subsequent recognition, a limit on the fraction of memory detectors, and demotion of the least recently activated memory detector when replacement is required.
+Confirmed detectors can also become memory detectors. Hofmeyr and Forrest (2000, §§3.4 and 3.7) describe enhanced sensitivity for subsequent recognition, a limit on the fraction of memory detectors, and demotion of the least recently activated memory detector when replacement is required.
 
 The memory limit illustrates a resource-allocation trade-off: retaining recognition mechanisms useful for previous encounters can reduce the capacity available for exploring new recognition possibilities.
 
@@ -393,11 +397,11 @@ This is distinct from negative education. Direct adaptive recognition and signat
 
 The reported LISYS experiments illustrating these mechanisms are considered in §10.2.
 
-The architecture also depends on traffic visibility. L03, Fig. 5.1 and §7.3, pp. 104–105, identify the broadcast-network assumption and important limitations of the represented traffic.
+The architecture also depends on traffic visibility. Hofmeyr (1999, Fig. 5.1 and §7.3, pp. 104–105) identifies the broadcast-network assumption and important limitations of the represented traffic.
 
 ### What the existing repertoire can establish
 
-L03, §5.1.2, p. 73, identifies a fundamental limitation of educating new detectors using only the current complementary repertoire.
+Hofmeyr (1999, §5.1.2, p. 73) identifies a fundamental limitation of educating new detectors using only the current complementary repertoire.
 
 Let
 
@@ -483,7 +487,7 @@ $$
 
 These expressions are derived by dividing active time, unavailable time and renewal cost by the cycle length.
 
-They are not biological lifetime estimates or reproductions of L03's stochastic turnover model.
+They are not biological lifetime estimates or reproductions of the stochastic turnover model of Hofmeyr (1999).
 
 More frequent replacement can increase maintenance costs and reduce active availability. Preparing replacements in parallel can reduce downtime, but requires additional resources.
 

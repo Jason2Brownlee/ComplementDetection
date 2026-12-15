@@ -3,6 +3,7 @@ title: "Education, synthesis, and search"
 weight: 40
 ---
 
+*When should we discover valid detectors through screening, and when should we construct them directly?*
 
 ## 4.1 Screening candidates
 
@@ -66,7 +67,7 @@ Repeated candidate IDs may permit caching. Indexed observations may permit valid
 
 These mechanisms affect different cost components. Count candidate generation, validity tests, preprocessing, auxiliary storage and retained output separately.
 
-L05, §2.1, pp. 2–3, analyzes the rejection burden for string detectors using matching-probability and independence approximations. Exponential growth with education-set size in such an approximation is not a universal complexity bound for negative education.
+D'haeseleer et al. (1996, §2.1, manuscript pp. 2–3) analyze the rejection burden for string detectors using matching-probability and independence approximations. Exponential growth with education-set size in such an approximation is not a universal complexity bound for negative education.
 
 For a fixed finite detector language and uniform proposals, the exact conditional survival probability is
 
@@ -86,7 +87,7 @@ Section 3.4 establishes that a binary full-length r-contiguous-bit detector is s
 
 The overlapping windows impose compatibility constraints. Adjacent patterns must agree on their shared $r-1$ bits.
 
-L05, §2.2, pp. 3–4, exploits this structure through dynamic programming.
+D'haeseleer et al. (1996, §2.2, manuscript pp. 3–4) exploit this structure through dynamic programming.
 
 Let $t=\ell-r+1$ be the number of windows. For a pattern $u\in\{0,1\}^r$, define $C_i(u)$ as the number of compatible right completions of that pattern satisfying the absence constraints from window $i$ onward.
 
@@ -177,7 +178,7 @@ $$
 
 operations, excluding the bit-level cost of sampling and arithmetic.
 
-This is a boundary-safe formulation of the construction described in L05, §2.2. It is linear in input and output counts for fixed $\ell$ and $r$, but exponential in $r$.
+This is a boundary-safe formulation of the construction described in D'haeseleer et al. (1996, §2.2). It is linear in input and output counts for fixed $\ell$ and $r$, but exponential in $r$.
 
 Exact completion counts can require integers with up to $O(\ell)$ bits. Table-entry counts are therefore not storage in bits, and arithmetic operations are not necessarily constant-time machine operations. The cost of generating exact random ranks must also be included when measuring an implementation.
 
@@ -209,7 +210,7 @@ The matched-state identity of §2.4 specifies when equivalent repertoire distrib
 
 ### Constructing for coverage rather than sampling
 
-L05, §2.3, pp. 4–5, also develops a greedy construction that favors valid detector templates associated with previously uncovered strings.
+D'haeseleer et al. (1996, §2.3, manuscript pp. 4–5) also develop a greedy construction that favors valid detector templates associated with previously uncovered strings.
 
 This changes the construction objective. It seeks useful recognition coverage rather than reproducing the distribution of a rejection-generated repertoire.
 
@@ -247,7 +248,7 @@ An implementation can store the observed patterns in indexed sets or prefix tree
 
 For example, independent prefix-tree checks of the $t$ windows take $O(tr)$ symbol-processing operations in the worst case.
 
-L10, §3, Theorem 3.1, pp. 537–538, improves upon independent window checks by combining prefix trees with failure links. Its automaton reuses information from overlapping windows instead of restarting each pattern comparison.
+Elberfeld and Textor (2011, §3, Theorem 3.1, pp. 537–538) improve upon independent window checks by combining prefix trees with failure links. Its automaton reuses information from overlapping windows instead of restarting each pattern comparison.
 
 ### Full-length contiguous detectors
 
@@ -280,13 +281,13 @@ and the inclusion can be strict.
 
 The construction example in §4.2 demonstrates why pruning nonextendable patterns is necessary. Substituting the complete absent-chunk classifier would change the recognition predicate.
 
-L10, §4, Theorem 4.1 and Lemma 4.2, pp. 538–540, construct a compressed representation of the valid full-length detector language. The construction uses prefix trees, left and right completion checks, and a directed acyclic graph.
+Elberfeld and Textor (2011, §4, Theorem 4.1 and Lemma 4.2, pp. 538–540) construct a compressed representation of the valid full-length detector language. The construction uses prefix trees, left and right completion checks, and a directed acyclic graph.
 
 Theorem 4.6 subsequently constructs a classifier using weighted failure links. It detects a sufficiently long aligned match to some valid detector without enumerating those detectors.
 
 ### Scope of the complexity results
 
-For nonempty training samples, write $n$ for the number of observations and $|\Sigma|$ for alphabet size. The following bounds summarize the relevant L10 results. The paper uses the cardinality of the distinct training set in its bounds; using the observation count $n$ gives a possibly looser upper bound.
+For nonempty training samples, write $n$ for the number of observations and $|\Sigma|$ for alphabet size. The following bounds summarize the relevant results of Elberfeld and Textor (2011). The paper uses the cardinality of the distinct training set in its bounds; using the observation count $n$ gives a possibly looser upper bound.
 
 | Construction | Output | Training time |
 |---|---|---|
@@ -301,7 +302,7 @@ For Theorem 4.6, the linear-time classification bound assumes unit-cost addition
 
 Theorem 4.1 concerns membership in the detector language, not the exhaustive classification of objects. These are different predicates.
 
-L10, Corollary 4.4, p. 540, also establishes efficient counting of valid contiguous detectors through the compressed graph. Exact counts can be exponentially large in string length, so the arithmetic-operation bound should not be interpreted directly as a bit-complexity bound.
+Elberfeld and Textor (2011, Corollary 4.4, p. 540) also establish efficient counting of valid contiguous detectors through the compressed graph. Exact counts can be exponentially large in string length, so the arithmetic-operation bound should not be interpreted directly as a bit-complexity bound.
 
 Empty training samples can be handled separately: every detector is sample-valid. An empty valid-detector set instead induces the constant-zero exhaustive recognition predicate.
 
@@ -321,13 +322,15 @@ Three different requirements must be distinguished:
 
 A finite sampled repertoire need not recognize every object recognized by the exhaustive classifier.
 
-L10's exhaustive compilation results therefore do not establish identical decisions to arbitrary finite sampled repertoires, nor do they establish identical operational costs.
+The exhaustive compilation results of Elberfeld and Textor (2011) therefore do not establish identical decisions to arbitrary finite sampled repertoires, nor do they establish identical operational costs.
 
 Conversely, if only exhaustive decisions are required, insisting on an explicit repertoire can impose unnecessary construction and storage costs.
 
 Where the deployment contract requires individually instantiated detectors, autonomous agents or restricted local observations, a centralized compiled classifier may not be a feasible substitute. That restriction must be independently justified rather than imposed to favor screening.
 
 Compilation removes an implementation obstacle. It does not remove the information limitations or structural holes of the matching language.
+
+Appendix C, §§C.3.1–C.3.2, examines the construction and compilation results in their original scientific context, including complexity assumptions, distinct output contracts and a source-caption inconsistency.
 
 ## 4.4 Opaque access: a rationale for selection
 
@@ -457,7 +460,7 @@ It does not establish useful detector supports, sufficient coverage, representat
 
 If informative candidate features, symbolic constraints, correlated test outcomes or surrogate models become available, the exchangeability argument no longer applies. A structured search exploiting that information becomes a necessary comparator.
 
-L05, §2.2, already identifies the broad applicability of generate-and-test construction and the potential benefit of exploiting specific matching-rule structure.
+D'haeseleer et al. (1996, §2.2) identify the broad applicability of generate-and-test construction and the potential benefit of exploiting specific matching-rule structure.
 
 ## 4.5 When is screening the appropriate construction route?
 

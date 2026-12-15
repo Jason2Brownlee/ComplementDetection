@@ -3,6 +3,8 @@ title: "Predictions, reproduction, and experiments"
 weight: 90
 ---
 
+*Which mathematical predictions are verified by computation, and what do those results leave unresolved?*
+
 ## 9.1 Evidence types
 
 A unit test checks an implementation against a known result. Mathematical reproduction independently implements a published or derived prediction. Sensitivity analysis changes assumptions to examine their consequences. Exploratory experiments seek relationships not already specified by the model.
@@ -35,7 +37,7 @@ $$
 \mathbb E[N_N]=t2^r(1-2^{-r})^n.
 $$
 
-This reproduces the complete-list count relationship in L02, §V-A, Eqs. 1–3, under the independent-draw assumptions of §3.3.
+This reproduces the complete-list count relationship in Esponda et al. (2004, §V-A, Eqs. 1–3), under the independent-draw assumptions of §3.3.
 
 For independent nonuniform education observations,
 

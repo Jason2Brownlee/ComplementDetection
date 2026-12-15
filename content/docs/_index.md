@@ -5,8 +5,6 @@ weight: 1
 
 # Complement Detection: Foundations and Model Systems
 
-*First edition: version 1.0 — December 15, 2026.*
-
 How can a system recognize unfamiliar objects when it knows something
 about what is normal, but cannot enumerate everything that might fall
 outside that knowledge?

@@ -3,6 +3,7 @@ title: "A framework of suitability conditions"
 weight: 70
 ---
 
+*How can we decide whether complementary recognition, negative education or distributed deployment is appropriate for a particular problem?*
 
 ## 7.1 The three decisions
 
@@ -32,7 +33,7 @@ The competing explanation is that the advantage comes from learning with one-cla
 
 The two-world example in §2.2 demonstrates the failure condition: identical education information can be consistent with different correct classifications of an unseen object.
 
-Evidence: the indistinguishability derivation in §2.2 and the direct one-class alternative in §2.5 (L14, technical report §3 and §5, Proposition 4).
+Evidence: the indistinguishability derivation in §2.2 and the direct one-class alternative in §2.5 (Schölkopf et al., 1999, technical report §3 and §5, Proposition 4).
 
 Decision consequence: specify the information boundary before choosing a construction method. If the required distinction is not identifiable under that boundary, obtain additional information, justify a structural assumption, permit abstention, or narrow the recognition requirement.
 
@@ -48,9 +49,9 @@ Structural holes, inaccessible proposals, insufficient repertoire size and unava
 
 A competing explanation for good performance is the suitability of the recognition geometry itself. Direct constraints, geometric known-class models and other one-class representations may exploit that structure equally well or better.
 
-Evidence: the exact structural-hole example in §5.1, the full-length matching counterexample in §3.4, and the direct geometric comparison in §5.4 (L04, §§4–6 and Table 2).
+Evidence: the exact structural-hole example in §5.1, the full-length matching counterexample in §3.4, and the direct geometric comparison in §5.4 (Stibor et al., 2005, §§4–6 and Table 2).
 
-Where operational recognition depends on limited querying or detector availability, repertoire allocation is an additional consideration. Equal exhaustive coverage and detector count need not establish equal recognition delay, as shown by the exact allocation example in §5.2 and motivated by L08, pp. 5951–5954, Eq. 1 and Table 1.
+Where operational recognition depends on limited querying or detector availability, repertoire allocation is an additional consideration. Equal exhaustive coverage and detector count need not establish equal recognition delay, as shown by the exact allocation example in §5.2 and motivated by Mayer et al. (2015, pp. 5951–5954, Eq. 1 and Table 1).
 
 Decision consequence: determine whether the required recognition performance is achievable before optimizing detector generation. If the representation is inadequate, change the language, observation access, decision policy or requirement rather than merely increasing the number of detectors. Where recognition resources must be allocated among targets, specify the encounter law, loss objective and permitted information, and compare alternative allocation and querying policies.
 
@@ -62,9 +63,9 @@ The same mechanism can remove detectors that recognize targets as well as known-
 
 The incomplete-exposure example in §5.2 demonstrates that increasing repertoire size can improve target coverage while retaining substantial false alarms. More education can also increase some conditional match probabilities by changing the surviving proposal distribution.
 
-Evidence: the exact probability identities and counterexamples in §§5.2–5.3, and the sequence-recognition and education-design experiments in L01, §§2.2–2.5 and Figs. 3–7.
+Evidence: the exact probability identities and counterexamples in §§5.2–5.3, and the sequence-recognition and education-design experiments in Wortel et al. (2020, §§2.2–2.5 and Figs. 3–7).
 
-L01 establishes discrimination in its studied models, including benefits from particular education choices. It does not establish an optimal universal matching threshold or the superiority of empirical screening over equivalent constructive or direct methods.
+Wortel et al. (2020) establish discrimination in their studied models, including benefits from particular education choices. These results do not establish an optimal universal matching threshold or the superiority of empirical screening over equivalent constructive or direct methods.
 
 Decision consequence: assess held-out known-class performance, target performance under stated encounter laws, and the final decision policy. Account for additional information used to design education or calibrate thresholds. Where target performance is not identifiable, report that uncertainty rather than inferring it from known-class validation.
 
@@ -76,7 +77,7 @@ The relevant constraint must be operationally consequential. If an existing Bool
 
 The complete r-chunk count crossover in §3.3 establishes a precise condition for fewer complementary entries. It does not establish smaller minimum storage, cheaper construction, or improved recognition.
 
-Evidence: §§3.1–3.5; L02, §IV-D, Theorems 4.2–4.3 and §V-A; L15, §§3–5; E01 numerical reproduction and representation comparison in §9.2 (R-T10-01).
+Evidence: §§3.1–3.5; Esponda et al. (2004, §IV-D, Theorems 4.2–4.3 and §V-A); Darwiche and Marquis (2002, §§3–5); E01 numerical reproduction and representation comparison in §9.2 (R-T10-01).
 
 Decision consequence: compare equivalent decisions using the strongest feasible representations, including shared bitmaps, indexed constraints and compiled predicates. Retain a representation advantage only if it survives the relevant complete storage and operation accounting.
 
@@ -88,7 +89,7 @@ For independent proposals, the survival probability $p$ determines the expected 
 
 Accessible symbolic structure can permit direct conditional sampling or coverage-oriented construction. When only exhaustive recognition decisions are required, compilation may remove the need to generate individual detectors at all.
 
-Evidence: §§4.1–4.3; L05, §§2.1–2.3; L10, Theorems 3.1 and 4.6; E02 finite-budget construction verification in §9.3 (R-T10-01).
+Evidence: §§4.1–4.3; D'haeseleer et al. (1996, §§2.1–2.3); Elberfeld and Textor (2011, Theorems 3.1 and 4.6); E02 finite-budget construction verification in §9.3 (R-T10-01).
 
 The opaque-oracle control in §4.4 establishes a narrower positive result. Under its unstructured access assumptions, testing candidates is a justified search mechanism. Randomized enumeration without replacement is optimal for the stated first-success query objective; independent rejection with replacement need not be.
 
@@ -106,7 +107,7 @@ Direct local constraint violations can provide exactly the same witnesses as com
 
 Failure cases include targets distinguishable only through joint observations, unreliable alert delivery, incomplete coverage and unjustified interpretation of silence as clearance.
 
-Evidence: the projection and message-accounting derivations in §6.1; L03, §§3.1.2–3.1.6; L16, §1, pp. 14:1–14:4.
+Evidence: the projection and message-accounting derivations in §6.1; Hofmeyr (1999, §§3.1.2–3.1.6); Garofalakis and Samoladas (2017, §1, pp. 14:1–14:4).
 
 Decision consequence: compare direct local checks, complementary detectors, routed recognition and hybrid escalation under matched observation access, reliability and decision deadlines. Distinguish a sound target witness from a condition that merely triggers further evaluation.
 
@@ -118,7 +119,7 @@ The crossover in §6.2 establishes this possibility under stationary scalar cost
 
 A changing known class can invalidate previously tolerant detectors. Renewal can require further education, construction resources, communication and temporary loss of recognition capacity. Direct representations may be repaired equally economically.
 
-Evidence: the accounting and renewal derivations in §§6.2–6.3; L03, §§5.1.1–5.1.5.
+Evidence: the accounting and renewal derivations in §§6.2–6.3; Hofmeyr (1999, §§5.1.1–5.1.5).
 
 Decision consequence: assess construction, deployment, operation, maintenance, availability and decision losses over a common operating horizon. Do not extrapolate a preparation advantage or a steady-state recognition result across unexamined changes in the environment.
 
