@@ -8,7 +8,9 @@ Baseline: researcher reports the completed v1 manuscript is tagged. The supplied
 |---|---|
 | ED01 | Complete — second-pass architecture, evidence migration and citation edits present in supplied snapshot |
 | ED02 | Manual edit set complete; application and remaining snapshot inspection to be confirmed |
-| ED03 | Eligible after ED02 application and remaining inspection confirmation |
+| ED03 | Pending completion of ED03a and ED03b |
+| ED03a | Eligible after ED02 application and remaining inspection confirmation; Chapter 3 and §§4.1–4.3 |
+| ED03b | Pending ED03a; §§4.4–4.5, Chapter 5 and ED03 integration |
 | ED04 | Pending ED03 |
 | ED05 | Pending ED04 |
 | EG1 | Pending ED05; explicit approval required |
@@ -29,7 +31,7 @@ Ten chapters plus glossary and references; thirteen reviewed publications record
 - Preserve the actual v1 tag. The tag name and branch name have not been supplied and are not inferred.
 - ED01 second-pass architecture and citation edits are present in the ED02 supplied snapshot. The original evidence ledger prefix remains intact. Whole-book preservation remains subject to ED05 and EG1.
 - ED02: biological orientation, bounded source strengthening and canonical recognition-map grammar are supplied as complete manual edits. Confirm application, source mappings, F13/F14 installation and the remaining snapshot inspection before beginning ED03.
-- ED03: develop Appendix A selectively; preserve core mathematics and material limitations in the chapters.
+- ED03 is divided into two sequential bounded passes to keep the manual editing responses manageable. ED03a covers Chapter 3 and §§4.1–4.3 and establishes Appendix A where useful. ED03b covers §§4.4–4.5 and Chapter 5, extends or establishes Appendix A as necessary, and completes the ED03 integration and mathematical preservation review. Record each pass's dispositions, canonical appendix homes, figure changes and verification independently. ED04 remains pending until both passes are complete.
 - ED04: develop Appendix B, decide whether Appendix D improves the application narrative, and record any additional Appendix A material. If split into ED04a and ED04b, record each pass before marking the task complete.
 - ED05: resolve or narrow named evidence gaps and integrate the full reader experience, including all appendices and a preservation audit.
 - EG1: final independent reader/scientific review and explicit researcher approval. No second-edition release or tag before approval.
@@ -354,3 +356,17 @@ Apply the ED02 manual edits and confirm the remaining snapshot inspection, new b
 The next planned task is ED03, covering Chapters 3–5 and Appendix A. It must use the established F14 visual grammar and retain the original exact controls, derivations, strong alternatives and material limitations. Do not start ED03 until the ED02 application and remaining inspection have been confirmed.
 
 Recommendation: continue the editorial workflow after the ED02 completion check. Preserve the actual v1 tag and retain explicit researcher approval as the release requirement for EG1.
+
+## ED03 workflow subdivision — 2026-12-16
+
+ED03 is divided into two sequential bounded editorial passes at the researcher's request because the complete mathematical-core edit set is too large for a reliable single response.
+
+ED03a owns Chapter 3 and §§4.1–4.3: representation, detector languages, screening, constructive generation and compilation.
+
+ED03b owns §§4.4–4.5 and Chapter 5: opaque validity access, construction-route selection, coverage, exposure, allocation, calibration and generalization.
+
+Both passes contribute to the same published Appendix A and use the visual grammar established by ED02. ED03b includes the bounded preservation and integration review of the complete ED03 scope.
+
+No scientific result, task completion criterion, chapter numbering, experimental protocol or release requirement is changed. Neither pass is recorded as complete by this workflow subdivision.
+
+Next eligible task: ED03a, subject to confirmation of ED02's applied edits and outstanding inspection requirement.

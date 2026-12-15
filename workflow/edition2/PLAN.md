@@ -44,7 +44,7 @@ The supplied snapshot includes the ten numbered chapters, glossary, a 13-source 
 |---|---|---|---|
 | ED01 | Reader architecture, manuscript cleanup, reference migration | All chapters, `_index.md`, Ch. 12, Appendix C, appendix architecture, internal evidence ledger | No published project-history narrative; complete consistent reference system and traceable evidence; reader route established; every substantive ledger item has a published home |
 | ED02 | Biological motivation and visual/notation foundation | Chs. 1–2, Appendix C, glossary, figures | Biological motivation is accurate and compelling; recurring map and visual grammar proven on exact examples |
-| ED03 | Explain the mathematical core | Chs. 3–5, Appendix A, figures | All central results have intuition, precise math, example/visual and interpretation; limitations and comparators remain |
+| ED03 | Explain the mathematical core in two sequential passes: ED03a and ED03b | Chs. 3–5, Appendix A, figures | Both passes complete; all central results have intuition, precise math, example/visual and interpretation; limitations and comparators remain; mathematical preservation and integration checked |
 | ED04 | Engineering implications, models, experiments and applications | Chs. 6–10, Appendices A/B/D as appropriate, figures | Architecture and design choices understandable; evidence and conjectures remain separated; experiment provenance intact |
 | ED05 | Targeted evidence and whole-book integration | All published chapters and appendices, ledger, bibliography, figures | Named evidence gaps resolved or claims narrowed; cross-chapter flow, citations and visuals consistent; no bloat |
 | EG1 | Independent reader and scientific release review | Whole book and relevant supporting artifacts | No hard blockers; explicit researcher approval to freeze the second edition |
@@ -68,6 +68,13 @@ Develop Ch. 2's recognition map from STYLE. Use one schematic showing known/targ
 Deliverable: revised Chs. 1–2 and consequential glossary/references, bounded source reading record, small figure inventory and complete SVG/manual changes. Stop when a technically educated reader can restate the abstraction, its limits and the differences between the key sets.
 
 ### ED03 — Mathematical core as a connected explanation
+
+Conduct ED03 in two sequential bounded passes, each in a separate chat with a fresh authoritative ZIP:
+
+- ED03a — Representation and constructive recognition: Chapter 3 and §§4.1–4.3. Establish Appendix A where useful supporting mathematical material is ready to relocate. Address representation, detector languages, screening, conditional construction and compilation.
+- ED03b — Opaque construction, coverage and generalization: §§4.4–4.5 and Chapter 5. Extend or establish Appendix A as necessary. Address opaque validity access, construction-route selection, coverage, exposure, allocation, calibration and generalization. Complete the bounded integration and scientific preservation review of Chapters 3–5 and Appendix A.
+
+The two passes jointly satisfy the existing ED03 requirements below. Preserve the original task ID, chapter and section numbering, result IDs and scientific scope. Apply the corresponding prompt from PROMPTS.md for each pass. Record each pass independently in STATUS. Do not mark ED03 complete or advance to ED04 until both passes and their integration requirements are satisfied. Preserve satisfactory existing material and use proportionate, independently applicable manual edits rather than unnecessary whole-chapter replacements.
 
 Use the ED02 visual grammar and exact running example; each result has a question, plain explanation, math/assumptions, example or figure, implication and limit. Do not give every algebraic step its own SVG. Keep all existing substantive math and proofs in the published book. Develop Appendix A selectively for extended derivations, exact enumeration and technical boundary cases; keep core math, assumptions, result, counterexample and explanatory reasoning in the chapters. Record relocations and update all references.
 
