@@ -4,7 +4,7 @@
 - Active objective: results coherence review and subsequent bounded application synthesis. Earlier novelty search remains closed.
 - Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10.
 - Completed gates: G1, G2, G3.
-- Next eligible task: G4, independent results gate. Explicit researcher approval is required before T11.
+- Next eligible action: explicit researcher approval of G4 following application and review of the gate corrections. T11 becomes eligible only after that approval.
 - Active chapter status: Chapters 1–7 retain conceptual foundation v1, with references to verified experimental results. Chapter 8 remains verified and frozen, subject to concrete corrections. Chapter 9 contains audited R-T10-01 results. Chapter 10 remains provisional. Glossary and references remain subject to final consistency corrections.
 - Literature: Foundation review complete. Use the active evidence ledger; admit or reinspect sources only for a named consequential gap.
 - Experiments: Retain E01 and E02 from R-T10-01. All 26 prespecified prediction comparisons and four exact recognition controls passed T10 assessment. No repair cycle was used. E03 remains retired.
@@ -495,22 +495,60 @@ Original primary-source editions were not supplied. No new literature gap was id
 
 Outcome: RETAIN R-T10-01 and complete T10 after application of the manual edits. No repair cycle used. Recommend proceeding to G4 without expanding experimental scope.
 
+### G4 — Independent results gate
+
+Independent review completed on 2026-12-15. Researcher approval pending.
+
+The authoritative project ZIP passed its integrity check. All active content and workflow files, reference implementation sources, experiment records, verification records and twelve scientific SVG figures were present and readable.
+
+The snapshot is consistent with completion of T10 and explicit G3 approval. The original primary-source editions were not bundled; inherited source findings and locators were assessed through the active evidence ledger.
+
+Independent gate verification established:
+
+- The recorded source hashes match the supplied model, test suite and experiment runner.
+- All four retained experimental artifact hashes match the T10 record.
+- All ten deterministic implementation tests pass under Python 3.13.5.
+- The post-run logged configuration is identical to the saved run configuration.
+- The regenerated deterministic plan agrees apart from seven runtime-dependent reachable-byte measurements.
+- All 69,632 stochastic trial identifiers are present and unique.
+- Independent analytical calculations agree with all 26 primary predictions.
+- Raw-record reconstruction agrees with all 71 primary and descriptive summary groups.
+- All 26 primary prediction comparisons satisfy the prespecified tolerance.
+- All primary numerical table rows in Chapter 9 agree with the retained summaries at displayed precision.
+- All four exact recognition controls agree with the verified model contract.
+- All twelve scientific SVGs regenerate byte-for-byte, render successfully and are referenced in the active book.
+
+The initial temporary gate-audit aggregation contained a naming collision between absent counts and absent-index storage. This was corrected and the summary reconstruction completed successfully. No project implementation or retained data was changed.
+
+The largest prediction discrepancy remains approximately 0.602 of its permitted half-width, for intermediate-survival completion probability.
+
+E01 and E02 answer their bounded questions. Their findings support the distinction between explicit representation economy, implementation economy, construction reliability and recognition usefulness. The low-survival E02 configuration completes by retaining repeated copies of one valid detector identity; completion does not establish diversity or coverage.
+
+Retain the mandatory exact recognition and construction controls, the analytical full-length language counterexample, and the analytical locality and renewal models. No further experiment or model family is justified.
+
+The original empty pre-run verification log remains a disclosed provenance limitation. Later verification does not establish successful testing immediately before execution. Original random-number streams and runtime-specific storage measurements were not independently reproduced. Individual rejected proposal identities remain unavailable.
+
+No stochastic experiment was rerun. No experimental repair cycle was used. No new literature was admitted.
+
+The whole-book review identified no scientific correctness blocker requiring reopening of the conceptual foundation. The proposed edits clarify the retained experimental interpretation and remove stale instructions and redundant prose.
+
+Proposed decision: APPROVE G4 after application and review of the manual corrections. Retain R-T10-01, freeze the bounded model system and conclude the experimental phase. Explicit researcher approval is required before T11.
+
 ## Current blockers / checks
 
-G3 is approved. T10 assessment supports retaining the original E01 and E02 results.
+G1, G2 and G3 are approved. T10 is complete. G4 independent review recommends approval following minor manual corrections.
 
-No experimental correctness blocker has been identified. No experimental repair cycle has been used or is currently justified.
+No scientific correctness blocker or justified experimental repair has been identified.
 
-Preserve the original empty pre-run verification log and separate post-run verification record. The provenance limitation is disclosed in Chapter 9 and does not justify rerunning the experiments.
+Apply and review the G4 manual corrections. Preserve R-T10-01, its original source hashes, raw records, empty pre-run verification log, separate post-run verification record and reproducible figures.
 
-Apply the T10 manual edits and generate F11 and F12 from the retained run summaries before preparing the G4 snapshot.
+The original runtime, random-number streams and runtime-specific storage measurements remain independently unreproduced. These are retained provenance limitations, not requirements for further experimental work.
 
-G4 must independently assess whether the retained experiments resolve their named questions, whether all results are properly qualified, and whether the book remains coherent without unnecessary experimental expansion.
+Explicit researcher approval of G4 is required before T11.
 
-Explicit G4 approval is required before T11.
+Following approval, retain the frozen conceptual foundation and bounded model system. T11 assesses at most two applications conditionally using Chapter 7. No additional experimental work, application prototype or literature expansion is authorized by G4.
 
-The conceptual foundation may be reopened only for a concrete error, failed verification, consequential missing constraint, or material new evidence.
-
+Reopen foundational or experimental work only for a concrete error, failed verification, consequential missing constraint or material new evidence.
 
 ## Decisions
 
@@ -546,5 +584,6 @@ The conceptual foundation may be reopened only for a concrete error, failed veri
 | 2026-12-15 | G3 independent review finds T09-v1 scientifically adequate for bounded execution. Retain the existing code, configuration grid, exact controls, statistical protocol and stopping rule. | Recommend approval after minor documentation and provenance corrections; explicit researcher approval pending. |
 | 2026-12-15 | G3 explicitly approved following application of the gate corrections. Add guarded Makefile execution and deterministic verification targets. Preserve the existing R-T10-01 artifacts. | Approved by researcher. T10 eligible. |
 | 2026-12-15 | Retain R-T10-01 E01 and E02 results following successful independent assessment of configuration, raw records, exact controls, and all 26 prediction comparisons. Preserve provenance limitations and original artifacts. No repair cycle or additional experiment justified. | T10 outcome; G4 eligible after application of manual edits. |
+| 2026-12-15 | G4 independent review supports retaining R-T10-01 and concluding the bounded experimental phase. Preserve the provenance limitations, freeze the model contracts and reject unnecessary experimental expansion. | Recommend approval following minor manual corrections; explicit researcher approval pending. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

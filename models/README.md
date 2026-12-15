@@ -59,7 +59,7 @@ Expected plan structure:
 
 ### Formal execution
 
-Do not execute the following command before explicit G3 approval.
+The following command records the original approved execution procedure for T09-v1. R-T10-01 has already been executed and assessed. Do not execute another stochastic run without an explicitly approved reopening decision.
 
 ```sh
 make run
@@ -102,8 +102,6 @@ Primary stochastic summaries contain sample size, mean, sample standard deviatio
 Storage summaries are descriptive. Heterogeneous resource counters must not be summed as equivalent machine operations.
 
 ### Handoff and stopping
-
-Return the run directory, preceding verification log and actual source files in the project ZIP for T10.
 
 Do not execute a second run merely because the first result is unfavorable. Preserve the original configuration, seeds and outputs. PLAN.md permits at most one justified repair cycle.
 

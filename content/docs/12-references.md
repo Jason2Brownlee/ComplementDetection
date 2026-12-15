@@ -95,7 +95,7 @@ The manuscript's additional repertoire-size bounds and parameter heuristics are 
 
 Implication: expensive rejection is not inherent to the full-length contiguous detector language. Constructive conditional sampling and coverage-oriented synthesis are substantive competitors. The study does not establish an advantage over matched direct recognition or provide a complete lifecycle comparison.
 
-Limitations: the published implementation, numerical experiments, technical-report proofs and additional repertoire-size bounds were not independently reproduced. T05 should use the recorded coverage findings without reopening this source unless a specific unresolved question requires it.
+Limitations: the published implementation, numerical experiments, technical-report proofs and additional repertoire-size bounds were not independently reproduced. Further source review requires a specific unresolved question that could change a retained conclusion.
 
 ### L10 — Elberfeld & Textor (2011)
 

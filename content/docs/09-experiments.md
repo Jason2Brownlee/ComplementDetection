@@ -9,7 +9,7 @@ A unit test checks an implementation against a known result. Mathematical reprod
 
 These activities provide different kinds of evidence. Agreement with an exact identity verifies an implementation; it does not independently establish the empirical usefulness of its assumptions.
 
-Run R-T08-V01 verifies the exact finite controls and reference implementation. The remaining experiments examine exposure-dependent representation counts and finite-budget construction behavior. No exploratory experiment is required.
+Run R-T08-V01 verifies the exact finite controls and reference implementation. Run R-T10-01 provides the retained numerical reproduction of exposure-dependent representation counts and finite-budget construction behavior. Neither run constitutes an exploratory experiment or an empirical application study.
 
 The reference implementation uses the information boundaries, matching language, binary decision policy and resource-accounting conventions of Chapter 8. Equal-information comparisons share accessible observations and permitted queries. Equal-repertoire comparisons additionally match the required repertoire distribution or collection. Exhaustive-classifier comparisons match the modeled decision predicate.
 
@@ -150,8 +150,6 @@ The byte table implements the same exhaustive recognition predicate and has the 
 These sizes describe the particular Python implementation and runtime. They include reachable shared objects and container overhead, rather than measuring exclusive allocation, peak memory, portable encoding size, or minimum representation size.
 
 The count reproduction therefore supports the representation analysis in Chapter 3 while reinforcing its qualification: a smaller complementary list need not be preferable to a shared or compiled representation.
-
-Neither exposure law supplies a nonempty target class. E01 provides no estimate of target recognition accuracy, operational false-alarm rates, or comparative application performance.
 
 ## 9.3 E02 — Screening and construction
 
@@ -294,7 +292,9 @@ Table: E02 finite-budget rejection results. Predictions follow from the exact st
 
 The numbers of completed rejection trials were 4,096, 2,509, and 581 for survival probabilities 3/4, 1/4, and 1/8, respectively.
 
-The low-survival configuration illustrates the distinction between feasibility and construction reliability. A valid detector exists, and repeated accepted entries are permitted, but most rejection trials fail to produce the requested four entries within the budget.
+The low-survival configuration illustrates the distinction between feasibility and construction reliability. Exactly one valid detector identity exists, and repeated accepted entries are permitted, but most rejection trials fail to produce the requested four entries within the budget.
+
+Every completed repertoire in this configuration contains four copies of the same detector identity. Completion therefore establishes satisfaction of the requested construction contract, not detector diversity, increased recognition coverage, or operational suitability. The distinction between repertoire size and recognition coverage is established in §§2.1 and 7.4.
 
 The high-survival configuration produced no incomplete repertoires. This observation is consistent with the small but nonzero predicted failure probability. Zero measured failures do not establish certain completion, and a zero empirical standard deviation does not establish zero underlying variability.
 
@@ -419,6 +419,10 @@ The stochastic experiments were not rerun during assessment. No experimental rep
 
 F04 remains an analytical prediction figure. F11 and F12 distinguish the retained measurements from their corresponding predictions.
 
-The retained experiments provide bounded computational reproduction and sensitivity analysis. They do not establish empirical application suitability or superiority of negative education over the strongest feasible alternatives.
+The retained experiments provide bounded computational reproduction and sensitivity analysis. E01 supports the exposure-dependent count analysis while illustrating the importance of stronger equivalent representations. E02 supports the finite-budget construction analysis while demonstrating why accessible symbolic structure provides a substantive alternative to rejection.
+
+Agreement with the predictions verifies selected consequences of the model and its implementation. It does not independently validate the modeling assumptions, establish useful operational generalization, or demonstrate superiority of negative education over the strongest feasible alternatives.
+
+The exact controls establish the relevant information, recognition-language, coverage and construction limitations. Together, these results are sufficient for the bounded model system's explanatory purpose. Application suitability must be assessed separately using Chapter 7.
 
 
