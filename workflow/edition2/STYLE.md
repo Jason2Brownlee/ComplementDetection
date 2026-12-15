@@ -56,3 +56,14 @@ Use a consistent author-year system in prose: `Esponda et al. (2004, §IV-D, The
 ## Editing restraint
 
 A paragraph earns its place if it motivates, explains, connects, interprets, supports or bounds a result. A diagram earns its place if it reduces reader effort or reveals a relationship not readily seen in the prose. Prefer replace or condense over append when text already covers the concept. State what is promising without using speculative language to bypass evidence. Do not add new sources to decorate existing claims. Preserve the canonical result and source map through the final gate.
+
+## Source text formatting
+
+- Write each prose paragraph on a single source line.
+- Do not hard-wrap Markdown paragraphs to any fixed column width.
+- Write each prose list item on a single source line.
+- Separate paragraphs with blank lines.
+- Preserve meaningful line breaks and indentation in code, equations, tables, SVG, YAML and other structured content.
+- Apply these conventions to all manuscript content, workflow records and proposed manual edits.
+- Leave visual line wrapping to the editor or renderer.
+- Do not reformat unrelated existing content solely to enforce this convention.
