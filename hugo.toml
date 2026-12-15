@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://jasonbrownlee.me/ComplementDetection'
 locale = 'en-us'
 title = 'Complement Detection'
 theme = 'hugo-book'
@@ -10,8 +10,13 @@ theme = 'hugo-book'
     inline = [['$', '$']]
     block = [['$$', '$$']]
 
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
+
 [menu]
   [[menu.before]]
     name = "Home"
     url = "/docs"
     weight = 10
+
