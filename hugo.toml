@@ -16,7 +16,7 @@ theme = 'hugo-book'
 
 [menu]
   [[menu.before]]
-    name = "Home"
+    name = "Introduction"
     url = "/docs"
     weight = 10
 

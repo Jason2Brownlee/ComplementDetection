@@ -1,9 +1,7 @@
 ---
-title: "Complement Detection"
+title: "Introduction"
 weight: 1
 ---
-
-## Complement Detection: Foundations and Model Systems
 
 How can a system recognize unfamiliar objects when it knows something
 about what is normal, but cannot enumerate everything that might fall
