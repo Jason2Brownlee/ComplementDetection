@@ -195,6 +195,88 @@ Thus additional education can reduce the exhaustive recognition region while imp
 
 Neither sample size, survivor count nor surviving detector fraction alone determines operational recognition quality.
 
+### Allocating finite recognition resources
+
+A repertoire may contain enough detectors to recognize every target and still allocate its recognition capacity poorly. The relevant distinction arises when recognition depends on which detector is available or queried, rather than on exhaustive access to every retained detector.
+
+Mayer et al. (L08, p. 5951, Eq. 1 and Fig. 1) develop a complementary perspective in which a finite receptor population is allocated to minimize the expected cost of delayed pathogen recognition. Their objective depends on the encounter distribution, cross-reactivity and the harm associated with delayed recognition.
+
+For a computational specialization, let $w(d)$ be the probability of selecting detector identity $d$ during an operational recognition attempt. These weights describe deployment or querying, not the candidate proposal distribution $P_D$.
+
+For a fixed repertoire and binary matching, the probability of recognizing object $x$ on one such attempt is
+
+$$
+q_w(x)=\sum_d w(d)m(d,x),
+$$
+
+where the weights are nonnegative, sum to one and are supported on retained detector identities.
+
+This quantity corresponds to the recognition coverage used in L08 when receptor–antigen recognition is specialized to a binary matching predicate. It need not equal the conditional proposal match probability $q(x)$ or the exhaustive repertoire predicate $h_R(x)$.
+
+Suppose a persistent target object is tested against independently selected detectors until a match occurs. For $q_w(x)>0$, the number of tests to recognition has a geometric distribution with mean $1/q_w(x)$.
+
+For a supplied target encounter law, the expected number of tests per target encounter is therefore
+
+$$
+L(w)=\sum_{x\in T}\frac{P_T(x)}{q_w(x)}.
+$$
+
+A positive-probability target with zero match probability gives infinite expected recognition time under this particular policy.
+
+Consider an illustrative exact finite world:
+
+$$
+X=\{00,01,10,11\},
+$$
+
+$$
+S=S_n=\{00,01\},
+\qquad T=\{10,11\}.
+$$
+
+Use exact full-string detectors, so that the two valid detector identities recognize $10$ and $11$, respectively.
+
+Assume a repertoire of 20 entries, with repeated identities permitted. Each operational test selects one entry uniformly and independently with replacement.
+
+Let the target encounter probabilities be $0.9$ and $0.1$, and let $z$ be the fraction of detector entries recognizing the more frequent target.
+
+The expected test count is
+
+$$
+L(z)=\frac{0.9}{z}+\frac{0.1}{1-z}.
+$$
+
+For $0<z<1$, differentiation gives
+
+$$
+L'(z)=-\frac{0.9}{z^2}
++\frac{0.1}{(1-z)^2}.
+$$
+
+The second derivative is positive. Setting the first derivative to zero gives the unique minimum at $z=3/4$.
+
+| Allocation | Entries for frequent target | Entries for rare target | Expected tests |
+|---|---:|---:|---:|
+| Uniform | 10 | 10 | 2.0 |
+| Proportional to encounter frequency | 18 | 2 | 2.0 |
+| Minimum expected test count | 15 | 5 | 1.6 |
+
+All three repertoires have the same size, satisfy true tolerance and recognize the complete target class under exhaustive access. Their expected recognition delays differ under the specified operational policy.
+
+The result illustrates the square-root allocation described in L08, pp. 5951–5952 and Table 1. Allocating resources in proportion to threat frequency need not minimize recognition delay, because additional resources can provide diminishing improvements for already well-recognized targets.
+
+L08 also shows that the preferred allocation depends on the loss function. When the cost of delayed recognition saturates, or when recognition must occur before a specified threshold, the optimum can omit sufficiently low-priority threats.
+
+Cross-reactivity further changes the allocation problem. Receptors recognizing several antigens can reduce the number of distinct receptor types required, and different receptor populations can provide similar functional coverage (L08, pp. 5952–5954, Figs. 2–4). These are results of the source's specified models, not universal optimality claims for negatively educated detectors.
+
+In the computational setting, broader target supports can improve recognition opportunities, provided the tolerance requirements remain satisfied. Overlapping supports may provide useful repeated recognition opportunities or redundancy, but can also consume capacity that would otherwise serve poorly recognized targets.
+
+The allocation problem is distinct from constructing valid detectors. The example assumes exact tolerance, a supplied target encounter law and a particular random-query policy. None follows from normal-only education.
+
+The expected test count is conditional on target encounters; it is not a complete classification-loss measure. Normal encounters require a separate clearance or deadline rule, and a direct indexed classifier may avoid repeated random querying altogether.
+
+This is an analytical illustration, not an additional executable model or experimental result. It establishes that equal repertoire size and exhaustive recognition coverage need not imply equal recognition delay.
+
 ## 5.3 Limits of replication and calibration
 
 ### Independent repertoires

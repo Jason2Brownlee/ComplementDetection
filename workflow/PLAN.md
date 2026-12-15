@@ -45,6 +45,7 @@ Work only the requested task or gate. Identifying the next task does not authori
 |---|---|---|---|
 | T11 | Ch. 10 §§10.1–10.5 | Assess at most two applications using Ch. 7. Identify assumptions and falsifiers, compare alternatives and relate to model. Optional sources only for concrete disputed premises. | Conjectures separated from established findings; no application advantage asserted without evidence. |
 | T12 | All chapters; glossary/references | Edit into a self-contained book; check explanations, math, figures, definitions, citation locators and links. Remove obsolete open questions or explicitly retain as limitations. | Consistent prose, no duplicated authoritative claims, source and run audit complete. |
+| T13 | Chs. 4–7, 10; evidence ledger | Review the explicitly authorized L08 and L11 publications against the consolidated book. Admit only consequential corrections, application evidence and useful repertoire-allocation explanations. Preserve frozen model and experiment contracts. | Both sources assessed; retained contributions have exact locators and canonical locations; limitations recorded; no new reading queue or experimental phase. |
 | G5 | All active files | Final independent review and freeze. Record scope, limitations, version and reopening criteria. | Researcher approves stable reference; no more foundational work without a specific reason. |
 
 ## Dependency and scope controls
@@ -59,6 +60,7 @@ Work only the requested task or gate. Identifying the next task does not authori
 - Full-length contiguous matching, symbolic compilation, local communication and renewal retain their analytical treatment. Separate implementations are outside the approved model scope unless a concrete error or consequential unresolved comparison justifies reopening it.
 - Following G2 approval, the active evidence ledger and foundational chapters supersede the historical archive. Consult repository history only for a specific provenance question. Do not reconstruct or reopen the earlier novelty investigation.
 - A failed check requires correction, narrowing or an explicit limitation. It does not automatically justify expanding the project.
+- T13 is a specifically authorized, bounded evidence-enrichment task following T12. It does not reopen earlier gate approvals, the novelty investigation, the frozen experiments or the optional future application assessments. Review of L08 and L11 completes the reserved source assessment; subsequent literature expansion requires a concrete scientific reason.
 
 ## Budget and stopping rules
 

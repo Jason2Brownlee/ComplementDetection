@@ -104,6 +104,8 @@ The two-site example in §6.1 establishes the communication mechanism under matc
 
 The full-length matching counterexample in §3.4, the local-witness example in §6.1 and the renewal model in §6.3 remain analytical controls. Their conclusions do not require separate executable model families.
 
+The recognition-resource allocation example in §5.2 is also analytical. It assumes a specified target encounter law and a random operational querying policy that differ from the retained experimental contracts. It is not implemented or included in E01 or E02.
+
 The retained model system verifies selected recognition and construction results. It does not measure physical screening costs, network performance, biological behavior or comparative application-level lifecycle costs.
 
 

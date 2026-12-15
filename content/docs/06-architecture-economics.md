@@ -373,11 +373,25 @@ L03, §§5.1.1–5.1.5, pp. 72–78, describes several mechanisms for maintainin
 
 The mechanisms address changing normal behavior, incomplete coverage and the recognition of repeated anomalies.
 
-However, local tolerization treats operational exposure as a source of normal-class information. Its usefulness depends on assumptions about the encountered behavior.
+The related ARTIS architecture in L11, §§3.3–3.7, PDF pp. 6–11 and Fig. 4, describes asynchronous detector tolerization, temporal activation, confirmation, finite lifetimes and memory retention.
 
-Normal behavior can be missed during education, and target behavior presented during tolerization can cause useful candidates to be rejected.
+During local tolerization, an immature detector is exposed to operational observations and is removed if it matches one of them. This exposure can contain both known-class and target observations.
+
+Normal behavior can therefore be missed during education, and target behavior presented during tolerization can cause useful candidates to be rejected. The mechanism depends on the relationship between the education environment and the intended class distinction, not on operational exposure alone.
+
+After maturation, a detector can accumulate matches until an activation threshold is reached. The confirmation mechanism removes activated detectors that do not receive timely confirmation.
+
+This can correct some inappropriate recognition, but absent confirmation need not establish that recognition was incorrect. Delayed feedback, unavailable operators and erroneous judgments can also affect repertoire maintenance.
 
 Human confirmation introduces additional information and operational costs. It is not an equal-information comparison against a static normal-only classifier.
+
+Confirmed detectors can also become memory detectors. L11, §§3.4 and 3.7, describes enhanced sensitivity for subsequent recognition, a limit on the fraction of memory detectors, and demotion of the least recently activated memory detector when replacement is required.
+
+The memory limit illustrates a resource-allocation trade-off: retaining recognition mechanisms useful for previous encounters can reduce the capacity available for exploring new recognition possibilities.
+
+This is distinct from negative education. Direct adaptive recognition and signature-based mechanisms can also retain useful state, allocate memory and exploit operational feedback.
+
+The reported LISYS experiments illustrating these mechanisms are considered in §10.2.
 
 The architecture also depends on traffic visibility. L03, Fig. 5.1 and §7.3, pp. 104–105, identify the broadcast-network assumption and important limitations of the represented traffic.
 

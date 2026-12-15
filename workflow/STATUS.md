@@ -1,17 +1,17 @@
 # Current work packet
 
-- Version: conceptual foundation v1; G1, G2, G3 and G4 approved. Final editorial consolidation completed 2026-12-15; release approval pending.
+- Version: conceptual foundation v1; G1, G2, G3 and G4 approved. Editorial consolidation and bounded final evidence enrichment completed 2026-12-15; release approval pending.
 - Active objective: final independent review and release freeze.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13.
 - Completed gates: G1, G2, G3, G4.
 - Next eligible task: G5, final independent review and explicit researcher approval.
-- Active chapter status: Chapters 1–10, glossary and references have undergone final editorial consolidation. Supported conclusions and stable scientific identifiers are retained.
-- Literature: Foundation review complete. T11 selectively reinspected L03 for application-specific premises. T12 checked internal citation consistency and the bibliographic identities of the additional application reading leads. No new substantive source was admitted.
+- Active chapter status: Chapters 1–10, glossary and references have undergone final editorial consolidation. T13 adds bounded repertoire-allocation explanations and qualified application evidence without changing the established conclusions or stable scientific identifiers.
+- Literature: Retain 13 substantively reviewed sources. T13 reviewed the supplied L08 and L11 publications and admitted their relevant findings. No reserved source assessment remains outstanding. The optional future application reading leads are not substantively reviewed evidence.
 - Experiments: Retain E01 and E02 from R-T10-01. All 26 prespecified prediction comparisons and four exact recognition controls passed the recorded assessment. No repair cycle was used. E03 remains retired.
 - Provenance: Preserve the empty original pre-run verification log and separate post-run verification record. Original runtime-specific storage measurements and random-number streams were not independently reproduced.
-- Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
-- Applications: Retain one documented assessment of the L03 distributed intrusion detection system and five optional future application conjectures. Comparative application preference remains undetermined.
-- Figures: Retain all twelve figures. F10 receives an editorial information-flow clarification; measured results and analytical predictions are unchanged.
+- Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks. The T13 allocation example is analytical and outside the executable experiment contracts.
+- Applications: Retain one documented assessment of LISYS using L03 and L11, and five optional future application conjectures. Comparative application preference remains undetermined.
+- Figures: Retain all twelve figures. The supplied revised F10 generator reproduces the supplied figure; its information-flow rendering was inspected during T13. No further figure modification is required by T13.
 - Archive: Historical material retired from the active working copy after preservation in Git history.
 - Release: No new research phase is authorized. G5 must establish the final version, retained limitations and reopening criteria.
 
@@ -605,14 +605,39 @@ The proposed modified F10 generator remains to be regenerated and visually inspe
 
 Outcome: Complete T12 following application and review of the manual edits. Recommend proceeding to G5 without additional foundational research, literature expansion, application investigation or experimental execution.
 
+### T13 — Final evidence enrichment and critical source review
+
+Review completed on 2026-12-15 following explicit researcher authorization of this bounded ordinary task after T12 and before G5.
+
+The authoritative ZIP and both supplied primary publications were inspected. The active chapters, workflow, evidence ledger, retained model materials and figures informed the review.
+
+L11: the supplied 31-page ARTIS/LISYS manuscript provides complementary primary application evidence, more explicit separation of recognition and operational activation, and useful descriptions of tolerization, feedback, renewal and memory. Its publication metadata were corroborated, but the supplied version has inconsistent journal footer information and defective machine-readable character encoding. Source locators use the supplied PDF page sequence.
+
+The reported simulation results and memory experiment are admitted into Chapter 10 with their information, traffic-model and comparator limitations. L11 overlaps the L03 research program and is not independent empirical confirmation. It does not resolve the apparent inequality inconsistency previously recorded for L03.
+
+L08: the supplied published main article provides a complementary framework for allocating limited recognition resources according to encounter probability, cross-reactivity and delayed-recognition loss.
+
+Chapter 5 retains an independently derived finite square-root allocation example. Its assumptions include a supplied target encounter law, exact detector tolerance, fixed repertoire size and independent random operational queries. It is not an executable model or a new experiment.
+
+The source's cross-reactivity, repertoire-composition and competitive-dynamics findings provide useful context. Biological optimality, universal convergence, complete self-tolerance and comparative benefits of negative education are not inferred.
+
+L08 supplementary appendices were not supplied or independently inspected. Retained computational claims do not depend on independent reproduction of the supplementary results.
+
+Both L-identifiers are preserved and their reserved reading status is retired. No new reading queue is created.
+
+The supplied revised F10 figure was regenerated in the extracted working copy and reproduced byte-for-byte. Its rendered information-flow diagram was inspected. All twelve supplied SVGs parsed successfully, and regeneration of the seed figures did not change their supplied contents.
+
+No stochastic experiment, experimental repair, application prototype or new executable model was run or introduced. Earlier experiment results and approved gate decisions remain unchanged.
+
+Outcome: Complete T13 following application and review of the manual edits. Retain the enriched reference and proceed directly to G5. No further foundational investigation or literature expansion is required unless a concrete correctness problem is identified.
+
 ## Current blockers / checks
 
-G1, G2, G3 and G4 are approved. T00–T12 are complete following application and review of their respective manual edits.
+G1, G2, G3 and G4 are approved. T00–T13 are complete following application and review of their respective manual edits.
 
 Remaining release requirements:
 
-- Confirm that the T12 manual edits are applied consistently.
-- Regenerate and inspect the revised F10 figure.
+- Confirm that the T13 manual edits are applied consistently.
 - Conduct G5 as a final independent scientific and editorial review.
 - Record the release version, date, scope, residual limitations and reopening criteria.
 - Obtain explicit researcher approval of G5.
@@ -624,7 +649,9 @@ Accepted limitations:
 - The original R-T10-01 pre-run verification log is empty.
 - Original random-number streams and runtime-specific storage measurements were not independently reproduced.
 - Individual rejected candidate identities are not preserved in the raw experimental records.
-- Original primary-source editions were not bundled for T12; the final editorial source assessment relies on the established evidence ledger.
+- Earlier primary-source inspections remain documented in the evidence ledger; T13 independently reviewed the supplied L08 and L11 publications rather than repeating the entire literature investigation.
+- The supplied L11 manuscript differs in bibliographic footer information from the verified publication metadata. Its reported experiments were not independently reproduced.
+- L08 supplementary appendices and original numerical implementation were not independently inspected or reproduced.
 - Literature qualifications and unresolved source-specific issues remain documented in the evidence ledger.
 - The reference models establish selected analytical and computational results, not biological optimality or comparative application-level superiority.
 - Comparative application-level preference remains undetermined.
@@ -675,5 +702,6 @@ G5 requires explicit researcher approval before the reference is frozen.
 | 2026-12-15 | G4 explicitly approved. Retain R-T10-01, freeze the bounded model system and conclude the experimental phase. | Approved by researcher. |
 | 2026-12-15 | Retain one documented application assessment using L03. Comparative preference remains undetermined. No additional application investigation, literature expansion or experimental work is required. | T11 outcome; T12 eligible after manual edits. |
 | 2026-12-15 | Complete editorial consolidation while preserving the established foundation, retained experiments, evidence ledger and documented application assessment. Retain five future application conjectures as optional directions. | T12 outcome; G5 eligible after application and review of the manual edits. |
+| 2026-12-15 | Complete the explicitly authorized T13 review of L08 and L11. Admit bounded repertoire-allocation explanations, qualified LISYS application measurements and architectural clarification. Retire the two reserved reading leads without expanding the experimental program or changing earlier gate approvals. | T13 outcome; G5 eligible after application and review of the manual edits. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

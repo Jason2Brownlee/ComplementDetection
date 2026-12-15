@@ -14,7 +14,9 @@ Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. Where the revie
 
 The ledger distinguishes source findings from independent mathematical derivations, interpretations and qualifications. Subsequent synthesis relies on the recorded source inspections unless independent reinspection is explicitly stated.
 
-The application assessment uses the recorded selective reinspection of L03 and the established computational results. Publications identified as reading leads in Chapter 10 are not substantively reviewed evidence.
+The application assessment uses the recorded selective reinspection of L03, the established computational results and the additional primary-source review of L11.
+
+T13 independently reviewed the supplied versions of L08 and L11 to enrich the treatment of repertoire allocation and the historical application assessment. Both publications are admitted as reviewed sources within the stated limits of their evidence. Publications identified as future application reading leads in Chapter 10 remain outside the substantively reviewed evidence set.
 
 The final editorial assessment checked consistency between the active chapters and this ledger. The original source editions were not bundled with the editorial snapshot, so this assessment does not constitute a new independent review of all primary publications.
 
@@ -304,6 +306,42 @@ Implication: retain distributed recognition, local tolerance, redundancy and ren
 
 Remaining uncertainty: comparative lifecycle performance under realistic observation access, communication, reliability and maintenance constraints.
 
+### L11 — Hofmeyr & Forrest (2000)
+
+*Architecture for an Artificial Immune System*. Evolutionary Computation, 8(4), 443–473. [DOI](https://doi.org/10.1162/106365600568257) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/11130924/).
+
+T13 review, 2026-12-15: supplied 31-page typeset manuscript, including §§1–7, figures, experimental tables, limitations, discussion and references. The PDF has defective machine-readable character encoding; substantive inspection used the rendered typeset pages.
+
+The supplied version contains a journal footer inconsistent with the verified publication metadata. Locators below refer to the supplied PDF's page sequence, not the pagination of the final published article. The final publisher edition was not independently inspected.
+
+Reason for review: assess whether the related ARTIS/LISYS article adds useful architectural or application evidence beyond the previously reviewed L03 dissertation.
+
+Architecture and information:
+
+- §§2 and 3.1, PDF pp. 3–4: distinction between recognition and harmful behavior, binary object representation and possible ambiguity of represented observations.
+- §§3.2–3.3, PDF pp. 5–7 and Figs. 2–3: approximate matching, temporal activation and asynchronous detector tolerization using operational exposure.
+- §§3.4–3.7, PDF pp. 7–11 and Fig. 4: memory, local sensitivity, human confirmation, finite detector lifetimes, replacement and bounded memory allocation.
+- §3.8, PDF pp. 11–12 and Figs. 5–6: recognition holes and use of different representations to vary recognition coverage.
+- §§4.1 and 4.4, PDF pp. 14–16 and 20–21, Fig. 7: LISYS connection representation and broadcast observation access; detector mobility, replication and automated response are not established evaluated implementation capabilities.
+
+Reported experimental evidence:
+
+- §4.2, PDF pp. 15–19, Tables 2–4 and Fig. 8: recorded normal traffic, seven recorded intrusive incidents, empirical-frequency simulation of normal observations and 30 simulation repetitions of the reported configuration.
+- Table 3, PDF p. 18: the reported configuration uses 50 detection nodes, 100 detector entries per node, a 49-bit representation, match length 12, temporal activation and specified renewal parameters.
+- Table 4, PDF p. 19: mean immature fraction 0.23 and mean false positives per simulated day 1.76, with reported 90 percent confidence intervals of plus or minus 0.01 and 0.20, respectively. All seven recorded incidents were detected under the reported evaluation conditions.
+- §4.2, PDF p. 19: at least 44 percent of the nonself strings present in each incident were detected.
+- §4.3, PDF pp. 19–20: reported effects of activation thresholds, sensitivity, tolerization, costimulation, multiple representations, memory and finite detector lifetimes.
+- §4.3, PDF p. 20: the separate synthetic nonself challenge experiment reports recognition of 25 percent initially and 75 percent on a repeated challenge 20 simulated days later, with bounded memory retention and reduced activation thresholds.
+- §4.6, PDF pp. 22–23: limitations involving traffic visibility, represented protocols, unstable normal behavior, temporal thresholds and ambiguous events.
+
+Relationship to L03: L11 describes the same research program. Its §4.3 explicitly identifies the summarized mechanism-specific results as originating in its reference 20, the L03 dissertation. The article is not an independent empirical replication of L03. It does not resolve the previously documented apparent inequality inconsistency in L03, p. 28.
+
+Limitations: reported results concern offline simulations using a limited set of recorded incidents and a normal traffic process generated from empirical pattern frequencies. They do not establish prospective operational performance, complete recognition coverage, actual distributed communication costs or superiority over matched direct alternatives.
+
+The original experimental data, source code and simulation outputs were not independently inspected or reproduced.
+
+Implication: admit complementary application evidence and architectural clarification in Chapters 6 and 10. Distinguish negative education, operational activation, confirmation, renewal, memory allocation and response. Do not attribute the performance of their combination uniquely to negative education.
+
 ### L16 — Garofalakis & Samoladas (2017)
 
 *Distributed Query Monitoring through Convex Analysis: Towards Composable Safe Zones*. 20th International Conference on Database Theory (ICDT 2017), LIPIcs 68, Article 14, pp. 14:1–14:18. [DOI and published full text](https://doi.org/10.4230/LIPIcs.ICDT.2017.14).
@@ -324,13 +362,38 @@ Implication: direct distributed monitoring can use local sufficient conditions a
 
 Limitations: the full safe-zone composition theory was not independently audited or implemented. No comparison with negatively educated detectors is established. No continuous-space model or distributed monitoring simulator is required for the present book.
 
-## Reserved reading leads
+## Reviewed repertoire allocation theory
 
-The following source identifiers are retained for continuity with the earlier investigation. Neither source is required to establish the conclusions of this book.
+### L08 — Mayer, Balasubramanian, Mora & Walczak (2015)
 
-| ID | Publication | Reason not reviewed further |
-|---|---|---|
-| L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Its architectural role overlaps the reviewed L03 dissertation. |
-| L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Biological economics is outside the retained computational scope. |
+*How a well-adapted immune system is organized*. Proceedings of the National Academy of Sciences, 112(19), 5950–5955. [DOI](https://doi.org/10.1073/pnas.1421827112) · [Open-access full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/25918407/).
 
-These publications are reading leads rather than evidence for the retained conclusions. Their inclusion does not identify unfinished research required for completion.
+T13 review, 2026-12-15: supplied published six-page main article, pp. 5950–5955. Inspected the mathematical development, Eqs. 1–3, Table 1, Figs. 1–5, numerical findings and discussion. Publication metadata and DOI were independently corroborated.
+
+The separately referenced supplementary appendices and supplementary figures were not supplied and were not independently inspected.
+
+Reason for review: determine whether resource-allocation and cross-reactivity results provide a useful computational perspective beyond detector validity, repertoire size and exhaustive recognition coverage.
+
+Relevant mathematical results:
+
+- p. 5950 and p. 5951, Eq. 1 and Fig. 1: optimization of receptor population fractions for a specified antigen encounter distribution, probabilistic cross-reactivity and harm associated with delayed recognition.
+- pp. 5951–5952 and Table 1: optimal allocation for several effective-time cost functions. In the non-cross-reactive power-law case, the optimal receptor fraction is proportional to the corresponding threat weight raised to the power $1/(1+\alpha)$. Linear effective-time cost gives square-root allocation.
+- p. 5952, Table 1: dependence of the optimum on the cost function, including cases in which sufficiently low-priority antigens receive no dedicated receptors.
+- pp. 5952–5953 and Fig. 2: model-specific analytical relationship between Gaussian cross-reactivity width, receptor concentration and optimized cost. The figure's normalized cost comparison must not be interpreted as a universal disadvantage of broad recognition.
+- pp. 5952–5953 and Fig. 3: numerical concentration of optimized repertoires into separated receptor groups, with relatively smooth functional coverage.
+- pp. 5953–5954 and Fig. 4: different optimized receptor populations can provide similar antigen coverage despite differing experiences of the modeled environment.
+- pp. 5953–5954, Eqs. 2–3 and Fig. 5: competitive population dynamics can approach the specified optimum when their availability function is appropriately related to the cost function.
+
+Assumptions and scope: the principal framework assumes a fixed antigen encounter distribution, limited total receptor resources, specified cross-reactivity and an effective cost of delayed recognition. The optimization is a theoretical characterization, not an experimentally established account of biological optimality.
+
+The source reports numerical studies and model predictions rather than direct validation of the proposed optimal repertoire composition in biological populations.
+
+The self-exclusion sensitivity analysis described on p. 5953 restricts available receptors near modeled self-antigens. Its supplementary details were not independently inspected. It does not establish empirical negative education or the recovery of true tolerance from incomplete normal observations.
+
+The multiplicative dynamics of Eq. 2 also preserve a zero population for any initially absent receptor type unless an additional introduction mechanism is supplied. This is a direct mathematical consequence of the displayed equation, illustrating the distinction between an optimum's existence and its accessibility.
+
+Computational interpretation: Chapter 5 maps the source's weighted recognition probability to a binary detector repertoire under an explicitly specified operational querying policy. The square-root allocation example in §5.2 is independently derived for a finite computational world and is not a reproduction of the biological simulations.
+
+Implication: admit recognition-resource allocation, loss-dependent recognition priority and the distinction between receptor composition and functional coverage as complementary explanatory material. Do not treat these results as evidence that negative education constructs an optimal repertoire or offers comparative computational superiority.
+
+Limitations: supplementary proofs, detailed numerical sensitivity analyses and the original simulation implementation were not independently audited or reproduced. No claim in the retained computational treatment requires their independent reproduction.

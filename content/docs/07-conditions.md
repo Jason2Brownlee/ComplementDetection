@@ -50,7 +50,9 @@ A competing explanation for good performance is the suitability of the recogniti
 
 Evidence: the exact structural-hole example in §5.1, the full-length matching counterexample in §3.4, and the direct geometric comparison in §5.4 (L04, §§4–6 and Table 2).
 
-Decision consequence: determine whether the required recognition performance is achievable before optimizing detector generation. If the representation is inadequate, change the language, observation access, decision policy or requirement rather than merely increasing the number of detectors.
+Where operational recognition depends on limited querying or detector availability, repertoire allocation is an additional consideration. Equal exhaustive coverage and detector count need not establish equal recognition delay, as shown by the exact allocation example in §5.2 and motivated by L08, pp. 5951–5954, Eq. 1 and Table 1.
+
+Decision consequence: determine whether the required recognition performance is achievable before optimizing detector generation. If the representation is inadequate, change the language, observation access, decision policy or requirement rather than merely increasing the number of detectors. Where recognition resources must be allocated among targets, specify the encounter law, loss objective and permitted information, and compare alternative allocation and querying policies.
 
 ### Education and generalization
 

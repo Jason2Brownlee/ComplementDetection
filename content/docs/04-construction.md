@@ -215,7 +215,7 @@ This changes the construction objective. It seeks useful recognition coverage ra
 
 Such a method is a relevant competitor when repertoire size or coverage is the requirement, but it is not a matched-distribution sampler. Its local greedy choices do not establish a globally minimum repertoire.
 
-The reported coverage results and their assumptions are considered in Chapter 5.
+The reported coverage results and their assumptions are considered in Chapter 5. Section 5.2 also distinguishes exhaustive recognition coverage from the allocation of recognition resources under restricted querying. Optimizing that allocation can require a target encounter law, loss function or operational feedback beyond the information needed to construct sample-valid detectors.
 
 The general lesson is that expensive rejection can motivate a change of construction algorithm without requiring any change to the detector language or recognition architecture.
 
