@@ -2,7 +2,7 @@ ZIP_FILE ?= complement-detection.zip
 EXTRA ?=
 PYTHON ?= python3
 
-SNAPSHOT_FILES = README.md PROJECT-INSTRUCTIONS.txt Makefile \
+SNAPSHOT_FILES = README.md PROJECT-INSTRUCTIONS.txt EDITION2-PROJECT-INSTRUCTIONS.txt Makefile \
                  content/docs workflow models static/figures \
                  $(EXTRA)
 
