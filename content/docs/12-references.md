@@ -18,7 +18,9 @@ The application assessment uses the recorded selective reinspection of L03, the 
 
 T13 independently reviewed the supplied versions of L08 and L11 to enrich the treatment of repertoire allocation and the historical application assessment. Both publications are admitted as reviewed sources within the stated limits of their evidence. Publications identified as future application reading leads in Chapter 10 remain outside the substantively reviewed evidence set.
 
-The final editorial assessment checked consistency between the active chapters and this ledger. The original source editions were not bundled with the editorial snapshot, so this assessment does not constitute a new independent review of all primary publications.
+The final editorial and release reviews checked consistency between the active chapters and this ledger. The original source editions were not bundled with the G5 snapshot. The release review therefore relies on the recorded primary-source inspections and does not constitute a new independent inspection of every publication or a fresh verification of every external link.
+
+Unresolved source-specific issues are retained where relevant to the interpretation of the evidence. Results that depend on resolving those issues are not adopted as established findings.
 
 Detailed task history and prior verification records are retained in the project workflow and repository history.
 

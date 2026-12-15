@@ -1,19 +1,19 @@
 # Current work packet
 
-- Version: conceptual foundation v1; G1, G2, G3 and G4 approved. Editorial consolidation and bounded final evidence enrichment completed 2026-12-15; release approval pending.
-- Active objective: final independent review and release freeze.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13.
-- Completed gates: G1, G2, G3, G4.
-- Next eligible task: G5, final independent review and explicit researcher approval.
-- Active chapter status: Chapters 1–10, glossary and references have undergone final editorial consolidation. T13 adds bounded repertoire-allocation explanations and qualified application evidence without changing the established conclusions or stable scientific identifiers.
-- Literature: Retain 13 substantively reviewed sources. T13 reviewed the supplied L08 and L11 publications and admitted their relevant findings. No reserved source assessment remains outstanding. The optional future application reading leads are not substantively reviewed evidence.
-- Experiments: Retain E01 and E02 from R-T10-01. All 26 prespecified prediction comparisons and four exact recognition controls passed the recorded assessment. No repair cycle was used. E03 remains retired.
-- Provenance: Preserve the empty original pre-run verification log and separate post-run verification record. Original runtime-specific storage measurements and random-number streams were not independently reproduced.
-- Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks. The T13 allocation example is analytical and outside the executable experiment contracts.
-- Applications: Retain one documented assessment of LISYS using L03 and L11, and five optional future application conjectures. Comparative application preference remains undetermined.
-- Figures: Retain all twelve figures. The supplied revised F10 generator reproduces the supplied figure; its information-flow rendering was inspected during T13. No further figure modification is required by T13.
-- Archive: Historical material retired from the active working copy after preservation in Git history.
-- Release: No new research phase is authorized. G5 must establish the final version, retained limitations and reopening criteria.
+- Version: 1.0, frozen 2026-12-15.
+- Project status: COMPLETE.
+- Completed ordinary tasks: T00–T13.
+- Approved gates: G1–G5.
+- Active objective: none.
+- Next eligible task: none.
+- Active reference: ten chapters, glossary, evidence ledger and twelve scientific figures.
+- Literature: thirteen substantively reviewed sources.
+- Models: finite position-specific r-chunk model and opaque validity-oracle control.
+- Experiments: retain R-T08-V01 and R-T10-01. E03 remains retired.
+- Applications: documented LISYS assessment and five optional application conjectures.
+- Verification: G5 passed the deterministic implementation checks, independent retained-record audit and scientific figure reproduction.
+- Research boundary: the novelty investigation remains closed.
+- Maintenance: preserve the frozen reference and supporting artifacts. Apply the recorded reopening criteria before initiating any further foundational or experimental work.
 
 ## Handoff convention
 
@@ -631,38 +631,76 @@ No stochastic experiment, experimental repair, application prototype or new exec
 
 Outcome: Complete T13 following application and review of the manual edits. Retain the enriched reference and proceed directly to G5. No further foundational investigation or literature expansion is required unless a concrete correctness problem is identified.
 
-## Current blockers / checks
+## G5 — Final independent review and release gate
 
-G1, G2, G3 and G4 are approved. T00–T13 are complete following application and review of their respective manual edits.
+Independent review completed on 2026-12-15.
 
-Remaining release requirements:
+The authoritative project ZIP was extracted and passed archive integrity checks. All active chapters, workflow files, relevant model materials, retained experiment artifacts and scientific figures were inspected. No required active project file was missing or unreadable.
 
-- Confirm that the T13 manual edits are applied consistently.
-- Conduct G5 as a final independent scientific and editorial review.
-- Record the release version, date, scope, residual limitations and reopening criteria.
-- Obtain explicit researcher approval of G5.
+The snapshot was consistent with the T13 handoff and recorded explicit approval of G1–G4.
 
-No scientific correctness blocker, justified experimental repair or necessary additional application investigation has been identified.
+The original primary-source editions were not bundled. Literature assessment relied on the recorded source inspections, evidence ledger and retained locators. No new comprehensive primary-source or external-link verification is claimed.
+
+The conceptual foundation survives the final review within its stated information, representation, construction, deployment and decision assumptions. Strong direct, constructive, compiled and hybrid alternatives are retained. No unsupported general superiority claim or missing mandatory research question was identified.
+
+Independent deterministic verification under Python 3.13.5 passed all ten implementation tests. All three source hashes recorded in R-T10-01 matched the supplied source files.
+
+The regenerated plan agreed with the saved configuration except for seven implementation-dependent reachable-byte measurements. All logical predictions, exact recognition decisions and operation counts agreed.
+
+A separate audit inspected all 69,632 retained stochastic trial records across the seventeen configurations. Trial identities and seeds, E01 absent counts, E02 retained detector validity, stopping conditions and matching-test bounds were checked. All 26 primary means and sample standard deviations were reconstructed, and all prespecified prediction tolerances passed.
+
+All twelve SVG files parsed successfully and were regenerated byte-for-byte from their supplied generators. Their rendered appearance and chapter paths were checked.
+
+No stochastic experiment was rerun. The original random-number streams and runtime-specific storage measurements were not independently reproduced. The more detailed historical verification findings remain recorded under T10 and G4.
+
+The T13 repertoire-allocation and LISYS additions are consistent with the established framework. The final mathematical clarification restricts the expected recognition-test objective to positive-probability target encounters and distinguishes test count from elapsed time.
+
+Recommendation: APPROVE G5 after the final manual corrections have been applied and reviewed. Freeze version 1.0, dated 2026-12-15. No additional research phase is justified.
+
+Researcher approval: explicitly granted on 2026-12-15.
+
+Decision: APPROVED. Version 1.0 is frozen. All planned research tasks and formal gates are complete.
+
+## Release requirements and accepted limitations
+
+All release requirements are complete.
+
+G5 received explicit researcher approval on 2026-12-15. Version 1.0 is frozen with the following accepted limitations.
+
+No outstanding mandatory research, verification or editorial task remains.
 
 Accepted limitations:
 
-- The original R-T10-01 pre-run verification log is empty.
+- The literature assessment is selective rather than an exhaustive systematic review.
+- Source-specific discrepancies, edition qualifications and limitations remain documented in the evidence ledger.
+- The original R-T10-01 pre-run verification log is empty. Later successful verification does not establish the original pre-run verification outcome.
 - Original random-number streams and runtime-specific storage measurements were not independently reproduced.
-- Individual rejected candidate identities are not preserved in the raw experimental records.
-- Earlier primary-source inspections remain documented in the evidence ledger; T13 independently reviewed the supplied L08 and L11 publications rather than repeating the entire literature investigation.
-- The supplied L11 manuscript differs in bibliographic footer information from the verified publication metadata. Its reported experiments were not independently reproduced.
-- L08 supplementary appendices and original numerical implementation were not independently inspected or reproduced.
-- Literature qualifications and unresolved source-specific issues remain documented in the evidence ledger.
-- The reference models establish selected analytical and computational results, not biological optimality or comparative application-level superiority.
-- Comparative application-level preference remains undetermined.
+- Individual rejected candidate identities are not preserved in the raw experiment records.
+- L08 supplementary appendices and numerical implementation were not independently inspected or reproduced.
+- L11's reported experiments were not independently reproduced and do not constitute an independent replication of L03.
+- The executable models verify selected finite recognition and construction results. They do not establish physical screening economics, biological optimality or real-system lifecycle superiority.
+- The documented application assessment does not establish comparative application-level preference.
 
 Preserve the original run artifacts, source hashes, verification records, scientific figures and reproducible generators.
 
-The five future application candidates in Chapter 10 are optional directions. They are not release requirements and do not authorize further foundational research.
+The five future application candidates in Chapter 10 are optional directions, not release requirements.
 
-Reopen foundational or experimental work only for a concrete error, failed verification, consequential missing constraint or material new evidence.
+## Reopening criteria
 
-G5 requires explicit researcher approval before the reference is frozen.
+After G5 approval, the reference is frozen.
+
+Foundational or experimental work may be reopened only for:
+
+- A concrete mathematical, implementation or evidentiary error affecting a retained result.
+- A failed reproducibility or verification check.
+- A consequential missing constraint that changes an established assessment.
+- Material new evidence that changes a retained conclusion.
+
+Any reopening decision must identify the affected result, the uncertainty to be resolved and the smallest justified task.
+
+Optional application investigations may use the frozen framework without reopening the foundation.
+
+Unexplored possibilities, additional available publications and the absence of a demonstrated original result are not sufficient reasons to reopen the investigation.
 
 ## Decisions
 
@@ -703,5 +741,7 @@ G5 requires explicit researcher approval before the reference is frozen.
 | 2026-12-15 | Retain one documented application assessment using L03. Comparative preference remains undetermined. No additional application investigation, literature expansion or experimental work is required. | T11 outcome; T12 eligible after manual edits. |
 | 2026-12-15 | Complete editorial consolidation while preserving the established foundation, retained experiments, evidence ledger and documented application assessment. Retain five future application conjectures as optional directions. | T12 outcome; G5 eligible after application and review of the manual edits. |
 | 2026-12-15 | Complete the explicitly authorized T13 review of L08 and L11. Admit bounded repertoire-allocation explanations, qualified LISYS application measurements and architectural clarification. Retire the two reserved reading leads without expanding the experimental program or changing earlier gate approvals. | T13 outcome; G5 eligible after application and review of the manual edits. |
+| 2026-12-15 | G5 final independent review supports freezing version 1.0. Retain the established conceptual foundation, thirteen reviewed sources, two core model families, verified experiments, twelve figures and bounded application assessment. | Recommend approval following final manual corrections; explicit researcher approval pending. No further research task scheduled. |
+| 2026-12-15 | Researcher explicitly approves G5. Version 1.0 is frozen. | All planned tasks and gates are complete. Close the investigation and retain the documented limitations and reopening criteria. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

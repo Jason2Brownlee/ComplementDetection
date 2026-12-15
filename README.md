@@ -2,19 +2,26 @@
 
 A working monograph for personal scientific understanding. This is a new synthesis project, not a continuation of the closed novelty-seeking investigation. The objective is a durable account of when complementary recognition and negative detector education work, fail, or offer an advantage, followed by simple computational models and carefully bounded application conjectures.
 
-## Start here
+## Using this reference
 
-1. Create a new ChatGPT project. Paste the full contents of `PROJECT-INSTRUCTIONS.txt` into its project instructions.
-2. Keep this folder as your authoritative local working copy, preferably in Git. Run `make zip` to package the active book, workflow files, models and figures. Upload the resulting ZIP for each new task, together with any source editions or run outputs required by that task. Use the supplied snapshot and `workflow/STATUS.md` as the durable handoff.
-3. Undertake only the next eligible task or gate identified in `workflow/STATUS.md`, using the corresponding prompt in `workflow/PROMPTS.md`. Apply the returned manual edits, review them, commit, and prepare the next snapshot. Formal gates require explicit researcher approval.
-4. See `models/README.md` for exact implementation verification, experiment protocols and execution instructions. Distinguish verification records, analytical predictions and formally executed experiments.
+The monograph is a bounded scientific synthesis. Its release version, approval state, residual limitations and reopening criteria are recorded in `workflow/STATUS.md`.
+
+Read the chapters in their numbered order under `content/docs/`. Chapter 7 provides the comparative suitability framework, Chapters 8–9 establish the retained computational controls, and Chapter 10 applies the framework to a documented recognition system.
+
+Use `make verify` to repeat deterministic implementation checks. Use `make figures` to regenerate the scientific figures from the retained analytical definitions and experimental summaries. See `models/README.md` for verification procedures, information boundaries and provenance.
+
+Preserve the original experiment artifacts. Do not repeat the stochastic experiments without an explicitly approved reopening decision.
+
+For maintenance or an optional future application assessment, retain the authoritative working copy in Git and use `make zip` to prepare a project snapshot. Follow the manual edit contract in `PROJECT-INSTRUCTIONS.txt` and the task and gate procedures in `workflow/`.
+
+No continuing research program is required after release approval.
 
 ## Layout
 
 | Path | Role |
 |---|---|
 | `content/docs/` | Active book: ten chapters, glossary and references; numbered reading order |
-| `static/figures/` | Seed SVG illustrations, with stable IDs and source data described in captions |
+| `static/figures/` | Scientific SVG figures, with stable IDs, documented generators and provenance |
 | `workflow/` | Work queue, prompts, style guide and current status (not book content) |
 | `models/` | Small Python exact reference model, tests, and protocol notes |
 | `PROJECT-INSTRUCTIONS.txt` | Plain text to paste into the new project's instructions |

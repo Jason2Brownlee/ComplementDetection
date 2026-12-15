@@ -215,13 +215,23 @@ This quantity corresponds to the recognition coverage used in L08 when receptorâ
 
 Suppose a persistent target object is tested against independently selected detectors until a match occurs. For $q_w(x)>0$, the number of tests to recognition has a geometric distribution with mean $1/q_w(x)$.
 
-For a supplied target encounter law, the expected number of tests per target encounter is therefore
+For a supplied target encounter law, define its positive-probability support as
 
 $$
-L(w)=\sum_{x\in T}\frac{P_T(x)}{q_w(x)}.
+T_+=\{x\in T:P_T(x)>0\}.
 $$
 
-A positive-probability target with zero match probability gives infinite expected recognition time under this particular policy.
+The expected number of tests per target encounter is therefore
+
+$$
+L(w)=\sum_{x\in T_+}\frac{P_T(x)}{q_w(x)}.
+$$
+
+If any object in $T_+$ has zero match probability, the expected test count is infinite under this policy.
+
+Targets with zero encounter probability do not contribute to this expectation. They may nevertheless matter if the recognition requirement demands coverage beyond the specified encounter distribution.
+
+The objective measures recognition delay in numbers of tests. Interpreting it as elapsed time additionally requires assumptions about the duration and scheduling of those tests.
 
 Consider an illustrative exact finite world:
 
