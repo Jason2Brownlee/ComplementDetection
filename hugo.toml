@@ -9,3 +9,9 @@ theme = 'hugo-book'
   [markup.goldmark.extensions.passthrough.delimiters]
     inline = [['$', '$']]
     block = [['$$', '$$']]
+
+[menu]
+  [[menu.before]]
+    name = "Home"
+    url = "/docs"
+    weight = 10
