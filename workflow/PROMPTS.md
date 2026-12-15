@@ -66,6 +66,10 @@ Inspect the supplied actual code version, configuration, raw outputs and logs fo
 ## P07 — Final application assessment (T11)
 
 ```text
+Extract the attached project ZIP, inspect its directory structure, and read all active chapters and workflow files directly. Treat this snapshot as the authoritative working copy. Preserve relative paths when proposing manual patches. Report any missing or unreadable files before proceeding.
+
+This task is being conducted in a separate chat. Assume that the preceding ordinary task's patches were accepted and applied when I request the next task. Use the current snapshot and STATUS.md as the durable handoff. Report consequential inconsistencies, but do not require a separate acceptance exchange. Formal gates still require explicit approval.
+
 Use Chapter 7's suitability diagnostics to assess [candidate system]. Identify the actual recognition problem and independently justified system constraints. Map each relevant premise to the toy model and evidence; state what fails to transfer. Compare direct recognition, synthesis, compilation, selection and hybrid alternatives. Distinguish established properties, hypothetical assumptions and unknowns. Specify the smallest observation or experiment that would change the application decision, not a new extensive research program. Update Chapter 10; revise foundation only if a concrete error or consequential missing constraint is identified.
 ```
 

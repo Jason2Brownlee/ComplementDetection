@@ -1,15 +1,16 @@
 # Current work packet
 
-- Version: conceptual foundation v1; G2 and G3 approved 2026-12-15.
-- Active objective: results coherence review and subsequent bounded application synthesis. Earlier novelty search remains closed.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10.
-- Completed gates: G1, G2, G3.
-- Next eligible action: explicit researcher approval of G4 following application and review of the gate corrections. T11 becomes eligible only after that approval.
-- Active chapter status: Chapters 1–7 retain conceptual foundation v1, with references to verified experimental results. Chapter 8 remains verified and frozen, subject to concrete corrections. Chapter 9 contains audited R-T10-01 results. Chapter 10 remains provisional. Glossary and references remain subject to final consistency corrections.
-- Literature: Foundation review complete. Use the active evidence ledger; admit or reinspect sources only for a named consequential gap.
-- Experiments: Retain E01 and E02 from R-T10-01. All 26 prespecified prediction comparisons and four exact recognition controls passed T10 assessment. No repair cycle was used. E03 remains retired.
+- Version: conceptual foundation v1; G2, G3 and G4 approved 2026-12-15.
+- Active objective: final editorial consolidation and release review. Earlier novelty search remains closed.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11.
+- Completed gates: G1, G2, G3, G4.
+- Next eligible task: T12, whole-book editorial cleanup and final scientific consistency assessment.
+- Active chapter status: Chapters 1–7 retain conceptual foundation v1. Chapter 8 remains verified and frozen. Chapter 9 contains audited R-T10-01 results. Chapter 10 contains the completed bounded application assessment and conclusions. All chapters, glossary and references are subject to final editorial consistency corrections.
+- Literature: Foundation review complete. T11 selectively reinspected L03 for application-specific premises. No additional source was admitted.
+- Experiments: Retain E01 and E02 from R-T10-01. All 26 prespecified prediction comparisons and four exact recognition controls passed assessment. No repair cycle was used. E03 remains retired.
 - Provenance: Preserve the empty original pre-run verification log and separate post-run verification record. Original runtime-specific storage measurements and random-number streams were not independently reproduced.
 - Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
+- Applications: Retain one documented case, the L03 distributed intrusion detection system. Comparative preference remains undetermined. No application experiment or prototype is required for completion.
 - Archive: Historical material retired from the active working copy after preservation in Git history.
 
 ## Handoff convention
@@ -497,7 +498,7 @@ Outcome: RETAIN R-T10-01 and complete T10 after application of the manual edits.
 
 ### G4 — Independent results gate
 
-Independent review completed on 2026-12-15. Researcher approval pending.
+Independent review completed on 2026-12-15. G4 explicitly approved by the researcher on 2026-12-15.
 
 The authoritative project ZIP passed its integrity check. All active content and workflow files, reference implementation sources, experiment records, verification records and twelve scientific SVG figures were present and readable.
 
@@ -532,21 +533,54 @@ No stochastic experiment was rerun. No experimental repair cycle was used. No ne
 
 The whole-book review identified no scientific correctness blocker requiring reopening of the conceptual foundation. The proposed edits clarify the retained experimental interpretation and remove stale instructions and redundant prose.
 
-Proposed decision: APPROVE G4 after application and review of the manual corrections. Retain R-T10-01, freeze the bounded model system and conclude the experimental phase. Explicit researcher approval is required before T11.
+Accepted decision: APPROVE G4. The researcher explicitly approved the gate on 2026-12-15. Retain R-T10-01, freeze the bounded model system and conclude the experimental phase. T11 is authorized.
+
+### T11 — Application assessment
+
+Assessment completed on 2026-12-15.
+
+The authoritative project ZIP was extracted and inspected. Its integrity check passed. All active content and workflow files and retained model documentation were present. Original primary-source editions were not bundled.
+
+The researcher explicitly approved G4 in the task request.
+
+Because no specific candidate system was named, the documented L03 distributed network intrusion detection architecture was selected as the single retained application.
+
+L03 was selectively reinspected using its publicly available dissertation to establish the actual observation representation, accessible matching structure, temporal activation mechanisms and experimental deployment scope. Precise locators are recorded in the evidence ledger. No new source was admitted.
+
+The assessment establishes:
+
+- The distinction between anomaly recognition and security incident decisions is consequential.
+- Incomplete normal exposure and restricted observation geometry limit recognition independently of construction method.
+- The contiguous matching variant has accessible symbolic structure, making constructive synthesis and applicable compilation methods substantive alternatives.
+- The opaque validity-oracle assumption does not describe the original symbolic construction problem.
+- Distributed recognition, temporal activation and renewal do not establish advantages unique to negative education.
+- The finite string experiments cannot establish application accuracy or comparative lifecycle preference.
+
+Chapter 10 retains one documented assessment and a clearly hypothetical physical-device contrast. No application-specific comparative advantage is asserted.
+
+A bounded matched replay is identified as a possible future decision-changing investigation. It is not an outstanding task or release requirement.
+
+No concrete foundational error or consequential missing constraint was identified. Chapters 1–9, the glossary, model implementation, retained experiment records and scientific figures require no T11 changes.
+
+No model execution, experimental rerun, application prototype or additional simulation was performed.
+
+Outcome: Complete T11 after application of the manual edits. Retain the existing foundation and experimental scope. Proceed to T12 for editorial consolidation without further application investigation.
 
 ## Current blockers / checks
 
-G1, G2 and G3 are approved. T10 is complete. G4 independent review recommends approval following minor manual corrections.
+G1, G2, G3 and G4 are approved. T00–T11 are complete following application of their respective manual edits.
 
-No scientific correctness blocker or justified experimental repair has been identified.
+No scientific correctness blocker, justified experimental repair or necessary application investigation has been identified.
 
-Apply and review the G4 manual corrections. Preserve R-T10-01, its original source hashes, raw records, empty pre-run verification log, separate post-run verification record and reproducible figures.
+The original empty pre-run verification log, unreproduced original random-number streams, runtime-specific storage measurements and unavailable rejected candidate identities remain disclosed provenance limitations.
 
-The original runtime, random-number streams and runtime-specific storage measurements remain independently unreproduced. These are retained provenance limitations, not requirements for further experimental work.
+Preserve R-T10-01, its original source hashes, raw records, separate verification records and reproducible figures.
 
-Explicit researcher approval of G4 is required before T11.
+Comparative application-level preference remains undetermined. This is an accepted scientific limitation, not a release blocker.
 
-Following approval, retain the frozen conceptual foundation and bounded model system. T11 assesses at most two applications conditionally using Chapter 7. No additional experimental work, application prototype or literature expansion is authorized by G4.
+T12 must consolidate the active book, remove stale prospective work instructions, reconcile cross-references and notation, and complete the final source, mathematical, figure and run consistency audit.
+
+G5 requires explicit researcher approval before the reference is frozen.
 
 Reopen foundational or experimental work only for a concrete error, failed verification, consequential missing constraint or material new evidence.
 
@@ -585,5 +619,7 @@ Reopen foundational or experimental work only for a concrete error, failed verif
 | 2026-12-15 | G3 explicitly approved following application of the gate corrections. Add guarded Makefile execution and deterministic verification targets. Preserve the existing R-T10-01 artifacts. | Approved by researcher. T10 eligible. |
 | 2026-12-15 | Retain R-T10-01 E01 and E02 results following successful independent assessment of configuration, raw records, exact controls, and all 26 prediction comparisons. Preserve provenance limitations and original artifacts. No repair cycle or additional experiment justified. | T10 outcome; G4 eligible after application of manual edits. |
 | 2026-12-15 | G4 independent review supports retaining R-T10-01 and concluding the bounded experimental phase. Preserve the provenance limitations, freeze the model contracts and reject unnecessary experimental expansion. | Recommend approval following minor manual corrections; explicit researcher approval pending. |
+| 2026-12-15 | G4 explicitly approved. Retain R-T10-01, freeze the bounded model system and conclude the experimental phase. | Approved by researcher. |
+| 2026-12-15 | Retain one documented application assessment using L03. Comparative preference remains undetermined. No additional application investigation, literature expansion or experimental work is required. | T11 outcome; T12 eligible after manual edits. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

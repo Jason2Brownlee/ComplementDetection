@@ -18,6 +18,8 @@ T07 synthesizes the recorded T01–T06 findings into the suitability framework i
 
 The entries below record the editions inspected, reading coverage, precise locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. Subsequent synthesis relies on these recorded findings unless independent reinspection is explicitly stated. Superseded literature records are preserved in repository history.
 
+T11 selectively reinspects L03 to establish the representation, matching access and deployment assumptions of the retained application. Other application comparisons rely on the existing evidence ledger and established mathematical results. No additional literature source is admitted.
+
 ## Reviewed computational foundations
 
 ### L02 — Esponda, Forrest & Helman (2004)
@@ -266,6 +268,19 @@ Limitations: no original code, independent benchmark rerun or matched lifecycle 
 *An Immunological Model of Distributed Detection and Its Application to Computer Security*. PhD dissertation, University of New Mexico, May 1999. [Full text](https://www.cs.unm.edu/~forrest/dissertations/hofmeyr-dissertation.pdf).
 
 T06 review, 2026-12-15: supplied 135-page dissertation PDF. Relevant portions of the abstract, §§3.1.1–3.1.6, 5.1.1–5.1.5 and 7.3 were inspected. Architectural assumptions, the robustness discussion, detector renewal and Fig. 5.1 were checked against the typeset pages. Dissertation metadata and public full-text access were independently corroborated.
+
+T11 selective reinspection, 2026-12-15: the publicly available 135-page dissertation was reopened to establish the concrete application representation, symbolic matching access and experimental deployment scope. Inspected the rendered printed pp. 30–31 and 45–50.
+
+Additional application evidence:
+
+- §§3.2.1–3.2.2, pp. 30–31: Hamming and aligned contiguous-bit matching; negative education against training observations.
+- §§4.1–4.1.1, pp. 45–47 and Fig. 4.1: 49-bit TCP connection representation, broadcast visibility, common policy assumptions and traffic exclusions.
+- §§4.1.2–4.1.3, pp. 47–49: secondary representations and temporal activation mechanisms.
+- §§4.2–4.2.1, pp. 49–50: single-computer simulation using recorded traffic, chronological education and testing periods, and unseen normal patterns.
+
+The accessible matching structure makes the corresponding symbolic construction alternatives in L05 and L10 relevant. This is an application inference, not a comparison established by L03.
+
+The original application experiments and their numerical performance results were not independently reproduced or fully audited during T11.
 
 Relevant evidence:
 
