@@ -76,6 +76,10 @@ Use Chapter 7's suitability diagnostics to assess [candidate system]. Identify t
 ## P08 — Editorial cleanup (T12 or gate)
 
 ```text
+Extract the attached project ZIP, inspect its directory structure, and read all active chapters and workflow files directly. Treat this snapshot as the authoritative working copy. Preserve relative paths when proposing manual patches. Report any missing or unreadable files before proceeding.
+
+This task is being conducted in a separate chat. Assume that the preceding ordinary task's patches were accepted and applied when I request the next task. Use the current snapshot and STATUS.md as the durable handoff. Report consequential inconsistencies, but do not require a separate acceptance exchange. Formal gates still require explicit approval.
+
 Edit the supplied active book for a technically educated reader. Preserve supported conclusions, stable IDs, notation and exact source locators. Remove duplication, stale open questions and unjustified elaboration; resolve contradictions and cross-references. Explain each substantive concept with prose, appropriate math and a purposeful figure where useful. Check illustration style, print legibility, math delimiters and static figure paths. Return exact ordered manual patches. Do not quietly strengthen a claim or invent evidence to improve narrative flow. State remaining release blockers and optional work separately.
 ```
 

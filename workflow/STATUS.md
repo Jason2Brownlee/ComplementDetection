@@ -1,17 +1,19 @@
 # Current work packet
 
-- Version: conceptual foundation v1; G2, G3 and G4 approved 2026-12-15.
-- Active objective: final editorial consolidation and release review. Earlier novelty search remains closed.
-- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11.
+- Version: conceptual foundation v1; G1, G2, G3 and G4 approved. Final editorial consolidation completed 2026-12-15; release approval pending.
+- Active objective: final independent review and release freeze.
+- Completed ordinary tasks: T00, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12.
 - Completed gates: G1, G2, G3, G4.
-- Next eligible task: T12, whole-book editorial cleanup and final scientific consistency assessment.
-- Active chapter status: Chapters 1–7 retain conceptual foundation v1. Chapter 8 remains verified and frozen. Chapter 9 contains audited R-T10-01 results. Chapter 10 contains the completed bounded application assessment and conclusions. All chapters, glossary and references are subject to final editorial consistency corrections.
-- Literature: Foundation review complete. T11 selectively reinspected L03 for application-specific premises. No additional source was admitted.
-- Experiments: Retain E01 and E02 from R-T10-01. All 26 prespecified prediction comparisons and four exact recognition controls passed assessment. No repair cycle was used. E03 remains retired.
+- Next eligible task: G5, final independent review and explicit researcher approval.
+- Active chapter status: Chapters 1–10, glossary and references have undergone final editorial consolidation. Supported conclusions and stable scientific identifiers are retained.
+- Literature: Foundation review complete. T11 selectively reinspected L03 for application-specific premises. T12 checked internal citation consistency and the bibliographic identities of the additional application reading leads. No new substantive source was admitted.
+- Experiments: Retain E01 and E02 from R-T10-01. All 26 prespecified prediction comparisons and four exact recognition controls passed the recorded assessment. No repair cycle was used. E03 remains retired.
 - Provenance: Preserve the empty original pre-run verification log and separate post-run verification record. Original runtime-specific storage measurements and random-number streams were not independently reproduced.
 - Models: Retain the verified finite position-specific r-chunk world and opaque validity-oracle control with mandatory exact checks.
-- Applications: Retain one documented case, the L03 distributed intrusion detection system. Comparative preference remains undetermined. No application experiment or prototype is required for completion.
+- Applications: Retain one documented assessment of the L03 distributed intrusion detection system and five optional future application conjectures. Comparative application preference remains undetermined.
+- Figures: Retain all twelve figures. F10 receives an editorial information-flow clarification; measured results and analytical predictions are unchanged.
 - Archive: Historical material retired from the active working copy after preservation in Git history.
+- Release: No new research phase is authorized. G5 must establish the final version, retained limitations and reopening criteria.
 
 ## Handoff convention
 
@@ -566,23 +568,74 @@ No model execution, experimental rerun, application prototype or additional simu
 
 Outcome: Complete T11 after application of the manual edits. Retain the existing foundation and experimental scope. Proceed to T12 for editorial consolidation without further application investigation.
 
+### T12 — Editorial consolidation and scientific consistency
+
+Review completed on 2026-12-15.
+
+The authoritative project ZIP was extracted and inspected. All 13 active content files, four workflow files, retained model sources, scientific figures and run artifacts were present. The original primary-source editions were not bundled.
+
+The snapshot contained five additional future application candidates not yet reflected in the current work packet. These were retained and consolidated as optional conjectures, not additional completed assessments or outstanding research tasks.
+
+Editorial corrections:
+
+- Clarified the introductory biological conclusion and canonical true-positive rate.
+- Corrected four Markdown table rows containing unescaped mathematical cardinality bars.
+- Clarified the theoretical attainability of maximum sound recognition coverage under unrestricted access and resources.
+- Expressed the retained E01 and E02 protocols as completed methodology rather than prospective execution instructions.
+- Consolidated the future application considerations, preserving their reading leads and distinguishing investigative relevance from comparative performance.
+- Strengthened the final synthesis without changing the scientific conclusions.
+- Simplified the evidence ledger introduction and retired obsolete reading instructions.
+- Clarified the information-flow diagram F10 and its caption through the canonical figure generator.
+
+The existing deterministic verification suite was executed under Python 3.13.5. All ten tests passed.
+
+The current model.py, test_model.py and run_experiments.py hashes match the R-T10-01 execution metadata.
+
+Before the proposed F10 editorial correction, regeneration of all twelve figures reproduced the supplied SVGs byte-for-byte. SVG XML, static paths, visible labels and grayscale rendering were inspected.
+
+The compressed R-T10-01 records were readable and contained 57,344 E01 records and 12,288 E02 records, agreeing with the recorded protocol and Chapter 9. The retained summary reports successful completion of all 26 prespecified prediction comparisons.
+
+The T12 review did not replay the original random streams, rerun the stochastic experiments or independently reconstruct all primary statistics for a second time. It relies on the earlier T10 and G4 assessments for those detailed results.
+
+The source audit checked consistency with the retained evidence ledger. The bibliographic identities of the six future-application reading leads were corroborated, but they were not admitted as substantively reviewed sources. Earlier primary-source inspections were not repeated, and all historical external links were not independently retested.
+
+No foundational result, model contract, frozen experimental parameter, measured result or stable scientific identifier requires replacement.
+
+The proposed modified F10 generator remains to be regenerated and visually inspected by the researcher.
+
+Outcome: Complete T12 following application and review of the manual edits. Recommend proceeding to G5 without additional foundational research, literature expansion, application investigation or experimental execution.
+
 ## Current blockers / checks
 
-G1, G2, G3 and G4 are approved. T00–T11 are complete following application of their respective manual edits.
+G1, G2, G3 and G4 are approved. T00–T12 are complete following application and review of their respective manual edits.
 
-No scientific correctness blocker, justified experimental repair or necessary application investigation has been identified.
+Remaining release requirements:
 
-The original empty pre-run verification log, unreproduced original random-number streams, runtime-specific storage measurements and unavailable rejected candidate identities remain disclosed provenance limitations.
+- Confirm that the T12 manual edits are applied consistently.
+- Regenerate and inspect the revised F10 figure.
+- Conduct G5 as a final independent scientific and editorial review.
+- Record the release version, date, scope, residual limitations and reopening criteria.
+- Obtain explicit researcher approval of G5.
 
-Preserve R-T10-01, its original source hashes, raw records, separate verification records and reproducible figures.
+No scientific correctness blocker, justified experimental repair or necessary additional application investigation has been identified.
 
-Comparative application-level preference remains undetermined. This is an accepted scientific limitation, not a release blocker.
+Accepted limitations:
 
-T12 must consolidate the active book, remove stale prospective work instructions, reconcile cross-references and notation, and complete the final source, mathematical, figure and run consistency audit.
+- The original R-T10-01 pre-run verification log is empty.
+- Original random-number streams and runtime-specific storage measurements were not independently reproduced.
+- Individual rejected candidate identities are not preserved in the raw experimental records.
+- Original primary-source editions were not bundled for T12; the final editorial source assessment relies on the established evidence ledger.
+- Literature qualifications and unresolved source-specific issues remain documented in the evidence ledger.
+- The reference models establish selected analytical and computational results, not biological optimality or comparative application-level superiority.
+- Comparative application-level preference remains undetermined.
 
-G5 requires explicit researcher approval before the reference is frozen.
+Preserve the original run artifacts, source hashes, verification records, scientific figures and reproducible generators.
+
+The five future application candidates in Chapter 10 are optional directions. They are not release requirements and do not authorize further foundational research.
 
 Reopen foundational or experimental work only for a concrete error, failed verification, consequential missing constraint or material new evidence.
+
+G5 requires explicit researcher approval before the reference is frozen.
 
 ## Decisions
 
@@ -621,5 +674,6 @@ Reopen foundational or experimental work only for a concrete error, failed verif
 | 2026-12-15 | G4 independent review supports retaining R-T10-01 and concluding the bounded experimental phase. Preserve the provenance limitations, freeze the model contracts and reject unnecessary experimental expansion. | Recommend approval following minor manual corrections; explicit researcher approval pending. |
 | 2026-12-15 | G4 explicitly approved. Retain R-T10-01, freeze the bounded model system and conclude the experimental phase. | Approved by researcher. |
 | 2026-12-15 | Retain one documented application assessment using L03. Comparative preference remains undetermined. No additional application investigation, literature expansion or experimental work is required. | T11 outcome; T12 eligible after manual edits. |
+| 2026-12-15 | Complete editorial consolidation while preserving the established foundation, retained experiments, evidence ledger and documented application assessment. Retain five future application conjectures as optional directions. | T12 outcome; G5 eligible after application and review of the manual edits. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.

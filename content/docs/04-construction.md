@@ -290,10 +290,10 @@ For nonempty training samples, write $n$ for the number of observations and $|\S
 
 | Construction | Output | Training time |
 |---|---|---|
-| Theorem 3.1 | Exhaustive r-chunk classifier | $O(n\ell r|\Sigma|)$ |
-| Theorem 4.1 | Valid full-length detector language | $O(n\ell r|\Sigma|)$ |
-| Theorem 4.6 | Exhaustive contiguous classifier | $O(n\ell r|\Sigma|)$ |
-| Corollary 4.7 | Finite-automaton contiguous classifier | $O(n\ell r^2|\Sigma|)$ |
+| Theorem 3.1 | Exhaustive r-chunk classifier | $O(n\ell r\lvert\Sigma\rvert)$ |
+| Theorem 4.1 | Valid full-length detector language | $O(n\ell r\lvert\Sigma\rvert)$ |
+| Theorem 4.6 | Exhaustive contiguous classifier | $O(n\ell r\lvert\Sigma\rvert)$ |
+| Corollary 4.7 | Finite-automaton contiguous classifier | $O(n\ell r^2\lvert\Sigma\rvert)$ |
 
 The classifiers in Theorems 3.1 and 4.6 classify an object of length $\ell$ in $O(\ell)$ time under the stated transition-access and arithmetic assumptions.
 
@@ -477,9 +477,9 @@ Rejection can remain economical when the accessible valid fraction is sufficient
 
 Conversely, symbolic structure can make rejection unnecessary, and compilation can remove the need for explicit repertoire construction altogether.
 
-The remaining empirical question is whether a consequential recognition system has useful candidate diversity, inexpensive screening, difficult deliberate synthesis and deployment constraints that jointly make screening preferable to the strongest feasible alternatives.
+The string examples and opaque-oracle model identify conditions under which screening deserves consideration. They do not establish a real recognition system in which useful candidate diversity, inexpensive screening, difficult deliberate synthesis and deployment requirements jointly make screening preferable to the strongest feasible alternatives.
 
-No such joint advantage is established by the present string examples or opaque-oracle model.
+Establishing such an advantage requires evidence about the particular application, rather than further analysis of the abstract construction mechanism alone.
 
 Chapter 5 examines whether the resulting valid detectors provide useful coverage. Chapter 6 considers whether the complete construction and deployment arrangement is economical over its lifetime.
 

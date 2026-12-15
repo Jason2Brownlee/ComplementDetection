@@ -12,7 +12,11 @@ $$
 T^*=\bigcup_{d:A_d\cap S=\varnothing}A_d\subseteq T.
 $$
 
-Perfect sound detection requires $T^*=T$ and a deployable covering repertoire. A detector with empty support survives every education test but recognizes nothing. With finite sample exposure, a detector can survive despite matching an unseen normal object. Sample tolerance is not true tolerance.
+Because $X$ is finite, the region $T^*$ can be covered by a finite repertoire in principle: for each object in $T^*$, choose one truly valid detector that recognizes it. The union of these detector supports is exactly $T^*$.
+
+This establishes the attainable recognition boundary of the language when detector access, construction, storage and deployment are unrestricted. Perfect sound recognition is possible under those conditions precisely when $T^*=T$.
+
+Practical attainment of this boundary is a separate question. A detector with empty support survives every education test but recognizes nothing. A sample-valid detector may also recognize an unseen known-class object. Sample tolerance is not true tolerance.
 
 Structural holes are the objects in $T\setminus T^*$: no truly valid detector in the language recognizes them. They cannot be recognized by enlarging a repertoire that remains truly tolerant.
 

@@ -6,19 +6,19 @@ weight: 120
 
 ## Reading status and citation policy
 
-Stable L-identifiers are preserved from the earlier investigation. L02, L05 and L10 were reviewed in full during that investigation and subsequently independently reinspected for the relevant foundational results. The evidence ledger below is the canonical record of their findings, reading coverage and limitations.
+Stable L-identifiers are preserved from the earlier investigation. The entries below identify the publications, editions inspected, reading coverage, precise source locators, findings and limitations supporting the monograph.
 
-L06 and L07 were directly inspected during T01. L14 was selectively inspected during T02 using the supplied November 1999 technical report. L02 was independently reinspected for its relevant representation results during T03, and L15 was selectively inspected as a representation-language comparator. L05 and L10 were independently reinspected for their construction, complexity and classification results during T04.
+L02, L05 and L10 were reviewed during the earlier investigation and subsequently independently reinspected for their retained foundational results. The other reviewed sources were selected to establish the biological abstraction, direct recognition comparators, learning limitations and distributed architecture conditions.
 
-L01 and L04 were directly inspected during T05 for learning, recognition geometry, exposure design and calibration. L05's previously verified coverage findings and L14's existing statistical qualifications were retained without further source review.
+Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. Where the reviewed edition differs from the final published edition, page locators refer to the edition identified in the corresponding ledger entry.
 
-L03 was selectively inspected during T06 for distributed detection, scalability, robustness and detector renewal. L16 was admitted and selectively inspected to establish a substantive direct distributed-monitoring comparator. L11 was not required because its architectural role overlaps L03.
+The ledger distinguishes source findings from independent mathematical derivations, interpretations and qualifications. Subsequent synthesis relies on the recorded source inspections unless independent reinspection is explicitly stated.
 
-T07 synthesizes the recorded T01–T06 findings into the suitability framework in Chapter 7. No primary source was independently reinspected or newly admitted during T07. Its integrated finite example follows from the established representation and rejection-sampling identities and was checked using the existing reference implementation.
+The application assessment uses the recorded selective reinspection of L03 and the established computational results. Publications identified as reading leads in Chapter 10 are not substantively reviewed evidence.
 
-The entries below record the editions inspected, reading coverage, precise locators, substantive findings and limitations. Inline citations use the form `L02, §IV-D, Theorems 4.2–4.3`. Subsequent synthesis relies on these recorded findings unless independent reinspection is explicitly stated. Superseded literature records are preserved in repository history.
+The final editorial assessment checked consistency between the active chapters and this ledger. The original source editions were not bundled with the editorial snapshot, so this assessment does not constitute a new independent review of all primary publications.
 
-T11 selectively reinspects L03 to establish the representation, matching access and deployment assumptions of the retained application. Other application comparisons rely on the existing evidence ledger and established mathematical results. No additional literature source is admitted.
+Detailed task history and prior verification records are retained in the project workflow and repository history.
 
 ## Reviewed computational foundations
 
@@ -324,13 +324,13 @@ Implication: direct distributed monitoring can use local sufficient conditions a
 
 Limitations: the full safe-zone composition theory was not independently audited or implemented. No comparison with negatively educated detectors is established. No continuous-space model or distributed monitoring simulator is required for the present book.
 
-## Prioritized reading leads (not yet evidence)
+## Reserved reading leads
 
-| ID | Work and access lead | Gap / task |
+The following source identifiers are retained for continuity with the earlier investigation. Neither source is required to establish the conclusions of this book.
+
+| ID | Publication | Reason not reviewed further |
 |---|---|---|
-| L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Reserve; overlaps reviewed L03. Reopen only for a specific unresolved architectural question. |
-| L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Reserve; biological economics remains outside the computational foundation unless needed to resolve a specific question. |
+| L11 | Hofmeyr & Forrest (2000), [Architecture for an artificial immune system](https://doi.org/10.1162/106365600568257) | Its architectural role overlaps the reviewed L03 dissertation. |
+| L08 | Mayer et al. (2015), [How a well-adapted immune system is organized](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434741/) | Biological economics is outside the retained computational scope. |
 
-Read only the sources needed to resolve a named question. The planning ceiling is governed by workflow/PLAN.md. Unreviewed leads are not evidence. Recheck publication metadata, links, editions and exact locators whenever a new source is admitted.
-
-
+These publications are reading leads rather than evidence for the retained conclusions. Their inclusion does not identify unfinished research required for completion.

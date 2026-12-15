@@ -22,7 +22,7 @@ Neither the true class nor evaluation outcomes are used to select matching width
 
 ![Environment, educator, deployment and evaluator with access boundary](/figures/F10-model.svg)
 
-*Figure F10. Information flow for the finite string world. Ground truth is reserved for evaluation unless an explicitly declared full-information control is used. The separate validity-oracle access boundary is defined in §8.4.*
+*Figure F10. Information flow for the finite string world. The educator receives known-class observations and declared recognition rules. The deployed recognizer receives encounter inputs without their true labels. Ground truth is reserved for evaluation unless an explicitly declared full-information control is used. The separate validity-oracle access boundary is defined in §8.4.*
 
 The reference implementation separates environment sampling, education, representation construction, recognition and evaluation through explicit function interfaces. These interfaces model information access; they are not security boundaries.
 

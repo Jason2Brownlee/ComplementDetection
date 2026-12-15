@@ -11,12 +11,12 @@ This book develops a conditional answer, from biological motivation through math
 
 ## Scope and completion
 
-The objective is to understand when negatively educated recognizers are viable, efficient or preferable, under explicitly stated information, representation, construction, deployment and decision constraints.
+The objective is to understand when negatively educated recognizers are viable, efficient or preferable under explicitly stated information, representation, construction, deployment and decision constraints.
 
-The book does not seek to establish biological optimality, universal computational superiority or a novel research contribution. An equally effective direct, constructive or compiled alternative is an informative result, not a failure of the investigation.
+Chapters 1–6 develop the biological abstraction and mathematical foundation. Chapter 7 integrates the results into a comparative suitability framework. Chapters 8–9 describe the verified reference models and retained computational experiments. Chapter 10 assesses a documented application, identifies possible future applications and presents the final conclusions.
 
-The scientific foundation consists of definitions, scoped literature results, mathematical derivations, counterexamples and comparative suitability conditions. A bounded computational model provides verification and selected reproduction. Applications test the transfer of these principles conditionally rather than establish new empirical claims.
+The glossary establishes the shared terminology and notation. The evidence ledger identifies the reviewed sources, their findings, relevant locators and limitations.
 
-The evidence ledger identifies the primary sources inspected and the scope of their findings. The mathematical foundation distinguishes exact results from hypothetical model consequences. Computational predictions require verification, and application premises require independent justification before comparative advantages can be claimed.
+The book distinguishes mathematical results, reported source findings, implementation verification, computational measurements and application conjectures.
 
-The work ends when these explanations, comparisons and selected computational checks form a self-contained reference with explicit limitations.
+It does not claim biological optimality, universal computational superiority or a novel research contribution. Its purpose is to provide a self-contained reference for understanding the conditions, alternatives and limitations of complementary recognition and negative education.

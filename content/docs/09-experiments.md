@@ -50,7 +50,7 @@ Uniform chunk marginals minimize the expected absent count at a fixed sample siz
 
 ### Fixed configurations
 
-Use binary strings of length four.
+E01 uses binary strings of length four and the following configurations.
 
 | Width | Education law | Sample sizes |
 |---|---|---|
@@ -58,49 +58,33 @@ Use binary strings of length four.
 | 2 | Uniform full-string draws | 2, 3, 6, 7, 12 |
 | 2 | Independent bits, probability of one equal to 0.9 | 2, 3, 6, 7, 12 |
 
-Draw independently with replacement. The uniform distribution assigns every string integer weight one. The skewed distribution assigns a string containing $h$ ones integer weight $9^h$.
+Education observations are independent draws with replacement. The uniform distribution assigns every string integer weight one. The skewed distribution assigns a string containing $h$ ones integer weight $9^h$.
 
-Both distributions have full support on the object universe. Thus these count experiments have no nonempty target class and do not estimate target recognition accuracy.
+Both distributions have full support on the object universe. Under the known-class sampling model, the target class is therefore empty. These configurations examine representation counts, not target recognition accuracy.
 
-Use 4,096 independent sample repetitions per configuration. The widths, distributions and sample sizes are fixed before execution.
+The protocol specifies 4,096 sample repetitions per configuration. Each ordered education sample is supplied to three independently constructed representations:
 
-For every sampled education sequence, independently build the complete observed-pattern index, complete absent-pattern index and shared observed-pattern bitmap. The three methods receive the same ordered sample.
+- Complete observed-pattern index.
+- Complete absent-pattern index.
+- Shared observed-pattern byte table.
 
-Record:
+The retained trial records identify the configuration, random seed and education observations. They record explicit entry counts, logical construction and workspace counters, bitmap initialization and copy costs, and reachable representation sizes.
 
-- Ordered education observations, configuration and random seed.
-- Complete observed and absent entry counts.
-- Window updates, language membership tests and logical workspace counts.
-- Bitmap initialization, temporary payload and final-copy counts.
-- Reachable Python object sizes for each representation.
-
-The primary stochastic metric is the absent count. The observed count follows exactly from the count identity and does not require a separate statistical test.
-
-Report count variability descriptively through the sample standard deviation. The prespecified prediction checks concern expected counts, not an independently specified variance model.
-
-Storage measurements are descriptive and implementation-specific. They do not estimate minimum representation size, exclusive allocation or peak memory.
+The primary stochastic metric is the absent count. The observed count follows exactly from the count identity and requires no separate statistical test. Sample standard deviations describe variability; the prespecified prediction checks concern expected counts rather than an independently specified variance model.
 
 ### Exact recognition controls
 
-Recognition evaluation is separate from the full-support count experiments.
+Recognition evaluation is conducted separately using the proper known classes and education samples in §8.3.
 
-Use the proper known classes and education samples of §8.3. Evaluate the complete observed index, absent index and bitmap on every object. Record all class denominators, modeled closure size, false positives, true positives, false negatives, held-out known-class errors and indexed window probes.
+The four controls examine structural holes at two matching widths, incomplete education and the integrated example of §7.4. Each enumerates the complete object universe and compares the decisions and logical window-probe counts of all three indexed representations.
 
-Retain the structural-hole controls at widths one and two, the incomplete-exposure control and the integrated example of §7.4.
-
-Held-out known-class evaluation is conditional on absence from the education sample. It is not an independent operational validation sample.
-
-The exact ordered-repertoire enumeration in R-T08-V01 verifies incomplete-exposure coverage and the integrated two-entry repertoire prediction. No additional stochastic coverage experiment is required.
+The exact evaluation results are reported in §9.4. Held-out known-class evaluation is conditional on absence from the education sample and is not an independent operational validation sample.
 
 ### Interpretation
 
-The uniform comparison reproduces an analytical count relationship. The skewed comparison illustrates its dependence on the exposure law.
+E01 reproduces the uniform-exposure count expectation and examines its sensitivity to nonuniform exposure. The analytical crossover in §3.3 remains the canonical result; measurements close to that crossover need not resolve the exact side of the boundary.
 
-A measured count mean outside its prespecified tolerance requires diagnosis. It does not by itself invalidate the mathematical expectation.
-
-The analytical crossover remains the canonical crossover result. The stochastic means need not resolve the exact side of the boundary at nearby sample sizes.
-
-A smaller explicit representation does not imply lower recognition error or lower implementation storage than every equivalent alternative.
+The comparison of equivalent representations distinguishes explicit entry counts from implementation storage. Reachable Python object sizes are descriptive measurements, not estimates of minimum representation size, exclusive allocation or peak memory.
 
 ### Results — R-T10-01
 
@@ -209,7 +193,7 @@ The exact integrated example with two requested survivors and a three-proposal b
 
 ### Fixed configurations
 
-Use three-bit objects, width two, four requested retained entries and a rejection budget of 16 proposals.
+E02 uses three-bit objects, width two, four requested retained entries and a rejection budget of 16 proposals.
 
 | Configuration | Ordered education sample | Valid entries | Survival probability |
 |---|---|---:|---:|
@@ -217,21 +201,21 @@ Use three-bit objects, width two, four requested retained entries and a rejectio
 | Intermediate | 000, 011, 101 | 2 | 1/4 |
 | Low | 000, 001, 010, 011, 100, 101 | 1 | 1/8 |
 
-Each configuration receives 4,096 rejection repetitions. The education sample remains fixed within a configuration.
+Each configuration has a fixed education sample and 4,096 rejection repetitions.
 
-The construction algorithms receive only the ordered education sample, matching language, requested output size, permitted budget where applicable and random inputs.
+The construction algorithms receive only the ordered education sample, matching language, requested output size, applicable construction budget and random inputs. The evaluator independently enumerates candidate validity and first-match test costs to establish the predictions.
 
-The evaluator independently enumerates candidate validity and first-match test costs to establish the analytical predictions.
+The rejection implementation generates independent uniform proposals and retains repeated survivors. It returns partial output when the proposal budget is exhausted.
 
 The constructive comparator builds the complete valid list from the same education sample and independently samples uniform survivor ranks with replacement. It receives no externally supplied validity set.
 
-The completed-repertoire laws agree under the assumptions of §4.2. Completion probabilities need not agree. Rejection retains and reports partial output when its budget expires.
+Under the assumptions of §4.2, the methods produce identically distributed completed repertoires. Their probabilities of completing construction need not agree.
 
-Execute the constructive comparator once per configuration to record its deterministic logical preprocessing and sampling counters. Repeated stochastic estimation of its completed-repertoire law is unnecessary because the law is established analytically and checked exactly in R-T08-V01.
+The protocol specifies one constructive execution per configuration to record deterministic logical preprocessing and sampling counters. The completed-repertoire distribution is established analytically and verified by exact controls in R-T08-V01; repeated stochastic estimation of that distribution is unnecessary.
 
-### Metrics
+### Metrics and comparison contract
 
-For every rejection trial, retain the ordered output, including duplicates and incomplete repertoires, and record:
+The rejection trial records retain ordered repertoires, including duplicate entries and incomplete outputs, together with:
 
 - Completion status.
 - Actual candidate proposals.
@@ -239,27 +223,23 @@ For every rejection trial, retain the ordered output, including duplicates and i
 - Retained entries.
 - Reachable output-repertoire bytes.
 
-For the constructive comparator, record window updates, candidate-language tests, observed workspace entries, valid-list entries, rank draws, retained output and reachable output bytes.
+Completion, stopped proposal count, matching-test count and retained-entry count are the four primary stochastic metrics. All trials, including unsuccessful ones, contribute to these finite-budget comparisons.
 
-The primary stochastic metrics are completion, stopped proposal count, matching-test count and retained-entry count.
+For the constructive comparator, the records include window updates, candidate-language tests, observed workspace entries, valid-list entries, rank draws, retained output and reachable output bytes.
 
-Compare all rejection trials with the exact finite-budget predictions. Do not estimate unbounded construction effort by discarding unsuccessful trials.
-
-The constructive comparator's logical preprocessing and sampling counters are deterministic for each fixed sample. Its single recorded output size is illustrative rather than an estimate of a storage distribution.
+Its logical preprocessing and sampling counters are deterministic for each fixed education sample. Its single recorded output size is illustrative rather than an estimate of a storage distribution.
 
 No target recognition metric is used for construction selection.
 
 ### Interpretation
 
-A declining valid fraction can reduce construction reliability even when a nonempty valid set exists.
+E02 compares scan-based independent rejection with explicit conditional construction under equal education information and matched completed-repertoire distributions.
 
-The comparison examines independent rejection against a feasible equal-information constructive route. The latter's preprocessing and workspace costs must remain visible.
+The rejection proposal budget is not a shared total-resource budget. Preprocessing, validity tests, sampling and output costs are distinct accounting components.
 
-The proposal budget applies to independent rejection and is not a common total-resource budget for both construction methods. This experiment compares a specified scan-based rejection implementation with explicit conditional construction under equal education information and matched completed-repertoire laws.
+Indexed validity checks and caching are also feasible with the same information and can change rejection costs without changing proposal survival probability.
 
-Indexed validity checks and cached rejection are also feasible with this information. They can change screening costs without changing the proposal survival probability. The experiment does not establish an ordering among all screening implementations.
-
-These counters do not establish a universal runtime ordering or lifecycle advantage. The methods' completed-output distributions agree, but an incomplete rejection output is not operationally equivalent to a complete constructive output.
+The experiment examines construction effort and reliability. It does not establish a universal runtime ordering, an advantage over all rejection implementations or equivalent downstream behavior for incomplete and complete outputs.
 
 ### Results — R-T10-01
 
@@ -353,11 +333,11 @@ The analytical locality, communication and renewal controls remain in Chapter 6.
 
 ## 9.5 Execution, uncertainty and stopping rule
 
-The frozen protocol is implemented in `models/run_experiments.py`, with execution instructions in `models/README.md`.
+The retained experiments follow the frozen T09-v1 protocol implemented in `models/run_experiments.py`. Reproduction instructions and artifact locations are recorded in `models/README.md`.
 
-The deterministic plan mode verifies the configured predictions and exact recognition controls without executing the stochastic experiments.
+The deterministic plan mode verifies configured predictions and exact recognition controls without executing the stochastic experiments.
 
-Use the following seed schedules, with zero-based configuration index $c$ and repetition index $j$:
+The protocol uses the following seed schedules, with zero-based configuration index $c$ and repetition index $j$:
 
 | Procedure | Seed |
 |---|---|
@@ -365,11 +345,11 @@ Use the following seed schedules, with zero-based configuration index $c$ and re
 | E02 rejection | 2000000 + 10000c + j |
 | E02 constructive comparator | 3000000 + c |
 
-The schedules allocate distinct deterministic seeds. Reproducibility requires recording the Python implementation and version. Statistical interpretation assumes independent sampling under the specified laws.
+These schedules allocate distinct deterministic seeds. Exact random-stream reproduction depends on the Python implementation and version. Statistical interpretation assumes independent sampling under the specified laws.
 
-There are 14 E01 count comparisons and 12 E02 construction comparisons. Each uses 4,096 repetitions.
+There are 14 E01 primary comparisons and 12 E02 primary comparisons, the latter comprising four metrics for each of three configurations. Each stochastic configuration uses 4,096 repetitions.
 
-For a primary metric bounded between zero and $A$, use the simultaneous Hoeffding half-width
+For a primary metric bounded between zero and $A$, the prespecified simultaneous Hoeffding half-width is
 
 $$
 A\sqrt{\frac{\ln(2K/\alpha)}{2R}},
@@ -379,19 +359,15 @@ where $K=26$, $\alpha=0.05$ and $R=4096$.
 
 The normalized half-width is approximately 0.02912. The union bound gives simultaneous coverage of at least 95 percent under the independent-sampling assumptions.
 
-Use the complete language size as the E01 count bound. The E02 bounds are one for completion, the proposal budget for draws, the budget times sample length for matching tests, and the requested repertoire size for retained entries.
+For E01, the metric bound is the complete language size. The E02 bounds are one for completion, the proposal budget for draws, the budget times sample length for matching tests, and the requested repertoire size for retained entries.
 
-Report empirical means, sample standard deviations and standard errors. The bounded-variable intervals provide the prespecified prediction checks; storage summaries are descriptive.
+The retained summaries report empirical means, sample standard deviations and standard errors. The bounded-variable intervals provide the prespecified prediction checks; storage summaries are descriptive.
 
 Exact identities require zero disagreement. Numerical predictions are retained as exact rational values in the run configuration.
 
-Preserve the run ID, source hashes, Python version, platform, configuration, seeds, exact control outputs, raw trial records and summary statistics.
+The protocol specifies one approved execution, fixed repetition counts and no changes to seeds, sample sizes or parameters in response to observed results. Original artifacts must remain preserved if a discrepancy requires investigation.
 
-Execute the frozen packet once following G3 approval. Stop after the fixed repetitions. Do not increase sample sizes, change seeds or tune configurations in response to the observed results.
-
-If an exact check fails, diagnose the implementation or definition error. If a stochastic prediction falls outside its tolerance, preserve the original output and investigate sampling, implementation and prediction assumptions before considering a repair.
-
-At most one justified experimental repair cycle is permitted under PLAN.md. Narrow or discard an unreliable result rather than indefinitely extending the experiment program.
+The archived run packet records its run ID, source hashes, Python version, platform, configuration, seeds, exact control outputs, raw trial records and summary statistics.
 
 ### Executed run and verification
 

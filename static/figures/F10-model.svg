@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
-<title id="title">Toy model information flow</title><desc id="desc">Environment gives samples to educator and truth to evaluator; deployed decisions also reach evaluator.</desc>
+<title id="title">Toy model information flow</title><desc id="desc">The environment provides education observations and declared rules to the educator, encounter inputs to the recognizer, and ground truth to the evaluator. Recognizer decisions also reach the evaluator.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#182532"/></marker></defs>
 <rect width="720" height="330" fill="white"/>
 <g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#182532">
@@ -8,7 +8,7 @@
 <text x="125.0" y="81.0" text-anchor="middle" font-size="17" fill="#182532">X, true S and T</text>
 <rect x="260" y="30" width="200" height="70" rx="8" fill="#F5F7F8" stroke="#087F83" stroke-width="2"/>
 <text x="360.0" y="59.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Educator</text>
-<text x="360.0" y="81.0" text-anchor="middle" font-size="17" fill="#182532">sample only</text>
+<text x="360.0" y="81.0" text-anchor="middle" font-size="17" fill="#182532">sample + rules</text>
 <rect x="495" y="30" width="200" height="70" rx="8" fill="#F5F7F8" stroke="#087F83" stroke-width="2"/>
 <text x="595.0" y="59.0" text-anchor="middle" font-size="17" fill="#182532" font-weight="bold">Deployed</text>
 <text x="595.0" y="81.0" text-anchor="middle" font-size="17" fill="#182532">recognizer</text>
@@ -21,6 +21,6 @@
 <text x="135" y="190" text-anchor="start" font-size="16" fill="#182532">Truth</text>
 <polyline points="595.00,100.00 595.00,257.00 460.00,257.00" fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="585" y="190" text-anchor="end" font-size="16" fill="#182532">Decisions</text>
-<polyline points="125.00,100.00 125.00,140.00 595.00,140.00 595.00,100.00" fill="none" stroke="#9CA8B3" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<polyline points="175.00,100.00 175.00,140.00 545.00,140.00 545.00,100.00" fill="none" stroke="#52677A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
 <text x="360" y="162" text-anchor="middle" font-size="17" fill="#182532">Encounter input (not labels)</text>
 </g></svg>

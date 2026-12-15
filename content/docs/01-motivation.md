@@ -88,7 +88,7 @@ A viable approach meets specified recognition requirements. An efficient approac
 
 ## 1.5 What the biological example establishes
 
-The biological evidence establishes the existence of selective elimination as a mechanism of receptor repertoire formation. It also motivates examining incomplete education, recognition specificity and the distinction between recognition and response.
+Biological negative selection establishes selective elimination as a mechanism of receptor repertoire formation. Its computational relevance lies in the interaction between incomplete education, recognition specificity, repertoire construction and subsequent decisions.
 
-It does not establish that the resulting repertoire is computationally optimal, that negative selection is the least expensive construction method, or that complementary representation is intrinsically preferable.
+The following chapters examine these mechanisms independently of any assumption of biological optimality. Chapter 2 establishes the recognition problem and the information required to compare alternative computational approaches.
 

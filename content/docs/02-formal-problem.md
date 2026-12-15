@@ -159,6 +159,14 @@ $$
 FNR=\Pr_{x\sim P_T}(\widehat y(x)=0).
 $$
 
+The true-positive rate is the conditional probability of predicting target for a target object:
+
+$$
+TPR=\Pr_{x\sim P_T}(\widehat y(x)=1).
+$$
+
+For binary classification, $TPR=1-FNR$. When abstention is permitted, these two rates need not sum to one because some target encounters may remain unresolved.
+
 The probabilities also average over decision randomness when applicable. A class-conditional rate is undefined when the corresponding class is empty.
 
 For systems that abstain, report the probabilities of all three terminal decision states separately within each class. Do not count abstentions as successful classifications or silently exclude them when comparing error rates.

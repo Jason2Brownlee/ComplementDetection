@@ -85,5 +85,36 @@ f=Fig('F09-conditions','Three distinct design decisions','Representation, archit
 for i,(a,b) in enumerate([('Representation','Economical target cover?'),('Deployment','Useful local evidence?'),('Construction','Cheaper to screen?')]):
  x=24+232*i;f.box(x,30,208,76,[a,b],C if i==2 else K);f.path([(x+104,106),(x+104,143),(360,143),(360,185)],arrow=i==1)
 f.box(210,185,300,70,['Compare feasible alternatives','at matched requirements'],T);f.save()
-f=Fig('F10-model','Toy model information flow','Environment gives samples to educator and truth to evaluator; deployed decisions also reach evaluator.',330)
-f.box(25,30,200,70,['Environment','X, true S and T'],K);f.box(260,30,200,70,['Educator','sample only'],C);f.box(495,30,200,70,['Deployed','recognizer'],C);f.line(225,65,260,65,arrow=True);f.line(460,65,495,65,arrow=True);f.box(260,225,200,65,['Evaluator','errors and costs'],T);f.path([(125,100),(125,257),(260,257)],arrow=True);f.text(135,190,'Truth','start',16);f.path([(595,100),(595,257),(460,257)],arrow=True);f.text(585,190,'Decisions','end',16);f.path([(125,100),(125,140),(595,140),(595,100)],color=N,dash='5 4',arrow=True);f.text(360,162,'Encounter input (not labels)');f.save()
+f=Fig(
+    'F10-model',
+    'Toy model information flow',
+    'The environment provides education observations and declared rules '
+    'to the educator, encounter inputs to the recognizer, and ground truth '
+    'to the evaluator. Recognizer decisions also reach the evaluator.',
+    330
+)
+
+f.box(25,30,200,70,['Environment','X, true S and T'],K)
+f.box(260,30,200,70,['Educator','sample + rules'],C)
+f.box(495,30,200,70,['Deployed','recognizer'],C)
+
+f.line(225,65,260,65,arrow=True)
+f.line(460,65,495,65,arrow=True)
+
+f.box(260,225,200,65,['Evaluator','errors and costs'],T)
+
+f.path([(125,100),(125,257),(260,257)],arrow=True)
+f.text(135,190,'Truth','start',16)
+
+f.path([(595,100),(595,257),(460,257)],arrow=True)
+f.text(585,190,'Decisions','end',16)
+
+f.path(
+    [(175,100),(175,140),(545,140),(545,100)],
+    color=K,
+    dash='6 4',
+    arrow=True
+)
+f.text(360,162,'Encounter input (not labels)')
+
+f.save()

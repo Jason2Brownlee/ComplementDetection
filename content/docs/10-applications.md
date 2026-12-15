@@ -155,30 +155,126 @@ No such comparative application experiment has been conducted as part of this bo
 
 ## 10.4 What transfers to other applications?
 
-The strongest transferable conclusions concern relationships between mechanisms, rather than the superiority of a particular mechanism.
+The transferable results of this book concern relationships between recognition mechanisms and their constraints.
 
-A restricted recognition language can favor complementary representation. Accessible symbolic structure can favor deliberate synthesis or compilation. Unstructured validity access can favor empirical search. Local sufficient evidence can favor distributed operation.
+A restricted recognition language can favor complementary representation. Accessible symbolic structure can favor deliberate synthesis or compilation. Opaque validity access can favor empirical search. Sufficient local evidence can favor distributed operation.
 
 These conditions are distinct and need not hold simultaneously.
 
-An experimentally configurable physical recognition device remains a useful hypothetical contrast. If individual devices are inexpensive to generate and test, useful devices are difficult to synthesize directly, and deployment requires individually instantiated recognizers, empirical education may be especially attractive.
+The network intrusion detection assessment illustrates a system with accessible symbolic matching structure. A contrasting application would involve recognizers whose physical configurations can be generated and tested but whose complete recognition behavior is difficult to predict.
 
-The opaque search model explains one component of that rationale. It does not establish that a physical device with all these favorable properties exists.
+Such a system could provide a stronger rationale for empirical education, particularly if deployment requires individually instantiated recognizers. The opaque search model explains one component of this rationale, but does not establish the necessary physical, statistical or economic premises.
 
-Before adopting this conjecture for a particular technology, establish whether candidate configurations are predictively related, whether screening is affordable, whether survivors provide useful recognition coverage, and whether direct calibration or surrogate-assisted construction is feasible.
+### Future application considerations
 
-This hypothetical contrast is not a second assessed application or a demonstrated engineering advantage.
+The following candidates illustrate different possible applications of the suitability framework. They are preliminary conjectures, not completed application assessments.
+
+#### Molecular recognition through aptamer counter-selection
+
+A candidate molecular recognizer can be specified by its sequence without necessarily possessing an accurate predictive description of its recognition behavior.
+
+An application of negative education would screen candidate molecules against a specified control population and retain those satisfying a binding or response criterion.
+
+The relevant question is whether empirical counter-selection can economically construct useful physical recognizers when deliberate synthesis is difficult.
+
+A substantive assessment must distinguish counter-selection from positive selection, amplification and iterative enrichment. It must also account for condition-dependent binding, imperfect tolerance, candidate accessibility and structure-guided or machine-learning-assisted alternatives.
+
+#### Configurable physical computing
+
+A configurable physical substrate could provide a recognition mechanism whose behavior is determined empirically rather than through a fully specified symbolic model.
+
+Candidate configurations would be generated, exposed to acceptable inputs and rejected if their responses violate the tolerance criterion.
+
+The important unresolved premises are configuration stability, inexpensive screening, useful candidate diversity and a deployment requirement for physical recognizers. Direct calibration, evolutionary optimization and surrogate-assisted search remain substantive alternatives.
+
+#### Automatic software invariant discovery
+
+Consider a candidate invariant $I_d(x)$ intended to hold for acceptable program executions.
+
+An associated complementary matching predicate is
+
+$$
+m(d,x)=\mathbf{1}[\neg I_d(x)].
+$$
+
+Rejecting an invariant when an observed acceptable execution violates it is equivalent, under this mapping, to rejecting the associated complementary detector during education.
+
+This equivalence concerns a specified filtering operation, not the entire invariant discovery process.
+
+The accessible symbolic structure of candidate invariants permits strong competing approaches, including direct inference, constraint solving and compilation. Observational consistency also does not establish validity for every acceptable execution.
+
+#### Distributed robotic and embedded fault detection
+
+A local detector repertoire could be educated using observations of acceptable component behavior and deployed to initiate recovery, reconfiguration or escalation.
+
+The suitability question concerns construction, maintenance and response requirements under constrained computation, communication or energy.
+
+Faults that share observations with acceptable behavior remain indistinguishable at the relevant interface. Direct residual monitoring, local consistency checks, redundancy and hybrid diagnosis can exploit the same architectural opportunities.
+
+#### Chemical sensor arrays and environmental monitoring
+
+Candidate sensing elements could be generated or configured and screened against acceptable environmental conditions. Elements producing unwanted alarm responses would be rejected.
+
+The important question is whether individually tolerant recognizers are preferable to collective interpretation of partially selective sensors.
+
+Rejecting every individually reactive sensor could discard useful joint information. Environmental variation, interference and sensor degradation also complicate operational tolerance.
+
+Multivariate classification, differential sensing, sensor fusion and adaptive baseline monitoring are substantive alternatives.
+
+#### Preliminary comparative assessment
+
+The following assessment concerns investigative relevance, not measured performance or the likelihood of application success.
+
+| Candidate | Principal condition to investigate | Main competing explanation or limitation | Investigative relevance |
+|---|---|---|---|
+| Aptamer counter-selection | Empirical access to difficult-to-predict physical recognition | Hybrid selection and amplification complicate attribution | Strong physical-recognition contrast |
+| Configurable physical computing | Economical construction of useful physical recognizers | Predictive calibration, stability and deployment requirements remain uncertain | Strong construction contrast |
+| Software invariant discovery | Equivalence between constraint filtering and complementary detector rejection | Accessible symbolic structure favors direct inference and synthesis | Strong conceptual comparison |
+| Robotic and embedded fault detection | Local recognition and affordable maintenance | Locality and fault recovery are not unique to negative education | Architectural comparison |
+| Chemical sensor arrays | Individual tolerance versus collective recognition | Sensor fusion may exploit responses removed by individual screening | Recognition-geometry comparison |
+
+Molecular recognition is the most informative candidate for examining construction through empirical selection because it provides a potential contrast with the accessible symbolic structure of the documented network application.
+
+Configurable physical computing offers a related contrast within a more explicitly computational setting. Both require independent evidence about their actual recognition and construction properties before a comparative advantage can be claimed.
+
+The remaining candidates examine other boundaries of the framework: accessible constraint languages, distributed operating requirements and the relationship between individual and collective recognition.
+
+#### Reading leads
+
+The following publications are starting points for possible future assessments. Their bibliographic identities have been checked, but they have not been admitted as substantively reviewed evidence for this book.
+
+- Shangguan et al. (2006), *Aptamers evolved from live cells as effective molecular probes for cancer study*. [DOI](https://doi.org/10.1073/pnas.0602615103).
+- *Machine learning guided aptamer refinement and discovery* (2021). [DOI](https://doi.org/10.1038/s41467-021-22555-9).
+- *Evolution of Electronic Circuits using Carbon Nanotube Composites* (2016). [DOI](https://doi.org/10.1038/srep32197).
+- Ernst et al. (2007), *The Daikon system for dynamic detection of likely invariants*. [DOI](https://doi.org/10.1016/j.scico.2007.01.015).
+- Canham and Tyrrell (2003), *A Hardware Artificial Immune System and Embryonic Array for Fault Tolerant Systems*. [DOI](https://doi.org/10.1023/A:1026143128448) · [University publication record](https://pure.york.ac.uk/portal/en/publications/a-hardware-artificial-immune-system-and-embryonic-array-for-fault/).
+- *Designing and optimizing microsensor arrays for recognizing chemical hazards in complex environments* (2009). [DOI](https://doi.org/10.1016/j.snb.2008.11.053).
+
+These directions are optional applications of the framework. Their investigation is not required for completion of the monograph.
+
+A future assessment should establish a particular recognition requirement, independently justified system properties, feasible competing mechanisms and the smallest comparison that could change the application decision.
 
 ## 10.5 Final conclusions and reopening rule
 
 Negative education is a legitimate computational construction mechanism, not a generally preferable way of performing complement classification.
 
-The foundation establishes conditional representation, construction and deployment advantages together with precise limitations and counterexamples. The finite computational checks verify selected consequences of those models.
+The investigation establishes five principal conclusions.
 
-The application assessment illustrates why these results must be combined with evidence about the actual system. A representation advantage does not establish a construction advantage, and a useful construction mechanism does not establish architectural superiority.
+1. **Information determines what can be learned.** Known-class education alone cannot establish the correct classification of every unseen object. Direct one-class recognition shares this limitation.
 
-There is no requirement that an application favor negative education for this investigation to succeed.
+2. **Representation determines what can be expressed.** Complementary representations can be economical in restricted languages, but logical complementation alone supplies no computational advantage. Equivalent representations may have different construction, storage and query costs.
 
-The resulting framework is sufficient to identify when the mechanism deserves consideration, which competing explanations must be tested, and what evidence would justify a stronger conclusion.
+3. **Access determines how recognizers can be constructed.** Empirical screening can be useful when candidate behavior is accessible through testing but difficult to synthesize deliberately. Accessible symbolic structure can instead favor direct construction or implicit compilation.
 
-A future application can be investigated without reopening the foundation. Reopening is warranted only by a concrete error, failed verification, consequential missing constraint or material new evidence.
+4. **Recognition geometry determines achievable coverage.** Education, repertoire enlargement and replication cannot remove structural holes while preserving the same language and strict tolerance requirements. Incomplete education can improve apparent target coverage at the expense of true tolerance.
+
+5. **Architecture determines operational value.** Local evidence, preparation, redundancy and renewal can support economical recognition, but these advantages are not unique to negative education. Comparative preference requires matched information, decision requirements and lifecycle accounting.
+
+The exact models and retained computational experiments verify selected consequences of these conclusions. They establish neither biological optimality nor universal computational superiority.
+
+The documented application assessment demonstrates how to transfer the framework while preserving its assumptions and limitations. No application-level comparative advantage has been established.
+
+The resulting reference provides a basis for identifying when negative education deserves consideration, which alternatives must be compared and what evidence would justify preferring it.
+
+A future application can be investigated without reopening the conceptual foundation. Foundational or experimental work should be reopened only for a concrete error, failed verification, consequential missing constraint or material new evidence.
+
