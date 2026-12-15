@@ -7,10 +7,10 @@ Baseline: researcher reports the completed v1 manuscript is tagged. The supplied
 | Task | State |
 |---|---|
 | ED01 | Complete — second-pass architecture, evidence migration and citation edits present in supplied snapshot |
-| ED02 | Manual edit set complete; application and remaining snapshot inspection to be confirmed |
-| ED03 | Pending completion of ED03a and ED03b |
-| ED03a | Eligible after ED02 application and remaining inspection confirmation; Chapter 3 and §§4.1–4.3 |
-| ED03b | Pending ED03a; §§4.4–4.5, Chapter 5 and ED03 integration |
+| ED02 | Complete — applied manuscript, source mappings, glossary, bibliography, F13/F14 and generator ownership confirmed in the ED03a snapshot |
+| ED03 | In progress — ED03a manual edits complete; ED03b and bounded integration review outstanding |
+| ED03a | Complete upon application of the supplied manual edits; Chapter 3, §§4.1–4.3 and populated Appendix A |
+| ED03b | Next eligible task after application of ED03a edits; §§4.4–4.5, Chapter 5 and ED03 integration |
 | ED04 | Pending ED03 |
 | ED05 | Pending ED04 |
 | EG1 | Pending ED05; explicit approval required |
@@ -30,7 +30,7 @@ Ten chapters plus glossary and references; thirteen reviewed publications record
 
 - Preserve the actual v1 tag. The tag name and branch name have not been supplied and are not inferred.
 - ED01 second-pass architecture and citation edits are present in the ED02 supplied snapshot. The original evidence ledger prefix remains intact. Whole-book preservation remains subject to ED05 and EG1.
-- ED02: biological orientation, bounded source strengthening and canonical recognition-map grammar are supplied as complete manual edits. Confirm application, source mappings, F13/F14 installation and the remaining snapshot inspection before beginning ED03.
+- ED02: applied biological orientation, bounded source strengthening and canonical recognition-map grammar confirmed in the ED03a snapshot. The L17 bibliography entry, Appendix C mappings, glossary additions, F13/F14 sources and figure ownership are present. The expanded snapshot inspection identified no consequential inconsistency requiring scientific reopening. The final whole-book preservation audit remains reserved for ED05 and EG1.
 - ED03 is divided into two sequential bounded passes to keep the manual editing responses manageable. ED03a covers Chapter 3 and §§4.1–4.3 and establishes Appendix A where useful. ED03b covers §§4.4–4.5 and Chapter 5, extends or establishes Appendix A as necessary, and completes the ED03 integration and mathematical preservation review. Record each pass's dispositions, canonical appendix homes, figure changes and verification independently. ED04 remains pending until both passes are complete.
 - ED04: develop Appendix B, decide whether Appendix D improves the application narrative, and record any additional Appendix A material. If split into ED04a and ED04b, record each pass before marking the task complete.
 - ED05: resolve or narrow named evidence gaps and integrate the full reader experience, including all appendices and a preservation audit.
@@ -112,7 +112,7 @@ No mathematical, computational or empirical result is intentionally deleted by t
 
 | ID | Claim or explanation needing support | Existing source / reading lead | What decision would reading change? | Status |
 |---|---|---|---|---|
-| EGAP-01 | Concise biological orientation connecting receptor diversity, thymic selection, incomplete self exposure and peripheral recognition/response | L06 and L07 exact inspected editions; authoritative additional review only if necessary | Determines which biological details and schematic pathways can be introduced accurately in Ch. 1 | Pending bounded ED02 inspection |
+| EGAP-01 | Concise biological orientation connecting receptor diversity, thymic selection, incomplete self exposure and peripheral recognition/response | L06, L07 and L17 | Supplies the bounded biological background required by Chapter 1 | Resolved within ED02's admitted evidence scope; applied material confirmed during ED03a. Inspected-edition and primary-source limitations remain documented in Appendix C and EVIDENCE.md. |
 
 No new scientific claim or broad literature survey is authorized.
 
@@ -369,4 +369,141 @@ Both passes contribute to the same published Appendix A and use the visual gramm
 
 No scientific result, task completion criterion, chapter numbering, experimental protocol or release requirement is changed. Neither pass is recorded as complete by this workflow subdivision.
 
-Next eligible task: ED03a, subject to confirmation of ED02's applied edits and outstanding inspection requirement.
+The ED03a handoff below supersedes this initial eligibility marker. ED03b is the next eligible task after application of the ED03a manual edits.
+
+## ED03a handoff — 2026-12-16
+
+### State and scope
+
+ED03a is complete upon application of the supplied manual edits. ED03 remains incomplete.
+
+This pass develops Chapter 3 and §§4.1–4.3 of Chapter 4, establishes a populated Appendix A, extends the glossary and updates the landing-page description of the mathematical appendix. Sections 4.4–4.5 and Chapters 5–10 remain unchanged.
+
+The authoritative supplied snapshot contains the applied ED02 biological and recognition-map changes, F13 and F14, the corresponding figure-ownership documentation, the expanded glossary, the L17 bibliography entry and the Appendix C and EVIDENCE.md mappings. The original evidence ledger prefix remains intact.
+
+The active manuscript and edition2 workflow sources were reopened, with expanded inspection of previously incompletely reviewed material. No consequential inconsistency requiring reopening of the v1 scientific workflow was identified. This inspection is not the final independent whole-book preservation audit.
+
+### Findings
+
+The complete-list representation argument is retained and developed through the distinction between object enumeration, permitted representation languages, independent position-specific chunks and coupled full-length detectors.
+
+The canonical eight-object example now connects observed patterns, sample-valid detectors, crossover closure, structural holes, representation count, shared bitmap lookup, proposal survival and finite construction budgets. Its original complete-exposure assumption and exact recognition outcomes remain unchanged. The incomplete-exposure variant is explicitly distinguished.
+
+Both full-length counterexamples remain in §3.4. The distinction between failure of detector-set complement duality and failure of full-length negative disjunctive expressive power is explained explicitly.
+
+Screening is developed as filtering in detector space. Candidate count, surviving proposal mass, expected draws, finite-budget completion, incomplete output and actual computational resources remain distinct.
+
+The constructive algorithm is explained through compatible window transitions, reusable suffix subproblems, backward completion counts and lexicographic rank decoding.
+
+The distinction between constructing a detector repertoire, optimizing coverage and compiling exhaustive recognition is retained. The full-length counterexample is reused to explain why absent patterns must be distinguished from patterns occurring in valid complete detectors.
+
+No underlying scientific conclusion, experimental protocol, model family or comparative claim is changed.
+
+### Published dispositions
+
+| Material | Disposition | Canonical published home |
+|---|---|---|
+| Explicit enumeration and logical complementation | Retained and enriched | §3.1, F03 |
+| Representation-language succinctness and transformation distinctions | Retained and explained | §3.1, C.5.1 |
+| Position-specific detector definitions and observed/absent identity | Retained and enriched | §3.2 |
+| Crossover-closure characterization and proof | Retained in main text | §3.2 |
+| Canonical three-bit example and structural holes | Retained and enriched | §§2.1, 3.2, F14 |
+| Complete-list count crossover | Retained and enriched | §3.3 |
+| Uniform independent exposure and exact crossover | Retained and explained | §3.3, F04 |
+| Uniform sampling without replacement | Relocated with supporting derivation | A.1; explicit reference from §3.3 |
+| Nonuniform exposure and Jensen comparison | Core result retained; supporting convexity detail added | §3.3, A.2 |
+| Full-length detector coupling | Retained and explained | §3.4 |
+| L02 detector-complement counterexample | Retained in full | §3.4, C.2.1 |
+| L02 stronger language-expressiveness counterexample | Retained in full | §3.4, C.2.1 |
+| Shared bitmap and stronger indexed comparators | Retained; exact bitmap example added | §3.5 |
+| Reduced-count assumptions and exclusions | Retained | §3.5, C.2.1 |
+| Independent rejection expectation and variance | Retained and explained | §4.1 |
+| Finite construction budgets and incomplete outputs | Retained and enriched using existing E02 exact control | §§4.1, 9.3 |
+| Proposal counts versus actual construction costs | Retained and enriched | §4.1 |
+| Full-length completion-count recurrence | Retained in main text | §4.2 |
+| Exact completion-count example | Retained; compatible-window explanation added | §4.2 |
+| Completion-rank sampling | Main algorithm retained and explained; supporting decoding procedure added | §4.2, A.3 |
+| Construction complexity and arithmetic assumptions | Retained and enriched | §4.2 |
+| Matched conditional survivor sampling | Core identity retained; supporting waiting-time argument added | §4.2, A.4 |
+| Coverage-oriented construction | Retained and explained | §4.2, C.3.1 |
+| Direct and implicit exhaustive recognition | Retained and enriched | §4.3, F05 |
+| Extendable patterns and full-length compilation | Retained; exact pattern comparison added | §4.3 |
+| Compilation complexity and distinct output contracts | Retained in full | §4.3, C.3.2 |
+| Terminology and notation | Existing definitions preserved; relevant construction terms added | Glossary |
+
+No substantive scientific material is removed from the published book. The exact without-replacement expression moves from §3.3 to A.1. All other existing central equations, proofs, counterexamples, complexity bounds, source locators, empirical qualifications and comparison contracts remain in their original published homes.
+
+Appendix C remains the canonical location for source-specific inspections, corrections, methodological critiques and evidence limitations. Appendix A supplies supporting mathematical analysis without duplicating those source assessments.
+
+### Mathematical appendix
+
+File: content/docs/appendix-a-mathematical-foundations.md, weight 102.
+
+| Stable section | Content |
+|---|---|
+| A.1 | Exact pattern absence under sampling without replacement |
+| A.2 | Why uniform window marginals minimize expected absence |
+| A.3 | Decoding a valid detector from its completion rank |
+| A.4 | Accepted identities and waiting times in independent rejection |
+
+All four sections are populated and cross-referenced from the main chapters. ED03b may extend Appendix A with supporting material for opaque search, coverage, allocation and calibration. Preserve the existing A.1–A.4 identifiers.
+
+Appendix B remains planned at weight 104. Appendix C retains weight 106. Appendix D remains conditional at weight 108. No empty appendix placeholders are introduced.
+
+### Figure inventory and ownership
+
+| ID | Published home | Canonical ownership | Disposition |
+|---|---|---|---|
+| F03 | §3.1 | models/generate_seed_figures.py | SVG unchanged; alt text and caption clarified |
+| F04 | §3.3 | models/generate_seed_figures.py | SVG unchanged; explanatory reading cues added |
+| F05 | §4.3 | models/generate_seed_figures.py | SVG unchanged; output-contract interpretation added |
+| F14 | §2.1 and cross-references from Chapters 3–4 | static/figures/F14-recognition-map.svg | Hand-authored SVG unchanged; canonical grammar reused |
+
+Fourteen figures remain. No new SVG or generator ownership transfer is required.
+
+The existing completion-count table and added compatible-window table provide the exact constructive explanation without requiring another figure.
+
+### Verification performed
+
+- Extracted the authoritative ZIP and checked its archive integrity and active file readability.
+- Confirmed applied ED02 manuscript changes, source mappings, glossary, bibliography, F13/F14 sources and figure ownership.
+- Confirmed that the original 43,327-byte EVIDENCE.md prefix retains SHA-256 34355c40dfb5ec13c73cb2d8e5040acea15681d3e2437c2afafb5a35db73a957.
+- Confirmed that the three experimental source hashes match the R-T10-01 execution metadata.
+- Checked active published Markdown for remaining internal L-ID citations; none were found.
+- Deterministically enumerated the canonical three-bit chunk example and the distinct full-length detector counterexample, including observed and absent patterns, valid detectors, completion counts and recognition unions.
+- Confirmed the canonical example has exactly one valid full-length detector, 110, whose support equals the union of the two sample-valid independent chunks.
+- Verified the uniform crossover values, skewed-exposure expectations, exact finite-budget completion probability 5/32 and stopped draw expectation 47/16.
+- Checked the completion-count recurrence and rank-decoding explanation against direct enumeration for all 804 binary education-subset and matching-width configurations at lengths one through three, comprising 1,340 valid ranks.
+- Checked the without-replacement absence formula for 40 finite length, width and sample-size combinations.
+- Parsed all fourteen existing SVGs as XML.
+- Rendered and inspected F03, F04, F05 and F14 in color and grayscale at approximately 145 mm width.
+- Executed generate_seed_figures.py in an isolated temporary directory and confirmed byte-for-byte agreement for F03, F04 and F05.
+
+The deterministic explanatory checks passed. They do not constitute additional stochastic evidence, a new reference model family or a new experimental run.
+
+### Verification boundaries and remaining uncertainty
+
+Original source PDFs and Git metadata remain absent from the supplied snapshot. Existing source-specific claims rely on the recorded inspections in EVIDENCE.md and Appendix C. No fresh primary-source inspection or bibliographic addition was required for this bounded mathematical explanation.
+
+The original source-specific qualifications, including L02 reduced-count limitations, L05 approximation and normalization cautions, and L10 complexity assumptions and caption inconsistency, remain unchanged. No additional named source gap was identified within ED03a.
+
+The original empty R-T10-01 pre-run verification log and runtime-dependent reachable-storage limitations remain unchanged.
+
+The supplied manual edits have not been applied to the researcher's working copy. Temporary deterministic checks verified the explanatory mathematics and existing figure sources, not the final assembled post-edit manuscript.
+
+No reference-model test suite, stochastic experiment, original random-stream replay, measured-figure regeneration or Hugo check was executed. Existing scientific code, experiment artifacts and provenance records are unchanged.
+
+The expanded snapshot inspection is not a substitute for the formal preservation and integration review. Any remaining whole-book consistency questions are to be handled in the assigned editorial integration and gate tasks.
+
+### Remaining work and recommendation
+
+Apply the ED03a manual edits. Supply a fresh authoritative ZIP for ED03b.
+
+ED03b must develop §§4.4–4.5 and Chapter 5, extend Appendix A where useful, and complete the bounded mathematical preservation and integration review of Chapters 3–5. Preserve the original opaque search control, correlated-bit example, coverage and allocation results, calibration boundaries, source critiques and exact comparator contracts.
+
+ED03 is not complete until both passes and their integration requirements are satisfied.
+
+Next eligible task: ED03b, in a separate chat.
+
+Recommendation: continue the second-edition editorial workflow. No scientific reopening, new experiment, ED04 work or EG1 approval is justified at this point.
+

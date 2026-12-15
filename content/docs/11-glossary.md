@@ -25,6 +25,9 @@ weight: 110
 | Full-length r-contiguous-bit detector (rcb) | Full-length string detector matching an object when at least one aligned window of length $r$ agrees |
 | Crossover closure | Region containing exactly the objects whose patterns at every selected window position occur in the corresponding sample projection |
 | Representation succinctness | Relative ability of a language to express equivalent predicates compactly; distinct from construction cost |
+| Representation language | Permitted form of a recognition description, including its available structures and operations |
+| Complete-list crossover | Point at which the complete absent-pattern list becomes smaller than the complete observed-pattern list; not necessarily a storage or runtime crossover |
+| Extendable pattern | Position-specific pattern occurring in at least one complete valid full-length detector |
 | Repertoire | Finite deployed detector collection $R$; order and multiplicity may matter operationally |
 | Negative education / negative selection | In the computational model, construction by exposing candidate recognizers to known-class observations and rejecting those that violate a specified tolerance criterion; distinct from subsequent deployment and the fuller biological process of thymic selection |
 | Complementary recognition | Representing a modeled target region, regardless of construction route; the modeled region need not equal the true complement |
@@ -32,6 +35,11 @@ weight: 110
 | One-class learning | Learning a recognition model from observations of one class without requiring representative labeled examples of the other class |
 | Constructive synthesis | Building valid mechanisms using available structure rather than rejecting proposals |
 | Conditional sampling | Sampling from the proposal distribution conditioned on candidate validity |
+| Proposal mass | Total candidate-generation probability assigned to a specified collection of detector identities |
+| Rejection sampling | Repeated candidate generation with retention conditional on satisfying a specified acceptance criterion |
+| Completion count | Number of compatible valid continuations from a specified pattern and window position |
+| Unranking | Constructing the item associated with a specified rank in an ordered collection without explicitly enumerating the collection |
+| Exhaustive recognition | Recognition by the complete sample-valid detector set under the declared matching language; not necessarily true-target recognition |
 | Opaque validity oracle | Access mechanism reporting individual candidate validity without exposing informative structure linking untested candidates; verified first success requires a successful query |
 | Implicit compilation | Constructing a representation of a detector language or recognition predicate without explicitly enumerating every detector |
 | Structural hole | Target object not recognized by any truly tolerant detector in the language |
@@ -85,13 +93,17 @@ weight: 110
 | $W_P,W_N$ | Complete observed and absent position-specific chunk sets |
 | $CC_r(C)$ | Crossover closure of object set $C$ at window length $r$ |
 | $p_{i,u}$ | Probability under the education distribution of observing pattern $u$ at window position $i$ |
+| $C_i(u)$ | Number of valid right completions from pattern $u$ at window position $i$ |
+| $B_i$ | Set of patterns occurring at window position $i$ in at least one sample-valid full-length detector |
 | $T^*$ | Maximum sound detection region under exact known-class knowledge |
 | $T_{\mathrm{loc}}^*$ | Maximum sound target recognition region obtainable through the union of unrestricted predicates over the specified local observations |
 | $P_D,p,q(x),M$ | Candidate proposal law, survival probability, conditional per-object match probability, number of retained detector entries |
+| $P_{\mathrm{acc}}$ | Candidate proposal distribution conditioned on sample validity, defined when survival probability is positive |
 | $q_0(x)$ | Probability that a candidate drawn from the proposal law recognizes object $x$ before conditioning on education survival |
 | $a_d$ | Probability under the education distribution that candidate detector $d$ matches an education observation |
 | $TPR$ | True-positive rate; probability of a target prediction conditional on the true target class |
-| $N,k,b,Q$ | Candidate count, valid count, query budget, query/draw count in the search control |
+| $Q,K_b$ | Unbounded proposal count to the requested repertoire size and number of successful proposals in $b$ independent potential draws in rejection sampling |
+| $N,k,b,Q$ | Candidate count, valid count, query budget and first-success query count in the opaque search control |
 | $H,N$ | Lifecycle horizon and encounter count; $N$ is context-specific |
 | $\pi,FPR,FNR$ | Target prevalence, false-positive rate, false-negative rate |
 | $\bot$ | Abstention or unresolved terminal decision |

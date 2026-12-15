@@ -77,8 +77,7 @@ possibilities for other applications.
 
 ## Technical and scientific reference
 
-The mathematical derivations and computational methods can be consulted
-alongside the corresponding main chapters.
+Appendix A, Mathematical foundations and extended analysis, provides supporting derivations, exact counting arguments and algorithmic details alongside the main mathematical chapters. The computational methods and reproducibility material complement the model and experiment chapters.
 
 Appendix C, Scientific evidence and critical literature review, examines
 the supporting publications in greater detail. It identifies the precise

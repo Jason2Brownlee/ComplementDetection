@@ -7,15 +7,25 @@ weight: 30
 
 ## 3.1 Description depends on the language
 
-If a model must enumerate the states of a finite universe, representing a class with five elements can be cheaper than representing its complement with ninety-five. This difference concerns the chosen representation, not logical negation itself.
+Suppose a service must decide whether an input belongs to a known class. It could store a list of permitted inputs and reject everything else, or store a list of excluded inputs and accept everything else. If both lists describe the complete partition of the same universe, either representation can implement exactly the same decisions.
 
-![A 100-state universe with five target states](/ComplementDetection/figures/F03-enumeration.svg)
+Which list is preferable depends partly on what must be stored. In a finite universe of one hundred objects containing ninety-five known objects and five targets, an explicit target list requires only five entries, whereas an explicit known-class list requires ninety-five.
 
-*Figure F03. Illustrative exact enumeration: five target states versus ninety-five known states. Both lists describe the same partition when membership negation is allowed. This is a count example, not a universal memory comparison.*
+This is the simplest possible representation advantage. It arises because we have required the system to enumerate individual objects. It is not an advantage inherent in logical negation.
+
+![Two views of the same one-hundred-object universe, highlighting ninety-five known-class entries on the left and five target entries on the right](/ComplementDetection/figures/F03-enumeration.svg)
+
+*Figure F03. Exact illustrative enumeration of the same finite partition. Squares identify known objects and diamonds identify targets. Highlighted marks identify entries stored by the corresponding explicit list; pale marks remain part of the object universe. The counts are not estimates of implementation memory.*
+
+The two panels represent the same recognition problem. Only the stored side of the partition changes. Neither panel requires the system to discover additional facts about the objects, provided the complete partition is already known.
 
 Given a Boolean membership predicate for either class, negating its output produces a membership predicate for the other class. This requires no additional information about the partition.
 
 However, negating the output of an existing predicate is not the same operation as constructing an explicit representation of its complement in a restricted language.
+
+A representation language specifies what kinds of descriptions a system is allowed to use. Explicit lists, Boolean formulas, decision diagrams and collections of local constraints are different languages. A description that is short in one language may require many entries or operations in another.
+
+For a software engineer, this is the distinction between reversing the result of a function and producing a new data structure that explicitly represents every input for which the reversed result is true. The first operation may be trivial even when the second is expensive.
 
 Darwiche and Marquis (2002, §§3–5) distinguish the succinctness of a representation language from the queries and transformations that it supports efficiently. Succinctness concerns the existence of compact equivalent representations, not necessarily the cost of constructing them.
 
@@ -32,6 +42,14 @@ These examples distinguish three questions:
 A representation advantage requires a constraint that makes the distinction operationally relevant. Logical complementation alone supplies no computational advantage.
 
 ## 3.2 Position-specific detectors
+
+The enumeration example assumes that complete objects must be stored individually. A recognition language can instead describe groups of objects that share particular features.
+
+Return to the recognition map in Fig. F14. A three-bit object has two overlapping windows of length two. The detector examining the first window cannot see the final bit, and the detector examining the second window cannot see the initial bit.
+
+This restriction is consequential. It allows one detector to recognize several complete objects, potentially reducing the number of stored descriptions. It also prevents that detector from distinguishing objects with the same local pattern.
+
+The position of a pattern is part of its identity. A detector for 10 in the first window is not interchangeable with a detector for 10 in the second window.
 
 Consider the binary object universe $X=\{0,1\}^{\ell}$. For a window of length $r$, with $1\leq r\leq\ell$, let $g_i$ extract the substring at position $i$ and let $t=\ell-r+1$ be the number of windows.
 
@@ -61,6 +79,14 @@ $$
 
 The absent set is exactly the sample-valid detector set $V_n$ for this language.
 
+The observed sets can be constructed by scanning the education observations and recording their patterns separately at each position. The absent sets contain the remaining possible position-specific patterns.
+
+This is a partition of detector space, not a partition of object space. An absent chunk is a candidate recognizer that matches none of the observed known objects. Its support may nevertheless contain several unseen objects, some of which could belong to the true known class.
+
+In Fig. F14, Panel D shows this detector-space partition. The six rejected candidates correspond to observed patterns, and the two retained candidates correspond to absent patterns. Panels A–C show what those retained candidates recognize in object space.
+
+The same education observations therefore provide both an explicit description of the observed patterns and an explicit description of the sample-valid chunks. Neither description supplies the missing true labels.
+
 A direct constraint model accepts an object as modeled known class if all its window patterns have been observed. A complete complementary repertoire flags an object if any of its windows matches an absent chunk.
 
 Under the binary decision convention of Chapter 2,
@@ -79,6 +105,12 @@ Both methods induce exactly the same modeled known region, the crossover closure
 $$
 CC_r(S_n)=\bigcap_{i=1}^{t}g_i^{-1}(P_i).
 $$
+
+The equivalence is an application of De Morgan's law. Saying that an object fails at least one required constraint is the same as saying that it does not satisfy all the constraints. The positive model checks the permitted patterns; the negative model looks for witnesses that a permitted-pattern constraint has been violated.
+
+Crossover closure is the collection of complete objects that pass every observed-pattern constraint. The intersection in the equation retains an object only if its pattern belongs to the observed set at every position.
+
+The word closure is useful because the construction can admit combinations that were never present in the original education observations. Each individual pattern may be familiar even when their combination forms an unfamiliar complete object.
 
 This establishes the observed/absent r-chunk identity in Esponda et al. (2004, §IV-D, Theorem 4.2).
 
@@ -125,7 +157,13 @@ If the true known class is exactly $S=S_n$, both classifiers have zero false pos
 
 The remaining targets, $001$ and $100$, are structural holes of this detector language. Their individual windows have all been observed, although the complete objects have not.
 
-The smaller complementary representation does not improve discrimination. It implements the same modeled boundary with fewer explicit entries.
+Consider $001$. Its first window, 00, is observed in $000$. Its second window, 01, is observed in $101$. Neither local observation can therefore provide a sample-tolerant target witness. The object passes the direct constraints and matches neither absent-chunk detector.
+
+Panel B of Fig. F14 makes this distinction visible. The five target diamonds include three objects carrying support tags and two carrying none. Because the example assumes complete exposure, those two untagged targets cannot be recognized by any truly tolerant detector in the language. Generating additional copies of the existing detectors cannot change that fact.
+
+Panel C of the same figure demonstrates a separate limitation. If $010$ is actually an unseen known object, the two explicit lists and their recognition predicates remain unchanged, but one retained detector is no longer truly tolerant. This is an incomplete-exposure variant, not a change to the complete-exposure control used here.
+
+The smaller complementary representation does not improve discrimination. It implements the same modeled boundary with fewer explicit entries. The economy is in the description, not in additional knowledge about the objects or improved recognition coverage.
 
 ## 3.3 The detector-count crossover
 
@@ -149,6 +187,14 @@ $$
 
 The complementary list is smaller exactly when more than half of all possible position-specific chunks have been observed. This is a deterministic identity for any education sample.
 
+At each window position there are $2^r$ possible binary patterns. Every position-specific pattern contributes exactly one entry to either the observed list or the absent list, never both.
+
+The count comparison is therefore a fixed-capacity accounting problem. Each newly observed distinct chunk transfers one entry from the absent list to the observed list. Repeated observations of an already recorded chunk do not transfer another entry.
+
+In the running example, the complete language contains eight entries. Six have been observed, leaving only two absent. The crossover condition is satisfied because six exceeds half of eight.
+
+This result compares complete explicit lists for a particular education sample. To predict when the crossover might occur during education, we must additionally specify how the observations are obtained.
+
 ### Uniform independent exposure
 
 Suppose the $n$ education observations are independent uniform draws from the full binary string universe. Repeated observations are allowed.
@@ -170,6 +216,12 @@ $$
 =t2^r[1-(1-2^{-r})^n].
 $$
 
+Imagine maintaining one flag for each possible position-specific pattern, initially marking every pattern as absent. A flag remains absent only if every education draw fails to produce that pattern at its position.
+
+The factor $(1-2^{-r})^n$ is the probability of that event for one flag. Multiplying by the number of possible flags gives the expected number still absent. This calculation averages over possible education samples; it does not assert that every sample of length $n$ produces the expected count.
+
+The corresponding observed count follows by subtraction because every pattern must belong to exactly one of the two lists.
+
 The expected counts are equal at the real-valued crossover
 
 $$
@@ -186,20 +238,19 @@ For $r=3$, $n^*\approx5.19$. The first integer sample size with a strictly small
 
 This is the count relationship reported in Esponda et al. (2004, §V-A, Eqs. 1–3). The paper uses independent sampling with replacement to approximate sampling distinct strings from a large universe. Under the independent-draw assumption used here, the expectation is exact.
 
-If instead $n$ distinct strings are sampled uniformly without replacement, the exact probability of a particular chunk remaining absent is
-
-$$
-\frac{\binom{2^\ell-2^{\ell-r}}{n}}
-{\binom{2^\ell}{n}}.
-$$
-
-This holds for $0\leq n\leq2^\ell$, with a zero numerator when insufficient nonmatching strings exist.
+Sampling distinct strings without replacement gives a different probability because previously selected objects cannot be selected again. The corresponding exact finite-population formula and its derivation are given in Appendix A, §A.1. The independent-draw crossover above must not be treated as an exact crossover for that alternative sampling process.
 
 Window overlap introduces dependence between chunk occurrences, but linearity of expectation does not require independence between windows. Dependencies matter for the variance and joint distribution of the counts.
 
 ![Expected positive and negative list counts as a function of sample size](/ComplementDetection/figures/F04-crossover.svg)
 
 *Figure F04. Analytical prediction for $r=3$, normalized per window. Independent uniform full-string draws with replacement. The curves interpolate between integer sample sizes; no experimental measurements are shown.*
+
+Read Fig. F04 as two views of the same eight available patterns at one window position. The solid curve counts patterns expected to have been observed, and the dashed curve counts patterns expected to remain absent. Their values always sum to eight.
+
+The intersection occurs at four entries in each representation. To the right of the intersection, the expected absent list is smaller. Since actual education consists of whole observations, the first applicable integer sample size is six, not 5.19.
+
+The plot predicts entry counts. It says nothing directly about how many target objects will be recognized, the cost of generating detectors or the resources needed to query the resulting representation.
 
 Uniform exposure over the full universe is a count-verification setting. Under the known-class sampling assumptions of Chapter 2, it implies $S=X$ and hence an empty target class. It must not be interpreted as a target-detection accuracy experiment.
 
@@ -229,6 +280,12 @@ The expected complementary list is smaller precisely when the first expression i
 
 This derivation requires independent draws of complete objects, but does not require independent bits or independent windows.
 
+Uniform exposure makes every pattern equally likely to be observed at its position. Real education data need not behave this way. Some patterns may appear repeatedly, while others remain difficult or impossible to encounter.
+
+Repeated appearances of common patterns do not increase the observed-list count after their first appearance. The rarer patterns can therefore determine how quickly the complete absent list becomes smaller.
+
+Can a nonuniform exposure distribution nevertheless produce a smaller expected absent list than uniform exposure? The following convexity argument gives an exact answer.
+
 For integer $n\geq2$, the function $(1-p)^n$ is convex in $p$ on $[0,1]$. Since the marginal probabilities at each window sum to one, Jensen's inequality gives
 
 $$
@@ -237,6 +294,12 @@ $$
 $$
 
 Equality holds when the window marginal is uniform.
+
+Jensen's inequality compares the average value of a convex function with the value of that function at the average input. Here the inputs are the probabilities of the possible patterns at one window position. Their average must be $2^{-r}$ because their sum is one.
+
+The inequality says that making those probabilities unequal cannot reduce the expected number of absent patterns. Frequent appearances of already observed patterns do not compensate for the patterns that remain unobserved.
+
+This argument concerns the marginal distribution at each window. It does not require the bits within a string, or the overlapping windows of that string, to be independent. Appendix A, §A.2, gives the supporting convexity calculation.
 
 Uniform chunk marginals therefore minimize the expected absent-list size at a given sample size. Nonuniformity cannot make the expected count advantage occur earlier than the uniform benchmark for the same $r$ and $t$.
 
@@ -252,11 +315,21 @@ At six draws this is approximately $2.077$, and at seven draws it is approximate
 
 The complementary list first becomes smaller in expectation at seven draws, compared with three draws under uniform two-bit marginals.
 
+In this example, the pattern 11 is very common, while 00 has probability only $0.01$ at each position. Most education observations contribute patterns that are already familiar. The expected absent count consequently falls more slowly than it does under uniform exposure.
+
+The relevant engineering distinction is between acquiring more observations and acquiring more distinct information about the recognition language. A larger education sample does not necessarily contain a proportionally larger collection of useful patterns.
+
 If some patterns have zero education probability, those patterns remain absent regardless of the number of independent draws. A count crossover may never occur.
 
 These results explain why the size of the education sample alone is insufficient to predict the relative size of the representations.
 
 ## 3.4 Full-length contiguous matching is a different language
+
+So far, each detector has specified one pattern at one position. This allows the system to select and retain absent chunks independently.
+
+Another possibility is to represent each detector as a complete string and allow it to recognize an object whenever any sufficiently long aligned substring agrees. Although both languages use the same window observations, they do not offer the same freedom to construct recognizers.
+
+The difference is particularly important for negative education. A candidate full-length detector must survive every window constraint simultaneously.
 
 A full-length r-contiguous-bit detector, abbreviated rcb, is an element $d\in\{0,1\}^{\ell}$. It matches an object when at least one aligned window agrees:
 
@@ -277,6 +350,14 @@ $$
 
 An absent chunk can therefore exist without any valid full-length detector containing it.
 
+For example, in a three-bit detector, a first-window pattern of 10 can be followed only by the second-window pattern 00 or 01. The shared middle bit must be zero. Combining 10 with a second-window pattern of 11 would require that middle bit to be both zero and one.
+
+An independent chunk repertoire does not impose this consistency requirement between its entries. A full-length detector does.
+
+In the canonical example of §3.2, the two absent chunks happen to be compatible: the pattern 11 at the first position and 10 at the second position form the full-length detector $110$. In this particular case, a single valid full-length detector supplies the same recognition union as the two independent absent chunks.
+
+That agreement is a property of this sample and language configuration, not a general equivalence. The following two counterexamples identify precisely where the more general equivalence fails.
+
 ### Detector-complement duality
 
 Esponda et al. (2004, §IV-B) distinguish positive and negative interpretations of window matches, and conjunctive and disjunctive aggregation.
@@ -294,6 +375,10 @@ Using the paper's convention that each scheme describes the accepted known regio
 | Positive disjunctive (PD) | Some window has a match |
 | Negative conjunctive (NC) | Not every window has a match |
 
+The table separates two choices. The first is whether a match supplies evidence for known membership or against it. The second is whether matches are combined across windows using logical AND or logical OR.
+
+The resulting accepted regions can be complemented in object space by reversing the final Boolean decision. Complementing a collection of detector identities in detector space is a different operation.
+
 Object-set complementation gives the identities $ND(B)=X\setminus PD(B)$ and $NC(B)=X\setminus PC(B)$.
 
 For position-specific r-chunks, exactly one detector in the complete language matches a specified object at a specified window. Thus complementing the detector set reverses each window membership test, and
@@ -308,11 +393,17 @@ $$
 
 These detector-set complement identities need not hold for full-length rcb detectors, because multiple different full-length detectors can match the same window.
 
+For r-chunks, membership in a detector set acts like a Boolean lookup at each position. The lookup concerns exactly one candidate identity. Moving that identity to the complementary detector set reverses the lookup result.
+
+For full-length detectors, the same window can be matched by several different detector identities. Removing one identity from a set does not necessarily remove that window match, because another detector may provide it. The following example isolates this distinction.
+
 Consider $\ell=3$, $r=2$, and the full-length detector set $B=\{000\}$.
 
 The object $000$ is rejected by $ND(B)$ because it matches the detector. Nevertheless, it is accepted by $PC(D\setminus B)$: detector $001$ matches its first window and detector $100$ matches its second window.
 
 Therefore the full-length extension of detector-set complement duality in Esponda et al. (2004, Theorem 4.1) fails under the stated definitions.
+
+The problem is not a failure of Boolean complementation. The final object-membership decision can still be inverted. What fails is the assumption that complementing a collection of full-length detector identities must reverse the existence of a match at every window.
 
 ### Recognizable regions also differ
 
@@ -323,6 +414,10 @@ Positive conjunctive full-length recognition using the observed strings themselv
 More generally, every region representable by positive conjunctive r-chunk constraints can also be represented by positive conjunctive full-length detectors. For a crossover-closed region $C$, take the full-length detector set to be $C$ itself. This establishes representability, not economical construction or storage.
 
 Negative disjunctive full-length recognition does not have this expressive power.
+
+The preceding counterexample establishes that complementing a particular detector set can fail to preserve the intended representation relationship. A stronger question is whether another full-length negative detector set could nevertheless implement the required known region exactly.
+
+To show that an entire language is insufficient, rather than merely that one detector-set transformation fails, we need an object that should be recognized as a target but cannot be matched by any truly tolerant detector in that language.
 
 Let $\ell=3$, $r=2$, and let the true known class and complete education sample be
 
@@ -341,6 +436,14 @@ Every one matches a known-class object:
 - $000$ matches itself.
 
 Thus no sample-valid full-length detector recognizes $100$, even though its first window, 10, is absent from the education sample.
+
+This example uses a different education sample from the canonical recognition map. Here the absence of the first-window pattern 10 provides a perfectly sound target witness when that pattern can be represented as an independent chunk.
+
+A full-length detector beginning with 10 must end with either 00 or 01. Both possibilities violate the second-window tolerance constraint. A detector matching $100$ through its second window likewise violates tolerance.
+
+The difficulty is therefore not a shortage of proposals. The required recognizer does not exist in the specified full-length language. Even an exhaustive search over all candidate detectors cannot solve this representation problem.
+
+The same compatibility obstruction will become a zero completion count in the constructive algorithm of §4.2.
 
 Consequently, negative disjunctive full-length recognition cannot represent this known region exactly.
 
@@ -366,6 +469,21 @@ For a fully observed object, either recognition scheme can use the same table, i
 
 The two implementations can therefore share the same representation and query mechanism. A smaller absent list does not imply an advantage over this comparator.
 
+The running example makes this particularly easy to see. Assign one bit to each possible pattern at each of the two positions. A bit value of one indicates an observed pattern.
+
+| Window | 00 | 01 | 10 | 11 |
+|---|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 0 |
+| 2 | 1 | 1 | 0 | 1 |
+
+The object $110$ selects the 11 entry in the first row and the 10 entry in the second row. Both entries contain zero. A direct constraint implementation interprets either zero as a violated requirement; a complementary implementation interprets it as a detector match.
+
+The object $001$ instead selects entries containing one in both rows. Neither implementation recognizes it as a target, illustrating that changing storage format has not changed the structural hole.
+
+The logical pattern table requires eight bits in this example, regardless of which interpretation is used. An actual implementation may allocate more space for indexing, alignment, containers or other state. The reference implementation in Chapters 8–9 uses a byte table rather than an ideally packed bit vector.
+
+The useful comparison is therefore not simply six positive records versus two negative records. It is a comparison among feasible implementations of the same required recognition predicate.
+
 The E01 results in §9.2 reproduce the exposure-dependent count relationship and illustrate this distinction using matched observed and absent indexes and a shared byte table.
 
 Alternatively, when bitmaps are too large or explicit detector instances are required, sparse lists, sorted indexes, hash tables, or other compiled structures may be preferable. Their complete storage and operational costs must be compared.
@@ -379,3 +497,7 @@ Esponda et al. (2004, §VII-E) further discuss detector generation, storage, and
 The established conclusion is narrow but useful: under a fixed position-specific chunk language and identical exhaustive decisions, the preferred polarity of an explicit list can depend on the structure and extent of education exposure.
 
 Whether this count advantage survives stronger implementations, required deployment constraints, construction expenses, and maintenance is a separate question addressed in Chapters 4 and 6.
+
+The representation analysis leaves one particularly interesting tension. Education can make a complementary list smaller by eliminating more candidate patterns. But if those remaining patterns are to be discovered by random generation and testing, eliminating more candidates can also make survivors harder to obtain.
+
+Chapter 4 examines this construction problem. Section 7.4 later brings the representation and construction results together using the same three-bit example.
