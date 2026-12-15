@@ -48,7 +48,8 @@ run:
 	$(PYTHON) run_experiments.py --approved-run R-T10-01 --output "$$out"
 
 
-# Regenerate measured figures from retained experimental summaries.
+# Regenerate generator-owned conceptual, analytical and measured figures.
+# F13 and F14 are hand-authored SVGs in static/figures and are not generated.
 # Does not execute or modify an experiment.
 figures:
 	$(PYTHON) models/generate_seed_figures.py

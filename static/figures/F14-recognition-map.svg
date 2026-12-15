@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 676" role="img" aria-labelledby="title desc">
+  <title id="title">Recognition map and detector space for eight three-bit objects</title>
+  <desc id="desc">Panel A shows the observed known objects and unknown labels. Panel B reveals full-known-example truth. Panel C changes 010 to an unseen known object while keeping the same education sample and supports. Panel D separately shows all eight position-specific detectors, six rejected and two retained. Detector a matches 110 and 111; b matches 010 and 110. The union is unchanged across both worlds. Grid positions encode bits, not distance or probability.</desc>
+  <defs>
+    <g id="observed"><rect x="-9" y="-9" width="18" height="18" fill="#52677A"/></g>
+    <g id="unseen"><rect x="-9" y="-9" width="18" height="18" fill="white" stroke="#52677A" stroke-width="2"/></g>
+    <g id="target"><path d="M0 -11L11 0L0 11L-11 0Z" fill="#B75A1B"/></g>
+    <g id="unknown"><text y="7" font-size="22" font-weight="bold">?</text></g>
+    <g id="grid">
+      <rect x="22" y="51" width="300" height="150" fill="none" stroke="#E4E9ED"/>
+      <path d="M97 51V201M172 51V201M247 51V201M22 126H322" stroke="#E4E9ED" fill="none"/>
+      <g font-size="16"><text x="12" y="84">0</text><text x="12" y="159">1</text>
+        <text x="59.5" y="45">00</text><text x="134.5" y="45">01</text><text x="209.5" y="45">10</text><text x="284.5" y="45">11</text>
+        <text x="59.5" y="103">000</text><text x="134.5" y="103">001</text><text x="209.5" y="103">010</text><text x="284.5" y="103">011</text>
+        <text x="59.5" y="178">100</text><text x="134.5" y="178">101</text><text x="209.5" y="178">110</text><text x="284.5" y="178">111</text>
+      </g>
+    </g>
+    <g id="sample">
+      <use xlink:href="#observed" x="59.5" y="78"/><use xlink:href="#observed" x="284.5" y="78"/><use xlink:href="#observed" x="134.5" y="153"/>
+    </g>
+    <g id="support-tags" fill="#182532" font-size="16" font-weight="bold">
+      <g fill="none" stroke="#087F83" stroke-width="2" stroke-dasharray="4 3">
+        <rect x="191.5" y="107" width="36" height="17"/><rect x="185.5" y="182" width="48" height="17"/><rect x="266.5" y="182" width="36" height="17"/>
+      </g>
+      <text x="209.5" y="120">b</text><text x="209.5" y="195">a,b</text><text x="284.5" y="195">a</text>
+    </g>
+    <g id="reject" stroke="#52677A" stroke-width="2.5"><path d="M-6 -6L6 6M-6 6L6 -6"/></g>
+  </defs>
+  <rect width="720" height="676" fill="white"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#182532" text-anchor="middle">
+    <g transform="translate(24 24)">
+      <text x="172" y="19" font-weight="bold">A · Learner's view (X)</text>
+      <use xlink:href="#grid"/><use xlink:href="#sample"/>
+      <use xlink:href="#unknown" x="134.5" y="78"/><use xlink:href="#unknown" x="209.5" y="78"/><use xlink:href="#unknown" x="59.5" y="153"/><use xlink:href="#unknown" x="209.5" y="153"/><use xlink:href="#unknown" x="284.5" y="153"/>
+      <use xlink:href="#support-tags"/>
+      <text x="172" y="226">Other class labels unknown</text>
+    </g>
+    <g transform="translate(368 24)">
+      <text x="172" y="19" font-weight="bold">B · Full-known example (X)</text>
+      <use xlink:href="#grid"/><use xlink:href="#sample"/>
+      <use xlink:href="#target" x="134.5" y="78"/><use xlink:href="#target" x="209.5" y="78"/><use xlink:href="#target" x="59.5" y="153"/><use xlink:href="#target" x="209.5" y="153"/><use xlink:href="#target" x="284.5" y="153"/>
+      <use xlink:href="#support-tags"/>
+      <text x="172" y="226">Truth: S = observed set</text>
+    </g>
+    <path d="M360 24V254M24 270H696" fill="none" stroke="#E4E9ED"/>
+    <g transform="translate(24 282)">
+      <text x="172" y="19" font-weight="bold">C · Incomplete exposure (X)</text>
+      <use xlink:href="#grid"/><use xlink:href="#sample"/>
+      <use xlink:href="#target" x="134.5" y="78"/><use xlink:href="#unseen" x="209.5" y="78"/><use xlink:href="#target" x="59.5" y="153"/><use xlink:href="#target" x="209.5" y="153"/><use xlink:href="#target" x="284.5" y="153"/>
+      <use xlink:href="#support-tags"/>
+      <text x="172" y="226">Truth changed: 010 is known</text>
+    </g>
+    <g transform="translate(368 282)">
+      <text x="172" y="19" font-weight="bold">D · Candidate space (D)</text>
+      <rect x="22" y="51" width="300" height="112" fill="none" stroke="#E4E9ED"/>
+      <path d="M97 51V163M172 51V163M247 51V163M22 107H322" fill="none" stroke="#E4E9ED"/>
+      <g font-size="16"><text x="12" y="85">1</text><text x="12" y="141">2</text><text x="59.5" y="45">00</text><text x="134.5" y="45">01</text><text x="209.5" y="45">10</text><text x="284.5" y="45">11</text></g>
+      <use xlink:href="#reject" x="59.5" y="79"/><use xlink:href="#reject" x="134.5" y="79"/><use xlink:href="#reject" x="209.5" y="79"/>
+      <use xlink:href="#reject" x="59.5" y="135"/><use xlink:href="#reject" x="134.5" y="135"/><use xlink:href="#reject" x="284.5" y="135"/>
+      <g stroke="#087F83" stroke-width="2" fill="white" stroke-dasharray="4 3"><rect x="260.5" y="62" width="48" height="34"/><rect x="185.5" y="118" width="48" height="34"/></g>
+      <text x="284.5" y="85" font-weight="bold">a</text><text x="209.5" y="141" font-weight="bold">b</text>
+      <text x="172" y="185">× rejected; a, b sample-valid</text>
+      <text x="172" y="207">B: both truly valid</text><text x="172" y="229">C: only a truly valid</text>
+    </g>
+    <path d="M360 282V518M24 532H696" stroke="#E4E9ED" fill="none"/>
+    <g font-size="16">
+      <use xlink:href="#observed" x="38" y="553"/><text x="54" y="559" text-anchor="start">Observed known</text>
+      <use xlink:href="#unseen" x="230" y="553"/><text x="246" y="559" text-anchor="start">Unseen known</text>
+      <use xlink:href="#target" x="412" y="553"/><text x="430" y="559" text-anchor="start">Target</text>
+      <use xlink:href="#unknown" x="538" y="553"/><text x="554" y="559" text-anchor="start">Unknown label</text>
+      <text x="360" y="587">Dashed tags: support memberships; a = (1,11), b = (2,10)</text>
+      <text x="360" y="610" font-weight="bold">Raw match union in A–C: {010, 110, 111}</text>
+      <text x="360" y="633">Binary: match → 1; nonmatch → 0. Alert-only: nonmatch unresolved.</text>
+      <text x="360" y="656">Truth in B and C is evaluator information; the grid is not a metric.</text>
+    </g>
+  </g>
+</svg>

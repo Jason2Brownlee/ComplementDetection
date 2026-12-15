@@ -16,6 +16,22 @@ Use the same schematic vocabulary across Chapters 2–7 and wherever helpful in 
 
 Use finite points rather than areas when teaching counts/probabilities. Area does not represent probability unless explicitly defined. Draw point weights or annotate encounter laws when discussing nonuniform probability. For detector-space concepts (valid set V, sample-valid V_n, proposal support, survival p, conditional sampling) use a separately labeled frame D, or candidate cards, and arrows to object-space supports. Never put V_n inside X or equate a detector with an object just because strings share an encoding. Label whether a panel depicts sample tolerance or true tolerance, full repertoire or finite draws, complete access or local observation. Changes between panels must identify which assumption changed.
 
+### Canonical realization established in ED02
+
+F14 in §2.1 is the reference realization of the recognition-map grammar. Its object grid uses rows for the first bit and columns for the remaining two bits, with complete object labels in each cell. This arrangement is an index into the finite universe, not a metric space. Retain the object positions when reusing the running example.
+
+The learner's view uses solid squares for observed known objects and question marks for unknown class membership. Evaluator views may reveal unseen known objects using hollow squares and targets using diamonds. A question mark is therefore an information-status symbol, not a third true class.
+
+Use dashed teal membership tags or brackets to identify supports, including multiple support identifiers for overlapping recognition. A support marker does not change the object's class symbol. Keep detector space separately indexed by candidate representation; rejection removes a detector, not its matched objects. Dark slate rejection crosses are permitted for print contrast, with their meaning conveyed by shape and legend.
+
+The canonical complete-exposure case retains $a=(1,11)$ and $b=(2,10)$, with supports $\{110,111\}$ and $\{010,110\}$. The ED02 incomplete-exposure variant changes only the true known class by adding unseen object $010$, retaining the same sample, candidate language and sample-valid set. Label this variant explicitly and do not substitute it for the original complete-exposure control in §§3.2 and 7.4.
+
+Distinguish raw support union from final decisions. When class-conditional probabilities are shown, identify the encounter distribution and denominator. Counts on the grid are probabilities only under the stated uniform distribution.
+
+F13 is a separate biological schematic. It is not an object-space recognition map and does not establish a literal correspondence between thymocyte outcomes and computational detector validity.
+
+F13 and F14 are hand-authored canonical SVG sources. Do not regenerate or overwrite them through the existing experiment figure generators.
+
 ### Exact running realization (already in §3.2)
 
 Use the eight three-bit objects, in a stable 2-by-4 grid: row first bit 0 or 1; columns remaining bits 00, 01, 10, 11. This is an indexing layout, not a metric. Default full-known example: S=S_n={000,011,101}, r=2. The observed patterns are window 1: 00,01,10; window 2: 00,01,11. Absent chunks: (1,11) and (2,10). Their supports are {110,111} and {010,110}. The two supports overlap at 110. Their union is {010,110,111}; 001 and 100 are structural holes, so exhaustive uniform-target coverage is 3/5, with no false positives. Six observed vs two absent explicit entries. Uniform proposals over the eight position-specific chunks survive with probability 1/4. Two independent survivors produce expected uniform-target coverage 1/2 (already derived in §7.4). Reuse that payoff instead of inventing another example or experiment.

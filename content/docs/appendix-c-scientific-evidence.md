@@ -43,6 +43,8 @@ the Results, Discussion, Experimental Procedures, Tables 1–2 and relevant
 figures. The accompanying study characterizing KJ23a was not separately
 inspected.
 
+The representative population comparison can be examined directly in the published article's Fig. 6, p. 277. The four percentages reproduced in §1.2 are the weakly and brightly staining KJ23a-positive population fractions for SJL and C57BR thymocytes. The figure uses fluorescence distributions to distinguish these populations. These measurements support a developmental interpretation when considered alongside the study's other controls; they do not constitute direct measurements of individual cell trajectories or deletion probabilities.
+
 The experimental evidence has several complementary components:
 
 - Table 1 and Figs. 1–4, pp. 274–276: association between I-E expression and depletion of Vβ17a-bearing peripheral T cells, including genetic-cross controls.
@@ -65,6 +67,10 @@ main text on manuscript pp. 1–15, glossary, Boxes 1–2 and Figs. 1 and 3 were
 inspected. The final typeset edition and the cited primary studies were
 not separately reviewed. Locators refer to the author manuscript.
 
+The author manuscript also provides a useful account of why selection cannot be reduced to receptor affinity alone. The developmental stage at which a receptor encounters a ligand, the properties of the presenting cell and the signals accompanying recognition can alter the outcome. The cortical and medullary environments contribute differently to selection, but negative selection is not confined to the medulla.
+
+These qualifications concern the actual biological mechanism. The strict computational model instead defines an explicit binary tolerance test and does not model thymic anatomy, receptor signaling or regulatory differentiation.
+
 The relevant mechanisms and qualifications are developed in the following parts of the author manuscript:
 
 - Manuscript pp. 1–6, Box 1 and Fig. 1: positive selection, negative selection, alternative developmental outcomes and cortical/medullary organization.
@@ -75,6 +81,25 @@ The relevant mechanisms and qualifications are developed in the following parts 
 This is a biological review, not an engineering comparison. It supports the motivation for selective detector education while identifying mechanisms omitted by the computational abstraction. It does not establish uniform candidate generation, independent exposure, complete tolerance or computational efficiency.
 
 Two distinctions are particularly important: the education observations need not exhaust the true known class, and a recognition event need not determine the final response. Chapter 1 develops the biological interpretation of these distinctions; Chapter 5 examines their computational consequences.
+
+### C.1.3 Receptor diversity and regulation after selection
+
+Chi et al. (2024) review the principles of adaptive immunity, including the generation and specificity of antigen receptors, the functional diversity of lymphocytes, protective responses, immune memory and mechanisms regulating inappropriate activity.
+
+The review provides broader context for two aspects of the selective-elimination mechanism considered in §1.2: how diverse recognition capabilities arise before particular encounters, and why the subsequent consequences of antigen recognition depend on more than receptor specificity.
+
+The relevant evidence is drawn from the following sections of the PMC author manuscript:
+
+- Introduction: the organization of adaptive immunity around B-cell and T-cell populations, protective and memory responses, and the importance of balancing immunity with tolerance.
+- Antigen receptor recognition: generation of antigen receptor diversity, receptor specificity and the relationship between recognition and subsequent lymphocyte activity.
+- Treg cells limit autoimmunity and inflammation: regulatory functions that help prevent inappropriate immune activity.
+- Extrinsic signals drive adaptive immunity: the contributions of additional receptor signals, cytokines and regulatory influences to lymphocyte activation and differentiation.
+
+These mechanisms explain why the existence of a receptor capable of recognizing an antigen does not establish that an immune response will occur or that the response will be beneficial. They also explain why the generation and developmental selection of receptors must be distinguished from the later activation, expansion and regulation of lymphocyte populations.
+
+The computational abstraction retains a distinction between candidate generation, education and operational recognition. It deliberately omits most of the cellular mechanisms described in this review. The biological evidence therefore motivates the separation of these computational functions but supplies no comparative result about their engineering efficiency.
+
+The inspection is limited to relevant full-text sections of the author manuscript. The complete typeset article and the primary studies cited by the review were not independently inspected. No quantitative receptor-generation model, universal activation rule or claim of biological optimality is inferred from this source.
 
 ## C.2 Formal recognition theory
 

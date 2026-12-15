@@ -7,68 +7,196 @@ weight: 20
 
 ## 2.1 Objects and recognizers
 
-A recognition problem begins with a distinction between the objects to be classified and the mechanisms available to classify them.
+Suppose we want a system to recognize unfamiliar patterns in software execution. We first need to distinguish two things: the execution patterns that can occur and the mechanisms we can construct to recognize them.
 
-Let $X$ be a finite universe of modeled objects, $S\subseteq X$ the true known class, and $T=X\setminus S$ its target complement. The true binary label is $y(x)=\mathbf{1}[x\in T]$. The learner need not know this label for an arbitrary object.
+We also need to distinguish the patterns we have observed from those that really belong to the known class. An execution pattern can be perfectly legitimate even if it has never appeared in our training data.
+
+These distinctions are the foundation of the recognition problem.
+
+### A map of the object space
+
+Throughout this book, we use a recognition map to show relationships between objects and recognition mechanisms.
+
+The object universe is a finite set $X$ containing the objects considered by the model. The true known class is a subset $S\subseteq X$. Everything in the universe outside that class belongs to the target complement:
+
+$$
+T=X\setminus S.
+$$
+
+The backslash denotes set difference: remove the members of $S$ from $X$.
+
+We use the convention that the true label of an object $x$ is
+
+$$
+y(x)=\mathbf{1}[x\in T].
+$$
+
+Here $\mathbf{1}[\cdot]$ is an indicator: its value is one when the condition inside the brackets is true and zero otherwise. A target object therefore has label one, and a known-class object has label zero.
+
+The true partition is part of the modeled environment. It need not be available to the learner.
 
 The education sample is an ordered collection $S_n=(s_1,\ldots,s_n)$ of known-class observations. Repeated observations are allowed. In set operations, $S_n$ denotes the set of distinct observed values.
 
-Let $P_E$ denote the education distribution when exposure is modeled probabilistically. Its support is contained in $S$ but need not equal $S$. Independent sampling is an additional assumption, not part of the definition of education.
-
-Let $D$ be the available detector language. Each detector $d\in D$ has a matching predicate
+Every education observation belongs to the true known class, but the observations need not exhaust that class:
 
 $$
-m(d,x)\in\{0,1\}
+S_n\subseteq S.
 $$
 
-and support
+This leaves three relevant categories of objects: observed known objects, unseen known objects and target objects. Only the first category is identified by the education sample itself.
+
+When exposure is modeled probabilistically, let $P_E$ denote the education distribution. Its support is the collection of objects with nonzero probability of being presented. That support is contained in $S$ but need not equal $S$. Independent sampling is an additional assumption, not part of the definition of education.
+
+### What a detector sees
+
+A detector is a recognition mechanism. It might be a short string pattern, a Boolean predicate or a physical mechanism that responds to particular inputs.
+
+The available detector language is denoted by $D$. It specifies the recognizers that can be expressed or instantiated under the model.
+
+For each detector $d\in D$, define a matching predicate
+
+$$
+m(d,x)\in\{0,1\}.
+$$
+
+A value of one means that detector $d$ matches object $x$. A value of zero means that it does not.
+
+The detector's support is the set of all objects it matches:
 
 $$
 A_d=\{x\in X:m(d,x)=1\}.
 $$
 
-The support is the set of objects recognized by the detector. The detector space $D$ and object space $X$ are conceptually distinct, even if their elements share an encoding. Different detectors may have identical supports.
+The support tells us what the detector sees. A single detector can match several objects, and different detectors can match some of the same objects.
 
-For local recognition, the detector can use only the observation $g_i(x)$ available at site $i$. Objects with the same local observation cannot be distinguished by a deterministic predicate using that observation alone.
+This is why object space $X$ and detector space $D$ must be kept separate. A detector is an element of $D$ whose support is a subset of $X$. Different detectors may have identical supports, even when their representations differ.
 
-Under strict negative education, a candidate survives if it matches none of the education observations. The sample-valid detector set is
+For local recognition, let $g_i(x)$ denote the observation available at site $i$. A detector operating there can use only that observation. Two objects producing the same local observation cannot be distinguished by a deterministic predicate using that observation alone.
+
+### A small recognition world
+
+We will repeatedly return to a universe of eight three-bit objects:
+
+$$
+X=\{000,001,010,011,100,101,110,111\}.
+$$
+
+Let the distinct education observations be
+
+$$
+S_n=\{000,011,101\}.
+$$
+
+A detector in this example examines either the first two bits or the last two bits of an object and tests whether those bits equal a specified pattern.
+
+The detector is identified by a pair $(i,u)$, where $i$ is the starting position of the window, numbered from one, and $u$ is the required two-bit pattern. There are two possible positions and four possible patterns per position, giving eight distinct candidate detectors. Chapter 3 develops this position-specific detector language formally.
+
+Observation access is already relevant. A detector examining the first two bits sees the same observation, $00$, for objects $000$ and $001$. It cannot distinguish those complete objects by itself.
+
+Consider three candidates.
+
+| Candidate | Matching objects | Education result |
+|---|---|---|
+| $(1,00)$ | $000,001$ | Reject: matches observed object $000$ |
+| $(1,11)$ | $110,111$ | Retain: no observed match |
+| $(2,10)$ | $010,110$ | Retain: no observed match |
+
+The labels a and b in Fig. F14 identify the last two candidates, respectively.
+
+Notice that rejecting the first candidate does not reject either of its matched objects from the universe. It removes a recognition mechanism because that mechanism responds to an education example.
+
+The two retained detectors have overlapping supports. Both recognize $110$, but each also recognizes a different additional object.
+
+![Recognition maps showing the same education observations and retained detector supports under complete and incomplete exposure, with a separate panel showing rejected and retained candidates](/ComplementDetection/figures/F14-recognition-map.svg)
+
+*Figure F14. Exact finite recognition map for the three-bit example of §3.2. Panel A shows the information available from the education observations and the declared matching language. Panels B and C reveal alternative true classes for evaluation; these labels are not additional information supplied to the learner. Panel D shows detector space, with rows identifying window positions and columns identifying candidate patterns. The retained detectors a and b have the same supports in both cases. Dashed tags identify support memberships, including overlap at $110$. The object-space rows encode the first bit and columns encode the remaining two bits. This indexing layout implies neither a distance metric nor probability proportional to area.*
+
+In Panel B, suppose that the true known class consists of exactly the three observed objects. The two retained detectors match three of the five target objects, with no matches to known objects. Under uniform target encounters, this corresponds to target coverage of $3/5$.
+
+The targets $001$ and $100$ cannot be recognized by any detector satisfying the strict tolerance criterion in this language. This is a limitation of the available recognition mechanisms, not a shortage of candidate proposals. Chapter 5 calls these structural holes.
+
+Panel C changes only the true known class: $010$ is now also a known object, but it has not been observed during education.
+
+The same two detectors still survive the same education tests. Their supports have not changed. However, detector b now matches an unseen known object. The repertoire recognizes two of the four target objects and one of the four known objects.
+
+The target denominator has changed as well as the interpretation of the matches. Under uniform encounters within each class, target recognition coverage is now $2/4$ and known-class recognition coverage is $1/4$.
+
+Panel A is compatible with either true class. Without additional information, the learner cannot determine which situation it faces.
+
+### Sample validity and true validity
+
+The preceding example distinguishes two different tolerance requirements.
+
+Under strict negative education, a candidate survives if its support contains none of the education observations. The set of sample-valid detectors is
 
 $$
 V_n=\{d\in D:A_d\cap S_n=\varnothing\}.
 $$
 
-The truly valid detector set is
+The intersection $A_d\cap S_n$ contains objects that are both matched by the detector and present in the sample. An empty intersection means that the candidate passes education.
+
+True validity makes the stronger requirement that the detector match no object anywhere in the true known class:
 
 $$
 V=\{d\in D:A_d\cap S=\varnothing\}.
 $$
 
-Since $S_n\subseteq S$, every truly valid detector is sample-valid:
+Because every observed known object belongs to the true known class, every truly valid detector must also be sample-valid:
 
 $$
 V\subseteq V_n.
 $$
 
-The converse need not hold. Education can therefore admit detectors that recognize unseen known-class objects.
+The reverse inclusion need not hold. In Panel C of Fig. F14, both a and b belong to $V_n$, but only a belongs to $V$.
 
-A candidate proposal law $P_D$ specifies how candidate detectors are generated. It is distinct from the available language $D$: some detectors in the language may have zero proposal probability.
+A passed education test is therefore evidence of sample tolerance, not a certificate of true tolerance.
 
-A deployed repertoire $R=(d_1,\ldots,d_M)$ is a finite collection of sample-valid detectors, potentially retaining order and repeated entries. A deterministic collection without repetitions is a special case.
+A candidate proposal law $P_D$ specifies how candidate detectors are generated. It is distinct from the available language $D$: some detectors in the language may have zero proposal probability. Chapter 4 examines the implications of this distinction for construction.
 
-Its raw recognition predicate under complete access to the repertoire is
+### From individual detectors to a repertoire
+
+A deployed repertoire is a finite collection of sample-valid detectors:
+
+$$
+R=(d_1,\ldots,d_M).
+$$
+
+The number of entries is $M$. The repertoire can retain order and repeated entries. A deterministic collection without repetitions is a special case.
+
+Under complete access to the repertoire, its raw recognition predicate is
 
 $$
 h_R(x)=\mathbf{1}
 \left[x\in\bigcup_{j=1}^{M}A_{d_j}\right].
 $$
 
-An empty repertoire has $h_R(x)=0$ everywhere.
+The union symbol means that an object is recognized whenever at least one detector matches it. In programming terms, the repertoire combines its individual match results using a logical OR.
 
-Repeated copies of a detector do not enlarge the union of recognized objects, but may affect storage, deployment, search order and operational availability. Under restricted deployment, the operational system may not have access to every detector for every encounter.
+For the repertoire containing a and b in the running example, the support union is
+
+$$
+\{110,111\}\cup\{010,110\}
+=\{010,110,111\}.
+$$
+
+The object $110$ is recognized by both detectors, but it occurs only once in the union.
+
+An empty repertoire has $h_R(x)=0$ everywhere. Repeated copies of a detector do not enlarge the recognized region, although they may affect storage, deployment, search order and operational availability.
+
+Under restricted deployment, the operational system may not have access to every detector or its required observation for every encounter. Chapter 6 examines how such restrictions affect recognition and decision costs.
+
+The expression $h_R(x)$ describes raw recognition, not necessarily a final classification. A policy may convert a match into a target prediction, request more information or leave a nonmatch unresolved. Section 2.3 separates these decisions from recognition itself.
+
+This small world provides a recurring example. Chapter 3 uses it to compare explicit representations, Chapter 4 examines alternative construction mechanisms, Chapter 5 explains incomplete coverage, and §7.4 shows how favorable representation counts can coexist with construction effort and finite-repertoire uncertainty.
+
 
 ## 2.2 Information and access
 
 The information available to a recognition system determines which distinctions it can learn and which construction routes are feasible.
+
+Panels B and C of Fig. F14 illustrate two environments that are compatible with the same education observations. The learner can determine which candidates pass education, but cannot determine their true validity from those observations alone. Additional information might resolve this ambiguity, although obtaining that information can have a cost.
+
+In computer science, an oracle is an abstract interface that answers a specified question. Defining an oracle does not imply that an efficient implementation of that interface exists. Different oracle interfaces can expose fundamentally different information.
 
 Important access conditions include:
 
@@ -80,7 +208,7 @@ Important access conditions include:
 
 These conditions are not equivalent. For example, testing a candidate against observed normal examples does not provide an oracle for its true validity. A membership oracle and a detector-validity oracle also answer different questions.
 
-An exact finite example demonstrates the limitation of normal-only observations.
+A separate, even smaller recognition world isolates the limitation of learning from known-class observations. Imagine two possible implementations of a software service. Both produce exactly the same observed execution trace during testing, but they permit different additional traces. Can a learner determine which unobserved traces are legitimate without knowing which implementation it faces?
 
 Consider the universe
 
@@ -110,6 +238,10 @@ $$
 
 No such learner can guarantee a smaller error probability on this object in both worlds. A deterministic learner necessarily misclassifies it in one world.
 
+The reason is that the two error probabilities sum to one. Increasing the probability of predicting target makes the learner more accurate in World B and less accurate in World A. Randomization can balance these errors, but it cannot supply the missing information.
+
+The result concerns a particular object under the stated information conditions. It does not establish an overall error rate of one half for every recognition problem. Its significance is that success on the available known-class observations cannot, by itself, certify accuracy on the unobserved target class.
+
 Even if the education distribution has full support on its known class, a finite sample containing only $00$ can occur in both worlds. The same conditional ambiguity remains, although additional representative observations may resolve it.
 
 This is an indistinguishability result about available information, not a limitation peculiar to negative selection. Abstention can avoid committing to the wrong label, but does not establish the correct one.
@@ -121,6 +253,20 @@ A fair comparison supplies methods with the same permissible information, includ
 ![Separate axes for information, representation, construction, deployment and decisions](/ComplementDetection/figures/F02-axes.svg)
 
 *Figure F02. Five analytically distinct comparison axes. Isolate an axis when testing a specific explanation; compare complete configurations when assessing system-level preference.*
+
+When comparing recognition systems, it is tempting to give each system a single name and attribute all its behavior to the named algorithm. A more useful approach is to ask five separate questions.
+
+| Axis | Question to ask |
+|---|---|
+| Information | What examples, features, queries and feedback can the system access? |
+| Representation | What recognition rule or data structure does it store? |
+| Construction | How does it obtain that representation? |
+| Deployment | Where is the representation available, and which observations can reach it? |
+| Decision policy | How does it turn recognition evidence into an operational outcome? |
+
+For example, two systems might learn from the same observations, construct different data structures and nevertheless implement the same recognition predicate. Alternatively, they might store the same detector repertoire but deploy it in different locations, making different observations available during operation.
+
+These distinctions allow us to identify the actual source of a benefit or limitation rather than attributing it to the biological inspiration.
 
 Representation may use known-class supports, target supports, necessary constraints or general Boolean predicates. Construction may use random rejection, systematic screening, direct synthesis, fitting or compilation. Deployment may be central, replicated, partitioned or encounter-local.
 
@@ -144,11 +290,23 @@ An alert-only system may issue a target alert when a detector matches but leave 
 
 A nonmatch is not intrinsically evidence of known-class membership. A match is not intrinsically a correct target prediction.
 
+Return to Fig. F14. The object $001$ is a target in both truth panels, but neither retained detector recognizes it. A binary any-match classifier therefore assigns it label zero and makes an error. An alert-only system can instead leave it unresolved, but still has not recognized the target.
+
+In Panel C, the object $010$ is a known-class object matched by detector b. A policy that converts every match into a final target prediction produces a false positive. A policy that treats the match as a request for further inspection need not make that final classification immediately.
+
+The raw recognition mechanism has not changed in these comparisons. What changes is the interpretation of its evidence and the action taken in response.
+
 ### Evaluation
 
 Let $P_S$ and $P_T$ be the encounter distributions conditional on the known and target classes, respectively. Their supports are contained in $S$ and $T$. They are evaluation laws, not necessarily information available to the learner.
 
 These distributions need not agree with the education distribution. When both classes are nonempty, let $\pi$ denote target prevalence in the operational encounter distribution.
+
+Imagine collecting a large set of operational encounters and separating them by their true labels for evaluation. The known-class encounter distribution describes the first group; the target encounter distribution describes the second. Target prevalence describes how frequently encounters belong to the second group in the first place.
+
+These are different quantities. A system can recognize a large proportion of targets even when target encounters are rare. It can also recognize no observed education examples while incorrectly recognizing unseen known objects encountered during operation.
+
+In the finite recognition map, counting equally weighted objects gives a class-conditional coverage rate only when encounters are uniform within that class. If some objects occur more frequently than others, their recognition outcomes contribute correspondingly more probability mass. Neither the size of a drawn region nor the number of education observations determines that mass.
 
 For a binary prediction $\widehat y(x)$, define
 
@@ -170,6 +328,10 @@ For binary classification, $TPR=1-FNR$. When abstention is permitted, these two 
 
 The probabilities also average over decision randomness when applicable. A class-conditional rate is undefined when the corresponding class is empty.
 
+The subscripts on the probability expressions identify their denominators. The false-positive rate concerns known-class encounters, whereas the false-negative and true-positive rates concern target encounters. In Fig. F14, the target denominator changes from five objects in Panel B to four in Panel C because the evaluator's true class changes, not because a detector has been added or removed.
+
+Under uniform encounters and binary any-match decisions, Panel B has $TPR=3/5$ and $FPR=0$. Panel C has $TPR=2/4$ and $FPR=1/4$. These are exact conditional rates for the specified worlds, not estimates obtained from the education observations.
+
 For systems that abstain, report the probabilities of all three terminal decision states separately within each class. Do not count abstentions as successful classifications or silently exclude them when comparing error rates.
 
 Recognition coverage is the proportion or encounter probability of a specified class matched by the raw recognition predicate. When a match is exactly the event that produces a final target prediction, target recognition coverage equals the true-positive rate, and known-class recognition coverage equals the false-positive rate.
@@ -181,6 +343,12 @@ Equal recognition coverage does not necessarily imply equal false-positive rates
 ## 2.4 A matched-state identity
 
 A detector construction method is not itself the deployed recognition mechanism. Once construction is complete, operational behavior is determined by the state and rules available to the deployed system.
+
+Consider two implementations that prepare a lookup table for an operational service. One constructs the table by generating candidates and rejecting unsuitable entries. The other computes the same entries directly. If they install exactly the same table, index, ordering and associated state, and subsequently execute the same operations on the same inputs, the service cannot behave differently merely because the tables were constructed differently.
+
+The construction processes may nevertheless require very different amounts of time, memory or information. Their later behavior may also differ if they retain different information or use different procedures when updating the table.
+
+The following identity makes the conditions for downstream equivalence explicit.
 
 Let $Z$ denote the complete initial operational state, including the repertoire or compiled representation, ordering, indexing, placement and any additional retained information that can influence operation.
 
@@ -229,6 +397,10 @@ $$
 where $k$ is a kernel, $\alpha_j$ are fitted coefficients and $\rho$ is a fitted offset.
 
 The coefficients are found by constrained quadratic optimization. The score is computed from the training observations with nonzero coefficients, without constructing a repertoire of negatively educated detectors (Schölkopf et al., 1999, technical report §3, Eqs. 5–13).
+
+In programming terms, the fitted model stores information derived from selected training observations and uses it to compute a score for a new object. The kernel supplies inner products in the chosen feature space, allowing the model to express a potentially richer recognition rule than direct comparison in the original input representation.
+
+The score is not itself a probability that the object belongs to either class. A decision rule determines which scores are interpreted as known-class membership.
 
 For a binary comparison, one may define the modeled known region and its complementary prediction as
 

@@ -13,6 +13,12 @@ weight: 110
 | Education sample | Known-class observations $S_n$, potentially ordered and repeated |
 | Education distribution | Law $P_E$ governing exposure when modeled probabilistically; its support need not exhaust the known class |
 | Encounter distribution | Operational evaluation law, distinguished from education exposure |
+| Recognition map | Depiction of class membership, education observations and recognition supports in object space; does not itself define a metric or probability measure |
+| Object space | Universe $X$ of modeled objects that recognition mechanisms examine |
+| Detector space | Available language $D$ of candidate recognition mechanisms, distinct from object space |
+| Observed known object | Object appearing in the education sample |
+| Unseen known object | Member of the true known class absent from the education sample |
+| Observation access | Information about an object available to a particular learner, detector or operational site |
 | Detector | Element of a recognition language with a matching predicate and support |
 | Detector support | Set $A_d$ of modeled objects recognized by detector $d$ |
 | Position-specific r-chunk | Detector specifying a window position and an exact pattern of length $r$ |
@@ -20,7 +26,7 @@ weight: 110
 | Crossover closure | Region containing exactly the objects whose patterns at every selected window position occur in the corresponding sample projection |
 | Representation succinctness | Relative ability of a language to express equivalent predicates compactly; distinct from construction cost |
 | Repertoire | Finite deployed detector collection $R$; order and multiplicity may matter operationally |
-| Negative education / negative selection | Construction by exposing candidate recognizers to known-class observations and rejecting those that violate a specified tolerance criterion; deployment is separate |
+| Negative education / negative selection | In the computational model, construction by exposing candidate recognizers to known-class observations and rejecting those that violate a specified tolerance criterion; distinct from subsequent deployment and the fuller biological process of thymic selection |
 | Complementary recognition | Representing a modeled target region, regardless of construction route; the modeled region need not equal the true complement |
 | Direct recognition | Modeling known-class membership or constraints and deciding from that model |
 | One-class learning | Learning a recognition model from observations of one class without requiring representative labeled examples of the other class |
@@ -48,6 +54,21 @@ weight: 110
 | Abstention | Terminal unresolved decision, distinct from either class prediction |
 | Matched state | Complete operationally relevant state, not merely an equal detector set |
 | Viable / efficient / preferable | Meets requirements / meets stated resource budgets / offers justified comparative advantage |
+
+## Biological terminology
+
+| Term | Meaning in Chapter 1 |
+|---|---|
+| Antigen | Molecular entity or feature recognized by an antigen receptor |
+| T-cell receptor (TCR) | Recognition receptor carried by a T cell; conventional alpha-beta T-cell recognition involves presented peptide–MHC complexes |
+| Major histocompatibility complex (MHC) | Molecules involved in presenting peptide fragments for T-cell recognition |
+| Antigen-presenting cell (APC) | Cell presenting antigen-derived structures for recognition by T cells |
+| Thymocyte | Developing T cell in the thymus |
+| Positive selection | Developmental selection supporting maturation of thymocytes with suitable recognition interactions |
+| Negative selection | In the biological context, elimination of thymocytes through selection-associated cell death |
+| Regulatory T cell | T-cell population contributing to regulation of immune activity and tolerance |
+| Central tolerance | Tolerance mechanisms operating during lymphocyte development |
+| Peripheral tolerance | Tolerance mechanisms operating outside the central developmental environment |
 
 ## Symbols
 

@@ -6,9 +6,9 @@ Baseline: researcher reports the completed v1 manuscript is tagged. The supplied
 
 | Task | State |
 |---|---|
-| ED01 | Complete upon application of second-pass manual edits — preservation, architecture, bibliography and citation reconciliation |
-| ED02 | Eligible — not started |
-| ED03 | Pending ED02 |
+| ED01 | Complete — second-pass architecture, evidence migration and citation edits present in supplied snapshot |
+| ED02 | Manual edit set complete; application and remaining snapshot inspection to be confirmed |
+| ED03 | Eligible after ED02 application and remaining inspection confirmation |
 | ED04 | Pending ED03 |
 | ED05 | Pending ED04 |
 | EG1 | Pending ED05; explicit approval required |
@@ -27,8 +27,8 @@ Ten chapters plus glossary and references; thirteen reviewed publications record
 ## Pending decisions and checks
 
 - Preserve the actual v1 tag. The tag name and branch name have not been supplied and are not inferred.
-- ED01 second-pass manual edits complete the proposed publication architecture, author-year citation conversion, substantive Appendix C migration, bibliography reconciliation and administrative cleanup. Confirm their application against the next authoritative snapshot.
-- ED02: settle the recurring visual grammar and exact running example; identify and resolve named biological evidence gaps. Allocate additional figure IDs only as needed.
+- ED01 second-pass architecture and citation edits are present in the ED02 supplied snapshot. The original evidence ledger prefix remains intact. Whole-book preservation remains subject to ED05 and EG1.
+- ED02: biological orientation, bounded source strengthening and canonical recognition-map grammar are supplied as complete manual edits. Confirm application, source mappings, F13/F14 installation and the remaining snapshot inspection before beginning ED03.
 - ED03: develop Appendix A selectively; preserve core mathematics and material limitations in the chapters.
 - ED04: develop Appendix B, decide whether Appendix D improves the application narrative, and record any additional Appendix A material. If split into ED04a and ED04b, record each pass before marking the task complete.
 - ED05: resolve or narrow named evidence gaps and integrate the full reader experience, including all appendices and a preservation audit.
@@ -259,3 +259,98 @@ The ED02 biological orientation and visual grammar, ED03 mathematical explanatio
 No new scientific uncertainty requiring reopening of the frozen v1 investigation was identified.
 
 Recommendation: complete ED01 by applying the second-pass edits, then continue to ED02 in a separate task. Do not reopen the v1 scientific workflow or begin ED02 automatically.
+
+## ED02 handoff — 2026-12-16
+
+### Findings
+
+Chapter 1 previously introduced experimental thymic-selection evidence before establishing sufficient biological context for a nonspecialist technical reader. Chapter 2 established the correct formal definitions but lacked the recurring visual realization required by the second-edition reader contract.
+
+The proposed edits establish a biological orientation covering adaptive immunity, receptor generation, positive and negative selection, antigen presentation, incomplete self exposure, regulatory differentiation and context-dependent peripheral responses. The Kappler population measurements and limitations remain in the main narrative. Appendix C retains the substantive biological assessments and gains a bounded background review.
+
+Chapter 2 develops the recognition map using the canonical three-bit, width-two, position-specific chunk example. It distinguishes learner information from evaluator truth, object space from detector space, sample tolerance from true tolerance, individual detector supports from their repertoire union, and raw recognition from final decisions.
+
+The original two-world result, matched-state identity and direct one-class comparator are preserved. No underlying scientific conclusion, model or experimental protocol is changed.
+
+### Published dispositions
+
+| Material | Disposition | Canonical published home |
+|---|---|---|
+| Biological intuition and engineering motivation | Retained and enriched | §§1.1–1.2 |
+| Kappler evidence and measurements | Retained with contextual orientation | §1.2, C.1.1 |
+| Klein biological mechanisms and qualifications | Retained and enriched | §1.2, C.1.2 |
+| Receptor diversity and later immune regulation | Bounded background expansion | §1.2, C.1.3 |
+| Biological-to-computational mapping | Retained and clarified | §1.2 |
+| Three design questions and comparative standards | Unchanged | §§1.3–1.4 |
+| Biological conclusion and transition | Retained and enriched | §1.5 |
+| Recognition notation and formal definitions | Retained and explained | §2.1 |
+| Exact three-bit running example | Reused with explicit learner/evaluator distinction | §§2.1, 3.2, 7.4 |
+| Two-world ambiguity | Original result retained; explanation added | §2.2 |
+| Comparison axes, decision policy and evaluation | Retained and enriched | §2.3 |
+| Matched-state identity | Original identity retained; software example added | §2.4 |
+| Direct one-class comparator | Retained with reading cues | §2.5, C.5.2 |
+| Terminology and symbols | Existing definitions preserved; recognition-map and biological terminology added | Glossary |
+| New biological review | Added with inspected-edition note | Bibliography, C.1.3 |
+
+No substantive scientific material is removed or relocated outside the published book in ED02.
+
+### Evidence record
+
+L06 Klein et al. (2014) and L07 Kappler et al. (1987) receive targeted reinspection records. The original source locators, measured population percentages, experimental qualifications and inherited inspection records remain intact.
+
+L17 Chi, Pepper and Thomas (2024) is added for the named background gaps of receptor generation and context-dependent activation, memory and regulation. The admitted evidence is limited to relevant inspected manuscript sections. Full typeset and cited-primary-source inspections were not performed.
+
+The bibliography contains fourteen cited publications after application. The original thirteen-source baseline and evidence ledger remain preserved. The ED02 claim-to-source mappings are recorded in EVIDENCE.md.
+
+### Figure inventory
+
+| ID | Canonical source | Published home | Type | Ownership |
+|---|---|---|---|---|
+| F01 | static/figures/F01-education.svg | §1.2 | Conceptual computational education | Existing ownership unchanged |
+| F02 | static/figures/F02-axes.svg | §2.3 | Conceptual comparison axes | Existing ownership unchanged |
+| F13 | static/figures/F13-thymic-selection.svg | §1.2 | Biological schematic based on L06 and L17 | Hand-authored SVG |
+| F14 | static/figures/F14-recognition-map.svg | §2.1 | Exact finite recognition map | Hand-authored SVG |
+
+F03–F12 remain unchanged. Fourteen figures exist after application. F13 and F14 are not generated by the existing Python generators; their editable SVG files are canonical. The Makefile documents this distinction.
+
+The new recognition map retains the 720-unit visual grammar, fixed object indexing, observed known solid squares, unseen known hollow squares, target diamonds, dashed support-membership tags, rejection crosses and separately labeled detector space. Question marks denote unknown class membership in the learner's view, not a third true class. Dark slate rejection crosses are used for contrast and remain distinguished by shape.
+
+### Exact example verification
+
+All eight objects and eight position-specific candidates were enumerated deterministically. For S_n={000,011,101}, the only sample-valid detectors are a=(1,11) and b=(2,10), with supports {110,111} and {010,110}. Their raw recognition union is {010,110,111}.
+
+Complete exposure: S=S_n, both candidates truly valid, structural holes 001 and 100, uniform-target coverage 3/5, uniform-known coverage zero.
+
+Incomplete-exposure illustration: S=S_n∪{010}, identical sample and sample-valid set, only a truly valid, unchanged raw recognition union, uniform-target coverage 2/4 and uniform-known coverage 1/4.
+
+The incomplete-exposure variant is not substituted for the original complete-exposure control. The original observed/absent pattern counts, uniform proposal survival probability and finite-repertoire payoff remain in §§3.2 and 7.4.
+
+### Verification performed
+
+- Checked the supplied ZIP integrity and active manuscript/workflow file readability.
+- Confirmed the original evidence ledger prefix integrity hash.
+- Checked the applied ED01 author-year citation conversion for remaining published L-ID references.
+- Reinspected the bounded biological source material and independently confirmed the four Kappler Fig. 6 percentages.
+- Verified L17 bibliographic metadata.
+- Enumerated the exact F14 object and detector memberships and class-conditional recognition counts.
+- Parsed all twelve existing SVGs as XML.
+- Created and parsed both proposed new SVGs, rendered them at approximately 145 mm width in color and grayscale, and inspected their geometry, labels and legibility.
+- Reviewed generator ownership and retained the existing figure-generation commands.
+
+### Verification boundaries
+
+The supplied changes are manual edit instructions, not modifications applied to the researcher's working copy.
+
+All active Markdown sources were opened and checked for readability, but some combined inspection outputs were truncated. Detailed substantive review concentrated on Chapters 1–2 and their relevant dependencies. The remaining line-by-line snapshot reading must be confirmed before advancing; no whole-book preservation audit is claimed for ED02.
+
+The original source PDFs and Git metadata remain absent. New source inspection is bounded as recorded in EVIDENCE.md. The existing empty original pre-run verification log and runtime-dependent storage caveats remain unchanged.
+
+No model test suite, stochastic experiment, original-runtime replay, figure generator or Hugo check was executed. No scientific result, run artifact, code version or experimental provenance record was changed.
+
+### Remaining work and recommendation
+
+Apply the ED02 manual edits and confirm the remaining snapshot inspection, new bibliography entry, Appendix C mappings and installed SVG sources. No additional biological source investigation or scientific reopening is presently justified.
+
+The next planned task is ED03, covering Chapters 3–5 and Appendix A. It must use the established F14 visual grammar and retain the original exact controls, derivations, strong alternatives and material limitations. Do not start ED03 until the ED02 application and remaining inspection have been confirmed.
+
+Recommendation: continue the editorial workflow after the ED02 completion check. Preserve the actual v1 tag and retain explicit researcher approval as the release requirement for EG1.

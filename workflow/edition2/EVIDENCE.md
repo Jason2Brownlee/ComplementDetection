@@ -533,3 +533,88 @@ The existing bibliography and thirteen-source internal crosswalk are retained. N
 The original publications and Git metadata were not bundled in the second-pass snapshot. The preservation audit relies on the inherited full-text inspection record and the original ledger's recorded integrity hash. External publication links and source locators were not independently reverified against every original edition.
 
 This record describes the proposed second-pass manual edits. Their application is to be confirmed from the next supplied authoritative snapshot.
+
+## ED02 — Biological orientation and recognition-map foundation
+
+Date: 2026-12-16.
+
+Purpose: strengthen the biological orientation in Chapter 1 and establish the exact recognition-map vocabulary in Chapter 2 without reopening the frozen v1 scientific investigation.
+
+The original evidence ledger and all inherited L-ID mappings are preserved. The SHA-256 of the original 43,327-byte ledger prefix remains 34355c40dfb5ec13c73cb2d8e5040acea15681d3e2437c2afafb5a35db73a957.
+
+### L06 — Klein et al. (2014): targeted reinspection
+
+Source: Positive and negative selection of the T cell repertoire: what thymocytes see (and don't see). PMC author manuscript: https://pmc.ncbi.nlm.nih.gov/articles/PMC4757912/.
+
+Inspection in ED02: relevant online manuscript text concerning positive and negative selection, cortical and medullary organization, self-antigen presentation, regulatory differentiation and limitations of the classical affinity model. Relevant box text and figure captions were examined. The inherited inspection record provides the manuscript pagination and broader original figure-inspection scope.
+
+Supported claims: conventional T-cell recognition of presented peptide–MHC complexes; distinct developmental outcomes; contextual dependence of selection; incomplete and heterogeneous exposure to self-associated antigens; regulatory differentiation and limitations of central tolerance.
+
+Published homes: §1.2, Fig. F13 and Appendix C §C.1.2.
+
+Preserve original locators: manuscript pp. 1–10 and 13–15, Boxes 1–2, Figs. 1 and 3.
+
+Boundary: no independent inspection of the cited primary studies or new complete inspection of the typeset article. No quantitative biological survival law, uniform receptor proposal law, exhaustive self exposure or engineering optimality follows.
+
+### L07 — Kappler et al. (1987): targeted reinspection
+
+Source: T cell tolerance by clonal elimination in the thymus. Cell, 49, 273–280. Published article scan: https://www.umassmed.edu/globalassets/immunology-and-microbiology/documents/papers-for-bbs821-2015/kapplercellnegsel.pdf.
+
+Inspection in ED02: directly examined the published Fig. 6, p. 277, and its associated population comparison. The broader experimental-control assessment remains grounded in the inherited published-article inspection record.
+
+Confirmed values: KJ23a-positive weakly staining thymocytes, SJL 3.2% and C57BR 2.9%; brightly staining thymocytes, SJL 2.5% and C57BR 0.1%.
+
+Published homes: §1.2 and Appendix C §C.1.1.
+
+Preserve original locators: Table 1, Table 2, Figs. 1–7 and relevant Results and Discussion on pp. 274–279, including the representative comparison in Fig. 6, p. 277.
+
+Boundary: these are population measurements, not individual deletion probabilities or direct longitudinal cell observations. Strain variation, marker specificity and alternative tolerance mechanisms remain material qualifications. The separate KJ23a characterization study was not independently inspected.
+
+### L17 — Chi, Pepper and Thomas (2024)
+
+Reason for admission: two named explanatory gaps in the Chapter 1 biological orientation. The first concerns generation of diverse recognition capabilities before antigen encounters. The second concerns the distinction between receptor recognition and later activation, differentiation, effector responses, memory and regulation.
+
+Publication: Chi, H., Pepper, M., and Thomas, P. G. (2024). Principles and therapeutic applications of adaptive immunity. Cell, 187(9), 2052–2078.
+
+DOI: https://doi.org/10.1016/j.cell.2024.03.037
+
+PMID: 38670065.
+
+Inspected edition: PMC author manuscript, https://pmc.ncbi.nlm.nih.gov/articles/PMC11177542/.
+
+Metadata verification: PubMed and publisher publication records agree on authors, title, year, journal, volume, issue, pages and DOI.
+
+Inspection scope: targeted full-text sections available through indexed PMC manuscript retrieval, including the Introduction, Antigen receptor recognition, Treg cells limit autoimmunity and inflammation, and Extrinsic signals drive adaptive immunity. Direct PMC retrieval was intermittently obstructed by access verification. This was a bounded section inspection, not an uninterrupted cover-to-cover reading of the article.
+
+| Claim family | Source locator | Published home |
+|---|---|---|
+| Adaptive immune organization, B and T cells, effector and memory functions | Introduction | §1.2, C.1.3 |
+| Receptor generation, diversity and specificity | Antigen receptor recognition | §1.2, C.1.3, F13 |
+| Regulatory functions and peripheral tolerance | Treg cells limit autoimmunity and inflammation | §1.2, C.1.3 |
+| Additional signals and context influencing activation and differentiation | Extrinsic signals drive adaptive immunity | §1.2, C.1.3, F13 |
+
+Assessment: this authoritative review supplies the limited biological context necessary to understand thymic selection without treating it as the whole adaptive immune system. It supports the separation of receptor generation, developmental education, subsequent recognition and context-dependent response. It is not evidence that negative education is computationally superior.
+
+Inspection limitations: the complete final typeset edition, every manuscript section and the underlying cited primary studies were not independently inspected. Section-name locators refer to the retrieved author manuscript. No quantitative receptor diversity estimate, individual biological deletion rate or deterministic activation model is introduced.
+
+### Exact analytical illustration
+
+F14 reuses the canonical three-bit, two-position, width-two chunk language of §§3.2 and 7.4. All eight object values and all eight candidate detectors were enumerated deterministically.
+
+Observed set: S_n={000,011,101}. Sample-valid candidates: a=(1,11), b=(2,10). Supports: A_a={110,111}, A_b={010,110}. Union: {010,110,111}.
+
+Complete-exposure case: S=S_n. Both retained candidates are truly valid. Structural holes: 001 and 100. Uniform-target coverage is 3/5; uniform-known coverage is zero.
+
+Incomplete-exposure variant: S=S_n∪{010}. The same education observations yield the same sample-valid candidates and raw recognition union. Only a is truly valid. Uniform-target coverage is 2/4 and uniform-known coverage is 1/4 for the repertoire containing both sample-valid candidates.
+
+The variant is an exact explanatory calculation already specified by edition2 STYLE. It is not a new stochastic experiment, empirical finding or replacement for the canonical complete-exposure control. Under binary any-match decisions, these class-conditional recognition rates equal the corresponding TPR and FPR.
+
+Published homes: §§2.1–2.3 and F14. The original complete-exposure derivation remains in §3.2 and its integrated construction and coverage interpretation remains in §7.4.
+
+The original two-world indistinguishability control and matched-state identity remain unchanged.
+
+### Evidence admission boundary
+
+One additional publication, L17, is admitted for the named biological orientation gaps. L06 and L07 receive bounded reinspection records without replacing the inherited inspection scope. No broad immunology survey, new computational model family, new experiment, stochastic execution or new comparative performance claim is introduced.
+
+No unresolved biological background gap requires additional source admission for the present Chapter 1 abstraction. More detailed immunological claims would require further specific evidence and are outside ED02.

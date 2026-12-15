@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 526" role="img" aria-labelledby="title desc">
+  <title id="title">T-cell repertoire formation and later response</title>
+  <desc id="desc">Receptor diversity and structured self peptide-MHC exposure contribute to thymic selection. Possible outcomes include neglect, positive selection supporting maturation, regulatory differentiation and deletion. Mature conventional and regulatory T cells participate in later context-dependent responses. The branches are not exclusive affinity intervals or a complete anatomical sequence.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#182532"/></marker>
+  </defs>
+  <rect width="720" height="526" fill="white"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#182532" text-anchor="middle">
+    <g fill="#F5F7F8" stroke="#52677A" stroke-width="2">
+      <rect x="28" y="28" width="312" height="62" rx="8"/>
+      <rect x="380" y="28" width="312" height="62" rx="8"/>
+      <rect x="180" y="126" width="360" height="62" rx="8"/>
+    </g>
+    <text x="184" y="52" font-weight="bold">Receptor diversity</text>
+    <text x="184" y="76">Gene rearrangement</text>
+    <text x="536" y="52" font-weight="bold">Structured self exposure</text>
+    <text x="536" y="76">Presented peptide–MHC</text>
+    <g fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M184 90V106H284V126"/>
+      <path d="M536 90V106H436V126"/>
+    </g>
+    <text x="360" y="150" font-weight="bold">Thymic interactions</text>
+    <text x="360" y="174">Cortex and medulla; context matters</text>
+    <path d="M360 188V208M105 208H615" fill="none" stroke="#182532" stroke-width="2"/>
+    <g fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M105 208V228"/><path d="M275 208V228"/><path d="M445 208V228"/><path d="M615 208V228"/>
+    </g>
+    <g stroke-width="2">
+      <rect x="28" y="228" width="154" height="86" rx="8" fill="#F5F7F8" stroke="#9CA8B3"/>
+      <rect x="198" y="228" width="154" height="86" rx="8" fill="#F5F7F8" stroke="#087F83"/>
+      <rect x="368" y="228" width="154" height="86" rx="8" fill="#F5F7F8" stroke="#087F83"/>
+      <rect x="538" y="228" width="154" height="86" rx="8" fill="#F5F7F8" stroke="#9CA8B3"/>
+    </g>
+    <text x="105" y="253" font-weight="bold">Neglect</text><text x="105" y="277">Insufficient</text><text x="105" y="299">signals; death</text>
+    <text x="275" y="253" font-weight="bold">Positive</text><text x="275" y="277">selection</text><text x="275" y="299">aids maturation</text>
+    <text x="445" y="253" font-weight="bold">Regulatory</text><text x="445" y="277">T-cell</text><text x="445" y="299">differentiation</text>
+    <text x="615" y="253" font-weight="bold">Negative</text><text x="615" y="277">selection;</text><text x="615" y="299">deletion</text>
+    <g fill="none" stroke="#182532" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M275 314V342"/><path d="M445 314V342"/>
+    </g>
+    <rect x="164" y="342" width="392" height="56" rx="8" fill="#F5F7F8" stroke="#087F83" stroke-width="2"/>
+    <text x="360" y="365" font-weight="bold">Mature T-cell repertoire</text>
+    <text x="360" y="386">Conventional and regulatory cells</text>
+    <path d="M360 398V426" stroke="#182532" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="28" y="426" width="664" height="72" rx="8" fill="#F5F7F8" stroke="#52677A" stroke-width="2"/>
+    <text x="360" y="450" font-weight="bold">Peripheral encounters and regulation</text>
+    <text x="360" y="473">Recognition, additional signals and inhibition</text>
+    <text x="360" y="492">shape whether and how a response occurs.</text>
+  </g>
+</svg>

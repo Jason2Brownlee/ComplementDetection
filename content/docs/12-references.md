@@ -12,6 +12,13 @@ source-specific assumptions, findings, limitations and corrections.
 
 ## References
 
+Chi, H., Pepper, M., and Thomas, P. G. (2024).
+Principles and therapeutic applications of adaptive immunity.
+*Cell*, 187(9), 2052–2078.
+[DOI](https://doi.org/10.1016/j.cell.2024.03.037) · [PMC author manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC11177542/).
+
+Inspected edition: selected full-text sections of the PMC author manuscript. Section-name locators refer to that version; the final typeset edition was not separately inspected.
+
 Darwiche, A., and Marquis, P. (2002).
 A knowledge compilation map.
 *Journal of Artificial Intelligence Research*, 17, 229–264.
