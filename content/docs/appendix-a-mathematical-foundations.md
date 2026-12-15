@@ -217,3 +217,199 @@ Completing a requested repertoire within a fixed proposal budget is an event det
 This establishes the completed-output equivalence used in §§4.2 and 9.3. It does not establish equivalence of total construction costs, completion probabilities or partial outputs.
 
 The argument need not hold if proposal probabilities adapt to previous outcomes, accepted duplicates are discarded, the tolerance test changes, or the stopping policy depends on accepted detector identities rather than only the required entry count.
+
+## A.5 First-success search under opaque validity access
+
+Section 4.4 considers a finite pool of $N$ candidate identities containing exactly $k$ valid identities, with $1\leq k\leq N$. The hidden valid subset is uniformly distributed over all subsets of size $k$ for the average-case analysis.
+
+The search algorithm can obtain deterministic validity results for individually queried candidates. It receives no other information distinguishing the validity of untested identities. Success requires an actual successful query.
+
+### Conditional exchangeability
+
+Suppose $j$ distinct candidates have been tested and found invalid. All valid identities must belong to the remaining $N-j$ candidates.
+
+Conditional on this failure history, every subset of size $k$ of the remaining candidates is equally likely. For any particular untested candidate, the number of such subsets containing it is $\binom{N-j-1}{k-1}$, while the total number is $\binom{N-j}{k}$.
+
+Its conditional validity probability is therefore
+
+$$
+\frac{\binom{N-j-1}{k-1}}
+{\binom{N-j}{k}}
+=\frac{k}{N-j}.
+$$
+
+This applies to every feasible failure history, with $0\leq j\leq N-k$.
+
+Consequently, choosing one untested identity rather than another cannot improve the next-query success probability. Repeating a previously failed deterministic query has success probability zero.
+
+A search maximizing success within a fixed query budget can therefore continue by testing distinct untested identities until success or exhaustion. Neither adaptive selection among those identities nor randomization can increase the average success probability beyond that obtained by making the permitted distinct queries.
+
+For a budget of $b$ distinct queries, the all-failure probability is
+
+$$
+\Pr(Q>b)
+=\prod_{j=0}^{b-1}\frac{N-k-j}{N-j}
+=\frac{\binom{N-k}{b}}{\binom{N}{b}},
+$$
+
+for $0\leq b\leq N-k$, where the empty product at $b=0$ equals one. For $N-k<b\leq N$, the all-failure probability is zero.
+
+Here $Q$ denotes the position of the first success in a distinct-candidate ordering. The result follows from the conditional probabilities along a failure path and does not assume that successive distinct queries have independent outcomes.
+
+### Average-case and worst-case optimality
+
+For any fixed valid subset of size $k$, a uniformly random permutation of the candidate identities places the valid identities at uniformly random positions.
+
+Testing this permutation until success or exhaustion consequently achieves the same first-success probability for every fixed valid subset. Its success probability within a budget of $b$ is the complement of the failure probability derived above.
+
+No algorithm can have a worst-case success probability greater than its average success probability under the uniform prior. The average-case upper bound therefore also bounds the best possible worst-case success probability.
+
+Because randomized enumeration attains that upper bound for every fixed valid subset of size $k$, it is optimal for the worst-case success probability as well as for the stated average-case objective.
+
+Permutation symmetry also makes the identity of the first successful candidate uniform among the valid identities, conditional on finding a success within a specified positive budget.
+
+The argument does not require the algorithm to know $k$. It does require that all candidate identities can be accessed distinctly and that no additional informative structure is available.
+
+### Expected position of the first success
+
+In a uniformly random ordering, the event $Q>b$ means that all $k$ valid identities occupy positions after the first $b$ positions.
+
+Counting the possible position subsets gives the alternative expression
+
+$$
+\Pr(Q>b)=
+\frac{\binom{N-b}{k}}{\binom{N}{k}},
+$$
+
+for $0\leq b\leq N-k$.
+
+The positive integer $Q$ can be written as a sum of indicators for the events $Q>b$. For example, if the first success occurs at position three, the indicators for $b=0,1,2$ are one and all subsequent indicators are zero.
+
+Taking expectations gives the tail-sum identity
+
+$$
+\mathbb E[Q]
+=\sum_{b=0}^{N-k}\Pr(Q>b).
+$$
+
+Substituting the position-count expression and changing the summation variable to $u=N-b$ yields
+
+$$
+\mathbb E[Q]
+=\frac{\sum_{u=k}^{N}\binom{u}{k}}
+{\binom{N}{k}}.
+$$
+
+Pascal's identity implies
+
+$$
+\binom{u}{k}
+=\binom{u+1}{k+1}-\binom{u}{k+1}.
+$$
+
+Summing this difference cancels the intermediate terms and leaves
+
+$$
+\sum_{u=k}^{N}\binom{u}{k}
+=\binom{N+1}{k+1}.
+$$
+
+Hence
+
+$$
+\mathbb E[Q]
+=\frac{\binom{N+1}{k+1}}{\binom{N}{k}}
+=\frac{N+1}{k+1}.
+$$
+
+This is the expected unbounded first-success query count for random enumeration, not the expected number of attempts made under a smaller stopping budget.
+
+The same tail probabilities also establish average-case and worst-case expected-query optimality under the stated access model for searches required to obtain a verified success: distinct testing minimizes the failure probability at every query budget, and randomized enumeration attains those probabilities for every fixed valid subset.
+
+For comparison, independent uniform draws with replacement have a fixed success probability $k/N$ per draw. Their geometric first-success waiting time has mean $N/k$, as in the rejection calculation of §4.1.
+
+The finite example $N=6$, $k=2$, $b=3$ in §4.4 follows directly from these expressions. Section 8.4 describes the corresponding exact computational control.
+
+These results count queries or draws under the specified access contract. They do not account for candidate-generation costs, distinct-candidate management, caching, oracle implementation costs or recognition quality. They also do not apply unchanged when informative validity relationships can be exploited.
+
+## A.6 Square-root allocation under independent random querying
+
+Section 5.2 gives an exact computational illustration of the resource-allocation problem motivated by Mayer et al. (2015, pp. 5951–5952 and Table 1). The following derivation explains the square-root rule for the corresponding general non-cross-reactive model.
+
+Assume a finite collection of targets with positive encounter probabilities $\pi_i$, where $\sum_i\pi_i=1$. The encounter probabilities are supplied rather than inferred from known-class education.
+
+For each target there is a truly valid detector identity that recognizes that target and no other target. Each operational attempt independently selects one of these detector identities with probability $w_i$, where
+
+$$
+w_i>0,\qquad \sum_iw_i=1.
+$$
+
+Assume that the encountered target persists until recognition and that every attempt has the same counted cost.
+
+The probability of recognizing target $i$ on an attempt is $w_i$. Its expected recognition delay in numbers of attempts is therefore $1/w_i$.
+
+The expected number of attempts per target encounter is
+
+$$
+L(w)=\sum_i\frac{\pi_i}{w_i}.
+$$
+
+The continuous allocation problem is to choose the fractions $w_i$ minimizing this expression.
+
+The Cauchy–Schwarz inequality states that the square of the sum of pairwise products of two real sequences cannot exceed the product of their sums of squares. Apply it to the sequences $\sqrt{\pi_i/w_i}$ and $\sqrt{w_i}$:
+
+$$
+\left(\sum_i\sqrt{\pi_i}\right)^2
+\leq
+\left(\sum_i\frac{\pi_i}{w_i}\right)
+\left(\sum_iw_i\right).
+$$
+
+Using the normalization of the allocation fractions gives
+
+$$
+L(w)\geq
+\left(\sum_i\sqrt{\pi_i}\right)^2.
+$$
+
+Equality holds when the two sequences are proportional. This requires
+
+$$
+\sqrt{\frac{\pi_i}{w_i}}
+=c\sqrt{w_i}
+$$
+
+for a positive constant $c$ shared by all targets.
+
+Solving for the allocation fractions and imposing their normalization gives
+
+$$
+w_i^*=
+\frac{\sqrt{\pi_i}}{\sum_j\sqrt{\pi_j}}.
+$$
+
+All encounter probabilities are positive, so this allocation assigns positive resources to every target and attains the lower bound. The equality condition determines the unique continuous optimum.
+
+Thus the resource fraction assigned to a target is proportional to the square root of its encounter probability, rather than to the encounter probability itself.
+
+For the two-target example of §5.2, the probabilities $0.9$ and $0.1$ have square roots in the ratio three to one. The optimum therefore assigns three quarters of the querying resources to the more frequent target and one quarter to the less frequent target.
+
+The corresponding minimum expected test count is
+
+$$
+(\sqrt{0.9}+\sqrt{0.1})^2
+=1+2\sqrt{0.09}
+=1.6.
+$$
+
+A repertoire containing 20 uniformly queried entries can realize these fractions exactly using 15 entries for the frequent target and five for the rare target.
+
+For a general finite entry budget, the continuous optimal fractions need not correspond to integer numbers of entries. The continuous optimum is then a lower bound on the achievable discrete objective, rather than a guarantee that the bound can be attained.
+
+If detector supports overlap, the per-attempt match probability becomes the weighted sum $q_w(x)$ in §5.2 rather than a single allocation fraction. The square-root solution does not automatically apply to that problem.
+
+If the cost function changes, the optimal allocation can also change. A deadline, saturating loss, differing attempt costs or a decision policy that permits unresolved encounters can produce a different objective from expected first-recognition test count.
+
+This derivation assumes true tolerance, a supplied target encounter distribution and a particular random-query mechanism. It does not establish that negative education learns the required allocation or that such querying is preferable to direct indexed recognition.
+
+Appendix C, §C.7.1, examines the broader source model and its cost-function, cross-reactivity, population-dynamics and biological interpretation limitations.

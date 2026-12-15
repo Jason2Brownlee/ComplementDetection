@@ -519,6 +519,8 @@ The self-exclusion sensitivity analysis on p. 5953 restricts available receptors
 
 Section 5.2 specializes the weighted recognition-probability model to binary detector supports under an explicitly specified operational querying policy. Its exact square-root allocation example is an independent finite computational derivation, not a reproduction of the biological simulations.
 
+Appendix A, §A.6, develops the corresponding general square-root allocation for a non-cross-reactive computational model with positive target encounter probabilities and continuously divisible querying resources. The derivation is independent of the source's uninspected supplementary proofs and does not extend the result to arbitrary overlapping supports or loss functions.
+
 Recognition-resource allocation, loss-dependent recognition priority and the distinction between receptor composition and functional coverage enrich the computational interpretation. They do not establish that negative education constructs an optimal repertoire or offers comparative computational superiority.
 
 The supplementary proofs, detailed numerical sensitivity analyses and original simulation implementation were not independently audited or reproduced.

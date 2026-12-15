@@ -521,6 +521,14 @@ For the following average-case analysis, the hidden valid subset is uniformly di
 
 This is an idealized access model. It is not a claim that real detectors have independently random validity or that biological tolerance supplies such an oracle.
 
+Think of the oracle as a black-box validation interface. A system can submit a candidate ID and receive a Boolean result, but cannot inspect the constraints that determine that result. It may know how to generate candidates without knowing how to deliberately generate valid ones.
+
+The candidate pool belongs to detector space $D$, not object space $X$. The oracle answers a question about the validity of an individual recognizer; it supplies no information about the size, shape or usefulness of that recognizer's support.
+
+The quantities $N$ and $k$ describe the pool for analysis. The search procedure need not know $k$. In the computational control of §8.4, it receives the candidate count but not the valid count or the identities of the valid candidates.
+
+The uniform-subset assumption makes untested candidate identities exchangeable: exchanging their labels does not change the conditional probability law. After a failed test, we have learned something about the tested candidate and the remaining valid fraction, but have obtained no reason to prefer one particular untested identity over another.
+
 ### Success within a query budget
 
 After $j$ distinct failed queries, the $k$ valid candidates are uniformly distributed among the $N-j$ untested candidates.
@@ -542,6 +550,10 @@ $$
 
 Use the convention that the numerator is zero when $b>N-k$.
 
+The notation $\binom{N}{b}$ counts the distinct subsets of size $b$ that can be chosen from $N$ candidates. A failed search must have selected its entire tested subset from the $N-k$ invalid candidates. The ratio therefore compares the number of all-invalid selections with the number of possible selections.
+
+Equivalently, imagine revealing candidates one at a time without replacement. Each failure removes an invalid candidate while leaving the number of valid candidates unchanged. The next distinct test consequently has a greater chance of success, until either a valid candidate is found or no invalid candidates remain.
+
 Thus the optimal average first-success probability is
 
 $$
@@ -554,6 +566,8 @@ Adaptively choosing among untested candidates cannot improve this bound under th
 Randomized enumeration without replacement attains the bound for every fixed valid subset of size $k$. It is therefore also optimal for worst-case success probability over such subsets.
 
 The first valid candidate returned by random enumeration is uniform among the valid candidates, conditional on success.
+
+These conclusions concern the discovery of one verified valid identity. They do not depend on the recognition behavior of that identity. Appendix A, §A.5, develops the average-case and worst-case arguments and the corresponding expected query count in more detail.
 
 ### Expected first-success cost
 
@@ -597,6 +611,20 @@ $$
 
 For an illustrative model, let $N=6$, $k=2$ and $b=3$.
 
+Imagine six candidate IDs, labeled A through F, of which two are valid. These labels carry no useful information about validity. Under the uniform-subset model, any pair of IDs could be the valid pair.
+
+The following table tracks the remaining candidate pool along a path on which every distinct test so far has failed. The valid count is shown for explanation; the search procedure need not know it.
+
+| Distinct failures so far | Untested candidates | Valid candidates remaining | Probability that the next distinct test succeeds |
+|---:|---:|---:|---:|
+| 0 | 6 | 2 | $2/6=1/3$ |
+| 1 | 5 | 2 | $2/5$ |
+| 2 | 4 | 2 | $2/4=1/2$ |
+
+This is a table of candidate identities and conditional probabilities, not a recognition map of the objects they might match.
+
+The probability of failing all three distinct tests is $(4/6)(3/5)(2/4)=1/5$. In contrast, independent uniform rejection selects from all six IDs on every draw, including previously failed ones. Its per-draw success probability remains $1/3$.
+
 Randomized enumeration succeeds with probability
 
 $$
@@ -611,13 +639,22 @@ $$
 =\frac{19}{27}.
 $$
 
-The expected first-success costs are $7/3$ distinct tests and three independent draws, respectively.
+The comparison is therefore:
+
+| Search policy | Probability of success within three attempts | Expected attempts to first success without a budget |
+|---|---:|---:|
+| Randomized enumeration without replacement | $4/5=80\%$ | $7/3$ |
+| Independent uniform rejection with replacement | $19/27\approx70.37\%$ | $3$ |
+
+The expected counts in the final column describe searches allowed to continue until success, not the expected numbers of attempts in searches stopped after three draws. The finite-budget success probabilities describe a different property: the reliability of completing the search within the specified limit.
 
 These quantities are not necessarily equivalent resource costs. Enumeration needs a mechanism for accessing distinct candidates, whereas independent rejection may repeat candidate IDs.
 
 Caching previous deterministic validity results can reduce repeated oracle tests, at the cost of auxiliary storage and candidate-management operations.
 
-If $k=0$, no method can return a valid candidate. Exhaustive testing can certify emptiness in this opaque finite model, but a smaller unsuccessful query budget generally cannot.
+If the assumption of at least one valid candidate is withdrawn, $k=0$ becomes possible. No method can then return a valid candidate. When the valid count is unknown, exhaustive testing can certify that the pool is empty of valid candidates in this opaque finite model, but an unsuccessful search that leaves candidates untested cannot generally provide that certificate.
+
+Section 8.4 describes the corresponding computational control, including the distinction between verified success, certified exhaustion and unsuccessful budget termination.
 
 ### What the result establishes
 
@@ -645,6 +682,12 @@ The construction choice depends on what the system can access and what it must p
 
 These are alternative mechanisms to assess, not universal rankings.
 
+A useful way to choose among these routes is to begin with the required output. If the requirement is one verified valid candidate, the opaque-search result addresses that objective directly. If the requirement is a collection drawn from a specified distribution, conditional sampling becomes relevant. If the requirement is broad target recognition under a storage budget, the supports of the constructed detectors must also enter the analysis.
+
+If only recognition decisions are required, an explicit detector repertoire may not be necessary at all. The direct and compiled alternatives of §4.3, including hybrid arrangements, remain relevant.
+
+These objectives are not interchangeable. A search policy that minimizes the number of queries needed to find the first valid candidate need not minimize the cost of constructing a useful collection of recognizers.
+
 Rejection can remain economical when the accessible valid fraction is sufficiently large, proposals and tests are cheap, and the requested repertoire is small. More elaborate construction can incur unnecessary preparation costs.
 
 Conversely, symbolic structure can make rejection unnecessary, and compilation can remove the need for explicit repertoire construction altogether.
@@ -653,5 +696,8 @@ The string examples and opaque-oracle model identify conditions under which scre
 
 Establishing such an advantage requires evidence about the particular application, rather than further analysis of the abstract construction mechanism alone.
 
-Chapter 5 examines whether the resulting valid detectors provide useful coverage. Chapter 6 considers whether the complete construction and deployment arrangement is economical over its lifetime.
+The construction problem ends with a description of which recognizers have been obtained, how they were obtained and what resources that required. It does not yet tell us what those recognizers will accomplish during encounters.
+
+Chapter 5 therefore returns from candidate space to object space. We will examine the supports of retained detectors, determine which targets they can recognize, and investigate how incomplete exposure and finite recognition resources affect that behavior. Chapter 6 then considers whether the complete construction and deployment arrangement is economical over its lifetime.
+
 

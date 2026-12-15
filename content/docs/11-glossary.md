@@ -53,6 +53,10 @@ weight: 110
 | Sample tolerance / empirical tolerance | No match to any observed known-class example in the strict model |
 | True tolerance | No match to any object in the true known class in the strict model |
 | Recognition coverage | Fraction or encounter probability of a specified class matched by a recognition mechanism; state the measure |
+| Conditional match probability | Probability that a candidate drawn from the surviving proposal distribution recognizes a specified object; distinct from class-membership probability |
+| Recognition-resource allocation | Distribution of available recognition capacity or querying opportunities among retained detector identities |
+| Recognition saturation | Limiting recognition behavior under increasing independent repertoire size; inaccessible objects can remain unrecognized |
+| Independent replication | Combining repertoires with conditionally independent recognition outcomes; does not imply independent failures after averaging over objects |
 | Recognition score | Quantitative recognition measure, such as the number or conditional fraction of surviving detectors matching an object; not itself a final decision |
 | Generalization | Recognition behavior on objects absent from the education sample; useful generalization must be assessed against specified classes and encounter distributions |
 | Cross-reactivity | Ability of one detector to recognize multiple objects; its usefulness depends on the resulting shared recognition structure |
@@ -101,6 +105,13 @@ weight: 110
 | $P_{\mathrm{acc}}$ | Candidate proposal distribution conditioned on sample validity, defined when survival probability is positive |
 | $q_0(x)$ | Probability that a candidate drawn from the proposal law recognizes object $x$ before conditioning on education survival |
 | $a_d$ | Probability under the education distribution that candidate detector $d$ matches an education observation |
+| $P_m,P_f$ | In §5.1, detector support fraction relative to the complete universe and permitted conditional target miss probability |
+| $F(M)$ | Expected class-conditional miss probability for $M$ independent surviving entries under fixed education and proposal conditions |
+| $w(d),q_w(x)$ | Operational detector-selection probability and resulting per-attempt recognition probability for object $x$ |
+| $T_+$ | Target objects having positive probability under the specified target encounter distribution |
+| $L(w)$ | Expected recognition delay in numbers of tests per target encounter under the allocation model |
+| $f(x),F_k$ | Per-object miss probability for one repertoire and combined class-conditional miss probability for $k$ conditionally independent repertoires in §5.3 |
+| $v,\alpha,\alpha_U,\delta$ | Validation encounter count, population false-positive rate, one-sided upper confidence bound and confidence error probability in §5.3 |
 | $TPR$ | True-positive rate; probability of a target prediction conditional on the true target class |
 | $Q,K_b$ | Unbounded proposal count to the requested repertoire size and number of successful proposals in $b$ independent potential draws in rejection sampling |
 | $N,k,b,Q$ | Candidate count, valid count, query budget and first-success query count in the opaque search control |

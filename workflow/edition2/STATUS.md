@@ -8,10 +8,10 @@ Baseline: researcher reports the completed v1 manuscript is tagged. The supplied
 |---|---|
 | ED01 | Complete — second-pass architecture, evidence migration and citation edits present in supplied snapshot |
 | ED02 | Complete — applied manuscript, source mappings, glossary, bibliography, F13/F14 and generator ownership confirmed in the ED03a snapshot |
-| ED03 | In progress — ED03a manual edits complete; ED03b and bounded integration review outstanding |
-| ED03a | Complete upon application of the supplied manual edits; Chapter 3, §§4.1–4.3 and populated Appendix A |
-| ED03b | Next eligible task after application of ED03a edits; §§4.4–4.5, Chapter 5 and ED03 integration |
-| ED04 | Pending ED03 |
+| ED03 | Complete upon application of ED03b manual edits — both bounded passes and the mathematical-core integration review complete |
+| ED03a | Complete — application of manuscript, Appendix A.1–A.4, glossary and handoff confirmed in the ED03b snapshot |
+| ED03b | Complete upon application of the supplied manual edits — §§4.4–4.5, Chapter 5, Appendix A.5–A.6 and bounded ED03 preservation review |
+| ED04 | Next eligible task after application of ED03b edits; use a fresh authoritative ZIP |
 | ED05 | Pending ED04 |
 | EG1 | Pending ED05; explicit approval required |
 
@@ -507,3 +507,144 @@ Next eligible task: ED03b, in a separate chat.
 
 Recommendation: continue the second-edition editorial workflow. No scientific reopening, new experiment, ED04 work or EG1 approval is justified at this point.
 
+---
+
+## ED03b handoff and ED03 completion review — 2026-12-16
+
+### Scope and disposition
+
+ED03b develops §§4.4–4.5 and Chapter 5, extends the existing mathematical appendix, and completes the bounded integration and preservation review of Chapters 3–5.
+
+The authoritative ED03b ZIP contains the applied ED03a manuscript material, populated Appendix A.1–A.4, glossary additions, existing figures and STATUS handoff. The canonical ED02 recognition map, three-bit example and distinct mathematical counterexamples remain compatible.
+
+No consequential mathematical inconsistency requiring revision of Chapter 3 or §§4.1–4.3 was identified. Those sections remain unchanged.
+
+ED03b is complete upon application of the supplied manual edits. Subject to that application, both bounded passes and the ED03 integration requirements are satisfied.
+
+### Editorial findings
+
+The opaque validity-oracle model is explained as black-box candidate testing in detector space. Exchangeability, distinct testing, finite-budget success, unbounded first-success expectation, certified exhaustion and query-cost limitations remain explicit.
+
+The exact opaque control retains $N=6$, $k=2$, $b=3$, success probabilities $4/5$ and $19/27$, and expected unbounded query counts $7/3$ and $3$. The candidate-pool table makes the conditional success probabilities visible without implying object-space geometry. The algorithm's lack of access to the valid count is made consistent with §8.4.
+
+Chapter 5 returns to the recognition map to separate structural, proposal, finite-repertoire and deployment holes. Maximum sound coverage, exact coverage bounds, support overlap, conditional denominators and the correlated-bit counterexample remain in the main chapter.
+
+Conditional match probability is explained using the established F14 supports. The complete-exposure example is unchanged. Its separately labeled incomplete-exposure variant adds unseen known object 010 while keeping the sample, detector language and proposal law fixed. With two independent surviving draws and uniform within-class encounters, the variant has expected TPR 7/16 and FPR 3/16.
+
+The exact correlated-bit incomplete-exposure control, exposure-dependent candidate survival, conditional-probability counterexample and structural limits are preserved. Diminishing expected coverage improvements are derived directly from the existing independent-survivor miss identity.
+
+The existing 20-entry allocation example retains the exact derivative calculation and allocations 10:10, 18:2 and 15:5 with expected tests 2, 2 and 1.6. The general square-root result is explained in A.6 under explicit assumptions.
+
+Replication and calibration explanations distinguish per-object probabilities from population averages, false-alarm evidence from target-performance evidence, and statistical confidence from proof of true tolerance.
+
+The sequence-learning, education-design and geometric-recognition evidence remains qualified. The final comparison separates representation, education, proposal and construction, allocation and deployment, and decision-policy effects.
+
+No scientific conclusion, model family, experimental protocol or measured result is changed.
+
+### Published dispositions
+
+| Material | Disposition | Canonical published home |
+|---|---|---|
+| Opaque validity access and exchangeability | Retained and enriched | §4.4, A.5 |
+| Finite-budget and expected first-success results | Retained in main chapter; supporting proof added | §4.4, A.5 |
+| Exact opaque candidate-pool control | Retained and explained | §4.4, §8.4 |
+| Screening, synthesis, coverage and compilation objectives | Retained and clarified | §§4.3–4.5, F05 |
+| Maximum sound detection region and attainability | Retained and explained | §5.1 |
+| Structural, proposal, finite-repertoire and deployment holes | Retained and explained using canonical example | §5.1, F14 |
+| Correlated-bit counterexample | Retained; caption and interpretation enriched | §5.1, F06 |
+| Exact conditional coverage bounds | Retained and explained | §5.1, C.3.1 |
+| Conditional per-object and class recognition | Retained and enriched | §5.2, F14 |
+| Canonical incomplete-exposure variant | Exact analytical illustration added | §§2.1, 5.2, F14 |
+| Original incomplete-exposure correlated-bit control | Retained in full | §5.2 |
+| Exposure, survival and changing conditional match probabilities | Retained and explained | §5.2 |
+| Recognition-resource allocation | Retained and enriched; supporting derivation added | §5.2, A.6, C.7.1 |
+| Replication and calibration limits | Retained and explained | §5.3 |
+| Target-performance non-identifiability | Retained and explained | §§2.2, 5.3 |
+| Generalization through shared support | Retained and explained | §5.4 |
+| Sequence recognition and education design | Retained with original qualifications | §5.4, C.4.1 |
+| Direct geometric recognition and calibration | Retained with original benchmarks and qualifications | §5.4, C.5.3 |
+| Attribution of recognition improvements | Retained and synthesized | §5.4 |
+| Integrated engineering example | Unchanged | §7.4 |
+
+No unique scientifically valuable material is deleted or relocated out of the published manuscript during ED03b. Existing derivations remain in their established homes; the added Appendix A sections provide supporting mathematical explanations.
+
+### Mathematical appendix
+
+File: content/docs/appendix-a-mathematical-foundations.md, weight 102.
+
+| Stable section | Content |
+|---|---|
+| A.1 | Exact pattern absence under sampling without replacement |
+| A.2 | Why uniform window marginals minimize expected absence |
+| A.3 | Decoding a valid detector from its completion rank |
+| A.4 | Accepted identities and waiting times in independent rejection |
+| A.5 | First-success search under opaque validity access |
+| A.6 | Square-root allocation under independent random querying |
+
+A.1–A.4 are unchanged from ED03a. A.5 supplies the conditional-exchangeability, average-case, worst-case and expected-query arguments for §4.4. A.6 independently derives the general continuous non-cross-reactive allocation rule supporting §5.2.
+
+Appendix C remains the canonical source-specific scientific assessment. C.7.1 gains a reference to A.6 and explicitly distinguishes the independent derivation from uninspected source supplements.
+
+Appendix B remains planned at weight 104. Appendix C retains weight 106. Appendix D remains conditional at weight 108.
+
+### Figure inventory and ownership
+
+| ID | Published home | Canonical ownership | ED03b disposition |
+|---|---|---|---|
+| F05 | §4.3; construction comparison in §4.5 | models/generate_seed_figures.py | SVG unchanged; existing explanation reused |
+| F06 | §5.1; related discussion in Chapter 6 | models/generate_seed_figures.py | SVG unchanged; caption, alt text and interpretation enriched |
+| F14 | §2.1; recognition examples in Chapters 3–5 | static/figures/F14-recognition-map.svg | Hand-authored SVG unchanged; memberships reused |
+
+Fourteen figures remain. No new SVG, generator modification or ownership transfer is required. The candidate-pool and recognition-probability tables provide the additional explanatory material.
+
+The original measured plots and their generator remain unchanged.
+
+### Verification performed
+
+- Extracted the authoritative ZIP, confirmed its archive integrity and checked all active manuscript and edition2 workflow Markdown files for readability.
+- Confirmed the applied ED03a material, Appendix A.1–A.4, canonical examples and relevant glossary entries.
+- Confirmed the original 43,327-byte EVIDENCE.md prefix retains SHA-256 34355c40dfb5ec13c73cb2d8e5040acea15681d3e2437c2afafb5a35db73a957.
+- Confirmed that all three experimental source hashes match the R-T10-01 execution metadata.
+- Enumerated all 720 candidate permutations and 216 three-draw sequences for the exact opaque-search control.
+- Verified the opaque-search failure probabilities and expected distinct-query count for all 28 positive-valid-count configurations with candidate counts one through seven.
+- Independently verified the full-length completion-count recurrence and exhaustive compilation predicate in 804 finite binary education-subset and matching-width configurations at lengths one through three.
+- Confirmed both full-length language counterexamples.
+- Enumerated the canonical three-bit chunk supports and independently sampled repertoire outcomes for one, two and three entries in both complete- and incomplete-exposure variants.
+- Confirmed the correlated-bit incomplete-exposure expected rates for repertoire sizes one through five, the complete-exposure empty valid language and the conditional-probability increase under additional education.
+- Enumerated all 19 positive integer allocations in the 20-entry allocation control; confirmed the unique minimum at 15:5 with expected test count 8/5.
+- Checked the zero-false-alarm confidence calculation, giving approximately 2.9513% for 100 independent observations at 95% confidence.
+- Parsed all fourteen SVG files as XML.
+- Rendered and inspected F05, F06 and F14 in color and grayscale at approximately 145 mm width.
+- Executed generate_seed_figures.py in an isolated temporary directory and confirmed byte-for-byte agreement for F03, F04, F05 and F06.
+- Checked existing numbered Appendix A and Appendix C references against their published section headings; no unmatched heading reference was found.
+- Reviewed the mathematical-core preservation inventory against Chapters 3–5, Appendix A and the relevant scientific assessments and cross-references.
+
+These are deterministic explanatory and source-format checks. No new stochastic experiment, executable model family or novelty investigation is introduced.
+
+### Preservation and remaining uncertainty
+
+The original central mathematical results, proofs, exact controls, comparator contracts and source limitations recorded in the inherited ED03 inventory remain accessible in the main chapters or populated published appendices.
+
+The original source-specific qualifications for L01, L02, L04, L05, L08 and L10 remain documented. In particular, the L01 graph-threshold discrepancy, L04 evaluation and calibration qualifications, and L08 uninspected supplementary details have not been resolved or strengthened.
+
+No additional named primary-source gap was identified that is necessary for the ED03 mathematical argument. Any broader bounded source reconciliation remains within ED05.
+
+Original source PDFs and Git metadata remain absent from the supplied snapshot. The preservation assessment uses the current manuscript, inherited scientific inventory, evidence ledger and ED03a handoff rather than an independently checked-out v1.0 tree.
+
+The original empty pre-run verification log and runtime-dependent storage limitations remain unchanged.
+
+All active manuscript files were directly read from disk for readability. Detailed mathematical and scientific review was bounded to the assigned ED03 material and consequential references. This is not the whole-book ED05 integration review or EG1 preservation gate.
+
+The proposed manual edits have not been applied to the researcher's working copy. Their application and final assembled cross-references must be confirmed from the next authoritative ZIP.
+
+No reference-model test suite, stochastic experiment, original random-stream replay, measured-figure regeneration or Hugo check was executed. Existing scientific code, experiment artifacts and provenance records are unchanged.
+
+### Remaining work and recommendation
+
+Apply the ED03b manual edits. Upon application, ED03a and ED03b jointly complete ED03.
+
+Next eligible task: ED04, in a separate chat with a fresh authoritative ZIP.
+
+ED04 develops the engineering consequences and computational evidence in Chapters 6–10, including populated Appendix B and the decision on conditional Appendix D. The established PLAN and PROMPTS permit bounded ED04a and ED04b passes if required.
+
+Recommendation: continue the second-edition editorial workflow. No scientific reopening or new experiment is justified by ED03. The v1.0 freeze remains intact, and EG1 still requires explicit researcher approval.
