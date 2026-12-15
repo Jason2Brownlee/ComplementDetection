@@ -13,6 +13,8 @@ Return specific manual edits inline, each with exact relative path, stable secti
 
 Follow the source text formatting rules in edition2 STYLE: one continuous source line per prose paragraph or list item, with no artificial hard wrapping in replacement or insertion content.
 
+For reliable rendering and copying of manual edits, present all exact source anchors, deletion ranges, replacement text, insertion text, mathematical expressions and source code inside appropriately fenced code blocks. Never render manuscript LaTeX outside fenced code blocks, including in quoted anchors. Use plain Markdown headings, prose and tables for the surrounding instructions. Do not use interactive widgets, embedded diagrams or rich UI components. Preserve literal source characters, including backslashes, braces and dollar signs. End each response with an explicit END OF [TASK ID] INSTRUCTIONS marker so that truncation is detectable.
+
 ```
 
 ## ED01 — Reader architecture, bibliography and cleanup
@@ -108,6 +110,8 @@ Record published dispositions, appendix anchors, figure ownership, verification 
 ## ED04 — Engineering implications and evidence in context
 
 ```text
+Work ED04b, Chapters 8–10, completing the second and final bounded pass of ED04. Confirm that the ED04a Chapter 6–7 edits and STATUS handoff have been applied. Complete the computational evidence, Appendix B, application assessment, conditional Appendix D decision and bounded ED04 integration and preservation review. Do not repeat ED04a except to repair a consequential inconsistency.
+
 Work ED04, Chapters 6–10. If the edit volume requires, do ED04a (Chapters 6–7) first and record it as partial; ED04b (Chapters 8–10) will be requested separately before ED05. Otherwise complete both in this task. Build on the recurring model to explain local witnesses, silence versus clearance, lifecycle costs, amortization and renewal; keep matched direct alternatives and cost assumptions. Make Chapter 7 a practical decision guide without a new score or stronger conclusion, and walk through its integrated example. Present the reference implementation and experiments as answers to understandable questions: what was tested, why, what was predicted, what happened, and what follows. Preserve all exact controls, E01/E02 methods, measured data, uncertainty, run provenance, missing-log and storage caveats. Develop Appendix B with complete implementation contracts, methods, controls, configurations, counters, all 26 comparison outcomes, reproducibility instructions and provenance; preserve principal findings, meaningful assumptions, uncertainty and limitations in Chapters 8–9. Use Appendix A for supporting engineering derivations if needed. Do not rerun or alter the experiment packet. In Chapter 10 use the documented network example to explain transfer by properties rather than analogy alone; retain original reported findings, caveats, stronger comparators and conditional status of the five future application candidates. Keep detailed assessments and candidate comparison material in Chapter 10 or conditional Appendix D; decide based on reader benefit and record the decision. Record all relocations and update canonical references. End with accessible practical takeaways, not project history or a new research agenda. Add purposeful explanatory figures only if needed, and keep the existing scientific plots intact. Record consequential edits, sources, figures and status.
 ```
 

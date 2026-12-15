@@ -8,11 +8,13 @@ Baseline: researcher reports the completed v1 manuscript is tagged. The supplied
 |---|---|
 | ED01 | Complete — second-pass architecture, evidence migration and citation edits present in supplied snapshot |
 | ED02 | Complete — applied manuscript, source mappings, glossary, bibliography, F13/F14 and generator ownership confirmed in the ED03a snapshot |
-| ED03 | Complete upon application of ED03b manual edits — both bounded passes and the mathematical-core integration review complete |
+| ED03 | Complete — both bounded passes and the mathematical-core integration review; applied ED03b material confirmed in the ED04a snapshot |
 | ED03a | Complete — application of manuscript, Appendix A.1–A.4, glossary and handoff confirmed in the ED03b snapshot |
-| ED03b | Complete upon application of the supplied manual edits — §§4.4–4.5, Chapter 5, Appendix A.5–A.6 and bounded ED03 preservation review |
-| ED04 | Next eligible task after application of ED03b edits; use a fresh authoritative ZIP |
-| ED05 | Pending ED04 |
+| ED03b | Complete — applied §§4.4–4.5, Chapter 5, Appendix A.5–A.6 and completion handoff confirmed in the ED04a snapshot |
+| ED04 | Partial — ED04a complete upon application of manual edits; ED04b outstanding |
+| ED04a | Complete upon application of manual edits — Chapters 6–7, engineering explanation and integrated decision framework |
+| ED04b | Next eligible task after application of ED04a edits; Chapters 8–10, Appendix B, conditional Appendix D and bounded ED04 integration review |
+| ED05 | Pending completion of both ED04 passes |
 | EG1 | Pending ED05; explicit approval required |
 
 ## Baseline invariants
@@ -648,3 +650,120 @@ Next eligible task: ED04, in a separate chat with a fresh authoritative ZIP.
 ED04 develops the engineering consequences and computational evidence in Chapters 6–10, including populated Appendix B and the decision on conditional Appendix D. The established PLAN and PROMPTS permit bounded ED04a and ED04b passes if required.
 
 Recommendation: continue the second-edition editorial workflow. No scientific reopening or new experiment is justified by ED03. The v1.0 freeze remains intact, and EG1 still requires explicit researcher approval.
+
+---
+
+## ED04a handoff — 2026-12-16
+
+### State and scope
+
+ED04 is being conducted in the two bounded passes authorized by PLAN and PROMPTS.
+
+ED04a covers Chapters 6–7: engineering architecture, local recognition, communication, lifecycle accounting, renewal and the integrated suitability framework.
+
+ED04b covers Chapters 8–10: reference implementation, computational evidence, application transfer, populated Appendix B, the conditional Appendix D decision and the bounded integration and preservation review of the complete ED04 scope.
+
+ED04a is complete upon application of the supplied manual edits. ED04 remains incomplete.
+
+The authoritative ED04a ZIP contains the applied ED03b manuscript material, populated Appendix A.1–A.6 and the ED03 completion handoff. No consequential inconsistency requiring ED03 or v1.0 scientific reopening was identified.
+
+### Findings
+
+Chapter 6 already establishes the necessary architectural mathematics, matched direct alternatives, exact message-accounting example, stationary lifecycle crossover and conditional renewal results.
+
+Chapter 7 already establishes the required suitability diagnostics, comparator obligations, feasibility and preference distinctions, and integrated representation/construction/coverage example.
+
+The ED04a edits improve the explanatory path and practical interpretation without changing those results, assumptions or conclusions.
+
+The recurring complete-exposure three-bit recognition example is extended into a local deployment interpretation. The distinct two-site message-accounting example and correlated-bit counterexample retain their own assumptions.
+
+### Published dispositions
+
+| Original home | Material | ED04a disposition and canonical home |
+|---|---|---|
+| 6.1 | Maximum sound local OR region and closure condition | Retained and enriched in 6.1 |
+| 6.1 | Union partition versus conjunction of necessary constraints | Retained in 6.1 |
+| 6.1 | Matched direct and complementary local predicates | Retained; F07 interpretation enriched |
+| 6.1 | Exact two-site message counts and prevalence-dependent expectation | Retained; reporting arrangements explained |
+| 6.1 | Silence, delivery guarantees, incomplete recognition and abstention | Retained and enriched with interpretation table |
+| 6.1 | OR aggregation and robustness under witness-site removal | Retained; connected to the canonical three-bit example |
+| 6.1 | Direct geometric monitoring comparator and safe-zone counterexample | Retained; source-specific assessment remains C.6.2 |
+| 6.2 | Lifecycle accounting and resource measurements | Retained and enriched in 6.2 |
+| 6.2 | Binary and abstaining decision-loss equations | Retained; binary loss interpretation enriched |
+| 6.2 | Stationary amortization crossover and hypothetical cost functions | Retained; exact cost walkthrough added alongside F08 |
+| 6.3 | Distributed tolerization, confirmation, finite lifetimes and memory | Retained with original source locators |
+| 6.3 | No-new-coverage result under conservative renewal | Retained and connected to the recognition-map vocabulary |
+| 6.3 | Equivalent direct and complementary repair | Retained unchanged |
+| 6.3 | Single-slot renewal accounting | Retained; illustrative numerical explanation added |
+| 6.4 | Conditional architectural conclusions | Retained and synthesized into practical takeaways |
+| 7.1–7.3 | Three decisions, information constraints, diagnostics, feasibility and preference | Retained and organized as a practical assessment sequence |
+| 7.4 | Integrated explicit-list, survival and coverage example | Retained and developed into representation, construction, coverage and deployment walkthrough |
+| 7.4 | Diagnostic interactions, exceptions and conditional screening rationale | Retained without stronger conclusions |
+| 7.5 | Application assessment record | Retained and enriched with decision consequences |
+
+No scientifically valuable material is deleted or relocated out of the published book.
+
+All central engineering derivations remain in Chapter 6. No Appendix A expansion is necessary for this pass.
+
+Appendix C remains the canonical source-specific evidence companion. Relevant homes are C.6.1, C.6.2 and C.8.1. The original source locators, inspection limitations, source critique and comparator boundaries remain intact.
+
+Appendix B and the decision concerning conditional Appendix D are deferred to ED04b. No empty appendix placeholders are created.
+
+### Figure inventory and ownership
+
+| ID | Published home | Canonical ownership | ED04a disposition |
+|---|---|---|---|
+| F06 | 5.1; reused in 6.1 | models/generate_seed_figures.py | Existing structural-hole explanation reused |
+| F07 | 6.1 | models/generate_seed_figures.py | SVG unchanged; interpretation enriched |
+| F08 | 6.2 | models/generate_seed_figures.py | SVG unchanged; exact cost walkthrough added |
+| F09 | 7.1 | models/generate_seed_figures.py | SVG unchanged; practical interpretation enriched |
+| F14 | 2.1; reused in 3–7 | static/figures/F14-recognition-map.svg | Hand-authored SVG unchanged; local witness and integrated engineering examples reuse its memberships |
+
+Fourteen figures remain. No new SVG, generator modification or figure ownership transfer is necessary.
+
+### Evidence and verification
+
+No additional publication is admitted or independently reinspected. The source-supported engineering and architectural discussion relies on the inherited recorded inspections and published Appendix C assessments.
+
+The explanatory changes use the established mathematical results and explicit finite derivations.
+
+Verification performed:
+
+- Extracted the authoritative ZIP and confirmed archive integrity.
+- Read all active manuscript and edition2 workflow Markdown files from disk for readability; detailed editorial inspection was bounded to ED04a and consequential references.
+- Confirmed the applied ED03b manuscript and Appendix A additions.
+- Confirmed the preserved original EVIDENCE.md prefix hash.
+- Confirmed that all three experimental source hashes match the R-T10-01 execution metadata.
+- Enumerated the canonical three-bit observed and absent chunk sets, detector supports, structural holes and all four ordered two-entry survivor repertoires.
+- Confirmed the probability of obtaining both valid detector identities and the expected finite-repertoire coverage, both equal to one-half under the stated proposal assumptions.
+- Enumerated the original two-site message counts, correlated-bit witness absence and equivalent local repair case.
+- Verified the existing lifecycle crossover and added cost-table entries using exact arithmetic.
+- Parsed all fourteen SVG files as XML.
+- Rendered and inspected F07, F08 and F09 in color and grayscale at approximately 145 mm width.
+- Executed generate_seed_figures.py in an isolated temporary directory and confirmed byte-for-byte agreement for F07, F08 and F09.
+
+No reference-model test suite, stochastic experiment, original random-stream replay, measured-result regeneration or Hugo check was executed.
+
+### Remaining uncertainty and preservation boundaries
+
+Original source PDFs and Git metadata remain absent from the supplied snapshot. Preservation assessment is against the supplied manuscript, inherited scientific inventory, evidence ledger and edition2 handoff rather than an independently checked-out v1.0 tree.
+
+The empty original pre-run verification log and runtime-dependent storage limitations remain unchanged.
+
+No new comparative architectural performance claim is established. The cost and renewal examples are explicitly illustrative, and the local witness and repertoire results are exact finite derivations.
+
+The proposed manual edits have not been applied to the researcher's working copy. Their application must be confirmed from the next authoritative ZIP.
+
+### Remaining work and recommendation
+
+Apply the ED04a manual edits.
+
+Next eligible task: ED04b, in a separate chat with a fresh authoritative ZIP.
+
+ED04b must develop Chapters 8–10 and populate Appendix B with the complete implementation contracts, scientific methods, configurations, exact controls, counters, all 26 primary comparison outcomes, reproducibility instructions and provenance. Principal findings, assumptions, uncertainty and material limitations must remain in Chapters 8–9.
+
+ED04b must retain the documented ARTIS/LISYS application evidence, strong direct and hybrid alternatives, conditional assessment of the five future application candidates and the decision concerning Appendix D.
+
+ED04b must also perform the bounded integration and preservation review of Chapters 6–10 and their consequential appendix homes. ED05 remains ineligible until both ED04 passes are complete.
+
+Recommendation: continue the second-edition editorial workflow. No scientific reopening, additional experiment or new model family is justified. The v1.0 freeze remains intact and EG1 requires explicit researcher approval.

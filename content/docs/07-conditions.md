@@ -7,7 +7,13 @@ weight: 70
 
 ## 7.1 The three decisions
 
-A system can recognize the complement of a known class without negative education, and it can use negative education without distributed deployment. The suitability of these mechanisms must therefore be assessed separately.
+Suppose an engineer has a recognition problem for which examples of acceptable behavior are readily available, but examples of unacceptable or unfamiliar behavior are difficult to obtain. Should the engineer adopt an immune-inspired architecture?
+
+There is no single decision to make. The engineer must choose how to represent recognition information, how to construct the representation, and how to deploy the resulting mechanism.
+
+A system can recognize the complement of a known class without negative education, and it can use negative education without distributed deployment. An architecture inspired by immunity may therefore contain useful mechanisms even when other parts of the biological metaphor have no engineering advantage.
+
+The purpose of this chapter is to separate these choices and identify the evidence needed to justify each one.
 
 Three design decisions are particularly important:
 
@@ -21,9 +27,30 @@ The available information and required decision policy constrain all three choic
 
 *Figure F09. Conceptual assessment framework. The three choices are analytically distinct but may constrain one another. The diagram is not a necessary-and-sufficient decision tree.*
 
+The three branches of Fig. F09 identify questions that can have different answers within the same application.
+
+A complementary representation might be useful even when direct construction is preferable to rejection. Local deployment might be economical even when the installed predicates describe permitted rather than complementary patterns. Empirical screening might be justified for obtaining a required recognizer even when a distributed architecture offers no benefit.
+
+Information access and the required decision policy constrain all three branches. For example, a method that requires representative target labels cannot be treated as an equal-information alternative to one that receives only known-class observations. An alerting system cannot be treated as equivalent to a complete binary classifier without accounting for what happens after an alert or a nonmatch.
+
+The framework is intended to help identify a feasible combination of mechanisms and compare it against other feasible combinations, rather than to assign an overall score to an immune-inspired design.
+
 The following diagnostics synthesize the established results and limitations of Chapters 2–6. They are not a universal theorem or a numerical suitability score.
 
 ## 7.2 Conditions and their scope
+
+The following questions provide a practical way to navigate the diagnostics developed in this section. Begin with the required distinction and available information, then examine whether the proposed recognition mechanism can make that distinction before investing in its construction or deployment.
+
+| Assessment question | Relevant diagnostic |
+|---|---|
+| Is enough information available to justify the required distinction? | Information access; education and generalization |
+| Can the proposed recognizers distinguish the required objects? | Recognition geometry and coverage |
+| Is the representation useful relative to feasible alternatives? | Representation economy |
+| How should the required recognition mechanism be obtained? | Construction access and screening economics |
+| Where can recognition occur, and what must be communicated? | Local evidence and communication |
+| Will the mechanism remain useful and affordable in operation? | Operating lifetime and renewal |
+
+The order is a guide to reasoning, not a rigid algorithm. Construction constraints may require a different representation, and deployment constraints may change which observations are available. Revisit earlier decisions when such dependencies become apparent.
 
 ### Information access
 
@@ -131,6 +158,16 @@ A viable architecture meets the stated recognition and decision requirements und
 
 These assessments require different evidence.
 
+For engineering purposes, it is useful to treat these as successive questions.
+
+Viability asks whether the system can produce acceptable outcomes at all. A recognizer whose structural coverage is inadequate cannot become viable merely because it is inexpensive to construct.
+
+Efficiency asks whether a viable system fits its resource budgets. A correct recognition mechanism that exceeds the available memory or decision deadline may be unsuitable for deployment.
+
+Preference asks whether a viable and affordable system is a better choice than its feasible competitors. Showing that a mechanism works does not establish that it is the most appropriate implementation.
+
+The distinction also helps identify what evidence is missing. A failed feasibility argument calls for a change in information, representation or requirements. An unresolved cost comparison calls for relevant resource measurements. Neither is resolved simply by observing that candidate detectors survive education.
+
 For example, a strict truly tolerant repertoire cannot meet a target recognition coverage requirement exceeding $P_T(T^*)$. Even below that bound, proposal accessibility, construction budgets and deployment availability may prevent the requirement from being achieved.
 
 Conversely, a method with a high construction cost may still be efficient over a sufficiently long operating horizon. The relevant question is whether the complete lifecycle meets the stated budgets.
@@ -167,28 +204,101 @@ Thus the condition favoring the complementary list by entry count is exactly the
 
 This follows directly from the representation identity in §3.3 and the uniform proposal survival probability in §4.1. It is restricted to these complete explicit representations and this proposal law.
 
-In the three-bit example of §3.2, the direct list contains six entries and the complementary list contains two. The survival probability is therefore $1/4$.
+Return to the complete-exposure three-bit example of §3.2 and Fig. F14. The known class is $S=S_n=\{000,011,101\}$, and the recognition language consists of the eight position-specific chunks of width two.
 
-Obtaining two retained entries by independent rejection with replacement requires eight candidate draws in expectation, without a draw limit.
+We can now examine the engineering choices for this small system using the results developed throughout the book.
 
-However, two retained entries need not constitute the complete complementary repertoire. Conditional on acceptance, each entry is equally likely to be either valid detector. The probability that both valid detectors occur in the two retained entries is only $1/2$.
+### Representation: how much recognition information is required?
 
-Under the uniform target encounters of §3.2, the complete repertoire recognizes three of five targets. A repeated copy of either detector recognizes two of five. The expected target recognition coverage of two independently sampled survivors is therefore
+The complete direct list contains six observed chunks. The complete complementary list contains two absent chunks, namely
+
+$$
+a=(1,11),\qquad b=(2,10).
+$$
+
+For these explicit lists, the complementary representation is smaller by entry count. Nevertheless, both complete representations produce the same recognition decisions.
+
+The entry-count advantage is real but restricted to the comparison being made. A shared bitmap or indexed predicate may implement both decision polarities using the same underlying representation (§3.5).
+
+### Construction: how should the recognizers be obtained?
+
+Suppose candidates are proposed uniformly and independently from the eight possible position-specific chunks. Only two candidates are valid, so the survival probability is
+
+$$
+p=\frac28=\frac14.
+$$
+
+Obtaining two retained entries by independent rejection with replacement requires
+
+$$
+\mathbb E[K]=\frac{2}{p}=8
+$$
+
+candidate draws in expectation, without a draw limit.
+
+This describes construction effort in candidate draws, not elapsed time or total resource expenditure.
+
+There is another complication: obtaining two retained entries is not the same as obtaining both distinct valid detectors. Conditional on acceptance, either detector is equally likely to be retained on each draw.
+
+The four possible ordered repertoires illustrate the difference.
+
+| Retained entries | Recognized target objects | Coverage under uniform target encounters |
+|---|---|---:|
+| $a,a$ | 110, 111 | $2/5$ |
+| $a,b$ | 010, 110, 111 | $3/5$ |
+| $b,a$ | 010, 110, 111 | $3/5$ |
+| $b,b$ | 010, 110 | $2/5$ |
+
+Each ordered outcome has probability $1/4$. Only two of the four outcomes contain both valid detector identities, so the probability of obtaining the complete complementary repertoire is $1/2$.
+
+The expected target recognition coverage of the two independently sampled survivors is therefore
 
 $$
 \frac12\frac35+\frac12\frac25
 =\frac12.
 $$
 
-These are exact analytical consequences of the existing finite example, not experimental measurements.
+The first term accounts for repertoires containing both detectors. The second accounts for repertoires containing a repeated detector.
 
-The example distinguishes three effects:
+The representation result alone has therefore not justified random screening. In this example, the valid chunks can be obtained constructively by enumerating the absent patterns. If the required output is instead an independently sampled repertoire with a specified distribution, the construction comparison must match that distribution rather than silently substitute complete enumeration.
 
-- Complementary representation reduces the complete explicit entry count.
-- Independent rejection introduces construction effort and finite-repertoire uncertainty.
-- Neither complete representation removes the structural holes of the chosen language.
+### Coverage: what can the complete representation achieve?
 
-A smaller representation is therefore not sufficient evidence for preferring negative education.
+Even obtaining both valid detectors does not recognize every target.
+
+The supports overlap at $110$, and their union contains only three of the five target objects. Objects $001$ and $100$ remain structural holes, as illustrated in Panel B of Fig. F14.
+
+Under the stated uniform target encounter distribution, the complete direct and complementary representations both achieve target recognition coverage of $3/5$, with zero false positives under complete exposure.
+
+Consequently, a requirement for complete sound target recognition cannot be met using this recognition language alone. More candidate draws cannot remove that limitation. The representation, available information or decision arrangement must change.
+
+### Deployment: where can the distinctions be made?
+
+Section 6.1 considers the same example with one site observing each of the two windows. The three recognizable targets have at least one local witness, so equivalent direct and complementary predicates can recognize them locally.
+
+Neither site can supply a sound witness for either structural hole. Reliable delivery of all generated alerts would not solve that problem.
+
+The usefulness of local deployment therefore depends on the required recognition outcome and communication arrangement. It cannot be inferred from the two-entry complementary list.
+
+### Reading the example as an engineering assessment
+
+| Property | Established result |
+|---|---|
+| Complete explicit representation | Six observed entries versus two absent entries |
+| Independent rejection | Survival probability $1/4$ |
+| Construction effort | Eight candidate draws in expectation for two survivors |
+| Repertoire completeness | Probability $1/2$ of obtaining both valid identities |
+| Expected finite-repertoire coverage | $1/2$ under uniform target encounters |
+| Complete-language coverage | $3/5$ under uniform target encounters |
+| False positives | Zero under the complete-exposure assumptions |
+| Local deployment | Witnesses exist for the same three recognizable targets |
+| Comparative lifecycle economy | Not established by this example |
+
+All numerical results in this example are exact analytical consequences of its stated assumptions, not experimental measurements.
+
+The example illustrates the independence of several engineering questions. Complementary representation reduces the complete explicit entry count. Independent rejection introduces construction effort and finite-repertoire uncertainty. Neither complete representation removes the structural holes of the chosen language. Local recognition provides useful witnesses but does not restore the missing distinctions.
+
+A smaller representation is therefore not sufficient evidence for preferring negative education, and successful construction is not sufficient evidence for preferring the resulting complete architecture.
 
 Other interactions follow from the earlier results. Increasing education can improve tolerance while reducing accessible detector mass. Replication can improve detection of accessible targets while increasing false alarms. Local deployment can reduce communication while losing distinctions requiring joint observations. Renewal can improve adaptation while reducing availability.
 
@@ -211,12 +321,23 @@ For a candidate recognition system, construct a compact assessment record contai
 5. The deployment and decision policies, operating horizon, resource budgets, reliability and renewal requirements.
 6. The evidence supporting each consequential premise, the comparative conclusion, and the smallest additional observation or test that could change it.
 
+The assessment should lead to an explicit decision rather than merely a collection of favorable properties.
+
+If the information or recognition geometry is inadequate, reconsider the representation, available observations or required outcome. If screening is the weak component, retain the useful representation while comparing constructive, indexed or compiled alternatives. If the proposed deployment is unsuitable, consider central recognition or a hybrid arrangement.
+
+Where several complete architectures remain feasible, compare their construction and operating requirements over the same horizon. Where the evidence does not distinguish them, preserve the conclusion as undetermined rather than selecting a mechanism on the strength of its biological inspiration.
+
 Distinguish established mathematical or source-supported results from assumed application premises, unverified empirical properties and measured outcomes.
 
 Report separately whether complementary representation is useful, whether empirical screening is justified, and whether the proposed complete architecture is preferable.
 
 A diagnostic can fail without invalidating the other design choices. For example, rejecting random screening may leave a useful complementary architecture constructed by another method.
 
-The foundation establishes conditional representation, construction, learning and architectural results together with exact limitations and substantive competing approaches. It does not yet establish comparative superiority in a consequential real application.
+The framework provides a way to turn the biological inspiration into engineering questions that can be examined independently. It identifies where complementary recognition may be useful, where empirical screening may be justified, and where local deployment may reduce operating costs. It also identifies circumstances in which conventional methods provide the same advantages or avoid important limitations.
 
-The finite string model and opaque validity-oracle control examine selected components of this framework. They cannot establish all the application premises jointly.
+The mathematical results establish several of these relationships exactly under specified assumptions. They do not establish comparative superiority in a consequential real application.
+
+The next two chapters examine selected parts of the framework computationally. A small finite string system allows the recognition outcomes of different representations and construction methods to be checked exactly. An opaque validity-oracle control isolates the different problem of finding useful candidates when their validity cannot be inferred from accessible structure.
+
+These models are deliberately limited. Their value is that the relevant mechanisms, predictions and outcomes can be separated clearly before considering the more complicated question of transferring them to an application.
+
