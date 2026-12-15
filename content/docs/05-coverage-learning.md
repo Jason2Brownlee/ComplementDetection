@@ -65,7 +65,11 @@ M\geq
 \frac{(1-P_f)|T|}{P_m|X|}.
 $$
 
-Replacing $|T|$ by $|X|$ gives a sparse-known-class approximation rather than a generally valid conditional bound. The normalization issue is documented in the L05 evidence-ledger entry.
+Replacing $|T|$ by $|X|$ gives a sparse-known-class approximation rather
+than a generally valid conditional bound. Appendix C, §C.3.1, examines
+the corresponding normalization issue in D'haeseleer et al. (1996)
+and distinguishes conditional nonself failure from probabilities
+defined over the full object universe.
 
 For example, let $X=\{00,01,10,11\}$, let $S=\{00,01,10\}$, and use exact full-string matching. The single detector matching $11$ provides perfect sound target recognition. Here $P_m=1/4$, but four detectors are not necessary.
 

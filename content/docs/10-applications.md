@@ -289,26 +289,20 @@ Configurable physical computing offers a related contrast within a more explicit
 
 The remaining candidates examine other boundaries of the framework: accessible constraint languages, distributed operating requirements and the relationship between individual and collective recognition.
 
-#### Reading leads
+These candidates illustrate conditions under which negative education
+might be worth considering. They do not establish that those conditions
+hold in a particular implementation.
 
-The following publications are starting points for possible future assessments. Their bibliographic identities have been checked, but they have not been admitted as substantively reviewed evidence for this book.
+Each application requires a defined recognition problem, independently
+justified system properties and comparison with feasible alternatives,
+as described in §7.5.
 
-- Shangguan et al. (2006), *Aptamers evolved from live cells as effective molecular probes for cancer study*. [DOI](https://doi.org/10.1073/pnas.0602615103).
-- *Machine learning guided aptamer refinement and discovery* (2021). [DOI](https://doi.org/10.1038/s41467-021-22555-9).
-- *Evolution of Electronic Circuits using Carbon Nanotube Composites* (2016). [DOI](https://doi.org/10.1038/srep32197).
-- Ernst et al. (2007), *The Daikon system for dynamic detection of likely invariants*. [DOI](https://doi.org/10.1016/j.scico.2007.01.015).
-- Canham and Tyrrell (2003), *A Hardware Artificial Immune System and Embryonic Array for Fault Tolerant Systems*. [DOI](https://doi.org/10.1023/A:1026143128448) · [University publication record](https://pure.york.ac.uk/portal/en/publications/a-hardware-artificial-immune-system-and-embryonic-array-for-fault/).
-- *Designing and optimizing microsensor arrays for recognizing chemical hazards in complex environments* (2009). [DOI](https://doi.org/10.1016/j.snb.2008.11.053).
-
-These directions are optional applications of the framework. Their investigation is not required for completion of the monograph.
-
-A future assessment should establish a particular recognition requirement, independently justified system properties, feasible competing mechanisms and the smallest comparison that could change the application decision.
-
-## 10.5 Final conclusions and reopening rule
+## 10.5 Conclusions and boundaries
 
 Negative education is a legitimate computational construction mechanism, not a generally preferable way of performing complement classification.
 
-The investigation establishes five principal conclusions.
+Five conclusions follow from the mathematical analysis, computational
+evidence and application assessment.
 
 1. **Information determines what can be learned.** Known-class education alone cannot establish the correct classification of every unseen object. Direct one-class recognition shares this limitation.
 
@@ -324,7 +318,16 @@ The exact models and retained computational experiments verify selected conseque
 
 The documented application assessment demonstrates how to transfer the framework while preserving its assumptions and limitations. No application-level comparative advantage has been established.
 
-The resulting reference provides a basis for identifying when negative education deserves consideration, which alternatives must be compared and what evidence would justify preferring it.
+The important question is therefore not whether a system can be made
+to resemble negative selection, but whether screening recognizers
+provides a consequential advantage under the actual information,
+recognition and deployment constraints.
 
-A future application can be investigated without reopening the conceptual foundation. Foundational or experimental work should be reopened only for a concrete error, failed verification, consequential missing constraint or material new evidence.
+Complementary recognition, negative education and distributed
+operation are separable design choices. A useful application may
+benefit from one without benefiting from the others.
+
+The framework developed in this book provides a basis for deciding
+which of these choices deserves consideration, which alternatives must
+be compared, and what evidence would justify a preference.
 

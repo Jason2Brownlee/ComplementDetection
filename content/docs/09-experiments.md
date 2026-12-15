@@ -88,7 +88,10 @@ The comparison of equivalent representations distinguishes explicit entry counts
 
 ### Results — R-T10-01
 
-The approved experiment used 4,096 education samples per configuration, producing 57,344 E01 trial records. Independent reconstruction of the observed and absent pattern sets from every recorded sample found no disagreement with the recorded entry counts or logical construction counters.
+The experiment used 4,096 education samples per configuration, producing
+57,344 E01 trial records. Independent reconstruction of the observed and
+absent pattern sets from every recorded sample found no disagreement
+with the recorded entry counts or logical construction counters.
 
 All 14 mean absent-count comparisons satisfied the prespecified simultaneous prediction tolerance in §9.5.
 
@@ -243,7 +246,8 @@ The experiment examines construction effort and reliability. It does not establi
 
 ### Results — R-T10-01
 
-The approved experiment produced 12,288 rejection trials, with 4,096 repetitions in each of the three fixed configurations.
+The experiment produced 12,288 rejection trials, with 4,096 repetitions
+in each of the three fixed configurations.
 
 All retained detector entries were sample-valid. All recorded completion states, retained-entry counts, proposal counts, and matching-test totals were consistent with the specified stopping and testing rules.
 
@@ -300,7 +304,7 @@ E02 verifies the construction predictions for the specified implementations. It 
 
 ## 9.4 Coverage and opaque-access controls
 
-R-T08-V01 establishes the mandatory exact finite controls:
+R-T08-V01 verifies the following exact finite controls:
 
 - Exhaustive direct and complementary decision equivalence.
 - Structural holes and matching-width dependence.
@@ -327,13 +331,20 @@ The integrated example uses the complete valid detector set. Its target coverage
 
 The opaque comparison retains the access contract in §8.4. Randomized enumeration avoids repeated candidate queries but requires an explicit candidate pool in the reference implementation. Independent rejection requires no such pool.
 
-Exact finite enumeration already verifies success probabilities, stopped attempt counts, returned-candidate distributions and termination states. Another opaque stochastic experiment would not resolve a remaining scientific question.
+Exact finite enumeration verifies success probabilities, stopped
+attempt counts, returned-candidate distributions and termination states
+for the opaque-access controls. These quantities do not require
+additional stochastic estimation.
 
-The analytical locality, communication and renewal controls remain in Chapter 6. There is no separate E03, distributed simulator or stochastic coverage experiment.
+The analytical locality, communication and renewal controls are
+developed in Chapter 6. The computational evidence does not include
+a distributed simulator or a stochastic coverage experiment.
 
 ## 9.5 Execution, uncertainty and stopping rule
 
-The retained experiments follow the frozen T09-v1 protocol implemented in `models/run_experiments.py`. Reproduction instructions and artifact locations are recorded in `models/README.md`.
+The experiments follow the prespecified protocol T09-v1, implemented
+in `models/run_experiments.py`. Reproduction instructions and artifact
+locations are recorded in `models/README.md`.
 
 The deterministic plan mode verifies configured predictions and exact recognition controls without executing the stochastic experiments.
 
@@ -365,13 +376,18 @@ The retained summaries report empirical means, sample standard deviations and st
 
 Exact identities require zero disagreement. Numerical predictions are retained as exact rational values in the run configuration.
 
-The protocol specifies one approved execution, fixed repetition counts and no changes to seeds, sample sizes or parameters in response to observed results. Original artifacts must remain preserved if a discrepancy requires investigation.
+The protocol specifies a single execution with fixed repetition counts
+and no changes to seeds, sample sizes or parameters in response to
+observed results. The original execution artifacts provide the record
+against which discrepancies and subsequent verification can be assessed.
 
 The archived run packet records its run ID, source hashes, Python version, platform, configuration, seeds, exact control outputs, raw trial records and summary statistics.
 
 ### Executed run and verification
 
-Following explicit G3 approval, R-T10-01 executed the frozen T09-v1 protocol. Its configuration, execution metadata, compressed raw trial records, and summaries are retained in `models/runs/R-T10-01/`.
+Run R-T10-01 executed the prespecified protocol T09-v1. Its configuration,
+execution metadata, compressed raw trial records and summaries are
+retained in `models/runs/R-T10-01/`.
 
 The recorded runtime was CPython 3.15.2 on macOS 13.7.8, x86-64. The recorded SHA-256 hashes of the model, test suite, and experiment runner match the supplied source files.
 
@@ -387,7 +403,11 @@ The seed schedule and sampling implementation were inspected, but the original r
 
 The pre-run verification log, `models/R-T10-01-verification.txt`, is empty. This is a provenance limitation. The later `models/R-T10-01-postrun-verification.txt` records ten successful tests and a deterministic plan identical to the saved run configuration.
 
-Separate deterministic verification during T10 passed all ten tests under Python 3.13.5. The regenerated plan agreed with the recorded configuration apart from seven implementation-dependent reachable-byte measurements. No logical prediction, exact decision, or operation-count discrepancy was found.
+Separate deterministic verification passed all ten tests under
+Python 3.13.5. The regenerated plan agreed with the recorded
+configuration apart from seven implementation-dependent reachable-byte
+measurements. No logical prediction, exact decision or operation-count
+discrepancy was found.
 
 This later verification supports implementation correctness but does not establish that the verification suite passed immediately before the original execution. The original runtime and its memory measurements were not independently reproduced.
 

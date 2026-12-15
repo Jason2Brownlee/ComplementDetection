@@ -18,6 +18,35 @@ Return specific manual edits inline, each with exact relative path, stable secti
 Work ED01 in workflow/edition2/PLAN.md. First inventory the canonical scientific results, exact examples, limiting conditions, figure/run IDs and source locators by chapter for later regression review. Preserve a verbatim audit copy of the complete existing evidence ledger before changing Chapter 12; tell me exactly how to copy it to workflow/edition2/EVIDENCE.md. Transform its substantive scientific content into published Appendix C, Scientific Evidence and Critical Literature Review, organized by the scientific questions in PLAN rather than project chronology. Preserve each source finding, precise locator, edition, assumptions, critique, derivation, caveat and scientific inspection limitation in Appendix C or a clearly cross-referenced published canonical home. Check every original ledger section for preservation. Establish appendix filenames, ordering, cross-reference conventions and a disposition inventory for later tasks; no empty placeholders. A and B are planned, D conditional. Build a real alphabetical bibliography with complete metadata, stable links and clear inspected-edition notes, and a consistent author-year citation convention across the book. Preserve exact page/section/theorem/figure locators and the L-ID mapping internally. Check metadata and distinguish inherited inspection from fresh verification; never invent a citation or assume a published edition has the same pagination as a manuscript. Preserve source corrections and substantive caveats in their scientific context; the internal ledger cannot replace the published critical companion. Cite the single bibliography from chapters and appendices. Audit every chapter for references to prior projects, research plans, task/gate narration, reading history and reopening rules. Remove administrative history from the manuscript while retaining scientific methods, prespecified protocols, actual run IDs, results and limitations. Replace the landing page with a concise reader-facing introduction and reading route explaining the appendices. Establish the intended reading experience and record the specific explanatory/visual gaps to address in later tasks. Do not begin rewriting the scientific chapters wholesale or expand the literature now.
 ```
 
+
+## ED01 - Part 2
+
+```text
+Complete the second pass of ED01.
+
+Inspect the applied manuscript, Appendix C, bibliography, verbatim
+v1 ledger prefix in workflow/edition2/EVIDENCE.md, and the updated
+result-home and disposition inventory.
+
+Convert every remaining main-text L-ID citation to the edition2
+author-year convention in its grammatical context. Preserve exact
+locators, source-edition distinctions and claim attribution. Reconcile
+references to other publications' appendices with the book's new
+appendix numbering.
+
+Audit every original ledger section against its published scientific
+home. Verify that all findings, corrections, equations, critiques,
+assumptions and inspection limitations remain accessible to readers.
+Check the complete bibliography and evidence crosswalk.
+
+Perform the final administrative-narration and cross-reference sweep
+without rewriting the scientific chapters or introducing new claims.
+
+Return exact manual edits and update STATUS. Mark ED01 complete only
+if its preservation, architecture, bibliography and cleanup requirements
+are met. Do not begin ED02.
+```
+
 ## ED02 — Biological motivation and shared visual language
 
 ```text

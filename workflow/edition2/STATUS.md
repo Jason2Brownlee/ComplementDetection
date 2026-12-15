@@ -30,32 +30,197 @@ Ten chapters plus glossary and references; thirteen reviewed publications record
 ## Pending decisions and checks
 
 - Researcher adoption of the workflow, branch name, and actual v1 tag name (if desired; do not guess).
-- ED01: copy the current full reference ledger to `workflow/edition2/EVIDENCE.md` before editing published references; build stable L-to-author-year mapping and compact canonical result-home inventory. Create published Appendix C from the ledger and map every substantive item to its published canonical home. Establish appendix ordering, stable anchors and disposition inventory. Verify metadata/edition issues selectively. Remove project-history narration, not methods/provenance.
+- ED01 first pass: preservation inventory, verbatim ledger-copy
+  instructions, Appendix C migration, alphabetical bibliography,
+  publication ordering, landing page and identified administrative
+  cleanup proposed.
+- ED01 second pass: inspect the applied snapshot; complete context-sensitive
+  author-year citation conversion in all main chapters; verify every
+  locator and bibliography correspondence; resolve ambiguous references
+  to source appendices; confirm the complete Appendix C migration and
+  original ledger prefix; perform a final administrative-language and
+  cross-reference sweep. Only then mark ED01 complete and make ED02
+  eligible.
 - ED02: settle recurring visual grammar and exact running example; identify and resolve any biological evidence gaps. Allocate additional figure IDs only as needed.
 - ED03: develop Appendix A selectively; preserve core mathematics and material limitations in the chapters.
 - ED04: develop Appendix B, decide whether Appendix D improves the application narrative, and record any additional Appendix A material. If split into ED04a and ED04b, record each pass before marking task complete.
 - ED05: resolve or narrow named evidence gaps and integrate the full reader experience, including all appendices and preservation audit. EG1 final independent review and explicit approval.
 
-## Result-home inventory (ED01 to populate)
+## Result-home inventory
 
-For each chapter, record the canonical result/example, assumptions/limitation, exact source locator or derivation/run, and figure ID if applicable. Preserve these through editorial revisions; do not restate the full manuscript here. Track material dispositions with the following minimal schema, including substantive ledger entries.
+Baseline: frozen v1.0 working copy. Main-text scientific homes remain
+unchanged during ED01. Source-specific scientific assessments migrate
+from the original Chapter 12 ledger into Appendix C.
 
-| Original location / ID | Disposition (retain/enrich, condense, relocate, remove) | Published canonical home / anchor | Assumptions, evidence and limitations preserved | Dependent references / reason for removal |
+Preserve the following results, exact examples, assumptions, comparators,
+locators and evidence identifiers through subsequent editorial tasks.
+
+| Original canonical home | Scientific invariant and exact controls | Conditions, evidence and limitations | Figures / runs | Disposition and planned home |
 |---|---|---|---|---|
-| — | Not yet inventoried | — | — | — |
+| 1.2–1.5 | Selective clonal elimination; KJ23a/Vβ17a evidence; SJL versus C57BR weak staining 3.2% versus 2.9%, bright staining 2.5% versus 0.1%; incomplete structured self exposure; positive selection, negative selection and regulatory outcomes; recognition distinct from response | L07 Fig. 6 p. 277, Figs. 4–7, Table 2 and Discussion pp. 275–279; L06 manuscript pp. 1–10 and 13–15, Boxes 1–2, Figs. 1 and 3. Population evidence, not individual deletion probabilities or universal tolerance | F01 | Retain and enrich in Ch. 1; source assessments C.1 |
+| 2.1–2.3 | X, S, T, S_n, D, A_d, V, V_n, R; sample versus true validity; separate recognition and decision policy; class-conditional evaluation and abstention | Detector/object spaces distinct; known-only information does not identify target performance; compare equal information | F02 | Retain and enrich in Ch. 2 |
+| 2.2 | Two-world ambiguity: X={00,01,10,11}; S_A={00,01}; S_B={00,10}; exposure concentrated on 00; object 01 has different true labels; max(a,1-a)>=1/2 | Identical accessible information; deterministic learner fails in one world; finite full-support sampling can also leave ambiguity | Exact analytical control | Retain in Ch. 2 |
+| 2.4–2.5 | Matched-state identity; equal complete state and operational rules imply equal downstream behavior; direct one-class learning comparator | Equal detector sets alone insufficient; construction cost excluded; renewal may invoke differing procedures. L14 original report §§2–3, Proposition 4 pp. 12–13, Theorems 7 and 9 pp. 14–15; statistical scope conditional on source assumptions | — | Retain in Ch. 2; C.5.2 |
+| 3.1 | Explicit enumeration 95 known versus five target states; Boolean inversion distinct from complement construction; representation size distinct from query and construction cost | L15 §§3–5, Definition 3.1, Table 3, Definition 5.2, Table 7 and Appendix A p. 247 | F03 | Retain in Ch. 3; C.5.1 |
+| 3.2 | Exhaustive observed/absent r-chunk recognition equivalence; crossover closure and closed-language characterization | L02 §IV-D p. 365, Theorems 4.2–4.3; exact proof; modeled region need not equal true S | Exact controls R-T08-V01 and R-T10-01 | Retain in Ch. 3; extended support A if useful; C.2.1 |
+| 3.2 and 7.4 | Running example: length 3, width 2, S=S_n={000,011,101}; P1={00,01,10}, P2={00,01,11}; absent chunks (1,11),(2,10); supports {110,111},{010,110}; union {010,110,111}; holes 001 and 100; counts 6 versus 2 | Complete known class and uniform target encounters give TPR 3/5 and FPR 0; two independent surviving draws give expected TPR 1/2; do not substitute finite sampled coverage for exhaustive coverage | R-T08-V01, R-T10-01 integrated control | Retain canonical example in 3.2 and integrated payoff in 7.4; reuse across chapters |
+| 3.3 | Count identity N_P+N_N=t*2^r; iid uniform and arbitrary-marginal expectations; Jensen comparison; uniform crossover at n=6 for r=3 and n=3 for r=2; skewed r=2 example crosses at n=7 | L02 §V-A Eqs. 1–3 pp. 366–367; independent full-object draws; no required independence among windows for the expectation; full-universe exposure has empty target class | F04 analytical; E01 and F11 measured | Retain in Ch. 3; supporting math A if useful |
+| 3.4 | Full-length rcb complement identity fails: length 3, width 2, B={000}; 001 and 100 witness the contradiction. Expressiveness counterexample S={000,001}, target 100; no valid full-length matching detector | L02 Theorem 4.1 correction; r-chunk theorem retained; distinguish PC/ND and PD/NC, detector-set versus object-set complement | Exact analytical enumeration | Retain in Ch. 3; C.2.1 |
+| 3.5 | Explicit-list count advantage does not establish storage advantage; shared bitmap reproduces exhaustive decisions | L02 §V-A1–2 Eqs. 4–5 excludes additional positive-representation information; §VII-E implementation scope; sparse, indexed and compiled alternatives | E01, R-T10-01 | Retain in Ch. 3 |
+| 4.1 | Rejection expectation M/p, variance M(1-p)/p^2; finite-budget binomial completion; partial output; p=0 may arise from inaccessible valid candidates | Fixed education and iid proposals with replacement; repeated accepted entries retained; draw counts not total cost; L05 manuscript §2.1 pp. 2–3 | F05; E02 | Retain in Ch. 4; extended derivations A if useful |
+| 4.2 | Dynamic completion recurrence, exact unranking, conditional accepted law and matched completed-repertoire distributions; length 3, width 2, S_n={000,001}; V_n={010,011,110,111}; absent 10 at first window has no valid right completion | L05 manuscript §§2.2–2.3 pp. 3–5; O(n*l+t*2^r+M*l) operation model; integer widths, random-rank and output costs; nonuniform proposal weights must be matched; greedy coverage objective distinct | Exact analytical control | Retain in Ch. 4; C.3.1; extended math A if useful |
+| 4.3 | Direct indexed recognition and implicit compilation; exhaustive r-chunk and contiguous recognition contracts; compiled predicate need not reproduce arbitrary sampled repertoire | L10 Theorem 3.1, Theorem 4.1, Lemma 4.2, Corollary 4.4, Theorem 4.6, Corollary 4.7, Figs. 2–7, pp. 536–541; arithmetic and transition access assumptions; Fig. 7 caption correction | — | Retain in Ch. 4; C.3.2 |
+| 4.4 | Opaque verified-first-success search; randomized enumeration versus independent rejection; N=6, k=2, b=3 gives success 4/5 versus 19/27; expected unbounded first-success costs 7/3 versus 3 | Hidden validity subset; no informative structure; verified success requires successful oracle query; certified exhaustion distinct from failed budget termination; distinct-candidate access and workspace costs | R-T08-V01 exact opaque controls | Retain in Ch. 4 and 8.4 |
+| 5.1 | Maximum sound coverage T*; structural, proposal, finite-repertoire and deployment holes; correlated world S={00,11}, width 1 versus 2; conditional miss denominator | L05 manuscript §2.4 and Eq. 3 normalization qualification; uniform target conditional bounds; exact full-string one-target counterexample; unrestricted access required for attainable boundary | F06; R-T08-V01; R-T10-01 exact controls | Retain in Ch. 5; C.3.1; A if useful |
+| 5.2 | Conditional per-object recognition q(x), recognition probability 1-(1-q(x))^M; expected class-conditional rates; incomplete exposure S={00,11}, S_n={00}: expected TPR 1-2^(-M), FPR 1/2 for M>=1 | Fixed sample, independent surviving draws, binary any-match policy, uniform within-class encounters for exact example; additional expectation required for random education | R-T08-V01 | Retain in Ch. 5 |
+| 5.2 | Candidate survival (1-a_d)^n; expected surviving proposal mass; increasing education can increase conditional recognition probability; example S={00,01}, education 00 then 01 raises q(10) from 1/2 to 1 | iid exposure; education law distinct from encounter law; candidate survival events need not be independent; full-support convergence does not remove structural/proposal holes | Exact analytical controls | Retain in Ch. 5 |
+| 5.2 allocation | Exact 20-entry example, target probabilities 0.9 and 0.1; allocations 10:10, 18:2, 15:5 give expected tests 2, 2, 1.6 | L08 pp. 5950–5954, Eqs. 1–3, Table 1, Figs. 1–5; supplied target encounter law, exact tolerance, independent operational queries; not a biological optimality claim or measured result; direct indexing comparator | Analytical only | Retain in Ch. 5; C.7.1 |
+| 5.3–5.4 | Replication and calibration limits; fixed-classifier known-only validation; 100 independent known encounters with zero alarms gives approximately 2.95% upper 95% bound; shared recognition generalization identity | Known encounter distribution and independent validation required; target performance unidentified. L01 §§2.2–2.5 Figs. 3–7, Appendix A.3–A.5 and §4; ranking distinct from binary decisions; optimized education needs additional access. L04 Table 2 Biomedical comparison 88.05% versus 40.51% with zero reported false alarms, evaluation leakage and target-based calibration qualifications | Source-reported evidence and independent derivations | Retain in Ch. 5; C.4.1, C.5.3 |
+| 6.1 | Maximum sound local OR region and closure condition; union partition distinct from conjunction of constraints; two-site S={00} example: raw/status two messages, alert-only 0,1,1,2, expectation 4*pi/3 | Complete local allowed sets; shared encounter schedule and reliable deadline delivery; silence not automatically clearance; L03 §§3.1.1–3.1.6 pp. 23–28; L16 §1 pp. 14:1–14:4 safe zones as sufficient conditions | F07 | Retain in Ch. 6; C.6 |
+| 6.1 robustness | Fixed available OR predicates; adding sites cannot reduce alerts; guaranteed retained witness under f removals iff w(x)>f | Unchanged other observations and predicates, independently removable sites; no malicious-report or general failure guarantee; false alerts may also grow | Exact analytical result | Retain in Ch. 6 |
+| 6.2 | Lifecycle resource components, decision losses, matched accounting horizon; stationary scalar crossover N*=(F_c-F_d)/(v_d-v_c); illustrative costs 500+2N and 5000+0.5N cross at N=3000 and cost 6500 | Equal decisions and chosen cost assumptions; not measured costs or universal superiority; strong direct/compiled comparators | F08 analytical illustration | Retain in Ch. 6; supporting detail A if useful |
+| 6.3 | Conservative education using existing recognition region cannot extend sound coverage; local repair from S={00} to S'={00,10}; renewal fractions u/(u+tau), tau/(u+tau), cost rate J/(u+tau) | L03 §5.1.2 p. 73, §§5.1.1–5.1.5 pp. 72–78; L11 §§3.3–3.7, PDF pp. 6–11, Fig. 4; correct update information required; no overlap/spare slot in renewal example; unavailable time not automatically miss probability | Analytical controls | Retain in Ch. 6; C.6.1, C.8.1 |
+| 7.1–7.5 | Distinct representation, construction and deployment decisions; viable/efficient/preferable criteria; Pareto comparison and undetermined outcomes; integrated six-versus-two example has p=1/4, expected eight draws for two survivors, probability 1/2 of retaining both identities, expected TPR 1/2 | Matched requirements and information; uniform independent proposals with replacement; favorable diagnostics not sufficient or universally necessary | F09; R-T08-V01 exact integrated control | Retain in Ch. 7 |
+| 8.1–8.5 | Finite string and opaque-oracle model contracts; binary lengths 1–8; explicit observed and absent indexes, shared byte table, finite repertoire and conditional sampling; exact evaluations and operation counters | Environment/evaluator ground truth separate from educator; no target-label tuning; reachable bytes not exclusive or peak memory; heterogeneous operation counters not summed | F10; R-T08-V01: 10 tests, 804 education-subset/width configurations, all objects evaluated | Retain main contracts in Ch. 8; extended methods B |
+| 9.2 | E01: 14 configurations, 4096 repetitions each, 57344 records; length four; width-three uniform n=1,5,6,12; width-two uniform and skewed n=2,3,6,7,12; weights 1 and 9^h; all 14 prediction checks passed | Full-universe exposure has no targets; count crossover analytical; skewed n=7 interval includes equal counts; equivalent shared byte table smallest recorded mean reachable size in all 14 configurations | F11; R-T10-01 | Retain principal findings in Ch. 9; full tables and methods B as appropriate |
+| 9.3 | E02: length three, width two, M=4, budget 16; fixed education samples with p=3/4,1/4,1/8; 4096 repetitions each, 12288 rejection trials; 12 primary comparisons; three constructive outputs; exact M=2,b=3,p=1/4 control gives completion 5/32, expected draws 47/16 | Include incomplete outputs; matched completed-repertoire distributions only; proposal budget not shared total-resource budget; different sample lengths affect matching costs; preserve all primary metrics and counters | F12; R-T10-01 | Retain principal findings in Ch. 9; full methods and outcomes B |
+| 9.4–9.5 | Four exact recognition controls: correlated width 1, correlated width 2, incomplete exposure, integrated example; probe totals 8,4,6,14; 26 primary comparisons passed; 69632 stochastic records; exact predictions; simultaneous Hoeffding half-width with K=26, alpha=0.05, R=4096, normalized width about 0.02912 | Fixed seeds and stopping rules; largest discrepancy/width about 0.602; CPython 3.15.2 macOS x86-64 original runtime; missing pre-run log; successful later verification; seven reachable-byte differences under Python 3.13.5; random streams not replayed; rejected identities absent | R-T08-V01; R-T10-01; config, metadata, raw archive, summary and verification logs | Retain findings and material caveats in Ch. 9; complete reproducibility B |
+| 10.2–10.3 | Documented ARTIS/LISYS architecture; 49-bit TCP representation; symbolic matching alternatives; recorded normal traffic over 50 days/50 computers, approximately 1.5 million observations and 3900 represented strings; 50 simulated nodes, 100 detectors each, r=12; reported 30 repetitions, immature fraction 0.23 +/- 0.01 and 1.76 +/- 0.20 false positives/day, 90% intervals; all seven recorded incidents detected; at least 44% constituent nonself strings recognized | L03 printed pp. 30–31,45–50, §§5.1.1–5.1.5 and §7.3; L11 §4.2 PDF pp. 15–19, Tables 2–4, Fig. 8; offline empirical-frequency simulation, limited incidents, no matched lifecycle comparator, not independent replication or prospective deployment | Source-reported evidence, not reproduced | Retain principal application evidence in Ch. 10; C.6.1, C.8.1; detailed assessment D only if useful |
+| 10.2 renewal and memory | Separate 1000-string synthetic challenge; initial recognition 25%, repeated challenge after 20 simulated days 75%; memory allocation up to 10%, thresholds reduced from 10 to 1 | L11 §4.3 PDF p. 20; memory, activation and turnover jointly affect outcomes; does not isolate negative education; direct caching and hybrid comparators | Source-reported evidence | Retain in Ch. 10 and C.8.1 |
+| 10.4–10.5 | Five conditional future candidates: aptamer counter-selection, configurable physical computing, software invariant discovery, robotic/embedded fault detection, chemical sensor arrays; comparative assessment and five final conclusions | Conjectures, not validated deployments; strongest alternatives retained; no new empirical preference established | — | Retain in Ch. 10; D conditional |
+| 11 | Canonical terminology and notation | Preserve distinctions and context-specific meanings, especially N, detector/object spaces and raw recognition/decision | — | Retain glossary |
 
-## Evidence gaps (add only actionable items)
+### Evidence-ledger disposition inventory
+
+| Original location / ID | Disposition | Published canonical home | Preservation requirement |
+|---|---|---|---|
+| Ledger introduction | Condense and remove administrative narration | Appendix C introduction; bibliography | Preserve inspection scope, edition distinctions and evidence-type qualifications |
+| L01 | Relocate | C.4.1 | All sequence findings, score distinctions, education-access qualifications and graph-threshold discrepancy |
+| L02 | Relocate | C.2.1 | All theorem findings, full-length corrections, reduced-count and expected-closure limitations |
+| L03 | Relocate | C.6.1 | Architecture, application locators, robustness scope, inequality caution and renewal limits |
+| L04 | Relocate | C.5.3 | Direct comparison, evaluation and target-calibration qualifications, manuscript authorship caveat |
+| L05 | Relocate | C.3.1 | Construction and coverage findings, complete normalization derivation, exact counterexample and implementation limitations |
+| L06 | Relocate | C.1.2 | Selection mechanisms, antigen presentation, central tolerance gaps and manuscript pagination |
+| L07 | Relocate | C.1.1 | Experimental observations, controls, population-measurement limitations |
+| L08 | Relocate | C.7.1 | Allocation results, cross-reactivity, population dynamics, zero-population consequence and supplementary limitations |
+| L10 | Relocate | C.3.2 | Algorithms, theorem locators, complexity and arithmetic assumptions, Fig. 7 correction |
+| L11 | Relocate | C.8.1 | Architecture, reported numerical findings, manuscript edition distinction and nonreplication qualification |
+| L14 | Relocate | C.5.2 | Original report edition, fitting bounds, statistical scope and direct comparator |
+| L15 | Relocate | C.5.1 | Language succinctness, query/transform distinctions and exponential separation |
+| L16 | Relocate | C.6.2 | Convex sufficient condition and limits of communication claims |
+| Bibliographic metadata | Consolidate | 12-references.md | Single alphabetical bibliography and inspected-edition notes |
+| Original complete ledger | Preserve internally | workflow/edition2/EVIDENCE.md | Original 43327-byte prefix unchanged; not a substitute for published Appendix C |
+| Ch. 10 unreviewed reading leads | Remove from publication; preserve internally | Second-edition evidence record | Not claim-supporting evidence; five candidate assessments remain published |
+| Chs. 8–10 administrative narration | Remove or condense | Main-text replacements | All scientific methods, provenance, results and boundaries remain |
+| Landing page completion narrative | Replace | content/docs/_index.md | Reader-facing problem, reading route and scientific scope |
+
+No mathematical, computational or empirical result has been intentionally
+deleted. No scientific model or experiment has been changed.
+
+The first-pass transfers are proposed manual edits. A fresh snapshot is
+required for the final ED01 preservation and reference reconciliation.
+
+## Evidence gaps
 
 | ID | Claim or explanation needing support | Existing source / reading lead | What decision would reading change? | Status |
 |---|---|---|---|---|
-| — | No gaps assessed yet | — | — | — |
+| EGAP-01 | Concise biological orientation connecting receptor diversity, thymic selection, incomplete self exposure and peripheral recognition/response | L06 and L07 exact inspected editions; authoritative additional review only if necessary | Determines which biological details and schematic pathways can be introduced accurately in Ch. 1 | Pending bounded ED02 inspection |
+
+No new scientific claim or broad literature survey is authorized.
+
+Inherited unresolved source-specific issues remain documented in
+Appendix C and EVIDENCE.md. They do not require reopening unless an
+editorial explanation depends on resolving them.
+
+## Editorial explanation and visual gaps
+
+| Chapters | Need | Owning task |
+|---|---|---|
+| 1 | Biological orientation before detailed experimental evidence; distinguish selection from immune response | ED02 |
+| 2 | Recognition map, object and detector spaces, hidden class boundary, two-world example and matched state | ED02 |
+| 3 | Window membership, running example, closure, full-length counterexamples, list versus bitmap | ED03 |
+| 4 | Candidate-space screening, conditional synthesis, overlapping-window completions, compilation and opaque access | ED03 |
+| 5 | Four coverage-hole types, conditional recognition, incomplete exposure, allocation and calibration | ED03 |
+| 6 | Local witnesses, silence and clearance, failure assumptions, lifecycle accounting and renewal | ED04 |
+| 7 | Integrated exact example as a comparative engineering payoff | ED04 |
+| 8–9 | Lead with questions and findings; distinguish exact verification, analytical predictions and measured results; move full reproducibility detail to B where useful | ED04 |
+| 10 | Transfer by independently justified properties; distinguish reported system results from conditional future applications | ED04 |
+| All | Final explanatory coherence, redundancy, citation accuracy, preservation and visual consistency | ED05 |
+
+Use the exact recurring example and visual grammar established in
+edition2 STYLE. Do not replace the distinct finite counterexamples
+with a single universal illustration.
 
 ## Figure inventory (ED02 to populate)
 
-Preserve F01–F12 and generator ownership. For each proposed new or revised figure record ID, concept, canonical location, conceptual/exact/analytical/measured type, source/generator or derivation, and verification outcome. No new ID is allocated in this initial status.
+Preserve F01–F12 and their generator ownership.
+
+F01–F10 are owned by `models/generate_seed_figures.py`.
+F11–F12 are owned by `models/generate_result_figures.py`.
+
+F04 is an analytical count prediction. F08 is an illustrative analytical
+cost comparison. F11 and F12 contain measured R-T10-01 results and
+corresponding predictions. The remaining figures are conceptual or exact
+illustrations according to their individual captions.
+
+All twelve supplied SVGs parsed successfully as XML during ED01.
+No generator was executed. No visual legibility, grayscale or print-scale
+verification is claimed for this pass.
+
+No new figure identifier is allocated. ED02 establishes the recurring
+visual grammar and determines which existing figures require revisions
+or additional explanatory panels.
 
 ## Task handoff template
 
 Record date, task ID/state, concise findings, specific applied/proposed edits, scientific invariants checked, source/figure checks actually performed, remaining hard blockers vs optional improvements, and next eligible task. A request for the next ordinary task implies prior ordinary edits applied; formal EG1 approval is explicit. Use Git for detailed change history. Never auto-advance or claim an approval not given.
 
-Next: ED01 — reader architecture, administrative cleanup, bibliography migration, published Appendix C and result-home/disposition inventory. No new experiments.
+## ED01 first-pass handoff — 2026-12-16
+
+State: in progress. Manual edits proposed; not independently confirmed
+as applied.
+
+Findings: the supplied v1 manuscript has a coherent ten-chapter scientific
+foundation. Preserve its main chapter ordering and results. The original
+reference ledger contains scientifically valuable critiques, derivations
+and source qualifications that require published preservation.
+
+Proposed edits establish the canonical scientific inventory, verbatim
+ledger-copy procedure, thematic Appendix C, alphabetical bibliography,
+appendix ordering, reader-facing landing page, evidence crosswalk and
+targeted administrative cleanup.
+
+Appendix A will use weight 102; Appendix B weight 104; Appendix C weight
+106; conditional Appendix D weight 108. Existing glossary and bibliography
+weights remain 110 and 120. No empty appendix files are authorized.
+
+Verification performed:
+- Supplied ZIP extracted and active manuscript/workflow structure inspected.
+- Original reference ledger length and SHA-256 recorded.
+- All twelve SVGs parsed as XML.
+- R-T10-01 compressed archive contains 69632 records.
+- The three recorded execution source hashes match supplied files.
+- Source metadata checked against available bibliographic and institutional
+  records, with the L04 authorship-record discrepancy retained.
+
+Verification not performed:
+- No fresh substantive inspection of original source editions.
+- No execution of stochastic experiments, model tests or figure generators.
+- No independent reproduction of inherited scientific findings.
+- No complete final citation-conversion or post-edit migration audit.
+
+Known limitations remain: source PDFs and Git metadata absent; original
+pre-run verification log empty; original runtime memory measurements
+not independently reproduced.
+
+Remaining ED01 work: apply the context-sensitive author-year conversion
+throughout Chapters 1–10; reconcile all manuscript/report/source-appendix
+locators; verify Appendix C against every original ledger section in
+the applied working copy; confirm no project-history narration remains
+and no source-specific scientific qualification has been lost.
+
+Recommendation: continue ED01 with one bounded reconciliation pass.
+ED02 remains pending. Do not reopen the v1 scientific workflow.
+
+Next eligible work: ED01 second pass only.
+

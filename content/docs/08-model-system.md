@@ -6,7 +6,17 @@ weight: 80
 
 ## 8.1 Purpose and constraints
 
-The model system consists of a finite string world connecting the preceding mathematics to executable behavior, and an opaque validity-oracle control isolating construction access. These two model families address the retained computational questions. They are instruments for understanding, not biological simulations or claims of novelty.
+The model system consists of a finite string world connecting the
+preceding mathematics to executable behavior, and an opaque
+validity-oracle control isolating construction access.
+
+The string world examines recognition languages, education,
+representation and repertoire construction. The opaque control
+examines search when candidate validity can be tested but its
+underlying structure is unavailable.
+
+These models isolate computational questions. They are not simulations
+of biological immune systems.
 
 The environment owns $X=\{0,1\}^\ell$, the true known class $S$, the education law $P_E$ and the class-conditional encounter laws $P_S$ and $P_T$. The educator receives only $S_n$, declared feature and matching rules, and permitted construction access. The evaluator uses ground truth to compute recognition performance; full-information controls must be explicitly identified.
 
