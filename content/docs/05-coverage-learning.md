@@ -1,5 +1,5 @@
 ---
-title: "Coverage, tolerance, and learning"
+title: "Chapter 5: Coverage, tolerance, and learning"
 weight: 50
 ---
 

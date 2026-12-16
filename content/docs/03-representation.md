@@ -1,5 +1,5 @@
 ---
-title: "Positive and complementary representations"
+title: "Chapter 3: Positive and complementary representations"
 weight: 30
 ---
 

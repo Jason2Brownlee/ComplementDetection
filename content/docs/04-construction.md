@@ -1,5 +1,5 @@
 ---
-title: "Education, synthesis, and search"
+title: "Chapter 4: Education, synthesis, and search"
 weight: 40
 ---
 

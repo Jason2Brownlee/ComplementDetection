@@ -3,7 +3,7 @@ EXTRA ?=
 PYTHON ?= python3
 
 SNAPSHOT_FILES = README.md PROJECT-INSTRUCTIONS.txt EDITION2-PROJECT-INSTRUCTIONS.txt Makefile \
-                 content/docs workflow models static/figures \
+                 content/_index.md content/docs workflow models static/figures \
                  $(EXTRA)
 
 .PHONY: zip server verify run figures

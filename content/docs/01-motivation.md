@@ -1,5 +1,5 @@
 ---
-title: "Motivation and biological abstraction"
+title: "Chapter 1: Motivation and biological abstraction"
 weight: 10
 ---
 

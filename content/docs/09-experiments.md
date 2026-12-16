@@ -1,5 +1,5 @@
 ---
-title: "Predictions, reproduction, and experiments"
+title: "Chapter 9: Predictions, reproduction, and experiments"
 weight: 90
 ---
 

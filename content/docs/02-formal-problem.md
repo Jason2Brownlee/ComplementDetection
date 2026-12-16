@@ -1,5 +1,5 @@
 ---
-title: "The recognition problem"
+title: "Chapter 2: The recognition problem"
 weight: 20
 ---
 

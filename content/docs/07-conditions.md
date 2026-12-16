@@ -1,5 +1,5 @@
 ---
-title: "A framework of suitability conditions"
+title: "Chapter 7: A framework of suitability conditions"
 weight: 70
 ---
 

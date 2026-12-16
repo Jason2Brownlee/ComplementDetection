@@ -1,5 +1,5 @@
 ---
-title: "A minimal computational model system"
+title: "Chapter 8: A minimal computational model system"
 weight: 80
 ---
 

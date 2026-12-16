@@ -1,5 +1,5 @@
 ---
-title: "Architecture and lifecycle economics"
+title: "Chapter 6: Architecture and lifecycle economics"
 weight: 60
 ---
 
