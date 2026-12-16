@@ -67,7 +67,7 @@ $$
 
 In this case, the known class can be characterized entirely by the conjunction of its local projection constraints.
 
-The equality says that an object satisfying every local constraint must actually belong to the known class. If additional objects satisfy all the constraints, those objects cannot be soundly recognized through the specified local observations alone.
+The equality says that an object satisfying every local constraint must actually belong to the known class. If additional objects satisfy all the constraints, no individual site can provide a sound target witness for those objects, and combining such witnesses through logical OR cannot recognize them. Combining the underlying observations or using a different aggregation mechanism may nevertheless reveal distinctions that no individual site can establish.
 
 Return to the complete-exposure three-bit example of §3.2 and Panel B of Fig. F14. Imagine that the first site observes the first two bits and the second site observes the last two bits. The known class remains $S=S_n=\{000,011,101\}$.
 
@@ -247,8 +247,6 @@ This is a deterministic failure-count result, not an assumption of statistically
 In the distributed three-bit example, object $110$ has two witnesses, so its alert survives removal of either one of the two sites. Objects $010$ and $111$ each have only one witness and can lose recognition if the corresponding site is removed. Objects $001$ and $100$ have no witnesses to protect.
 
 This distinction separates redundancy from coverage. Replicating or distributing useful recognition information can make an existing distinction more resistant to failure. It does not necessarily enlarge the set of distinguishable objects.
-
-Redundancy can protect an existing witness against site failure. It cannot create a witness for an object that is structurally indistinguishable at every site.
 
 The result also does not cover malicious reports, correlated infrastructure failures or the availability of a final decision service.
 

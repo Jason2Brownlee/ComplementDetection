@@ -14,8 +14,8 @@ Baseline: researcher reports the completed v1 manuscript is tagged. The supplied
 | ED04 | Complete — applied ED04b material and publication architecture confirmed in the ED05 snapshot |
 | ED04a | Complete — applied Chapters 6–7 edits and STATUS handoff confirmed in the ED04b snapshot |
 | ED04b | Complete — applied Chapters 8–10, populated Appendix B, Appendix D decision and relocated numerical tables confirmed in the ED05 snapshot |
-| ED05 | Targeted evidence strengthening and preceding integration edits confirmed; fine-grained recorded evidence and result-home reconciliation completed; four minor editorial corrections proposed; separate uninterrupted whole-book reader and reviewer traversals remain outstanding |
-| EG1 | Pending resolution of the remaining ED05 sequential-reading requirement; explicit approval required |
+| ED05 | Targeted evidence strengthening, integration edits and four closure-review corrections confirmed in the EG1 snapshot; recorded evidence and result-home reconciliation completed; separate uninterrupted whole-book reader and reviewer traversals remain outstanding unless explicitly resolved by the researcher |
+| EG1 | Partial independent gate review conducted; retained computational evidence and figure regeneration verified; minor editorial corrections proposed; final preservation and reader-review verification incomplete; recommendation REVISE; explicit researcher approval required |
 
 ## Baseline invariants
 
@@ -35,8 +35,8 @@ Ten chapters plus glossary and references; thirteen reviewed publications record
 - ED02: applied biological orientation, bounded source strengthening and canonical recognition-map grammar confirmed in the ED03a snapshot. The L17 bibliography entry, Appendix C mappings, glossary additions, F13/F14 sources and figure ownership are present. The expanded snapshot inspection identified no consequential inconsistency requiring scientific reopening. The final whole-book preservation audit remains reserved for ED05 and EG1.
 - ED03 is divided into two sequential bounded passes to keep the manual editing responses manageable. ED03a covers Chapter 3 and §§4.1–4.3 and establishes Appendix A where useful. ED03b covers §§4.4–4.5 and Chapter 5, extends or establishes Appendix A as necessary, and completes the ED03 integration and mathematical preservation review. Record each pass's dispositions, canonical appendix homes, figure changes and verification independently. ED04 remains pending until both passes are complete.
 - ED04: both bounded passes are complete. Applied Chapter 8–10 edits, Appendix B at weight 104, complete primary comparison tables, Appendix D omission and publication navigation were confirmed in the ED05 snapshot. The detailed application assessments and comparative table remain in Chapter 10. No additional Appendix A material is required.
-- ED05: named evidence investigation, applied integration edits, fine-grained reconciliation of recorded original ledger findings and v1 scientific dispositions, figure checks and retained numerical comparison checks completed. No confirmed consequential scientific omission was identified against the supplied preservation records. Apply the four minor closure-review corrections. The segmented reader and technical inspection did not satisfy the requirement for two separate uninterrupted paragraph-by-paragraph whole-book readings. Only that requirement remains outstanding unless the researcher explicitly accepts the completed segmented inspection as an alternative. Do not repeat the completed preservation, literature, numerical or figure checks without a relevant change or specific identified defect. EG1 remains pending resolution of the sequential-reading requirement.
-- EG1: final independent reader/scientific review and explicit researcher approval. No second-edition release or tag before approval.
+- ED05: named evidence investigation, integration edits, fine-grained reconciliation of recorded original ledger findings and v1 scientific dispositions, figure checks and retained numerical comparison checks completed. The four closure-review manuscript corrections are present in the EG1 snapshot. The separate uninterrupted reader and skeptical reviewer traversals remain outstanding unless the researcher explicitly accepts the completed segmented inspections as an alternative.
+- EG1: a partial independent gate assessment was conducted at the researcher's request. No confirmed consequential scientific omission or need for scientific reopening was identified in the inspected material. The actual tagged v1 manuscript is unavailable, and exhaustive independent preservation and paragraph-level reader verification remain incomplete. Complete or explicitly resolve the remaining verification requirements before approval. Preserve completed computational checks and do not repeat them without a relevant change. No second-edition release or tag before explicit approval.
 
 ## Result-home inventory
 
@@ -1056,3 +1056,81 @@ The only outstanding ED05 requirement is the separate uninterrupted whole-book r
 Recommendation: narrow the remaining work to that sequential-reading requirement. Do not mark ED05 complete or begin EG1 until the requirement is satisfied or explicitly resolved by the researcher.
 
 Preserve the v1 tag. EG1 and any second-edition freeze require explicit researcher approval.
+
+## EG1 — Partial independent reader and scientific release review
+
+### Snapshot and preceding-task confirmation
+
+The authoritative ZIP was extracted and passed its archive integrity check. The active ten chapters, landing page, glossary, bibliography, populated Appendices A–C, edition2 workflow, inherited and new evidence records, fourteen SVG figures, reference implementation and retained computational evidence are present. Appendix D remains deliberately omitted because the detailed application assessments remain published in Chapter 10.
+
+The four preceding ED05 closure-review manuscript corrections are present. The separate uninterrupted whole-book reader and skeptical reviewer traversals remain outstanding; the EG1 request is not treated as an implicit waiver of that requirement.
+
+The actual tagged v1 manuscript, Git metadata and original source publications are unavailable in the supplied snapshot. Preservation assessment uses the recorded v1 scientific inventory, inherited evidence ledger, current manuscript, model sources and retained experiment artifacts.
+
+### Reader and scientific findings
+
+The inspected manuscript establishes a coherent progression from biological motivation and formal recognition foundations through representation, construction, coverage, architecture, suitability conditions, computational evidence and conditional applications.
+
+The canonical recognition map and finite examples provide a consistent explanatory vocabulary. Biological selection and operational immune response remain distinct. Information access, representation, construction, deployment and decision policy remain separate analytical dimensions.
+
+The inspected scientific material retains the central recognition identities, mathematical derivations, exact counterexamples, construction alternatives, structural and information limitations, lifecycle accounting, source-specific qualifications and conditional conclusions. No confirmed consequential scientific omission or substantive claim requiring scientific reopening was identified in the inspected material.
+
+Appendix C contains substantive published source assessments, including the original full-length language corrections, coverage normalization derivation, methodological cautions, allocation limitations, compilation qualifications and distributed-application evidence. Appendix B contains the detailed executable contracts, verification domains, complete primary comparisons, uncertainty and provenance records. The five conditional application assessments remain published in Chapter 10.
+
+These findings are bounded to the inspected material and recorded preservation baseline. They do not establish an exhaustive independent comparison with the actual v1 manuscript or a complete paragraph-by-paragraph reconciliation of every original source assessment.
+
+### Verification performed
+
+- Archive integrity and presence of the active manuscript, workflows and retained scientific artifacts checked.
+- All three source SHA-256 values in the R-T10-01 execution metadata match the supplied model, test suite and experiment runner.
+- All 69,632 raw stochastic trial records parsed, comprising 57,344 E01 and 12,288 E02 records.
+- Every raw trial identifier and assigned seed checked against the retained configuration schedule.
+- All fourteen E01 rational predictions independently reconstructed from weighted window marginals.
+- All twelve E02 rational predictions independently reconstructed using finite-state probability propagation.
+- All 26 primary measured means, sample standard deviations and standard errors reconstructed and matched to the retained summaries.
+- All 45 descriptive storage summary groups reconstructed and matched to the retained summaries.
+- All 26 primary comparisons satisfy their prespecified uncertainty tolerances; the largest normalized discrepancy is approximately 0.60218 for intermediate-survival completion probability.
+- The four exact recognition controls independently reconstructed, with matching object decisions, error counts and total indexed probes.
+- Retained E02 detector entries checked for sample validity; recorded completion states, retained lengths, proposal counts and attainable matching-test costs checked.
+- All fourteen SVG sources parsed successfully, with title, description and manuscript references present.
+- Both figure generators executed in a temporary project copy; generated figure files agree byte-for-byte with the supplied files.
+- All fourteen figures visually inspected at nominal width. F13 and F14 additionally inspected using grayscale previews at approximately 145 mm equivalent display width.
+- Author-year citation scan found corresponding bibliography entries. Explicitly numbered appendix references checked against existing section headings.
+
+No stochastic experiment, full model-verification suite, original random-stream replay, new model family, original-source reinspection, Hugo check or scientific reopening was performed.
+
+### Proposed editorial corrections
+
+| Published home | Disposition |
+|---|---|
+| §6.1 | Clarify that the local-witness limitation concerns individual sound local predicates combined through OR, not arbitrary joint use of the underlying observations |
+| §B.7.3 | Distinguish the documented repository execution procedure from the runner arguments independently established by retained metadata |
+| §6.1 | Optional deletion of one redundant explanation of redundancy and structural recognition limitations |
+| Other published material | Retain pending completion of the remaining gate inspection |
+| Models, tests, experiment artifacts, F01–F14 and figure generators | Retain unchanged |
+
+The proposed edits do not change any scientific result, mathematical assumption, experiment contract or application conclusion.
+
+### Gate blockers and residual limitations
+
+The actual tagged v1 manuscript is unavailable. An exhaustive independent preservation comparison against that manuscript cannot be certified from the recorded result-home inventory alone. Supply the tagged snapshot or explicitly accept the documented inventory and inherited evidence ledger as the preservation baseline.
+
+The outstanding ED05 sequential reader and skeptical reviewer requirement remains unresolved. This EG1 pass used segmented manuscript and source-record inspection and does not claim two uninterrupted whole-book readings.
+
+The independent EG1 paragraph-level preservation and reader inspection remains incomplete. The remaining twelve figures have not received a complete grayscale print-scale visual inspection during this pass.
+
+The original pre-run verification log remains empty. The original execution runtime, random-number streams and individual rejected candidate identities remain unavailable for complete reconstruction. The inherited publication-inspection limitations remain in force, including the unavailable L18 rendered figure panels.
+
+These are verification and provenance limitations, not evidence that the retained mathematical or computational results are incorrect.
+
+### Proposed decision and next eligible action
+
+Recommendation: REVISE, withhold final second-edition release approval.
+
+Apply the two substantive wording corrections and, optionally, the redundant-paragraph deletion.
+
+The next eligible action is a bounded EG1 completion review using a fresh authoritative second-edition ZIP and, preferably, the actual tagged v1 manuscript. Resolve the outstanding sequential-reading requirement explicitly. Concentrate on the remaining preservation comparison, reader inspection and incomplete print-scale figure checks rather than repeating the verified computational evidence reconstruction.
+
+No new literature investigation, experimental program, application expansion or scientific reopening is justified by the present findings.
+
+Do not record gate approval, change the edition version or freeze or tag a second edition until the researcher explicitly approves the completed gate. Preserve the v1 tag and original evidence.

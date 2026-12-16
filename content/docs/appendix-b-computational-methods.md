@@ -633,13 +633,13 @@ Implementation-dependent reachable-byte measurements in the deterministic plan m
 
 Run R-T10-01 is the retained execution of protocol T09-v1.
 
-The original repository-level execution command was:
+The documented repository-level procedure for the original execution was:
 
 ```sh
 make run
 ```
 
-The Makefile defines a verification step followed by execution of the experiment runner. It refuses to overwrite an existing run directory or verification log.
+The Makefile defines a verification step followed by execution of the experiment runner. It refuses to overwrite an existing run directory or verification log. The retained execution metadata establishes the runner's arguments, but does not independently record the parent invocation through the Makefile.
 
 The command recorded in the execution metadata, from the `models` directory, is:
 
