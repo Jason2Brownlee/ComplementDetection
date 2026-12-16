@@ -1,11 +1,24 @@
+# gitignore
 
+# mac
+.DS_Store
+
+# python
+.pytest_cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+
+# hugo
 public
-dist
 tmp
 resources
 bin
 .hugo_build.lock
-
-.DS_Store
 dev
+
+# artifacts
 /complement-detection.zip
+dist
+build
