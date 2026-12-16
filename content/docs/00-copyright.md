@@ -1,6 +1,6 @@
 ---
 title: "Copyright"
-weight: -1
+weight: 6
 ---
 
 **Complement Detection: Foundations and Model Systems**

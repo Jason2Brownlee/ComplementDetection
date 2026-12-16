@@ -1,6 +1,6 @@
 ---
 title: "Introduction"
-weight: 1
+weight: 9
 ---
 
 How can a system recognize unfamiliar objects when it knows something about what is normal, but cannot enumerate everything that might fall outside that knowledge?

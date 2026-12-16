@@ -2,7 +2,7 @@
 title: "Complement Detection"
 ---
 
-# Complement Detection: Foundations and Model Systems
+## Complement Detection: Foundations and Model Systems
 
 **Jason Brownlee**
 

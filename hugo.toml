@@ -23,4 +23,4 @@ theme = 'hugo-book'
 [params]
   BookPortableLinks = true
   BookSearch = false
-  BookBreadcrumbs = true
+  BookBreadcrumbs = false
