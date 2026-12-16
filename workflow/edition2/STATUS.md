@@ -1170,3 +1170,23 @@ Recommendation: accept this bounded publication refinement and retain the previo
 An unnumbered copyright page, content/docs/00-copyright.md, precedes the introduction and establishes authorship, copyright, publication information, accompanying material availability, and the educational and exploratory scope of the work. Separate licensing terms for the manuscript and computational materials remain subject to researcher confirmation. No scientific content or chapter numbering is changed.
 
 An unnumbered About the Author page, content/docs/13-about-the-author.md, is added after the bibliography. It describes the author's academic qualifications, doctoral research in artificial immune systems, software engineering experience, technical publications, and educational work. Biographical information is supported by the author's personal website and doctoral research archive. No scientific content or chapter numbering is changed.
+
+## Plain-language synthesis and practical interpretation
+
+A bounded reader-experience refinement adds a plain-language synthesis layer to the existing scientific narrative.
+
+The unnumbered page *What We Know* presents the principal findings, conditional engineering opportunities, and important limitations before the introduction. The introduction establishes a shorter reading path, and the book landing page provides direct access to the preface, summary, and introduction.
+
+All ten numbered chapters retain their original opening questions and gain short previews of their answers and closing sections entitled *What this means in practice*. Three additional grounding passages in Chapters 4 and 5 consolidate related findings at particularly demanding points in the mathematical argument.
+
+The unnumbered closing page *A Final Word on Negative Selection* provides an accessible practical and personal synthesis after Chapter 10 and before Appendix A. It returns to the motivation established in the preface, identifies worthwhile opportunities for investigating negative selection, and encourages informed exploration rather than uncritical adoption or dismissal of the mechanism.
+
+The additions distinguish complementary representation, negative education, and distributed deployment. They emphasize the positive possibilities of empirical construction, representation economy, recognition beyond observed examples, and preparation of local recognition capabilities while preserving information limits, construction and coverage constraints, strong alternatives, and the absence of established application-level comparative superiority.
+
+The publication structure and writing conventions are recorded in the second-edition plan and style guide. No additional editorial task sequence is introduced.
+
+All existing scientific material remains in its original published location. No mathematical result, model assumption, counterexample, experiment contract, source assessment, figure, table, computational artifact, or scientific conclusion is removed or replaced by this refinement.
+
+No new experiment, model family, source investigation, or scientific reopening is required. Acceptance of this refinement does not resolve the outstanding EG1 verification requirements or authorize a second-edition freeze.
+
+Recommendation: accept the reader-experience refinement after checking its integration into the manuscript, then proceed to the previously identified bounded EG1 completion review.

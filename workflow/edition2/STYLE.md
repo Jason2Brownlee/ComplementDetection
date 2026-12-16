@@ -121,9 +121,32 @@ Maintain separate responsibilities for the repository landing page, website home
 - `README.md` is the public GitHub repository landing page. Lead with a prominent link to the online book, briefly describe its subject, and link to the manuscript, computational documentation, results, figures, and editorial records. Do not reproduce detailed computational procedures or internal project history.
 - `content/_index.md` is the website homepage and digital title page. Include the full book title, author, publication information, reading link, repository link, and recommended citation in human-readable and BibTeX formats.
 - `content/docs/_index.md` is the book landing page. Include the full book title, author, publication information, an engaging standalone synopsis suitable for a book catalog, and a link to begin reading.
-- `content/docs/00-introduction.md` is the unnumbered introduction and the beginning of the manuscript. Establish the central motivation, intended audience, reading guide, organization, scientific posture, and routes to technical supporting material.
+- `content/docs/00-summary.md` is the unnumbered whole-book synthesis, *What We Know*. Present the principal findings, opportunities, and limitations in accessible language before the introduction.
+- `content/docs/00-introduction.md` is the unnumbered introduction and reading guide. Establish the central motivation, intended audience, alternative reading paths, organization, scientific posture, and routes to technical supporting material.
+- `content/docs/10-conclusion.md` is the unnumbered closing synthesis, *A Final Word on Negative Selection*. Bring together the practical implications of the book, identify worthwhile opportunities for investigation, and return to the personal motivation established in the preface.
 
 The website and book landing pages are promotional and navigational front matter, not manuscript chapters. The unnumbered introduction is part of the manuscript and should be retained in future book formats.
 
 Preserve the numbering of the ten main chapters and their existing scientific identifiers. Keep publication metadata and citation information consistent across the public entry points. Record only confirmed publication dates, editions, and identifiers.
+
+
+## Plain-language synthesis and practical interpretation
+
+The book should support a shorter reading path that conveys its principal conclusions without requiring readers to work through every mathematical derivation. This path supplements, rather than replaces, the complete scientific argument.
+
+Retain each numbered chapter's opening question. Immediately follow it with a short paragraph that previews the answer in ordinary language. State the principal finding and its meaningful qualifications rather than merely describing the chapter's contents.
+
+End each numbered chapter with `## What this means in practice {#practical-meaning}`. Explain what the chapter established, why it matters, and how the reader might use the insight. Prefer natural prose over repetitive summary lists. Where appropriate, identify a promising engineering opportunity alongside the conditions and limitations that govern it.
+
+Use occasional short grounding passages within particularly demanding chapters to consolidate related findings before continuing the technical argument. Add these only where they materially improve comprehension.
+
+The front synthesis, chapter previews, practical interpretations, and closing synthesis should require no mathematical notation or specialist background. Use familiar language without weakening scientific qualifications. Link to canonical chapters and results where helpful.
+
+Maintain a constructive and curious posture. Readers are interested in these mechanisms because they see potential in them. Explain not only why an approach may fail or why an alternative may be preferable, but also what makes the mechanism attractive, which properties would justify exploring it, and how the findings can guide a useful implementation.
+
+Distinguish viable mechanisms from established comparative advantages. Treat engineering opportunities as conditional where application evidence is absent. Do not introduce unsupported positive claims merely to balance limitations.
+
+The whole-book closing synthesis may adopt a more personal voice consistent with the preface. It should leave the reader with both an appreciation of the original idea and practical judgment about when and how to investigate it.
+
+Use ordinary Markdown paragraphs and headings rather than theme-specific callout boxes. Preserve the portability of the shorter reading path to web, print, PDF, and electronic book formats.
 

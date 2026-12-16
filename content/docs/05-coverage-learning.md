@@ -5,6 +5,8 @@ weight: 50
 
 *What determines whether surviving detectors recognize useful targets without incorrectly recognizing known objects?*
 
+A collection of educated recognizers can respond usefully to unfamiliar objects, particularly when the recognition mechanisms capture properties shared by many objects. But surviving education is only the beginning. Useful recognition depends on what the detectors can distinguish, which candidates are obtained, and whether education prepares them for the encounters that matter.
+
 ## 5.1 Surviving is not detecting {#sec-5-1}
 
 Consider a system that has successfully obtained its requested repertoire. Every retained detector has passed the education tests. Does this mean that the system will recognize the objects we want it to recognize?
@@ -453,6 +455,8 @@ This is an analytical illustration, not an additional executable model or experi
 
 [Appendix C, §C.7.1](appendix-c-scientific-evidence.md#sec-c-7-1), examines the broader allocation model, including its cross-reactivity assumptions, cost-function dependence and the distinction between an optimum and the ability of population dynamics to reach it.
 
+We have now seen that a collection of recognizers is more than a collection of acceptable candidates. Its usefulness depends on what those candidates recognize, how their capabilities overlap, how often different encounters occur, and which recognizers are available to examine them. This gives us several ways to improve a system besides simply making the collection larger. It also helps us distinguish problems that additional recognizers can solve from those that require a different recognition mechanism or better information.
+
 ## 5.3 Limits of replication and calibration {#sec-5-3}
 
 ### Independent repertoires
@@ -715,3 +719,18 @@ The appropriate explanation for a recognition improvement therefore depends on w
 These components can interact, but their contributions should not be conflated. For example, a better decision threshold may improve discrimination without changing education, while a constructive sampler may reproduce the recognition distribution of rejection without performing repeated screening.
 
 Evidence that an educated repertoire learns is therefore not, on its own, evidence that negative education is the preferable way to construct it.
+
+## What this means in practice {#practical-meaning}
+
+One of the most exciting possibilities of negative education is that a recognizer may respond to objects that were never encountered during its construction. A collection of recognizers can therefore prepare for a variety of future encounters without having to enumerate them in advance.
+
+To make this work, we need recognizers whose behavior captures meaningful properties of the problem. We also need education examples that help us eliminate inappropriate recognition without unnecessarily losing useful capabilities.
+
+When evaluating a collection, measure what it recognizes rather than simply how many detectors survived. Where suitable evaluation information is available, examine both its ability to tolerate acceptable behavior and its ability to detect objects of interest.
+
+If something important is missed, investigate why. Perhaps the right detector was not generated, perhaps it was not retained in the deployed collection, or perhaps none of the available detectors can make the required distinction. Each explanation suggests a different improvement.
+
+The useful insight is that recognition quality can be engineered. Candidate generation, education, recognition mechanisms, repertoire composition, and decision policies all provide opportunities for improvement.
+
+Understanding their separate contributions gives us a better chance of building a system that does something useful with the detectors it has acquired.
+

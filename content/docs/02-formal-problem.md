@@ -5,6 +5,8 @@ weight: 20
 
 *What does a recognition system actually know, and what can it infer about objects it has never encountered?*
 
+Examples of acceptable behavior can provide a useful starting point for recognition, even when examples of undesirable behavior are unavailable. However, what we have observed is not the same as everything that is acceptable. The key to making progress is to understand what our observations, assumptions, and recognition mechanisms allow us to distinguish.
+
 ## 2.1 Objects and recognizers {#sec-2-1}
 
 Suppose we want a system to recognize unfamiliar patterns in software execution. We first need to distinguish two things: the execution patterns that can occur and the mechanisms we can construct to recognize them.
@@ -443,4 +445,18 @@ Third, learning a region that contains most normal probability mass does not est
 The method of Schölkopf et al. (1999) establishes a substantive direct alternative, not a universal performance ranking. For the finite model in [Chapter 8](08-model-system.md), exact direct constraint checks provide the primary matched-language comparator. A kernel-based model is relevant only when its additional representational flexibility addresses a specified comparison question.
 
 [Appendix C, §C.5.2](appendix-c-scientific-evidence.md#sec-c-5-2), identifies the statistical results and assumptions in the original technical report, including the limits of interpreting probability-coverage guarantees as operational recognition performance.
+
+## What this means in practice {#practical-meaning}
+
+Suppose you want to recognize unusual behavior in a system, but all you have are examples of ordinary behavior. You have a useful starting point, but not a complete description of the problem.
+
+The encouraging possibility is that these examples may reveal regularities that extend beyond the individual observations. A suitable recognizer can exploit those regularities when it encounters something new. Negative education is one way of using this information.
+
+Before choosing an algorithm, think carefully about what your system can observe, which properties distinguish acceptable behavior from behavior of interest, and what additional assumptions you are willing to make.
+
+Also decide what a recognition event should mean. An unfamiliar observation might justify further investigation rather than immediate rejection. In some applications, this is already a useful outcome.
+
+The central lesson is that better recognition often begins with a better formulation of the problem. Additional observations, a more informative representation, or a different decision policy may accomplish something that a larger collection of detectors cannot.
+
+This applies to negative selection just as it does to other learning methods.
 

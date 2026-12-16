@@ -5,6 +5,8 @@ weight: 60
 
 *When can local recognition, preparation and renewal improve the economics of an operating system?*
 
+Preparing recognition capabilities in advance and placing them close to future observations can offer important engineering advantages. Local recognition may reduce communication, distribute computation, and allow a system to respond without consulting a central service for every encounter. Whether these advantages are realized depends on the information available locally and the cost of maintaining useful recognition over time.
+
 ## 6.1 Local evidence {#sec-6-1}
 
 The preceding chapters have concentrated on what recognizers can distinguish and how they can be constructed. An operating system introduces another question: where should recognition take place?
@@ -644,4 +646,19 @@ None of these architectural mechanisms requires negative education as its constr
 The relevant comparison is therefore between complete feasible systems, not between isolated biological and conventional mechanisms. No comparative architectural superiority has been established for a consequential real application.
 
 [Chapter 7](07-conditions.md) brings these architectural considerations together with the representation, construction and learning results of [Chapter 3](03-representation.md), [Chapter 4](04-construction.md) and [Chapter 5](05-coverage-learning.md) to form a practical framework for choosing and evaluating recognition systems.
+
+
+## What this means in practice {#practical-meaning}
+
+A particularly attractive possibility inspired by the immune system is to prepare recognition capabilities before they are needed and distribute them throughout a system.
+
+Consider an application in which many components continuously observe their surroundings. If useful recognition can occur locally, the components may only need to communicate selected events rather than every observation. A local recognizer might also support a timely response when communication with a central service is expensive or unavailable.
+
+This is an opportunity worth investigating in systems with limited bandwidth, energy, or central processing capacity.
+
+The important design question is whether the available local observations are sufficient for the desired decisions. Some distinctions require information from several locations. A lack of local alerts does not necessarily establish that everything is acceptable.
+
+It is also worth considering how often the recognizers will be used and how they will be updated. Expensive preparation may be worthwhile when its results can be reused many times.
+
+Negative education may provide one way to prepare these recognition capabilities. But the architectural idea is valuable in its own right, and we can combine it with whichever construction mechanism best suits the problem.
 

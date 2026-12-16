@@ -31,7 +31,7 @@ Brownlee, J. (2026). *Complement Detection: Foundations and Model Systems*. http
   title        = {{Complement Detection: Foundations and Model Systems}},
   year         = {2026},
   month        = dec,
-  howpublished = {Online monograph},
+  howpublished = {Monograph},
   url          = {https://jasonbrownlee.me/ComplementDetection/}
 }
 ```

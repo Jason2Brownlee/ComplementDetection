@@ -33,4 +33,4 @@ The book concludes by examining a documented immune-inspired network intrusion d
 
 Written for curious computer scientists, software engineers, and technically minded readers, the book requires no specialist background in immunology. Mathematical arguments are developed alongside concrete examples, with extended derivations, computational methods, and critical scientific literature assessments available in the appendices.
 
-**[Start reading — Introduction](00-introduction.md)**
+**[Start with the preface](00-preface.md)** · **[Discover the principal findings — What We Know](00-summary.md)** · **[Read the introduction](00-introduction.md)**

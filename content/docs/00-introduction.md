@@ -19,6 +19,18 @@ This book develops the mathematical foundations of these distinctions, examines 
 
 The intended reader is a curious computer scientist, software engineer, or technically minded reader. No specialist background in immunology is assumed. Small finite examples connect the mathematical definitions to concrete recognition problems.
 
+### A shorter route through the book
+
+You do not need to work through every mathematical derivation to understand the ideas in this book or begin thinking about their applications.
+
+Start with [What We Know](00-summary.md), which presents the principal findings in ordinary language. Each numbered chapter begins with a question and a short preview of its answer, and ends with a section entitled *What this means in practice*. Together, these passages provide a shorter route through the argument, explaining what we have established and how it might inform the design of a recognition system.
+
+Finish with [A Final Word on Negative Selection](10-conclusion.md), which brings the practical lessons together and returns to the possibilities that make the original biological inspiration so appealing.
+
+The mathematical arguments, worked examples, computational experiments, and supporting appendices are available whenever you want to understand why a conclusion holds, which assumptions it depends on, or how it might apply to your own problem.
+
+Whether you read the book from beginning to end or initially follow this shorter route, the aim is the same: to understand the possibilities of complementary recognition and negative education well enough to make informed engineering choices.
+
 ### The idea and its foundations — Chapters 1–2
 
 What does biological negative selection establish, and what information does a computational recognizer actually possess?

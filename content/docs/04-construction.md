@@ -5,6 +5,8 @@ weight: 40
 
 *When should we discover valid detectors through screening, and when should we construct them directly?*
 
+Generate-and-test construction can be an attractive way to discover recognizers, particularly when their behavior is easier to test than to predict. When the recognition rules are accessible, however, we may be able to construct suitable candidates directly. The choice depends on what we can learn about candidates, how expensive testing is, and what we need the construction process to produce.
+
 ## 4.1 Screening candidates {#sec-4-1}
 
 Negative education generates candidates and rejects those that match the known-class education data. Its distinctive construction mechanism is empirical elimination rather than deliberate construction of valid recognizers.
@@ -105,6 +107,8 @@ A construction procedure that frequently fails to complete is not equivalent to 
 An exhausted proposal budget is also different from proof that no valid candidate exists. In the preceding example, the valid set contains two identities, yet construction usually fails to produce two retained entries within three draws.
 
 A construction interface should therefore distinguish successful completion, incomplete output and any independently established infeasibility. Treating every unsuccessful search as evidence of an empty valid set would confuse a limitation of construction effort with a limitation of the recognition language.
+
+It is worth pausing to appreciate the relationship with the preceding chapter. As education eliminates more candidates, the complementary representation may become smaller. Under a fixed proposal mechanism, however, the remaining candidates may become harder to discover through screening. We may therefore save resources at one stage of building a recognition system while spending more at another. Understanding this trade-off helps us decide where to invest our construction effort.
 
 ### Draws are not computational costs
 
@@ -513,6 +517,8 @@ Such an arrangement is an engineering possibility, not an established comparativ
 
 [Appendix C](appendix-c-scientific-evidence.md), [§C.3.1](appendix-c-scientific-evidence.md#sec-c-3-1)–[§C.3.2](appendix-c-scientific-evidence.md#sec-c-3-2), examines the construction and compilation results in their original scientific context, including complexity assumptions, distinct output contracts and a source-caption inconsistency.
 
+The alternatives we have examined exploit our ability to understand something about the recognition rules. This is good news for the engineer: we have several ways of obtaining useful recognition capabilities. But it also brings us to a particularly interesting question. What if we can generate recognizers and test their behavior, yet cannot readily determine how to design the ones we want? This is where the original idea of negative selection takes on renewed significance.
+
 ## 4.4 Opaque access: a rationale for selection {#sec-4-4}
 
 The preceding construction algorithms exploit known symbolic relationships between candidates and education observations.
@@ -717,5 +723,19 @@ Establishing such an advantage requires evidence about the particular applicatio
 The construction problem ends with a description of which recognizers have been obtained, how they were obtained and what resources that required. It does not yet tell us what those recognizers will accomplish during encounters.
 
 [Chapter 5](05-coverage-learning.md) therefore returns from candidate space to object space. We will examine the supports of retained detectors, determine which targets they can recognize, and investigate how incomplete exposure and finite recognition resources affect that behavior. [Chapter 6](06-architecture-economics.md) then considers whether the complete construction and deployment arrangement is economical over its lifetime.
+
+## What this means in practice {#practical-meaning}
+
+Imagine that you need a collection of recognizers but do not know how to design them. If you can generate candidates and reliably test whether they behave acceptably, you already have the ingredients for a simple construction mechanism.
+
+This can be a perfectly reasonable engineering approach. When candidates are cheap to produce and test, acceptable candidates are sufficiently common, and the required collection is modest, there may be little reason to build a sophisticated construction algorithm.
+
+The approach becomes particularly interesting when candidate behavior is difficult to predict. In that situation, empirical testing may provide knowledge that is otherwise difficult to obtain. Selection can help us discover recognition capabilities rather than requiring us to specify their design in advance.
+
+On the other hand, when we have access to useful structural information, we should take advantage of it. Direct construction, informed search, and combinations of deliberate design and screening may provide better routes to the desired recognizers.
+
+Also ask whether individually instantiated recognizers are actually required. Sometimes a direct recognition procedure can provide the same answers.
+
+The opportunity is to use selection where discovery is easier than design, while exploiting structure wherever it is available.
 
 

@@ -5,6 +5,8 @@ weight: 10
 
 *What can the development of immune recognition teach us about constructing computational recognizers through selective elimination?*
 
+The immune system illustrates a remarkable possibility: useful recognition capabilities can be developed through generation, testing, and selection rather than deliberate design alone. For the engineer, this suggests several ways of building recognition systems. The opportunity lies in understanding which parts of the biological mechanism are useful for a particular problem, rather than attempting to reproduce the mechanism in its entirety.
+
 ## 1.1 The original intuition {#sec-1-1}
 
 Imagine designing a recognition system that must operate in a world containing objects it has never encountered. You can supply examples of ordinary behavior, but you cannot provide a complete catalogue of everything that might eventually require attention. How could such a system prepare itself for the unexpected?
@@ -183,3 +185,15 @@ The computational question is whether we can exploit some of these properties un
 In particular, the ability to generate recognizers is not the same as the ability to generate useful recognizers. Tolerance to observed examples is not necessarily tolerance to the true known class. Recognition of an object is not necessarily sufficient evidence for a final decision.
 
 [Chapter 2](02-formal-problem.md) develops a small recognition world in which these distinctions can be seen directly. That world will recur throughout the book, allowing us to examine representation, construction, coverage and deployment separately before considering how they interact.
+
+## What this means in practice {#practical-meaning}
+
+The exciting idea we take from the immune system is that we may not need to design every recognition capability deliberately. If we can generate diverse candidates and test their behavior, we may be able to discover useful recognizers through selection.
+
+There are three ideas here that an engineer can explore independently. We can describe what lies outside a known class. We can construct recognizers by eliminating unsuitable candidates. And we can organize recognizers so that they are available where and when they are needed.
+
+We might use all three ideas in a system, or we might find that only one provides a worthwhile advantage.
+
+When considering an immune-inspired approach, start by identifying what is difficult about your recognition problem. Perhaps it is hard to design individual recognizers, expensive to represent acceptable behavior, or impractical to process every observation centrally. Each of these difficulties suggests a different opportunity.
+
+Biology has given us an interesting collection of mechanisms to investigate. We can be selective about which ones we adopt.

@@ -5,6 +5,8 @@ weight: 100
 
 *Which properties of complement detection might transfer to real engineering systems, and what evidence would justify that transfer?*
 
+The opportunities for using these ideas depend on the properties of the application. Complementary representations may be economical, local recognition may reduce communication, and empirical selection may help us discover recognizers that are difficult to design. Examining these possibilities separately reveals where negative selection is especially interesting and where related ideas may be useful without it.
+
 ## 10.1 Transfer by properties, not analogy {#sec-10-1}
 
 To transfer an idea from the immune system to engineering, begin with the three separate decisions in [Chapter 7](07-conditions.md): which region to represent, how to construct recognizers and where to deploy them. Match the information, representation, construction and deployment constraints of the model to independently justified properties of the application, rather than relying on biological resemblance.
@@ -373,4 +375,20 @@ The biological inspiration remains valuable because it draws attention to a rema
 That possibility is particularly interesting when the behavior of a candidate recognizer is easier to test than to predict or construct deliberately. It is less compelling when the same recognition behavior can be obtained more economically from accessible structure.
 
 Understanding these conditions gives the metaphor a more precise meaning. Rather than treating the immune system as a ready-made computational solution, we can use its mechanisms to discover distinct engineering questions and examine when their answers matter.
+
+## What this means in practice {#practical-meaning}
+
+If you want to use negative selection, look for a problem in which discovering a useful recognizer is potentially easier than designing one.
+
+Molecular recognition provides an especially interesting example. We may be able to generate candidate molecules and test their binding behavior even when we cannot accurately predict that behavior from their sequences. A configurable physical recognition mechanism might present a similar opportunity.
+
+These are worthwhile directions to investigate because of the nature of the construction problem, not simply because they resemble the immune system.
+
+Other applications may benefit from different parts of the idea. Software invariant discovery illustrates the connection with filtering candidate constraints. Distributed fault detection highlights the value of recognition close to where observations occur. Chemical sensing raises interesting questions about how individual recognizers can contribute to collective recognition.
+
+In each case, begin with a small assessment of the properties that make the proposed approach attractive. Establish whether the required recognition behavior is achievable, whether the construction process is affordable, and whether the resulting system offers something valuable compared with feasible alternatives.
+
+The findings in this book give us a basis for identifying these opportunities. They do not guarantee success, but they help us pursue the idea with a clearer understanding of what success would require.
+
+[Continue to A Final Word on Negative Selection](10-conclusion.md).
 

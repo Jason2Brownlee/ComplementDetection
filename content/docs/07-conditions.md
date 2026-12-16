@@ -5,6 +5,8 @@ weight: 70
 
 *How can we decide whether complementary recognition, negative education or distributed deployment is appropriate for a particular problem?*
 
+We can make the choice much more manageable by separating three questions: what should we represent, how should we obtain the recognizers, and where should we use them? A problem may strongly favor one of these immune-inspired ideas without favoring the others. Examining the requirements separately allows us to identify worthwhile opportunities and combine them with conventional engineering approaches.
+
 ## 7.1 The three decisions {#sec-7-1}
 
 Suppose an engineer has a recognition problem for which examples of acceptable behavior are readily available, but examples of unacceptable or unfamiliar behavior are difficult to obtain. Should the engineer adopt an immune-inspired architecture?
@@ -354,4 +356,20 @@ The mathematical results establish several of these relationships exactly under 
 [Chapter 8](08-model-system.md) and [Chapter 9](09-experiments.md) examine selected parts of the framework computationally. A small finite string system allows the recognition outcomes of different representations and construction methods to be checked exactly. An opaque validity-oracle control isolates the search for one verified valid candidate when candidate validity cannot be inferred from accessible structure.
 
 These models are deliberately limited. Their value is that the relevant mechanisms, predictions and outcomes can be separated clearly before considering the more complicated question of transferring them to an application.
+
+## What this means in practice {#practical-meaning}
+
+If you have been reading this book with a particular application in mind, you now have a way to examine that application.
+
+Start with the recognition problem rather than the algorithm. Identify what you can observe, what should be tolerated, and which unfamiliar encounters you would like the system to recognize.
+
+Then look for opportunities. Would describing what lies outside the known class simplify the representation? Could you discover useful recognizers through testing when deliberate design is difficult? Would preparing and distributing recognition capabilities help the system operate more economically?
+
+You do not need affirmative answers to all three questions. One worthwhile advantage may be enough to justify exploring a particular mechanism.
+
+Compare that mechanism with other feasible ways of achieving the same outcome. If direct construction works better than screening, use it. If local recognition is valuable but complementary representation offers no advantage, retain the local architecture.
+
+The framework is intended to help you discover useful designs, not merely reject unsuitable ones. It also helps identify the most important uncertainty to resolve before investing in a larger implementation.
+
+A good outcome might be a negative selection system, a hybrid system, or a conventional system that incorporates one particularly useful immune-inspired idea.
 

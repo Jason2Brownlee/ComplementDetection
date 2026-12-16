@@ -5,6 +5,8 @@ weight: 90
 
 *Which mathematical predictions are verified by computation, and what do those results leave unresolved?*
 
+The computational results support the mathematical predictions about representation size, candidate survival, and finite-budget construction. This gives us confidence in the selected relationships established by the models. It also helps us understand which questions have been answered and which still require evidence from the particular application we wish to build.
+
 ## 9.1 Evidence types {#sec-9-1}
 
 Suppose a mathematical model predicts that a particular education process will leave an average of five absent patterns. We can implement the process, repeat it and compare the measured average with the prediction.
@@ -448,4 +450,17 @@ The exact controls also establish what these results do not resolve: missing inf
 The next question is not whether these mechanisms can be implemented. They can. It is whether a particular application possesses the properties that make one mechanism preferable to another. [Chapter 10](10-applications.md) examines that question using a documented immune-inspired network recognition system.
 
 
+## What this means in practice {#practical-meaning}
+
+The encouraging result of these experiments is that several important aspects of complement detection can be understood and predicted.
+
+Under the specified models, we can explain how exposure changes the relative sizes of positive and complementary lists. We can estimate the effort required to discover surviving detectors and the chance of obtaining a requested collection within a limited construction budget.
+
+These relationships give an engineer something useful to work with. Rather than choosing a repertoire size or construction budget entirely by trial and error, we can begin with an understanding of the quantities that influence the outcome.
+
+The exact controls also help us identify problems that additional computation will not necessarily solve, such as recognition mechanisms that cannot distinguish certain objects.
+
+What remains is to establish whether the assumptions behind these results describe the application of interest. That requires evidence about its recognition behavior, construction costs, available alternatives, and operating requirements.
+
+The experiments provide a foundation for that investigation. We are no longer relying solely on the appeal of the biological metaphor: we have mathematical relationships, working implementations, and computational evidence with which to examine specific engineering proposals.
 

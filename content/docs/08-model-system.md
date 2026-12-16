@@ -5,6 +5,8 @@ weight: 80
 
 *How can small computational models isolate and verify the mechanisms developed in the preceding chapters?*
 
+A small recognition world lets us examine ideas that would be difficult to isolate in a realistic application. By knowing the complete set of possible encounters, we can distinguish correct implementation from useful recognition and compare different ways of constructing recognizers. We can also examine what happens when the information needed for deliberate construction is unavailable.
+
 ## 8.1 Purpose and constraints {#sec-8-1}
 
 The preceding chapters develop mathematical arguments about recognition, construction and deployment. A useful next step is to turn selected arguments into small programs whose behavior can be inspected completely.
@@ -164,3 +166,17 @@ The retained model system verifies selected recognition and construction results
 [Chapter 9](09-experiments.md) uses the finite string world to investigate two specific questions: how exposure changes the relative sizes of equivalent representations, and how candidate survival changes the effort and reliability of finite-budget construction. The opaque control and the other exact examples establish the relevant boundaries without requiring additional stochastic experiments.
 
 [Appendix B](appendix-b-computational-methods.md) provides the computational methods, full numerical comparisons and reproducibility records supporting these investigations.
+
+## What this means in practice {#practical-meaning}
+
+A useful way to explore a new recognition mechanism is to begin with a problem small enough that you understand the correct answers.
+
+The models in this chapter allow us to compare complementary and direct representations, examine different construction mechanisms, and identify objects that the available recognizers cannot distinguish. By keeping the problems small, we can understand why the mechanisms behave as they do.
+
+For your own application, consider building a similarly controlled example before committing to a complex implementation. Can you enumerate a small set of possible encounters? Can you independently determine which recognizers should survive? Can you establish whether two implementations actually make the same decisions?
+
+You can also examine the information required by each construction method. The distinction between having a rule that describes candidate validity and having only a way to test individual candidates is particularly revealing.
+
+These exercises can help establish whether you have a promising mechanism and which parts of it deserve further investigation.
+
+The value of a small model is not that it reproduces the complexity of the real world. It is that it allows us to understand the mechanism we intend to take into that world.
