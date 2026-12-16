@@ -12,10 +12,9 @@ Run all commands from the repository root. The Hugo Markdown and original scient
 On macOS, one installation route is:
 
 ```sh
-brew install pandoc poppler
+brew install pandoc
 brew install --cask mactex inkscape
-python3 -m venv .venv
-.venv/bin/python -m pip install pymupdf
+pip install pymupdf
 ```
 
 Make sure `xelatex`, `latexmk`, `pandoc`, and `inkscape` are on PATH. MacTeX commonly uses `/Library/TeX/texbin`. If Inkscape is not on PATH, use `make INKSCAPE=/Applications/Inkscape.app/Contents/MacOS/inkscape ...`. Homebrew packaging may change. EPUBCheck can be installed separately from its official releases or available package manager.

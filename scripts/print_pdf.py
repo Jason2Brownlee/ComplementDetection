@@ -2,19 +2,36 @@
 """Check the paperback and make a noninteractive KDP interior derivative."""
 import argparse
 import re
-import subprocess
 from pathlib import Path
 import pymupdf as fitz
 
 
 def check_fonts(path):
-    output = subprocess.check_output(['pdffonts', str(path)], text=True)
-    rows = output.splitlines()[2:]
-    assert rows, 'No fonts detected'
-    for row in rows:
-        # Last five fields: embedded, subset, Unicode, object number, generation.
-        assert row.split()[-5] == 'yes', f'Unembedded font: {row}'
-    return len(rows)
+    with fitz.open(path) as pdf:
+        fonts = {}
+
+        for page in pdf:
+            for font in page.get_fonts(full=True):
+                xref = font[0]
+                fonts[xref] = font[3]
+
+        if not fonts:
+            raise SystemExit(f"ERROR: No fonts detected in {path}")
+
+        for xref, name in sorted(fonts.items()):
+            if xref <= 0:
+                raise SystemExit(
+                    f"ERROR: Unembedded font in {path}: {name}"
+                )
+
+            _, _, _, data = pdf.extract_font(xref)
+
+            if not data:
+                raise SystemExit(
+                    f"ERROR: Unembedded font in {path}: {name}"
+                )
+
+        return len(fonts)
 
 
 def make_print(source, target, log):
