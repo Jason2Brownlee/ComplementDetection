@@ -7,10 +7,9 @@ References in this book use author-year citations. Where the inspected
 edition differs from the final published edition, the edition notes below
 identify the version to which the substantive source locators refer.
 
-Appendix C provides the critical scientific assessments, including
-source-specific assumptions, findings, limitations and corrections.
+[Appendix C](appendix-c-scientific-evidence.md) provides the critical scientific assessments, including source-specific assumptions, findings, limitations and corrections.
 
-## References
+## References {#references}
 
 Chi, H., Pepper, M., and Thomas, P. G. (2024).
 Principles and therapeutic applications of adaptive immunity.

@@ -5,7 +5,7 @@ weight: 60
 
 *When can local recognition, preparation and renewal improve the economics of an operating system?*
 
-## 6.1 Local evidence
+## 6.1 Local evidence {#sec-6-1}
 
 The preceding chapters have concentrated on what recognizers can distinguish and how they can be constructed. An operating system introduces another question: where should recognition take place?
 
@@ -57,7 +57,7 @@ T_{\mathrm{loc}}^*
 \bigcap_i g_i^{-1}(g_i(S)).
 $$
 
-This is the local-observation specialization of the maximum sound recognition region in §5.1, assuming that every absent local observation can be represented and all relevant sites are available.
+This is the local-observation specialization of the maximum sound recognition region in [§5.1](05-coverage-learning.md#sec-5-1), assuming that every absent local observation can be represented and all relevant sites are available.
 
 Complete sound target recognition using local witnesses is possible precisely when
 
@@ -69,7 +69,11 @@ In this case, the known class can be characterized entirely by the conjunction o
 
 The equality says that an object satisfying every local constraint must actually belong to the known class. If additional objects satisfy all the constraints, no individual site can provide a sound target witness for those objects, and combining such witnesses through logical OR cannot recognize them. Combining the underlying observations or using a different aggregation mechanism may nevertheless reveal distinctions that no individual site can establish.
 
-Return to the complete-exposure three-bit example of §3.2 and Panel B of Fig. F14. Imagine that the first site observes the first two bits and the second site observes the last two bits. The known class remains $S=S_n=\{000,011,101\}$.
+Return to the complete-exposure three-bit example of [§3.2](03-representation.md#sec-3-2) and Panel B of [Figure 2.1](02-formal-problem.md#f14). Imagine that the first site observes the first two bits and the second site observes the last two bits. The known class remains $S=S_n=\{000,011,101\}$.
+
+[Table 6.1](#table-6-1) identifies the observations and available target witnesses.
+
+###### Table 6.1 — Local observations and target witnesses {#table-6-1}
 
 | Encountered object | First site's observation | Second site's observation | Available target witness |
 |---|---|---|---|
@@ -81,7 +85,7 @@ Return to the complete-exposure three-bit example of §3.2 and Panel B of Fig. F
 
 The three recognized target objects have at least one locally excluded pattern. The two structural holes have no such pattern. Their local observations are individually compatible with the known class, even though the complete objects are not members of it.
 
-The correlated-bit example of §5.1 and Fig. F06 demonstrates this limitation in an even smaller world. When the true known class is $S=\{00,11\}$ and each site observes one bit, both possible values are allowed at both sites. Neither site can soundly recognize either target object using its own observation alone. Joint observation can distinguish the combinations.
+The correlated-bit example of [§5.1](05-coverage-learning.md#sec-5-1) and [Figure 5.1](05-coverage-learning.md#f06) demonstrates this limitation in an even smaller world. When the true known class is $S=\{00,11\}$ and each site observes one bit, both possible values are allowed at both sites. Neither site can soundly recognize either target object using its own observation alone. Joint observation can distinguish the combinations.
 
 These examples show why the relevant question is not simply whether processing can be distributed, but whether the distinctions required by the recognition problem survive the distribution of information. Communication, richer observations or an alternative representation may be necessary.
 
@@ -97,11 +101,15 @@ A local witness can be implemented in several ways:
 
 These mechanisms can produce identical local recognition outcomes.
 
+[Figure 6.1](#f07) illustrates the alternative local recognition mechanisms.
+
+###### Figure 6.1 — Equivalent local recognition mechanisms {#f07}
+
 ![Local constraint and local detector architectures](/ComplementDetection/figures/F07-locality.svg)
 
-*Figure F07. Conceptual equivalence under matched local predicates: a direct constraint violation and a complementary detector match supply the same local alert. The figure does not establish a clearance rule, equivalent implementation costs or true tolerance.*
+*Conceptual equivalence under matched local predicates: a direct constraint violation and a complementary detector match supply the same local alert. The figure does not establish a clearance rule, equivalent implementation costs or true tolerance.*
 
-Read the two branches of Fig. F07 as alternative implementations, not as two processing stages that must both be executed. In the upper branch, the observation violates a constraint describing permitted behavior. In the lower branch, the same observation matches a complementary recognizer.
+Read the two branches of [Figure 6.1](#f07) as alternative implementations, not as two processing stages that must both be executed. In the upper branch, the observation violates a constraint describing permitted behavior. In the lower branch, the same observation matches a complementary recognizer.
 
 If both mechanisms express the same predicate, the information available to the recipient of the alert is identical. Whether one implementation requires less memory, construction effort or processing remains a separate question.
 
@@ -134,7 +142,9 @@ The direct method tests whether the observed bit is outside $\{0\}$. The complem
 
 Both methods produce the same local witness and the same exact global classification.
 
-Compare three reporting arrangements:
+Compare the three reporting arrangements in [Table 6.2](#table-6-2):
+
+###### Table 6.2 — Alternative reporting arrangements {#table-6-2}
 
 | Arrangement | Site behavior | Coordinator behavior |
 |---|---|---|
@@ -145,6 +155,10 @@ Compare three reporting arrangements:
 Assume that every encounter is known to all participants, both sites observe their bit, and messages are reliably delivered within a known deadline. The coordinator knows that both sites participate. Encounter synchronization and these delivery guarantees are supplied by the model.
 
 For this example, count one application-level message per report. Assume that both sites complete their scheduled processing without cancellation after an early alert. Exclude setup traffic only because the common schedule and delivery guarantees have already been supplied.
+
+[Table 6.3](#table-6-3) compares the resulting message counts under these assumptions.
+
+###### Table 6.3 — Message counts under matched decisions {#table-6-3}
 
 | Object | Correct decision | Raw or status messages | Alert-only messages |
 |---|---:|---:|---:|
@@ -185,7 +199,9 @@ Receiving a sound local witness can be sufficient to establish target membership
 
 The alert-only protocol in the preceding example works because its silence has a specified operational meaning. The coordinator knows which encounter is being evaluated, which sites must participate, and when any generated alerts must have arrived. It also knows that the deployed predicates collectively recognize every target object in this particular example.
 
-The following situations illustrate why both recognition and communication matter.
+The situations in [Table 6.4](#table-6-4) illustrate why both recognition and communication matter.
+
+###### Table 6.4 — Interpretation of local reporting outcomes {#table-6-4}
 
 | Situation | What the coordinator can observe | Interpretation |
 |---|---|---|
@@ -288,9 +304,9 @@ The paper's safe-zone quality criteria do not themselves establish communication
 
 The comparison demonstrates that useful local computation and deferred communication are not specific to immune-inspired recognition.
 
-Appendix C, §§C.6.1–C.6.2, examines the assumptions and limitations of the original distributed detection and geometric monitoring studies, including the scope of their communication and robustness arguments.
+[Appendix C](appendix-c-scientific-evidence.md), [§C.6.1](appendix-c-scientific-evidence.md#sec-c-6-1)–[§C.6.2](appendix-c-scientific-evidence.md#sec-c-6-2), examines the assumptions and limitations of the original distributed detection and geometric monitoring studies, including the scope of their communication and robustness arguments.
 
-## 6.2 Cost accounting over a lifetime
+## 6.2 Cost accounting over a lifetime {#sec-6-2}
 
 A software engineer choosing between two recognition architectures faces a familiar trade-off: doing more work in advance may reduce the work required later. Building an index, compiling a representation or preparing a repertoire can all move computation away from the encounter-processing path.
 
@@ -304,7 +320,9 @@ $$
 C_a(H)=B_a+D_a+M_a(H)+O_a(H)+L_a(H).
 $$
 
-Their meanings are:
+Their meanings are summarized in [Table 6.5](#table-6-5):
+
+###### Table 6.5 — Components of lifecycle cost {#table-6-5}
 
 | Component | Included costs |
 |---|---|
@@ -322,7 +340,9 @@ For example, a representation might require fewer entries but more auxiliary mem
 
 The unweighted measurements remain valuable even when no defensible scalar conversion exists. They allow an engineer to determine whether an architecture satisfies separate memory, communication, latency and reliability requirements before attempting to express trade-offs in a common unit.
 
-First retain an unweighted accounting record:
+First retain an unweighted accounting record using measurements such as those in [Table 6.6](#table-6-6):
+
+###### Table 6.6 — Resource and outcome measurements {#table-6-6}
 
 | Resource or outcome | Suggested measurement |
 |---|---|
@@ -415,13 +435,19 @@ The complementary architecture is cheaper for $N>N^*$.
 
 If its incremental cost is no smaller, a larger initial cost cannot be recovered within this stationary model.
 
+[Figure 6.2](#f08) illustrates the lifecycle cost crossover.
+
+###### Figure 6.2 — Lifecycle cost crossover {#f08}
+
 ![Illustrative lifecycle cost crossover](/ComplementDetection/figures/F08-lifecycle.svg)
 
-*Figure F08. Hypothetical scalar accounting: $C_d=500+2N$ and $C_c=5000+0.5N$, giving equal costs of 6,500 chosen units at 3,000 encounters. Equal decisions and the cost parameters are assumptions. The curves illustrate amortization, not a measured advantage of educated detectors.*
+*Hypothetical scalar accounting: $C_d=500+2N$ and $C_c=5000+0.5N$, giving equal costs of 6,500 chosen units at 3,000 encounters. Equal decisions and the cost parameters are assumptions. The curves illustrate amortization, not a measured advantage of educated detectors.*
 
-The vertical intercept of each line in Fig. F08 is its fixed preparation cost. The slope is the additional cost incurred for each encounter. The complementary architecture begins at a disadvantage but accumulates costs more slowly.
+The vertical intercept of each line in [Figure 6.2](#f08) is its fixed preparation cost. The slope is the additional cost incurred for each encounter. The complementary architecture begins at a disadvantage but accumulates costs more slowly.
 
-In this chosen scenario, preparation costs an additional 4,500 units and each encounter saves 1.5 units. Recovering the additional preparation cost therefore requires 3,000 encounters.
+In this chosen scenario, preparation costs an additional 4,500 units and each encounter saves 1.5 units. Recovering the additional preparation cost therefore requires 3,000 encounters, as shown in [Table 6.7](#table-6-7).
+
+###### Table 6.7 — Lifecycle cost comparison by encounter count {#table-6-7}
 
 | Number of encounters | Direct architecture | Complementary architecture | Lower total cost |
 |---:|---:|---:|---|
@@ -440,15 +466,19 @@ The fixed and incremental costs must be estimated against the strongest feasible
 
 If direct recognition, constructive generation or implicit compilation produces an equally useful state with lower preparation costs, the supposed education advantage may disappear.
 
-Section 2.4 explains why matched complete operational states cannot yield a downstream advantage attributable solely to their different construction histories.
+[§2.4](02-formal-problem.md#sec-2-4) explains why matched complete operational states cannot yield a downstream advantage attributable solely to their different construction histories.
 
-## 6.3 Change and renewal
+## 6.3 Change and renewal {#sec-6-3}
 
 Preparation assumes that the resulting recognition mechanism will remain useful long enough to justify its construction. An operating environment may change before this happens.
 
 Consider an educated repertoire on the recognition map. Its detectors were selected to avoid particular known-class observations. If the true known region changes, a previously valid support may now overlap that region. The recognizer itself has not changed, but its validity has.
 
 Other changes have different consequences. A change in the target encounter distribution may alter how often useful detectors are encountered without changing their validity. Loss of a site may remove an existing witness without changing the recognition language. A changed decision requirement may make an otherwise unchanged repertoire inadequate.
+
+[Table 6.8](#table-6-8) distinguishes changes that may require different forms of reassessment.
+
+###### Table 6.8 — Recognition-system changes and reassessment requirements {#table-6-8}
 
 | What changes? | What may need reassessment? |
 |---|---|
@@ -489,7 +519,7 @@ The memory limit illustrates a resource-allocation trade-off: retaining recognit
 
 This is distinct from negative education. Direct adaptive recognition and signature-based mechanisms can also retain useful state, allocate memory and exploit operational feedback.
 
-The reported LISYS experiments illustrating these mechanisms are considered in §10.2.
+The reported LISYS experiments illustrating these mechanisms are considered in [§10.2](10-applications.md#sec-10-2).
 
 The architecture also depends on traffic visibility. Hofmeyr (1999, Fig. 5.1 and §7.3, pp. 104–105) identifies the broadcast-network assumption and important limitations of the represented traffic.
 
@@ -535,7 +565,7 @@ Enlarging sound coverage requires additional information or justified structural
 
 ### Direct and complementary repair
 
-Return to the two-site example in §6.1.
+Return to the two-site example in [§6.1](#sec-6-1).
 
 Initially, let $S=\{00\}$. Now suppose the true known class expands to
 
@@ -559,7 +589,7 @@ If the change is not observed or communicated, neither representation is guarant
 
 ### Renewal has a cost
 
-Detector turnover can vary finite-repertoire coverage across time, but it does not remove structural holes or proposal restrictions established in Chapter 5.
+Detector turnover can vary finite-repertoire coverage across time, but it does not remove structural holes or proposal restrictions established in [Chapter 5](05-coverage-learning.md).
 
 It can also make recognition resources temporarily unavailable during education.
 
@@ -603,7 +633,7 @@ The unavailable fraction is not automatically an encounter miss probability. Tha
 
 A lifecycle comparison must therefore include the conditions that trigger renewal, the information required to perform it, its resource costs and its effect on recognition during the transition.
 
-## 6.4 Architectural suitability
+## 6.4 Architectural suitability {#sec-6-4}
 
 The engineering attraction of the immune-inspired architecture is now more specific. Recognition may be prepared in advance, installed where useful observations become available, combined across locations, and maintained as the environment changes.
 
@@ -613,5 +643,5 @@ None of these architectural mechanisms requires negative education as its constr
 
 The relevant comparison is therefore between complete feasible systems, not between isolated biological and conventional mechanisms. No comparative architectural superiority has been established for a consequential real application.
 
-Chapter 7 brings these architectural considerations together with the representation, construction and learning results of Chapters 3–5 to form a practical framework for choosing and evaluating recognition systems.
+[Chapter 7](07-conditions.md) brings these architectural considerations together with the representation, construction and learning results of [Chapter 3](03-representation.md), [Chapter 4](04-construction.md) and [Chapter 5](05-coverage-learning.md) to form a practical framework for choosing and evaluating recognition systems.
 

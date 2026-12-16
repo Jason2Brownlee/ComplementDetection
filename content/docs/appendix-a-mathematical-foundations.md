@@ -5,11 +5,11 @@ weight: 102
 
 The main chapters develop the mathematical argument alongside its recognition examples and engineering interpretation. This appendix supplies additional derivations, exact counting arguments and algorithmic details for readers who wish to examine those results more closely.
 
-The notation follows Chapter 2 and the glossary. Unless otherwise specified, the examples concern finite computational recognition models rather than biological mechanisms.
+The notation follows [Chapter 2](02-formal-problem.md) and the [glossary](11-glossary.md). Unless otherwise specified, the examples concern finite computational recognition models rather than biological mechanisms.
 
-## A.1 Exact pattern absence under sampling without replacement
+## A.1 Exact pattern absence under sampling without replacement {#sec-a-1}
 
-Section 3.3 derives the expected complete observed and absent r-chunk counts for independent education draws with replacement. A different sampling law applies when education observations are selected uniformly without replacement from the complete binary string universe.
+[§3.3](03-representation.md#sec-3-3) derives the expected complete observed and absent r-chunk counts for independent education draws with replacement. A different sampling law applies when education observations are selected uniformly without replacement from the complete binary string universe.
 
 Let the object universe be $X=\{0,1\}^{\ell}$, with $1\leq r\leq\ell$. Fix a window position $i$ and a particular binary pattern $u$ of length $r$.
 
@@ -58,13 +58,13 @@ $$
 \mathbb E[N_P]=t2^r-\mathbb E[N_N].
 $$
 
-As in §3.3, these expectations do not require independence between the absence indicators for overlapping windows. The expected absent-list count is smaller precisely when the absence probability is less than one half.
+As in [§3.3](03-representation.md#sec-3-3), these expectations do not require independence between the absence indicators for overlapping windows. The expected absent-list count is smaller precisely when the absence probability is less than one half.
 
 The calculation is a finite-population counting result, not an accuracy prediction. Sampling uniformly from the complete object universe is a count-verification setting and does not supply a nonempty target class under the known-class education assumptions.
 
-Esponda et al. (2004, §V-A, Eqs. 1–3) use independent sampling with replacement to approximate uniform selection of distinct strings from a large universe. Section 3.3 states the independent-draw result exactly under its own sampling assumptions. The expression above supplies the corresponding exact without-replacement calculation.
+Esponda et al. (2004, §V-A, Eqs. 1–3) use independent sampling with replacement to approximate uniform selection of distinct strings from a large universe. [§3.3](03-representation.md#sec-3-3) states the independent-draw result exactly under its own sampling assumptions. The expression above supplies the corresponding exact without-replacement calculation.
 
-## A.2 Why uniform window marginals minimize expected absence
+## A.2 Why uniform window marginals minimize expected absence {#sec-a-2}
 
 Consider independent education observations drawn from a fixed distribution $P_E$. For a particular position $i$, let $p_{i,u}$ be the probability of observing pattern $u$.
 
@@ -114,15 +114,15 @@ $$
 
 Equality holds precisely when all pattern probabilities at that position are equal.
 
-Summing the inequality over all positions gives the uniform-exposure lower bound on expected absence in §3.3. For zero observations every pattern is absent. For one observation exactly one pattern at each position has been observed. Those two boundary cases give equal expected counts for all education distributions; strict convexity is needed only for $n\geq2$.
+Summing the inequality over all positions gives the uniform-exposure lower bound on expected absence in [§3.3](03-representation.md#sec-3-3). For zero observations every pattern is absent. For one observation exactly one pattern at each position has been observed. Those two boundary cases give equal expected counts for all education distributions; strict convexity is needed only for $n\geq2$.
 
 The derivation concerns the window marginals rather than independence between bits. Different full-string education distributions can have the same uniform window marginals and therefore attain the same minimum expected absent count.
 
 Neither the inequality nor the equality condition establishes recognition accuracy, variance of the complete detector count, or minimum implementation storage.
 
-## A.3 Decoding a valid detector from its completion rank
+## A.3 Decoding a valid detector from its completion rank {#sec-a-3}
 
-The completion-count recurrence in §4.2 assigns a count $C_i(u)$ to each pattern $u$ at position $i$. That count describes the number of ways to complete a detector to its right while satisfying the remaining absence constraints.
+The completion-count recurrence in [§4.2](04-construction.md#sec-4-2) assigns a count $C_i(u)$ to each pattern $u$ at position $i$. That count describes the number of ways to complete a detector to its right while satisfying the remaining absence constraints.
 
 Assume that the initial total is positive:
 
@@ -159,15 +159,15 @@ The completion counts correct this imbalance. Uniform rank selection implicitly 
 
 For repeated independent samples, the procedure can draw a fresh independent uniform rank for each requested output entry. Previously selected ranks remain available when the required repertoire law permits repeated detector identities.
 
-A cumulative table of the initial block sizes permits binary search over at most $2^r$ initial patterns. This requires $O(r)$ comparisons, followed by at most $\ell-r$ constant-branch decisions and the output of $\ell$ bits. Under the arithmetic-operation assumptions of §4.2, the resulting unranking cost is $O(\ell)$.
+A cumulative table of the initial block sizes permits binary search over at most $2^r$ initial patterns. This requires $O(r)$ comparisons, followed by at most $\ell-r$ constant-branch decisions and the output of $\ell$ bits. Under the arithmetic-operation assumptions of [§4.2](04-construction.md#sec-4-2), the resulting unranking cost is $O(\ell)$.
 
 The counts and ranks can require integers of order $\ell$ bits. An implementation must include the costs of storing those integers, manipulating them and sampling exact uniform ranks. The arithmetic-operation count is not an unconditional bit-complexity or runtime guarantee.
 
-This procedure implements the completion-count and enumeration-rank construction discussed by D'haeseleer et al. (1996, §2.2, manuscript pp. 3–4). Section 4.2 gives the exact three-bit example and the corresponding dense-table operation count.
+This procedure implements the completion-count and enumeration-rank construction discussed by D'haeseleer et al. (1996, §2.2, manuscript pp. 3–4). [§4.2](04-construction.md#sec-4-2) gives the exact three-bit example and the corresponding dense-table operation count. [Table 4.2](04-construction.md#table-4-2) gives the completion counts, and [Table 4.3](04-construction.md#table-4-3) shows the compatible window transitions.
 
-## A.4 Accepted identities and waiting times in independent rejection
+## A.4 Accepted identities and waiting times in independent rejection {#sec-a-4}
 
-Section 4.2 establishes that independent rejection and direct conditional sampling can produce the same completed-repertoire distribution. The equivalence under a finite proposal budget requires a distinction between the identities that survive and the waiting times required to obtain them.
+[§4.2](04-construction.md#sec-4-2) establishes that independent rejection and direct conditional sampling can produce the same completed-repertoire distribution. The equivalence under a finite proposal budget requires a distinction between the identities that survive and the waiting times required to obtain them.
 
 Fix the education sample, detector language and proposal law $P_D$. Let $V_n$ be the sample-valid detector set, and suppose
 
@@ -214,13 +214,13 @@ Successive accepted entries arise from independent blocks of proposals. If repea
 
 Completing a requested repertoire within a fixed proposal budget is an event determined by those waiting times. Conditioning on completion therefore does not change the distribution of the accepted identities, provided the completion event has positive probability.
 
-This establishes the completed-output equivalence used in §§4.2 and 9.3. It does not establish equivalence of total construction costs, completion probabilities or partial outputs.
+This establishes the completed-output equivalence used in [§4.2](04-construction.md#sec-4-2) and [§9.3](09-experiments.md#sec-9-3). It does not establish equivalence of total construction costs, completion probabilities or partial outputs.
 
 The argument need not hold if proposal probabilities adapt to previous outcomes, accepted duplicates are discarded, the tolerance test changes, or the stopping policy depends on accepted detector identities rather than only the required entry count.
 
-## A.5 First-success search under opaque validity access
+## A.5 First-success search under opaque validity access {#sec-a-5}
 
-Section 4.4 considers a finite pool of $N$ candidate identities containing exactly $k$ valid identities, with $1\leq k\leq N$. The hidden valid subset is uniformly distributed over all subsets of size $k$ for the average-case analysis.
+[§4.4](04-construction.md#sec-4-4) considers a finite pool of $N$ candidate identities containing exactly $k$ valid identities, with $1\leq k\leq N$. The hidden valid subset is uniformly distributed over all subsets of size $k$ for the average-case analysis.
 
 The search algorithm can obtain deterministic validity results for individually queried candidates. It receives no other information distinguishing the validity of untested identities. Success requires an actual successful query.
 
@@ -326,15 +326,15 @@ This is the expected unbounded first-success query count for random enumeration,
 
 The same tail probabilities also establish average-case and worst-case expected-query optimality under the stated access model for searches required to obtain a verified success: distinct testing minimizes the failure probability at every query budget, and randomized enumeration attains those probabilities for every fixed valid subset.
 
-For comparison, independent uniform draws with replacement have a fixed success probability $k/N$ per draw. Their geometric first-success waiting time has mean $N/k$, as in the rejection calculation of §4.1.
+For comparison, independent uniform draws with replacement have a fixed success probability $k/N$ per draw. Their geometric first-success waiting time has mean $N/k$, as in the rejection calculation of [§4.1](04-construction.md#sec-4-1).
 
-The finite example $N=6$, $k=2$, $b=3$ in §4.4 follows directly from these expressions. Section 8.4 describes the corresponding exact computational control.
+The finite example $N=6$, $k=2$, $b=3$ in [§4.4](04-construction.md#sec-4-4) follows directly from these expressions. [§8.4](08-model-system.md#sec-8-4) describes the corresponding exact computational control. [Table 4.7](04-construction.md#table-4-7) compares the resulting exact search probabilities and expected first-success costs.
 
 These results count queries or draws under the specified access contract. They do not account for candidate-generation costs, distinct-candidate management, caching, oracle implementation costs or recognition quality. They also do not apply unchanged when informative validity relationships can be exploited.
 
-## A.6 Square-root allocation under independent random querying
+## A.6 Square-root allocation under independent random querying {#sec-a-6}
 
-Section 5.2 gives an exact computational illustration of the resource-allocation problem motivated by Mayer et al. (2015, pp. 5951–5952 and Table 1). The following derivation explains the square-root rule for the corresponding general non-cross-reactive model.
+[§5.2](05-coverage-learning.md#sec-5-2) gives an exact computational illustration of the resource-allocation problem motivated by Mayer et al. (2015, pp. 5951–5952 and Table 1). The following derivation explains the square-root rule for the corresponding general non-cross-reactive model.
 
 Assume a finite collection of targets with positive encounter probabilities $\pi_i$, where $\sum_i\pi_i=1$. The encounter probabilities are supplied rather than inferred from known-class education.
 
@@ -392,7 +392,7 @@ All encounter probabilities are positive, so this allocation assigns positive re
 
 Thus the resource fraction assigned to a target is proportional to the square root of its encounter probability, rather than to the encounter probability itself.
 
-For the two-target example of §5.2, the probabilities $0.9$ and $0.1$ have square roots in the ratio three to one. The optimum therefore assigns three quarters of the querying resources to the more frequent target and one quarter to the less frequent target.
+For the two-target example of [§5.2](05-coverage-learning.md#sec-5-2), the probabilities $0.9$ and $0.1$ have square roots in the ratio three to one. The optimum therefore assigns three quarters of the querying resources to the more frequent target and one quarter to the less frequent target.
 
 The corresponding minimum expected test count is
 
@@ -402,14 +402,14 @@ $$
 =1.6.
 $$
 
-A repertoire containing 20 uniformly queried entries can realize these fractions exactly using 15 entries for the frequent target and five for the rare target.
+A repertoire containing 20 uniformly queried entries can realize these fractions exactly using 15 entries for the frequent target and five for the rare target. [Table 5.5](05-coverage-learning.md#table-5-5) compares this allocation with the alternative finite allocations.
 
 For a general finite entry budget, the continuous optimal fractions need not correspond to integer numbers of entries. The continuous optimum is then a lower bound on the achievable discrete objective, rather than a guarantee that the bound can be attained.
 
-If detector supports overlap, the per-attempt match probability becomes the weighted sum $q_w(x)$ in §5.2 rather than a single allocation fraction. The square-root solution does not automatically apply to that problem.
+If detector supports overlap, the per-attempt match probability becomes the weighted sum $q_w(x)$ in [§5.2](05-coverage-learning.md#sec-5-2) rather than a single allocation fraction. The square-root solution does not automatically apply to that problem.
 
 If the cost function changes, the optimal allocation can also change. A deadline, saturating loss, differing attempt costs or a decision policy that permits unresolved encounters can produce a different objective from expected first-recognition test count.
 
 This derivation assumes true tolerance, a supplied target encounter distribution and a particular random-query mechanism. It does not establish that negative education learns the required allocation or that such querying is preferable to direct indexed recognition.
 
-Appendix C, §C.7.1, examines the broader source model and its cost-function, cross-reactivity, population-dynamics and biological interpretation limitations.
+[Appendix C, §C.7.1](appendix-c-scientific-evidence.md#sec-c-7-1), examines the broader source model and its cost-function, cross-reactivity, population-dynamics and biological interpretation limitations.

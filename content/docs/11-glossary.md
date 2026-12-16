@@ -3,8 +3,13 @@ title: "Glossary and notation"
 weight: 110
 ---
 
+ The following tables provide a reference for [computational terminology](#table-g-1), [biological terminology](#table-g-2) and [mathematical notation](#table-g-3).
 
-## Terminology
+## Terminology {#terminology}
+
+[Table G.1](#table-g-1) defines computational recognition terminology.
+
+###### Table G.1 — Computational recognition terminology {#table-g-1}
 
 | Term | Meaning in this book |
 |---|---|
@@ -67,9 +72,13 @@ weight: 110
 | Matched state | Complete operationally relevant state, not merely an equal detector set |
 | Viable / efficient / preferable | Meets requirements / meets stated resource budgets / offers justified comparative advantage |
 
-## Biological terminology
+## Biological terminology {#biological-terminology}
 
-| Term | Meaning in Chapter 1 |
+[Table G.2](#table-g-2) defines biological terminology.
+
+###### Table G.2 — Biological terminology {#table-g-2}
+
+| Term | Meaning in [Chapter 1](01-motivation.md) |
 |---|---|
 | Antigen | Molecular entity or feature recognized by an antigen receptor |
 | T-cell receptor (TCR) | Recognition receptor carried by a T cell; conventional alpha-beta T-cell recognition involves presented peptide–MHC complexes |
@@ -82,7 +91,11 @@ weight: 110
 | Central tolerance | Tolerance mechanisms operating during lymphocyte development |
 | Peripheral tolerance | Tolerance mechanisms operating outside the central developmental environment |
 
-## Symbols
+## Symbols {#symbols}
+
+[Table G.3](#table-g-3) collects the mathematical notation.
+
+###### Table G.3 — Mathematical notation {#table-g-3}
 
 | Symbol | Meaning |
 |---|---|
@@ -105,13 +118,13 @@ weight: 110
 | $P_{\mathrm{acc}}$ | Candidate proposal distribution conditioned on sample validity, defined when survival probability is positive |
 | $q_0(x)$ | Probability that a candidate drawn from the proposal law recognizes object $x$ before conditioning on education survival |
 | $a_d$ | Probability under the education distribution that candidate detector $d$ matches an education observation |
-| $P_m,P_f$ | In §5.1, detector support fraction relative to the complete universe and permitted conditional target miss probability |
+| $P_m,P_f$ | In [§5.1](05-coverage-learning.md#sec-5-1), detector support fraction relative to the complete universe and permitted conditional target miss probability |
 | $F(M)$ | Expected class-conditional miss probability for $M$ independent surviving entries under fixed education and proposal conditions |
 | $w(d),q_w(x)$ | Operational detector-selection probability and resulting per-attempt recognition probability for object $x$ |
 | $T_+$ | Target objects having positive probability under the specified target encounter distribution |
 | $L(w)$ | Expected recognition delay in numbers of tests per target encounter under the allocation model |
-| $f(x),F_k$ | Per-object miss probability for one repertoire and combined class-conditional miss probability for $k$ conditionally independent repertoires in §5.3 |
-| $v,\alpha,\alpha_U,\delta$ | Validation encounter count, population false-positive rate, one-sided upper confidence bound and confidence error probability in §5.3 |
+| $f(x),F_k$ | Per-object miss probability for one repertoire and combined class-conditional miss probability for $k$ conditionally independent repertoires in [§5.3](05-coverage-learning.md#sec-5-3) |
+| $v,\alpha,\alpha_U,\delta$ | Validation encounter count, population false-positive rate, one-sided upper confidence bound and confidence error probability in [§5.3](05-coverage-learning.md#sec-5-3) |
 | $TPR$ | True-positive rate; probability of a target prediction conditional on the true target class |
 | $Q,K_b$ | Unbounded proposal count to the requested repertoire size and number of successful proposals in $b$ independent potential draws in rejection sampling |
 | $N,k,b,Q$ | Candidate count, valid count, query budget and first-success query count in the opaque search control |
@@ -123,5 +136,5 @@ weight: 110
 | $F_a,v_a$ | Fixed and incremental scalar costs in the stationary lifecycle model |
 | $w(x),f$ | Number of available witness sites for object $x$ and maximum number of site removals in the deterministic robustness model |
 
-Chapter 2 establishes the canonical recognition notation. Additional symbols used in particular models or cited algorithms are defined locally. The symbol $N$ denotes candidate count in the opaque search model and encounter count in the lifecycle model; these uses have separate, explicitly stated contexts.
+[Chapter 2](02-formal-problem.md) establishes the canonical recognition notation. Additional symbols used in particular models or cited algorithms are defined locally. The symbol $N$ denotes candidate count in the opaque search model and encounter count in the lifecycle model; these uses have separate, explicitly stated contexts.
 

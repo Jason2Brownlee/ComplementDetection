@@ -46,6 +46,9 @@ These chapters introduce the biological inspiration, the recognition
 problem and the distinction between exposure to known examples and
 knowledge of the complete known class.
 
+- [Chapter 1 — Motivation and biological abstraction](01-motivation.md)
+- [Chapter 2 — The recognition problem](02-formal-problem.md)
+
 ### How recognition works — Chapters 3–5
 
 When is the complement easier to represent? How can valid detectors be
@@ -53,6 +56,10 @@ constructed? What determines whether they recognize anything useful?
 
 These chapters develop the representation, construction and learning
 results through exact examples and mathematical analysis.
+
+- [Chapter 3 — Positive and complementary representations](03-representation.md)
+- [Chapter 4 — Education, synthesis, and search](04-construction.md)
+- [Chapter 5 — Coverage, tolerance, and learning](05-coverage-learning.md)
 
 ### When it makes engineering sense — Chapters 6–7
 
@@ -62,6 +69,9 @@ another mechanism?
 
 These chapters connect the mathematical results to architecture and
 comparative engineering decisions.
+
+- [Chapter 6 — Architecture and lifecycle economics](06-architecture-economics.md)
+- [Chapter 7 — A framework of suitability conditions](07-conditions.md)
 
 ### Evidence and possibilities — Chapters 8–10
 
@@ -73,19 +83,19 @@ control, bounded computational experiments and a critical assessment of
 a documented immune-inspired application. They also examine conditional
 possibilities for other applications.
 
+- [Chapter 8 — A minimal computational model system](08-model-system.md)
+- [Chapter 9 — Predictions, reproduction, and experiments](09-experiments.md)
+- [Chapter 10 — Application conjectures and conclusions](10-applications.md)
+
 ## Technical and scientific reference
 
-Appendix A, Mathematical foundations and extended analysis, provides supporting derivations, exact counting arguments and algorithmic details alongside the main mathematical chapters.
+[Appendix A](appendix-a-mathematical-foundations.md), Mathematical foundations and extended analysis, provides supporting derivations, exact counting arguments and algorithmic details alongside the main mathematical chapters.
 
-Appendix B, Computational methods and reproducibility, specifies the reference models, extended verification controls, complete numerical experiment comparisons and retained computational evidence. It accompanies Chapters 8–9 and provides a route from their scientific interpretation to the underlying executable methods and results.
+[Appendix B](appendix-b-computational-methods.md), Computational methods and reproducibility, specifies the reference models, extended verification controls, complete numerical experiment comparisons and retained computational evidence. It accompanies [Chapter 8](08-model-system.md) and [Chapter 9](09-experiments.md) and provides a route from their scientific interpretation to the underlying executable methods and results.
 
-Appendix C, Scientific evidence and critical literature review, examines
-the supporting publications in greater detail. It identifies the precise
-source results, assumptions, inspected editions, limitations and
-scientific qualifications behind the main argument.
+[Appendix C](appendix-c-scientific-evidence.md), Scientific evidence and critical literature review, examines the supporting publications in greater detail. It identifies the precise source results, assumptions, inspected editions, limitations and scientific qualifications behind the main argument.
 
-The glossary defines recurring terminology and notation. The bibliography
-provides a single reference list for the scientific sources.
+The [glossary](11-glossary.md#terminology) defines recurring terminology and provides a reference for [mathematical notation](11-glossary.md#symbols). The [bibliography](12-references.md#references) provides a single reference list for the scientific sources.
 
 ## What the argument establishes
 

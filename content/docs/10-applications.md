@@ -5,9 +5,9 @@ weight: 100
 
 *Which properties of complement detection might transfer to real engineering systems, and what evidence would justify that transfer?*
 
-## 10.1 Transfer by properties, not analogy
+## 10.1 Transfer by properties, not analogy {#sec-10-1}
 
-To transfer an idea from the immune system to engineering, begin with the three separate decisions in Chapter 7: which region to represent, how to construct recognizers and where to deploy them. Match the information, representation, construction and deployment constraints of the model to independently justified properties of the application, rather than relying on biological resemblance.
+To transfer an idea from the immune system to engineering, begin with the three separate decisions in [Chapter 7](07-conditions.md): which region to represent, how to construct recognizers and where to deploy them. Match the information, representation, construction and deployment constraints of the model to independently justified properties of the application, rather than relying on biological resemblance.
 
 The following assessment separates evidence from a documented system from predictions that follow only under the mathematical models' assumptions.
 
@@ -15,7 +15,7 @@ A network intrusion detection system provides a useful example. Normal behavior 
 
 The assessment begins with the actual recognition problem, examines the available evidence, and then asks which properties support each engineering choice.
 
-## 10.2 Distributed network intrusion detection
+## 10.2 Distributed network intrusion detection {#sec-10-2}
 
 ### The recognition requirement
 
@@ -59,13 +59,15 @@ The related article by Hofmeyr and Forrest (2000, §4.2, manuscript PDF pp. 15�
 
 The normal traffic trace was collected over 50 days from a network of 50 computers. After filtering, approximately 1.5 million connection observations and 3,900 distinct represented strings remained.
 
-The simulation generated normal observations using the empirical frequencies of strings in that trace. Figure 8 compares the original and simulated frequency distributions.
+The simulation generated normal observations using the empirical frequencies of strings in that trace. Figure 8 of Hofmeyr and Forrest (2000) compares the original and simulated frequency distributions.
 
 This procedure approximates the empirical distribution of represented normal events, but does not preserve their complete temporal dependence or establish generalization to future changes in normal behavior.
 
 The reported configuration used 50 simulated detection nodes, each containing 100 detector entries. The parameters included a 49-bit representation, match length 12, an activation threshold of 10 matches, a four-day tolerization period and a 14-day expected ordinary detector lifetime (Hofmeyr and Forrest, 2000, Table 3).
 
-Table 4 summarizes 30 simulation repetitions:
+Table 4 of Hofmeyr and Forrest (2000) summarizes 30 simulation repetitions. [Table 10.1](#table-10-1) summarizes the relevant reported LISYS outcomes.
+
+###### Table 10.1 — Reported LISYS simulation outcomes {#table-10-1}
 
 | Reported outcome | Result |
 |---|---:|
@@ -101,9 +103,9 @@ The corresponding exposure law $P_E$ describes how the training traffic is obtai
 
 Hofmeyr (1999, §4.2.1, p. 50) reports previously unseen normal connection patterns in the later test period. This directly illustrates the distinction between sample tolerance and true tolerance.
 
-The reported observation does not establish the probability that a surviving detector will match unseen normal traffic. That probability depends on the detector supports and the encounter distribution, as explained in Chapter 5.
+The reported observation does not establish the probability that a surviving detector will match unseen normal traffic. That probability depends on the detector supports and the encounter distribution, as explained in [Chapter 5](05-coverage-learning.md).
 
-The information-indistinguishability result in §2.2 also applies. Normal-only education cannot establish whether an ambiguous unseen behavior is legitimate.
+The information-indistinguishability result in [§2.2](02-formal-problem.md#sec-2-2) also applies. Normal-only education cannot establish whether an ambiguous unseen behavior is legitimate.
 
 For comparative assessment, normal-class observations, available features and permitted feedback must be shared with direct and constructive alternatives. Incident labels used only for evaluation do not become training information. Operational confirmation, when used, is additional information and must be accounted for.
 
@@ -111,15 +113,15 @@ For comparative assessment, normal-class observations, available features and pe
 
 For each detector, its support $A_d$ consists of observations satisfying its matching rule under the selected representation.
 
-The structural coverage bound in §5.1 applies to a fixed language and a well-defined known class. Changing representations can change detector supports and therefore the achievable recognition region.
+The structural coverage bound in [§5.1](05-coverage-learning.md#sec-5-1) applies to a fixed language and a well-defined known class. Changing representations can change detector supports and therefore the achievable recognition region.
 
-However, the original application is not the position-specific r-chunk model of Chapter 8. Its full-length contiguous detectors couple overlapping windows, and its Hamming matching variant defines another recognition language.
+However, the original application is not the position-specific r-chunk model of [Chapter 8](08-model-system.md). Its full-length contiguous detectors couple overlapping windows, and its Hamming matching variant defines another recognition language.
 
-The full-length counterexample in §3.4 is therefore relevant. The existence of an absent local pattern does not by itself establish the existence of a valid full-length detector recognizing that pattern.
+The full-length counterexample in [§3.4](03-representation.md#sec-3-4) is therefore relevant. The existence of an absent local pattern does not by itself establish the existence of a valid full-length detector recognizing that pattern.
 
 Different secondary representations may reduce shared structural holes, but improvement is not guaranteed. If two behaviors have identical base observations, transformations of those observations cannot recover the missing distinction.
 
-The exact controls in §9.4 illustrate structural holes and incomplete exposure. They do not quantify their frequency in network traffic.
+The exact controls in [§9.4](09-experiments.md#sec-9-4) illustrate structural holes and incomplete exposure. They do not quantify their frequency in network traffic.
 
 ### Representation and construction
 
@@ -127,12 +129,16 @@ The original detector language has accessible symbolic structure. Candidate vali
 
 This supports several construction alternatives:
 
+[Table 10.2](#table-10-2) compares the relevant alternatives.
+
+###### Table 10.2 — Alternative recognition and construction mechanisms {#table-10-2}
+
 | Alternative | Relevant comparison |
 |---|---|
 | Direct recognition | Learn permitted connection patterns, structured constraints or a one-class decision function from the same observations. |
-| Constructive synthesis | For the contiguous matching variant, construct valid full-length detectors using the completion-count method of §4.2. |
+| Constructive synthesis | For the contiguous matching variant, construct valid full-length detectors using the completion-count method of [§4.2](04-construction.md#sec-4-2). |
 | Coverage-oriented construction | Choose a valid repertoire to improve a specified coverage objective, using only the information permitted to competing methods. |
-| Implicit compilation | Compile the exhaustive contiguous recognition predicate as described in §4.3, when the required output is exhaustive recognition rather than individual detector state. |
+| Implicit compilation | Compile the exhaustive contiguous recognition predicate as described in [§4.3](04-construction.md#sec-4-3), when the required output is exhaustive recognition rather than individual detector state. |
 | Negative education | Generate candidates and reject those matching the education observations. |
 | Hybrid recognition | Combine local anomaly indicators with direct constraints, incident correlation and additional evaluation. |
 
@@ -144,7 +150,7 @@ When comparing finite repertoires, match the required output distribution or rep
 
 An exhaustive classifier returning only one Boolean result is not automatically a replacement for individually stateful detectors. A compiled or indexed implementation of the existing repertoire could instead preserve individual match information and the associated state transitions. Its resource costs would need assessment.
 
-The opaque-oracle argument in §4.4 does not justify rejection as the optimal construction mechanism here. The explicit matching structure violates its assumption that no informative relationships between candidate validities are accessible.
+The opaque-oracle argument in [§4.4](04-construction.md#sec-4-4) does not justify rejection as the optimal construction mechanism here. The explicit matching structure violates its assumption that no informative relationships between candidate validities are accessible.
 
 Screening may nevertheless be economical for sufficiently small repertoires, favorable survival probabilities and inexpensive validity tests. E02 verifies the relevant finite-budget behavior in a simpler language, not the comparative costs of this application.
 
@@ -156,7 +162,7 @@ The original network architecture distributes recognition across monitors with c
 
 This may allow local recognition without transferring every encounter to a central classifier. However, direct local predicates and compiled local recognition mechanisms can exploit the same observation access.
 
-The local-witness result in §6.1 identifies the underlying architectural condition. Its benefits cannot be attributed uniquely to negative education.
+The local-witness result in [§6.1](06-architecture-economics.md#sec-6-1) identifies the underlying architectural condition. Its benefits cannot be attributed uniquely to negative education.
 
 The original architecture distinguishes detector matching from temporal activation and confirmation. Match accumulation, decay and local sensitivity modify whether and when recognition produces an alert (Hofmeyr and Forrest, 2000, §§3.2 and 3.5).
 
@@ -186,15 +192,15 @@ Direct signature caching and hybrid anomaly-and-signature recognition can exploi
 
 These mechanisms do not remove the need to assess maintenance costs, temporary recognition unavailability, incorrect tolerization and operator workload.
 
-The lifecycle framework in §§6.2–6.3 applies to these costs. Its illustrative crossover and renewal models are not measurements of this network architecture.
+The lifecycle framework in [§6.2](06-architecture-economics.md#sec-6-2)–[§6.3](06-architecture-economics.md#sec-6-3) applies to these costs. Its illustrative crossover and renewal models are not measurements of this network architecture.
 
 The comparative operating lifetime, communication requirements and resource budgets remain undetermined for any proposed new deployment.
 
-Appendix C, §§C.6.1 and C.8.1, records the precise source evidence, inspected editions, experimental limitations and relationship between the dissertation and article underlying this application assessment.
+[Appendix C](appendix-c-scientific-evidence.md), [§C.6.1](appendix-c-scientific-evidence.md#sec-c-6-1) and [§C.8.1](appendix-c-scientific-evidence.md#sec-c-8-1), records the precise source evidence, inspected editions, experimental limitations and relationship between the dissertation and article underlying this application assessment.
 
-## 10.3 Application assessment record
+## 10.3 Application assessment record {#sec-10-3}
 
-The network example can now be read as a practical application of the three decisions in §7.1.
+The network example can now be read as a practical application of the three decisions in [§7.1](07-conditions.md#sec-7-1).
 
 **Representation.** Complementary detectors provide one way of describing unfamiliar connection patterns. Whether this is preferable to direct constraints, a one-class recognition function or a compiled representation depends on the required recognition behavior and state.
 
@@ -204,7 +210,9 @@ The network example can now be read as a practical application of the three deci
 
 Each decision remains constrained by the information available in the connection representation, incomplete normal exposure, the required operational decisions and the costs of maintaining the system.
 
-The documented system supports the following assessment under the diagnostics of Chapter 7.
+The documented system supports the assessment in [Table 10.3](#table-10-3) under the diagnostics of [Chapter 7](07-conditions.md).
+
+###### Table 10.3 — Suitability assessment of distributed network intrusion detection {#table-10-3}
 
 | Assessment dimension | Conclusion |
 |---|---|
@@ -237,7 +245,7 @@ One bounded replay would provide evidence for that deployment and trace, not a u
 
 No such comparative application experiment has been conducted as part of this book.
 
-## 10.4 What transfers to other applications?
+## 10.4 What transfers to other applications? {#sec-10-4}
 
 The transferable results of this book concern relationships between recognition mechanisms and their constraints.
 
@@ -265,7 +273,7 @@ Shangguan et al. (2006, pp. 11838–11840 and 11842) constructed DNA aptamers th
 
 The counter-selection step resembles negative education: candidate recognizers are rejected according to unwanted binding. It is only one component of the broader selection process, which also has access to positive target examples. Failure to bind the tested controls does not establish true tolerance or recognition coverage beyond the tested populations.
 
-The engineering question remains whether empirical counter-selection can economically construct useful physical recognizers when deliberate synthesis is difficult. A comparison must account for binding conditions, imperfect tolerance, candidate accessibility, positive selection, amplification, iterative enrichment and structure-guided or machine-learning-assisted alternatives. Appendix C, §C.8.2, examines the reported findings and their limitations.
+The engineering question remains whether empirical counter-selection can economically construct useful physical recognizers when deliberate synthesis is difficult. A comparison must account for binding conditions, imperfect tolerance, candidate accessibility, positive selection, amplification, iterative enrichment and structure-guided or machine-learning-assisted alternatives. [Appendix C, §C.8.2](appendix-c-scientific-evidence.md#sec-c-8-2), examines the reported findings and their limitations.
 
 #### Configurable physical computing
 
@@ -311,7 +319,9 @@ Multivariate classification, differential sensing, sensor fusion and adaptive ba
 
 #### Preliminary comparative assessment
 
-The following assessment concerns investigative relevance, not measured performance or the likelihood of application success.
+The assessment in [Table 10.4](#table-10-4) concerns investigative relevance, not measured performance or the likelihood of application success.
+
+###### Table 10.4 — Comparative relevance of candidate applications {#table-10-4}
 
 | Candidate | Principal condition to investigate | Main competing explanation or limitation | Investigative relevance |
 |---|---|---|---|
@@ -329,9 +339,9 @@ Configurable physical computing offers a related possibility in an explicitly co
 
 Software invariant discovery illustrates how a negative education operation can correspond to a familiar symbolic filtering operation. Distributed fault detection separates the benefits of local evidence from the method used to construct the recognizer. Chemical sensor arrays expose a different limitation: individually rejecting reactive sensors might remove information that becomes useful when their responses are interpreted collectively.
 
-Each possibility tests a different part of the suitability argument. Comparative preference requires a defined recognition problem, independently justified system properties and matched feasible alternatives, as described in §7.5.
+Each possibility tests a different part of the suitability argument. Comparative preference requires a defined recognition problem, independently justified system properties and matched feasible alternatives, as described in [§7.5](07-conditions.md#sec-7-5).
 
-## 10.5 Conclusions and boundaries
+## 10.5 Conclusions and boundaries {#sec-10-5}
 
 Negative education is a legitimate computational construction mechanism, not a generally preferable way of performing complement classification.
 

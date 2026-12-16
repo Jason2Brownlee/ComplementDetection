@@ -5,7 +5,7 @@ weight: 40
 
 *When should we discover valid detectors through screening, and when should we construct them directly?*
 
-## 4.1 Screening candidates
+## 4.1 Screening candidates {#sec-4-1}
 
 Negative education generates candidates and rejects those that match the known-class education data. Its distinctive construction mechanism is empirical elimination rather than deliberate construction of valid recognizers.
 
@@ -130,7 +130,7 @@ $$
 
 The construction difficulty is governed by this accessible valid fraction and the cost of testing candidates, not by education sample size alone.
 
-## 4.2 Construct the survivors instead
+## 4.2 Construct the survivors instead {#sec-4-2}
 
 When candidate validity has accessible structure, an educator need not discover valid detectors by trial and error. It may be possible to construct them directly from the same education observations.
 
@@ -224,7 +224,6 @@ Start with the middle column of [Table 4.2](#table-4-2). At the final window, on
 The first-window counts can then be computed by following the shared-bit transitions in [Table 4.3](#table-4-3).
 
 ###### Table 4.3 — Compatible window transitions {#table-4-3}
-
 
 | First-window pattern | Compatible second-window patterns | Result |
 |---|---|---|
@@ -351,7 +350,7 @@ The reported coverage results and their assumptions are considered in [Chapter 5
 
 The general lesson is that expensive rejection can motivate a change of construction algorithm without requiring any change to the detector language or recognition architecture.
 
-## 4.3 Do not generate a repertoire at all
+## 4.3 Do not generate a repertoire at all {#sec-4-3}
 
 If the actual requirement is a classification decision rather than a collection of individually deployable detectors, even direct generation of valid detectors may be unnecessary.
 
@@ -512,9 +511,9 @@ The practical choice may also be a hybrid. A system could retain explicit recogn
 
 Such an arrangement is an engineering possibility, not an established comparative advantage. Its suitability depends on the actual deployment contract, the cost of preparing and maintaining its components, and the recognition decisions they provide.
 
-[Appendix C, §C.3](appendix-c-scientific-evidence.md#sec-c-3), examines the construction and compilation results in their original scientific context, including complexity assumptions, distinct output contracts and a source-caption inconsistency.
+[Appendix C](appendix-c-scientific-evidence.md), [§C.3.1](appendix-c-scientific-evidence.md#sec-c-3-1)–[§C.3.2](appendix-c-scientific-evidence.md#sec-c-3-2), examines the construction and compilation results in their original scientific context, including complexity assumptions, distinct output contracts and a source-caption inconsistency.
 
-## 4.4 Opaque access: a rationale for selection
+## 4.4 Opaque access: a rationale for selection {#sec-4-4}
 
 The preceding construction algorithms exploit known symbolic relationships between candidates and education observations.
 
@@ -685,9 +684,9 @@ If informative candidate features, symbolic constraints, correlated test outcome
 
 D'haeseleer et al. (1996, §2.2) identify the broad applicability of generate-and-test construction and the potential benefit of exploiting specific matching-rule structure.
 
-## 4.5 When is screening the appropriate construction route?
+## 4.5 When is screening the appropriate construction route? {#sec-4-5}
 
-The construction choice depends on what the system can access and what it must produce.
+As summarized in [Table 4.8](#table-4-8), the construction choice depends on what the system can access and what it must produce.
 
 ###### Table 4.8 — Construction requirements and alternatives to rejection {#table-4-8}
 

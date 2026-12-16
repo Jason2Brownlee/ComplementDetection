@@ -5,7 +5,7 @@ weight: 20
 
 *What does a recognition system actually know, and what can it infer about objects it has never encountered?*
 
-## 2.1 Objects and recognizers
+## 2.1 Objects and recognizers {#sec-2-1}
 
 Suppose we want a system to recognize unfamiliar patterns in software execution. We first need to distinguish two things: the execution patterns that can occur and the mechanisms we can construct to recognize them.
 
@@ -119,13 +119,13 @@ In Panel B of [Figure 2.1](#f14), suppose that the true known class consists of 
 
 The targets $001$ and $100$ cannot be recognized by any detector satisfying the strict tolerance criterion in this language. This is a limitation of the available recognition mechanisms, not a shortage of candidate proposals. [Chapter 5](05-coverage-learning.md) calls these structural holes.
 
-Panel C changes only the true known class: $010$ is now also a known object, but it has not been observed during education.
+Panel C of [Figure 2.1](#f14) changes only the true known class: $010$ is now also a known object, but it has not been observed during education.
 
 The same two detectors still survive the same education tests. Their supports have not changed. However, detector b now matches an unseen known object. The repertoire recognizes two of the four target objects and one of the four known objects.
 
 The target denominator has changed as well as the interpretation of the matches. Under uniform encounters within each class, target recognition coverage is now $2/4$ and known-class recognition coverage is $1/4$.
 
-Panel A is compatible with either true class. Without additional information, the learner cannot determine which situation it faces.
+Panel A of [Figure 2.1](#f14) is compatible with either true class. Without additional information, the learner cannot determine which situation it faces.
 
 ### Sample validity and true validity
 
@@ -194,7 +194,7 @@ The expression $h_R(x)$ describes raw recognition, not necessarily a final class
 This small world provides a recurring example. [Chapter 3](03-representation.md) uses it to compare explicit representations, [Chapter 4](04-construction.md) examines alternative construction mechanisms, [Chapter 5](05-coverage-learning.md) explains incomplete coverage, and [§7.4](07-conditions.md#sec-7-4) shows how favorable representation counts can coexist with construction effort and finite-repertoire uncertainty.
 
 
-## 2.2 Information and access
+## 2.2 Information and access {#sec-2-2}
 
 The information available to a recognition system determines which distinctions it can learn and which construction routes are feasible.
 
@@ -220,7 +220,7 @@ $$
 X=\{00,01,10,11\}.
 $$
 
-[Table 2.2](#table-2-2) describes two possible environments with different true known classes but the same education sample.
+[Table 2.2](#table-2-2) describes two possible environments that have different true known classes but provide the same education sample.
 
 ###### Table 2.2 — Indistinguishable education environments {#table-2-2}
 
@@ -254,7 +254,9 @@ This is an indistinguishability result about available information, not a limita
 
 A fair comparison supplies methods with the same permissible information, including training observations, accessible features, queries, prior information, validation data and feedback. Additional information must be identified and its acquisition cost accounted for. Target-supervised methods can serve as additional-information controls but are not equal-information baselines for normal-only learning.
 
-## 2.3 Separate comparison axes
+## 2.3 Separate comparison axes {#sec-2-3}
+
+[Figure 2.2](#f02) distinguishes the five comparison axes.
 
 ###### Figure 2.2 — Five axes of recognition-system comparison {#f02}
 
@@ -262,7 +264,7 @@ A fair comparison supplies methods with the same permissible information, includ
 
 *Five analytically distinct comparison axes. Isolate an axis when testing a specific explanation; compare complete configurations when assessing system-level preference.*
 
-When comparing recognition systems, it is tempting to give each system a single name and attribute all its behavior to the named algorithm. A more useful approach is to distinguish the five axes in [Figure 2.2](#f02) and ask the corresponding questions in [Table 2.3](#table-2-3).
+When comparing recognition systems, it is tempting to give each system a single name and attribute all its behavior to the named algorithm. A more useful approach is to ask the five axes in [Figure 2.2](#f02) and the corresponding questions in [Table 2.3](#table-2-3).
 
 ###### Table 2.3 — Questions for comparing recognition systems {#table-2-3}
 
@@ -302,7 +304,7 @@ A nonmatch is not intrinsically evidence of known-class membership. A match is n
 
 Return to [Figure 2.1](#f14). The object $001$ is a target in both truth panels, but neither retained detector recognizes it. A binary any-match classifier therefore assigns it label zero and makes an error. An alert-only system can instead leave it unresolved, but still has not recognized the target.
 
-In Panel C, the object $010$ is a known-class object matched by detector b. A policy that converts every match into a final target prediction produces a false positive. A policy that treats the match as a request for further inspection need not make that final classification immediately.
+In Panel C of [Figure 2.1](#f14), the object $010$ is a known-class object matched by detector b. A policy that converts every match into a final target prediction produces a false positive. A policy that treats the match as a request for further inspection need not make that final classification immediately.
 
 The raw recognition mechanism has not changed in these comparisons. What changes is the interpretation of its evidence and the action taken in response.
 
@@ -340,7 +342,7 @@ The probabilities also average over decision randomness when applicable. A class
 
 The subscripts on the probability expressions identify their denominators. The false-positive rate concerns known-class encounters, whereas the false-negative and true-positive rates concern target encounters. In [Figure 2.1](#f14), the target denominator changes from five objects in Panel B to four in Panel C because the evaluator's true class changes, not because a detector has been added or removed.
 
-Under uniform encounters and binary any-match decisions, Panel B has $TPR=3/5$ and $FPR=0$. Panel C has $TPR=2/4$ and $FPR=1/4$. These are exact conditional rates for the specified worlds, not estimates obtained from the education observations.
+Under uniform encounters and binary any-match decisions, Panel B of [Figure 2.1](#f14) has $TPR=3/5$ and $FPR=0$. Panel C has $TPR=2/4$ and $FPR=1/4$. These are exact conditional rates for the specified worlds, not estimates obtained from the education observations.
 
 For systems that abstain, report the probabilities of all three terminal decision states separately within each class. Do not count abstentions as successful classifications or silently exclude them when comparing error rates.
 
@@ -350,7 +352,7 @@ This correspondence does not require every nonmatch to receive a known-class pre
 
 Equal recognition coverage does not necessarily imply equal false-positive rates, decisions, losses or costs. [Chapter 6](06-architecture-economics.md) develops the lifecycle comparison.
 
-## 2.4 A matched-state identity
+## 2.4 A matched-state identity {#sec-2-4}
 
 A detector construction method is not itself the deployed recognition mechanism. Once construction is complete, operational behavior is determined by the state and rules available to the deployed system.
 
@@ -390,7 +392,7 @@ A comparison can therefore have several different strengths:
 
 When complete state matching is unnecessary or infeasible, compare the actual decisions, errors, abstentions and resources rather than claiming this stronger equivalence.
 
-## 2.5 Direct one-class learning as a comparator
+## 2.5 Direct one-class learning as a comparator {#sec-2-5}
 
 Learning from normal observations without representative target examples is not distinctive to negative selection.
 

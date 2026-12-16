@@ -3,15 +3,15 @@ title: "Appendix B — Computational methods and reproducibility"
 weight: 104
 ---
 
-Chapters 8–9 explain the computational models, their mathematical predictions and the interpretation of their results. This appendix specifies the executable contracts, verification procedures, experimental configurations, numerical comparisons and retained evidence needed to examine those results in greater detail.
+[Chapter 8](08-model-system.md) and [Chapter 9](09-experiments.md) explain the computational models, their mathematical predictions and the interpretation of their results. This appendix specifies the executable contracts, verification procedures, experimental configurations, numerical comparisons and retained evidence needed to examine those results in greater detail.
 
 The reference models use finite binary strings and a separate opaque validity oracle. They verify selected recognition and construction relationships; they do not simulate biological immune systems or establish application-level performance.
 
-## B.1 Reference implementation and information boundaries
+## B.1 Reference implementation and information boundaries {#sec-b-1}
 
 The reference implementation uses the Python standard library and requires Python 3.10 or later. Its principal model and verification files are `models/model.py` and `models/test_model.py`.
 
-### B.1.1 Object and detector representation
+### B.1.1 Object and detector representation {#sec-b-1-1}
 
 The string model accepts binary object lengths and matching widths satisfying
 
@@ -35,9 +35,9 @@ The environment owns the exposure population and its sampling law. The educator 
 
 For environment sampling, `education_draws` accepts a population of distinct objects and optional nonnegative integer weights. At least one positive weight is required for a positive sample request. Each draw selects an independent uniform integer rank within the total weight and maps it to a population object using cumulative weights. Sampling is with replacement.
 
-The evaluator's `expected_absent` function computes the exact rational expectation from the declared weighted window marginals, as developed in §3.3. It does not fit the expectation to experimental measurements.
+The evaluator's `expected_absent` function computes the exact rational expectation from the declared weighted window marginals, as developed in [§3.3](03-representation.md#sec-3-3). It does not fit the expectation to experimental measurements.
 
-### B.1.2 Exhaustive recognition and representation interfaces
+### B.1.2 Exhaustive recognition and representation interfaces {#sec-b-1-2}
 
 The interface `build_index(sample, length, width, kind)` returns a representation and its construction counters. The supported representation kinds are `observed`, `absent` and `bitmap`.
 
@@ -55,7 +55,7 @@ The complete observed index, complete absent index and shared byte table impleme
 
 Conversion, sorting or indexing required by a comparison must be charged separately. The recognition functions assume compatible representation dimensions and validated encounter objects.
 
-### B.1.3 Finite repertoire construction
+### B.1.3 Finite repertoire construction {#sec-b-1-3}
 
 The interfaces `rejection` and `conditional_sample` both return an ordered repertoire and construction counters.
 
@@ -71,6 +71,10 @@ It requires no externally supplied validity set, target labels or additional ora
 
 The construction methods have the following termination contracts.
 
+[Table B.1](#table-b-1) specifies the termination states.
+
+###### Table B.1 — Repertoire construction termination states {#table-b-1}
+
 | Termination | Meaning |
 |---|---|
 | `complete` | The requested number of repertoire entries has been returned. |
@@ -79,9 +83,9 @@ The construction methods have the following termination contracts.
 
 A zero-entry request completes without constructing a valid list or drawing candidates. Rejection with a zero proposal budget cannot satisfy a positive request. Exhausting a rejection proposal budget does not generally certify that the valid set is empty.
 
-Under the assumptions of §4.2, conditional sampling matches the distribution of completed independent-rejection repertoires, including their ordering and repeated identities. This equality does not extend to completion probabilities, incomplete outputs, construction costs or Python object identity relationships.
+Under the assumptions of [§4.2](04-construction.md#sec-4-2), conditional sampling matches the distribution of completed independent-rejection repertoires, including their ordering and repeated identities. This equality does not extend to completion probabilities, incomplete outputs, construction costs or Python object identity relationships.
 
-### B.1.4 Evaluation
+### B.1.4 Evaluation {#sec-b-1-4}
 
 The evaluator functions `evaluate_predicate` and `evaluate` enumerate the complete binary object universe. They calculate known-class errors, target recognition and held-out known-class errors using the true class supplied to the evaluator.
 
@@ -93,7 +97,7 @@ The `structural_holes` function constructs the complete valid language using the
 
 The implementation does not use target labels to fit recognition parameters, choose construction policies or tune repertoire sizes. It uses the binary match-as-target policy and does not implement abstention or restricted deployment.
 
-### B.1.5 Opaque validity-oracle control
+### B.1.5 Opaque validity-oracle control {#sec-b-1-5}
 
 The separate function `opaque_search(n, budget, oracle, rng, replacement=...)` receives a candidate count, a query budget, a deterministic Boolean validity callback and a source of random ranks.
 
@@ -113,21 +117,25 @@ A separate diagnostic set records visited IDs. It does not guide candidate selec
 
 The result distinguishes verified success, certified unsuccessful exhaustion of all candidate IDs, and unsuccessful budget termination with untested identities. The returned candidate is `None` when no success has been verified.
 
-The `opaque_success_probability` function returns the exact rational probability for randomized distinct-query search derived in §4.4.
+The `opaque_success_probability` function returns the exact rational probability for randomized distinct-query search derived in [§4.4](04-construction.md#sec-4-4).
 
 Python function interfaces express the intended information boundary. They do not constitute a security sandbox.
 
-## B.2 Resource accounting
+## B.2 Resource accounting {#sec-b-2}
 
 The reference implementation records specified logical operations and representation measurements separately. These quantities must not be interpreted as equivalent machine instructions.
 
-### B.2.1 Representation construction
+### B.2.1 Representation construction {#sec-b-2-1}
 
 Let $n$ be the ordered education sample length, $t$ the number of windows, and $L=t2^r$ the complete detector-language size.
 
 Each education observation contributes one window update for every position, including updates for repeated observations or previously observed patterns.
 
 The complete absent index requires an observed-pattern workspace and one membership test for every possible candidate identity. The complete observed index does not require this enumeration.
+
+[Table B.2](#table-b-2) defines the representation construction counters.
+
+###### Table B.2 — Representation construction counters {#table-b-2}
 
 | Counter | Meaning |
 |---|---|
@@ -150,7 +158,11 @@ $$
 
 For the absent-index construction, the observed workspace has $N_P$ logical entries and the returned index has $N_N$ entries. These occupancies are not exclusive allocation sizes.
 
-### B.2.2 Recognition and finite construction
+### B.2.2 Recognition and finite construction {#sec-b-2-2}
+
+[Table B.3](#table-b-3) defines the recognition and finite construction counters.
+
+###### Table B.3 — Recognition and finite construction counters {#table-b-3}
 
 | Counter or returned quantity | Meaning |
 |---|---|
@@ -170,7 +182,11 @@ Conditional construction records its observed-window updates, complete-language 
 
 Equal indexed probe counts do not establish equal hashing, slicing, conversion or storage costs.
 
-### B.2.3 Opaque search
+### B.2.3 Opaque search {#sec-b-2-3}
+
+[Table B.4](#table-b-4) defines the quantities recorded by the opaque search control.
+
+###### Table B.4 — Opaque search counters {#table-b-4}
 
 | Counter | Meaning |
 |---|---|
@@ -186,7 +202,7 @@ Diagnostic storage is accounted for separately from the search workspace. Random
 
 The opaque model isolates oracle-access behavior. It does not establish the total runtime or memory ordering of every possible implementation of distinct-query search.
 
-### B.2.4 Reachable representation storage
+### B.2.4 Reachable representation storage {#sec-b-2-4}
 
 The function `reachable_bytes` recursively sums Python `getsizeof` measurements for supported representation objects, including tuples, lists, sets, frozen sets, binary payloads, strings and integers.
 
@@ -200,13 +216,13 @@ Common input validation, random-number internals, object allocation, detailed ha
 
 A comparative runtime or lifecycle claim would require a justified cost model or matched operational measurements.
 
-## B.3 Exact implementation verification
+## B.3 Exact implementation verification {#sec-b-3}
 
 Run R-T08-V01 records the reference verification suite under Python 3.13.5. All ten tests passed.
 
 The verification uses independently formulated matching checks and exact enumeration where possible. Integer counts, Boolean decisions and rational probabilities require zero disagreement. These checks do not estimate an operational recognition rate.
 
-### B.3.1 Exhaustive small string worlds
+### B.3.1 Exhaustive small string worlds {#sec-b-3-1}
 
 The suite enumerates every education subset and every valid matching width at binary object lengths one, two and three.
 
@@ -220,19 +236,19 @@ For each configuration, the suite independently determines candidate validity us
 
 It checks complete observed and absent pattern counts, equivalent exhaustive recognition decisions, indexed window probes and explicit detector scan counts. Representation construction counters and bitmap payload and copy counters are also checked.
 
-### B.3.2 Recognition and information controls
+### B.3.2 Recognition and information controls {#sec-b-3-2}
 
 The correlated-bit controls use the true known class consisting of `00` and `11`. Complete education is examined with matching widths one and two, distinguishing a structural language limitation from successful full-window recognition.
 
-The incomplete-exposure control uses the same true class but supplies only `00` during education. Every ordered repertoire of sizes one through six is examined for the corresponding independent uniform survivor model. This verifies the exact coverage and known-class error relationships of §5.2.
+The incomplete-exposure control uses the same true class but supplies only `00` during education. Every ordered repertoire of sizes one through six is examined for the corresponding independent uniform survivor model. This verifies the exact coverage and known-class error relationships of [§5.2](05-coverage-learning.md#sec-5-2).
 
 The integrated three-bit control uses the known class and education sample consisting of `000`, `011` and `101`, with matching width two.
 
-The complete valid detector set consists of the first-window chunk `11` and the second-window chunk `10`. The suite examines all four ordered two-entry repertoires, confirming the expected coverage and representation relationships in §7.4.
+The complete valid detector set consists of the first-window chunk `11` and the second-window chunk `10`. The suite examines all four ordered two-entry repertoires, confirming the expected coverage and representation relationships in [§7.4](07-conditions.md#sec-7-4).
 
-The two-world information counterexample of §2.2 and the full-length contiguous detector counterexample of §3.4 are separately checked through exact enumeration. They do not require additional executable model families.
+The two-world information counterexample of [§2.2](02-formal-problem.md#sec-2-2) and the full-length contiguous detector counterexample of [§3.4](03-representation.md#sec-3-4) are separately checked through exact enumeration. They do not require additional executable model families.
 
-### B.3.3 Finite-budget construction
+### B.3.3 Finite-budget construction {#sec-b-3-3}
 
 For the integrated three-bit example, the verification examines a request for two entries with a budget of three proposals.
 
@@ -245,6 +261,10 @@ $$
 equally probable length-three proposal paths.
 
 Paths that complete construction early contain unused trailing proposal ranks. Enumerating these ranks preserves the probability mass of their shared stopping prefix.
+
+[Table B.5](#table-b-5) gives the exact distribution of retained-entry counts over the enumerated proposal paths.
+
+###### Table B.5 — Exact enumeration of finite-budget proposal paths {#table-b-5}
 
 | Number of retained entries | Number of proposal paths |
 |---:|---:|
@@ -264,7 +284,7 @@ $$
 \frac{47}{16}.
 $$
 
-With candidate IDs ordered as specified in §B.1.1, the education-matching test costs for the eight identities are
+With candidate IDs ordered as specified in [§B.1.1](#sec-b-1-1), the education-matching test costs for the eight identities are
 
 $$
 (1,2,3,3,1,3,3,2).
@@ -278,7 +298,7 @@ Additional checks cover zero budgets, zero requested entries, empty education, e
 
 Fixed-seed smoke checks use seeds 9 and 3. Their particular random sequences are not experimental findings.
 
-### B.3.4 Weighted exposure
+### B.3.4 Weighted exposure {#sec-b-3-4}
 
 For binary strings of length two, in lexicographic order, the verification examines integer exposure weights
 
@@ -294,7 +314,7 @@ Every weighted education path is enumerated for sample lengths zero through thre
 
 Additional checks verify the analytical count crossover under the declared uniform and skewed exposure laws, including the skewed full-window crossover between six and seven observations.
 
-### B.3.5 Opaque first-success search
+### B.3.5 Opaque first-success search {#sec-b-3-5}
 
 The opaque verification enumerates every hidden valid subset and permitted query budget for candidate populations of sizes one through four.
 
@@ -310,11 +330,11 @@ P_{\mathrm{replacement}}=\frac{19}{27},
 P_{\mathrm{distinct}}=\frac45.
 $$
 
-The expected first-success position for a complete random ordering is checked against the derivation in Appendix A, §A.5.
+The expected first-success position for a complete random ordering is checked against the derivation in [Appendix A, §A.5](appendix-a-mathematical-foundations.md#sec-a-5).
 
 These tests concern verified first-success construction under opaque access. They do not measure target coverage.
 
-## B.4 Experimental protocol and uncertainty
+## B.4 Experimental protocol and uncertainty {#sec-b-4}
 
 The E01 and E02 experiments use protocol T09-v1, implemented in `models/run_experiments.py`.
 
@@ -322,9 +342,13 @@ The protocol specifies fourteen E01 configurations and three E02 configurations,
 
 There are therefore 26 primary prediction comparisons.
 
-### B.4.1 Seed schedules
+### B.4.1 Seed schedules {#sec-b-4-1}
 
 Let $c$ be the zero-based configuration index within an experiment, and let $j$ be the zero-based repetition index.
+
+[Table B.6](#table-b-6) specifies the deterministic seed schedules.
+
+###### Table B.6 — Experimental seed schedules {#table-b-6}
 
 | Procedure | Seed |
 |---|---|
@@ -338,7 +362,7 @@ Distinct seed identifiers provide a reproducible schedule but do not themselves 
 
 Exact random-stream reproduction depends on the Python implementation and version.
 
-### B.4.2 Prediction and uncertainty contract
+### B.4.2 Prediction and uncertainty contract {#sec-b-4-2}
 
 For a metric bounded between zero and $A$, the simultaneous prediction-check half-width is
 
@@ -370,6 +394,10 @@ The empirical sample standard deviation describes variability across trials. The
 
 The prediction bounds are:
 
+[Table B.7](#table-b-7) specifies the prediction bounds.
+
+###### Table B.7 — Bounds used in the prediction uncertainty contract {#table-b-7}
+
 | Primary metric | Bound $A$ |
 |---|---:|
 | E01 absent-pattern count | Complete language size |
@@ -384,11 +412,11 @@ Storage summaries are descriptive and do not enter the 26 primary prediction com
 
 The protocol specifies fixed parameters, seeds and repetition counts, without adaptation to the observed results. Exact recognition controls require zero disagreement.
 
-## B.5 E01 — Complete explicit representation counts
+## B.5 E01 — Complete explicit representation counts {#sec-b-5}
 
-E01 examines the expected absent-pattern count of §3.3 under independent education sampling.
+E01 examines the expected absent-pattern count of [§3.3](03-representation.md#sec-3-3) under independent education sampling.
 
-### B.5.1 Configurations and methods
+### B.5.1 Configurations and methods {#sec-b-5-1}
 
 The object universe consists of all sixteen binary strings of length four, in lexicographic order.
 
@@ -397,6 +425,10 @@ The uniform law assigns every string weight one. The skewed law assigns a string
 Both laws have full support on the entire universe. Consequently, their modeled target classes are empty. These stochastic configurations examine representation counts, not target recognition accuracy.
 
 The configuration order is:
+
+[Table B.8](#table-b-8) specifies the E01 configuration order.
+
+###### Table B.8 — Complete E01 configuration schedule {#table-b-8}
 
 | Configuration IDs | Width | Exposure law | Sample sizes, in order |
 |---|---:|---|---|
@@ -412,11 +444,15 @@ The retained record contains the configuration ID, repetition index, seed, compl
 
 For width three the complete language contains sixteen identities. For width two it contains twelve.
 
-The predicted mean is calculated from the uniform or nonuniform window-marginal absence expectation derived in §3.3. Window dependence affects variability but does not invalidate the linear expectation calculation.
+The predicted mean is calculated from the uniform or nonuniform window-marginal absence expectation derived in [§3.3](03-representation.md#sec-3-3). Window dependence affects variability but does not invalidate the linear expectation calculation.
 
-### B.5.2 Complete primary comparisons
+### B.5.2 Complete primary comparisons {#sec-b-5-2}
 
 Run R-T10-01 contains 57,344 E01 trial records.
+
+[Table B.9](#table-b-9) reports the complete primary comparisons summarized in [§9.2](09-experiments.md#sec-9-2).
+
+###### Table B.9 — Complete E01 primary comparison outcomes {#table-b-9}
 
 | Width | Exposure | Sample size | Predicted mean | Measured mean | Sample SD | SE | Outcome |
 |---:|---|---:|---:|---:|---:|---:|---|
@@ -435,19 +471,23 @@ Run R-T10-01 contains 57,344 E01 trial records.
 | 2 | Skewed | 7 | 5.8968 | 5.9329 | 1.5713 | 0.0246 | Pass |
 | 2 | Skewed | 12 | 4.5940 | 4.6189 | 1.5572 | 0.0243 | Pass |
 
-Table: Complete E01 primary comparison outcomes. Predictions are analytical expectations; measured means, sample standard deviations (SD) and standard errors (SE) are reconstructed from R-T10-01. Values are rounded for presentation. The prespecified simultaneous half-widths are approximately 0.4659 entries for width three and 0.3494 entries for width two. Outcomes use the unrounded values.
+*Predictions are analytical expectations; measured means, sample standard deviations (SD) and standard errors (SE) are reconstructed from R-T10-01. Values are rounded for presentation. The prespecified simultaneous half-widths are approximately 0.4659 entries for width three and 0.3494 entries for width two. Outcomes use the unrounded values.*
 
 All fourteen prediction checks pass. Independent reconstruction of the observed and absent sets from the recorded samples found no disagreement with their logical counts or construction counters.
 
 The observed-pattern count follows exactly from the absent count and complete language size. It is not an additional independent primary comparison.
 
-Figure F11 in §9.2 presents these measurements and analytical predictions normalized by the complete language size.
+[Figure 9.1](09-experiments.md#f11) in [§9.2](09-experiments.md#sec-9-2) presents these measurements and analytical predictions normalized by the complete language size.
 
 The count crossover is an analytical result, not a threshold independently estimated from these measurements. In particular, the interval around the skewed-exposure mean at seven observations includes equal observed and absent list counts.
 
-### B.5.3 Descriptive storage measurements
+### B.5.3 Descriptive storage measurements {#sec-b-5-3}
 
-The retained mean reachable representation sizes are reported below. These are measurements of the particular Python objects created by R-T10-01, subject to the limitations of §B.2.4.
+The retained mean reachable representation sizes are reported below. These are measurements of the particular Python objects created by R-T10-01, subject to the limitations of [§B.2.4](#sec-b-2-4).
+
+[Table B.10](#table-b-10) reports the retained mean reachable representation sizes.
+
+###### Table B.10 — E01 reachable representation size measurements {#table-b-10}
 
 | Configuration ID | Observed index bytes | Absent index bytes | Shared table bytes |
 |---:|---:|---:|---:|
@@ -466,21 +506,25 @@ The retained mean reachable representation sizes are reported below. These are m
 | 12 | 1,374.56 | 1,348.81 | 45.00 |
 | 13 | 1,581.40 | 1,054.39 | 45.00 |
 
-Table: Mean reachable representation bytes from the retained E01 summaries, rounded to two decimal places. Configuration IDs are defined in §B.5.1. Each mean uses 4,096 trials.
+*Mean reachable representation bytes from the retained E01 summaries, rounded to two decimal places. Configuration IDs are defined in [Table B.8](#table-b-8). Each mean uses 4,096 trials.*
 
 The complete descriptive means, standard deviations and standard errors are preserved in `models/runs/R-T10-01/summary.json`. Individual trial measurements remain in the compressed raw records.
 
 The shared table has the smallest recorded mean reachable representation size in every configuration. This establishes a storage measurement for the reference implementations, not a universal minimum encoding size or runtime advantage.
 
-## B.6 E02 — Finite-budget screening and construction
+## B.6 E02 — Finite-budget screening and construction {#sec-b-6}
 
-E02 examines the finite-budget predictions developed in §§4.1 and 9.3.
+E02 examines the finite-budget predictions developed in [§4.1](04-construction.md#sec-4-1) and [§9.3](09-experiments.md#sec-9-3).
 
-### B.6.1 Configurations and methods
+### B.6.1 Configurations and methods {#sec-b-6-1}
 
 All three configurations use binary objects of length three, matching width two, four requested retained entries and a rejection proposal budget of sixteen.
 
 The complete detector language contains eight identities.
+
+[Table B.11](#table-b-11) specifies the E02 configurations.
+
+###### Table B.11 — Complete E02 configuration schedule {#table-b-11}
 
 | Configuration ID | Ordered education sample | Valid identities | Survival probability |
 |---:|---|---:|---:|
@@ -490,7 +534,7 @@ The complete detector language contains eight identities.
 
 Each rejection configuration uses 4,096 repetitions.
 
-The evaluator independently enumerates candidate validity and first-match testing costs using integer-mask matching. Completion probability, expected stopped proposal count, expected retained-entry count and expected matching-test count follow from the exact predictions in §9.3.
+The evaluator independently enumerates candidate validity and first-match testing costs using integer-mask matching. Completion probability, expected stopped proposal count, expected retained-entry count and expected matching-test count follow from the exact predictions in [§9.3](09-experiments.md#sec-9-3).
 
 For matching-test cost, the average per-proposal cost is obtained by enumerating the eight possible candidates in the fixed education order. Its product with the expected stopped proposal count gives the predicted total matching-test count.
 
@@ -500,13 +544,17 @@ Each retained trial record contains the configuration ID, repetition index, seed
 
 The constructive comparator explicitly constructs the valid list from the same fixed education sample, then draws four independent uniform survivor ranks. Its deterministic preprocessing and sampling counters require only one recorded execution per configuration.
 
-The comparator matches the completed-repertoire distribution of independent rejection under the assumptions of §4.2. It does not match the rejection completion probability or incomplete-output distribution.
+The comparator matches the completed-repertoire distribution of independent rejection under the assumptions of [§4.2](04-construction.md#sec-4-2). It does not match the rejection completion probability or incomplete-output distribution.
 
 The sixteen-proposal rejection budget is not a common total-resource budget for the two construction mechanisms.
 
-### B.6.2 Complete primary comparisons
+### B.6.2 Complete primary comparisons {#sec-b-6-2}
 
 Run R-T10-01 contains 12,288 E02 rejection trial records.
+
+[Table B.12](#table-b-12) reports the complete primary comparisons summarized in [§9.3](09-experiments.md#sec-9-3).
+
+###### Table B.12 — Complete E02 primary comparison outcomes {#table-b-12}
 
 | Survival | Metric | Predicted mean | Measured mean | Sample SD | SE | Outcome |
 |---:|---|---:|---:|---:|---:|---|
@@ -523,7 +571,7 @@ Run R-T10-01 contains 12,288 E02 rejection trial records.
 | 1/8 | Matching tests | 48.6770 | 48.4695 | 6.3819 | 0.0997 | Pass |
 | 1/8 | Retained entries | 1.9471 | 1.9695 | 1.2184 | 0.0190 | Pass |
 
-Table: Complete E02 primary comparison outcomes. Predictions follow from the exact stopped-count identities. Measured summaries use all 4,096 trials per configuration, including incomplete outputs. Values are rounded for presentation; outcomes use the unrounded values. In the high-survival configuration, the predicted retained-entry mean is approximately 3.999996 before rounding.
+*Predictions follow from the exact stopped-count identities. Measured summaries use all 4,096 trials per configuration, including incomplete outputs. Values are rounded for presentation; outcomes use the unrounded values. In the high-survival configuration, the predicted retained-entry mean is approximately 3.999996 before rounding.*
 
 The simultaneous half-width for completion is approximately 0.02912, for stopped proposals approximately 0.46593, and for retained entries approximately 0.11648.
 
@@ -531,15 +579,19 @@ The matching-test half-widths are approximately 0.46593, 1.39780 and 2.79559 for
 
 All twelve prediction checks pass. The largest absolute prediction discrepancy relative to its permitted half-width among all 26 E01 and E02 comparisons is approximately 0.602, for intermediate-survival completion probability.
 
-The completed rejection trial counts are 4,096, 2,509 and 581. Figure F12 in §9.3 presents their completion fractions alongside the analytical probabilities.
+The completed rejection trial counts are 4,096, 2,509 and 581. [Figure 9.2](09-experiments.md#f12) in [§9.3](09-experiments.md#sec-9-3) presents their completion fractions alongside the analytical probabilities.
 
 A completed repertoire in the lowest-survival configuration necessarily contains four copies of the same valid identity. Completion is not evidence of detector diversity or increased recognition coverage.
 
 The absence of incomplete outputs in the highest-survival configuration is consistent with the small nonzero predicted failure probability.
 
-### B.6.3 Conditional-construction results
+### B.6.3 Conditional-construction results {#sec-b-6-3}
 
 The three conditional-construction outputs are stored separately from the repeated rejection trials.
+
+[Table B.13](#table-b-13) records the logical construction counters.
+
+###### Table B.13 — Conditional-construction operation counts {#table-b-13}
 
 | Survival | Window updates | Language tests | Observed workspace entries | Valid-list entries | Rank draws |
 |---:|---:|---:|---:|---:|---:|
@@ -547,11 +599,15 @@ The three conditional-construction outputs are stored separately from the repeat
 | 1/4 | 6 | 8 | 6 | 2 | 4 |
 | 1/8 | 12 | 8 | 7 | 1 | 4 |
 
-Table: Deterministic conditional-construction counters from R-T10-01. Each configuration is evaluated once.
+*Deterministic conditional-construction counters from R-T10-01. Each configuration is evaluated once.*
 
 All three outputs contain four retained entries and have termination status `complete`.
 
 The recorded constructive outputs, using zero-based window positions, are:
+
+[Table B.14](#table-b-14) gives the recorded constructive outputs.
+
+###### Table B.14 — Recorded conditional-construction repertoires {#table-b-14}
 
 | Configuration ID | Seed | Ordered repertoire |
 |---:|---:|---|
@@ -563,7 +619,11 @@ These individual realizations are retained for reproducibility. They do not inde
 
 The construction counters must not be summed with rejection matching tests as if they were equivalent operations. Indexed or cached rejection could change screening costs without changing independent proposal survival probabilities.
 
-### B.6.4 Descriptive repertoire storage
+### B.6.4 Descriptive repertoire storage {#sec-b-6-4}
+
+[Table B.15](#table-b-15) reports the retained reachable output-repertoire size measurements.
+
+###### Table B.15 — E02 reachable repertoire size measurements {#table-b-15}
 
 | Survival | Rejection mean reachable bytes | Sample SD | SE | Conditional output bytes |
 |---:|---:|---:|---:|---:|
@@ -571,17 +631,21 @@ The construction counters must not be summed with rejection matching tests as if
 | 1/4 | 483.39 | 114.73 | 1.79 | 350 |
 | 1/8 | 299.25 | 145.54 | 2.27 | 215 |
 
-Table: Retained E02 reachable output-repertoire measurements. Rejection summaries use all 4,096 outputs, including incomplete outputs. Conditional measurements concern the single recorded realization in each configuration.
+*Retained E02 reachable output-repertoire measurements. Rejection summaries use all 4,096 outputs, including incomplete outputs. Conditional measurements concern the single recorded realization in each configuration.*
 
 The rejection means therefore combine outputs of different lengths. They must not be interpreted as a matched comparison of storage required by completed repertoires.
 
 The conditional measurements are individual output sizes rather than estimates of a storage distribution. Neither set of measurements includes a complete account of peak construction memory.
 
-## B.7 Reproducibility and execution provenance
+## B.7 Reproducibility and execution provenance {#sec-b-7}
 
-### B.7.1 Exact recognition controls in the experiment packet
+### B.7.1 Exact recognition controls in the experiment packet {#sec-b-7-1}
 
 The deterministic experiment plan includes four recognition controls in addition to the reference verification suite.
+
+[Table B.16](#table-b-16) specifies the exact recognition control configurations.
+
+###### Table B.16 — Exact recognition control configurations {#table-b-16}
 
 | Configuration | Length | Width | True known class | Education sample |
 |---|---:|---:|---|---|
@@ -594,6 +658,10 @@ Each control independently derives its exhaustive recognition predicate by deter
 
 The complete observed index, complete absent index and shared byte table must agree with that predicate on every object. They must also visit the same number of windows under their common traversal order.
 
+[Table B.17](#table-b-17) records the corresponding objects flagged as targets.
+
+###### Table B.17 — Exact recognition control outcomes {#table-b-17}
+
 | Configuration | Objects flagged as targets |
 |---|---|
 | `correlated-r1` | None |
@@ -601,11 +669,11 @@ The complete observed index, complete absent index and shared byte table must ag
 | `incomplete` | `01`, `10`, `11` |
 | `integrated` | `010`, `110`, `111` |
 
-The exact evaluation counts and aggregate probe totals are reported in §9.4. The complete object-level decisions, class denominators, false-positive and true-positive counts, held-out known-class errors, modeled known counts, logical counters and representation measurements are retained in the run configuration.
+The exact evaluation counts and aggregate probe totals are reported in [§9.4](09-experiments.md#sec-9-4). The complete object-level decisions, class denominators, false-positive and true-positive counts, held-out known-class errors, modeled known counts, logical counters and representation measurements are retained in the run configuration. The corresponding counts are summarized in [Table 9.5](09-experiments.md#table-9-5).
 
 The deterministic controls distinguish equivalence between implementations from correctness relative to the true known class. They are not stochastic operational performance estimates.
 
-### B.7.2 Deterministic reproduction
+### B.7.2 Deterministic reproduction {#sec-b-7-2}
 
 From the repository root, the reference verification suite and deterministic experiment plan can be executed with:
 
@@ -625,11 +693,11 @@ Plan mode does not execute E01 or E02 stochastic trials.
 
 It independently computes the configured analytical predictions, compares them with the reference expectation and validity functions, and evaluates the four exact recognition controls.
 
-A successful plan contains fourteen E01 configurations, three E02 configurations, 4,096 repetitions per stochastic configuration, 26 primary comparisons, four exact recognition controls and the normalized half-width specified in §B.4.2.
+A successful plan contains fourteen E01 configurations, three E02 configurations, 4,096 repetitions per stochastic configuration, 26 primary comparisons, four exact recognition controls and the normalized half-width specified in [§B.4.2](#sec-b-4-2).
 
 Implementation-dependent reachable-byte measurements in the deterministic plan may differ across Python versions and runtime environments. Such differences must be distinguished from discrepancies in logical predictions, decisions or counts.
 
-### B.7.3 Original experimental execution
+### B.7.3 Original experimental execution {#sec-b-7-3}
 
 Run R-T10-01 is the retained execution of protocol T09-v1.
 
@@ -657,6 +725,10 @@ The recorded execution environment was CPython 3.15.2 on macOS 13.7.8, x86-64. T
 
 The execution metadata records these source SHA-256 values:
 
+[Table B.18](#table-b-18) gives the source SHA-256 values recorded in the execution metadata.
+
+###### Table B.18 — Original execution source hashes {#table-b-18}
+
 | Source | SHA-256 |
 |---|---|
 | `model.py` | `dfe864048680b7d36f493f56966f96d808b9c5c94ee41d09124bc35b069b1d72` |
@@ -665,9 +737,11 @@ The execution metadata records these source SHA-256 values:
 
 All three values match the retained source files. The model and test-suite hashes also match the earlier exact verification record R-T08-V01.
 
-### B.7.4 Retained artifacts
+### B.7.4 Retained artifacts {#sec-b-7-4}
 
-Paths in the following table are relative to the repository root.
+Paths in [Table B.19](#table-b-19) are relative to the repository root.
+
+###### Table B.19 — Retained computational evidence artifacts {#table-b-19}
 
 | Artifact | Contents |
 |---|---|
@@ -693,7 +767,9 @@ Primary summary records contain the repetition count, measured mean, sample stan
 
 Storage records contain descriptive statistics but do not constitute additional primary comparisons.
 
-The expected and retained stochastic record counts are:
+The expected and retained stochastic record counts are given in [Table B.20](#table-b-20).
+
+###### Table B.20 — Retained stochastic trial record counts {#table-b-20}
 
 | Experiment | Configurations | Repetitions per configuration | Trial records |
 |---|---:|---:|---:|
@@ -703,7 +779,7 @@ The expected and retained stochastic record counts are:
 
 The three separately retained conditional-construction outputs are not included in this count.
 
-### B.7.5 Verification of the retained evidence
+### B.7.5 Verification of the retained evidence {#sec-b-7-5}
 
 Independent weighted marginal calculations reproduce all fourteen E01 rational predictions. Independent finite-state probability propagation reproduces all twelve E02 rational predictions.
 
@@ -717,7 +793,7 @@ Individual rejected candidate identities are not preserved in the raw trial reco
 
 The original random-number streams have not been replayed. Inspection of the seed schedule and sampling implementation does not independently establish the statistical independence of the realized streams.
 
-### B.7.6 Verification and runtime limitations
+### B.7.6 Verification and runtime limitations {#sec-b-7-6}
 
 The original pre-run verification log, `models/R-T10-01-verification.txt`, is empty. This is a limitation of the retained execution provenance.
 
@@ -731,9 +807,9 @@ The later verification supports implementation correctness but does not establis
 
 The original CPython 3.15.2 macOS runtime and its storage measurements have not been independently reproduced. The retained measurements belong to that recorded execution environment.
 
-The original stochastic experiments have not been rerun. Their retained artifacts provide the empirical computational evidence used throughout Chapter 9.
+The original stochastic experiments have not been rerun. Their retained artifacts provide the empirical computational evidence used throughout [Chapter 9](09-experiments.md).
 
-### B.7.7 Reproducing the measured figures
+### B.7.7 Reproducing the measured figures {#sec-b-7-7}
 
 The measured SVG figures are generated directly from the retained configuration, metadata and summary records.
 
@@ -754,13 +830,13 @@ The repository also provides:
 make figures
 ```
 
-This regenerates the generator-owned conceptual, analytical and measured figures without executing or modifying an experiment. F13 and F14 remain hand-authored figures.
+This regenerates the generator-owned conceptual, analytical and measured figures without executing or modifying an experiment. [Figure 1.1](01-motivation.md#f13) (F13) and [Figure 2.1](02-formal-problem.md#f14) (F14) remain hand-authored figures.
 
-Figure F04 presents analytical predictions, while F11 and F12 distinguish measured results from their corresponding analytical predictions and display the prespecified uncertainty intervals.
+[Figure 3.2](03-representation.md#f04) presents analytical predictions, while [Figure 9.1](09-experiments.md#f11) and [Figure 9.2](09-experiments.md#f12) distinguish measured results from their corresponding analytical predictions and display the prespecified uncertainty intervals.
 
 The run configuration, execution metadata, raw records, summaries and measured-figure generator should remain together so that the plotted evidence can be traced to its retained numerical source.
 
-## B.8 Scope of the computational evidence
+## B.8 Scope of the computational evidence {#sec-b-8}
 
 The reference verification and experimental results establish selected consequences of the declared recognition and construction models.
 
@@ -770,6 +846,6 @@ The opaque-access controls isolate verified first-success search without assumin
 
 The models do not independently validate the exposure assumptions, establish operational target generalization, measure real application lifecycle costs or demonstrate a universal preference for negative education.
 
-The analytical locality, allocation and renewal controls remain in Chapters 5–6 and Appendix A. The executable model does not contain a distributed simulator, a physical recognition model or an additional stochastic coverage experiment.
+The analytical locality, allocation and renewal controls remain in [Chapter 5](05-coverage-learning.md) and [Chapter 6](06-architecture-economics.md) and [Appendix A](appendix-a-mathematical-foundations.md). The executable model does not contain a distributed simulator, a physical recognition model or an additional stochastic coverage experiment.
 
-The computational evidence supports the distinctions necessary for the comparative assessment in Chapter 7. Application-specific evidence and matched alternatives remain essential to an engineering preference.
+The computational evidence supports the distinctions necessary for the comparative assessment in [Chapter 7](07-conditions.md). Application-specific evidence and matched alternatives remain essential to an engineering preference.

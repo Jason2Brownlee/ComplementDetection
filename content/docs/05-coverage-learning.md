@@ -5,11 +5,11 @@ weight: 50
 
 *What determines whether surviving detectors recognize useful targets without incorrectly recognizing known objects?*
 
-## 5.1 Surviving is not detecting
+## 5.1 Surviving is not detecting {#sec-5-1}
 
 Consider a system that has successfully obtained its requested repertoire. Every retained detector has passed the education tests. Does this mean that the system will recognize the objects we want it to recognize?
 
-Return to the object-space recognition map in Fig. F14. Passing education establishes a property of a detector: its support does not intersect the education observations. Useful recognition is a different property: the support must contain objects that the system needs to recognize.
+Return to the object-space recognition map in [Figure 2.1](02-formal-problem.md#f14). Passing education establishes a property of a detector: its support does not intersect the education observations. Useful recognition is a different property: the support must contain objects that the system needs to recognize.
 
 A detector whose support is empty illustrates the distinction immediately. It cannot violate strict tolerance, but it cannot contribute to recognition either.
 
@@ -27,11 +27,13 @@ This establishes the attainable recognition boundary of the language when detect
 
 The union in this definition combines the supports of all truly valid detectors. Each target belongs to this region if at least one detector in the language can recognize it without violating true tolerance.
 
-The definition establishes what the language makes possible, not what a particular construction process has achieved. It also concerns true validity rather than merely passing the available education tests. A sample-valid detector may recognize an unseen known-class object, as Panel C of Fig. F14 illustrates.
+The definition establishes what the language makes possible, not what a particular construction process has achieved. It also concerns true validity rather than merely passing the available education tests. A sample-valid detector may recognize an unseen known-class object, as Panel C of [Figure 2.1](02-formal-problem.md#f14) illustrates.
 
 ### Where recognition can fail
 
-A missed target does not identify the cause of the failure. There are several distinct stages at which useful recognition can become unavailable.
+A missed target does not identify the cause of the failure. [Table 5.1](#table-5-1) distinguishes the stages at which useful recognition can become unavailable.
+
+###### Table 5.1 — Distinct causes of recognition holes {#table-5-1}
 
 | Type of hole | What prevents sound recognition? | What would need to change? |
 |---|---|---|
@@ -42,7 +44,7 @@ A missed target does not identify the cause of the failure. There are several di
 
 Structural holes are precisely the objects in $T\setminus T^*$. Enlarging a repertoire within the same language while preserving true tolerance cannot remove them.
 
-The distinctions can be seen in the complete-exposure example in Panel B of Fig. F14. Detector a recognizes $\{110,111\}$ and detector b recognizes $\{010,110\}$.
+The distinctions can be seen in the complete-exposure example in Panel B of [Figure 2.1](02-formal-problem.md#f14). Detector a recognizes $\{110,111\}$ and detector b recognizes $\{010,110\}$.
 
 The target $001$ is a structural hole: neither truly valid detector recognizes it. If the generator is restricted to proposing a, then $010$ becomes a proposal hole. If both detectors can be proposed but a finite repertoire happens to contain only copies of a, then $010$ is instead a finite-repertoire hole. If b is retained but cannot examine an encounter with $010$, that encounter exhibits a deployment hole.
 
@@ -50,11 +52,13 @@ In the last three cases, the recognition language and its maximum sound detectio
 
 These distinctions concern sound recognition. A detector that is sample-valid but not truly valid may recognize a structural hole at the cost of violating true tolerance. Apparent coverage gained by allowing such detectors is not an enlargement of $T^*$.
 
-A particularly important structural limitation arises when the distinction between known and target objects depends on a relationship between features rather than on the individual feature values. Figure F06 isolates this problem using two bits.
+A particularly important structural limitation arises when the distinction between known and target objects depends on a relationship between features rather than on the individual feature values. [Figure 5.1](#f06) isolates this problem using two bits.
+
+###### Figure 5.1 — Structural holes under local matching {#f06}
 
 ![A two-by-two object grid with known squares at 00 and 11 and target diamonds at 01 and 10, projected onto two local observations that each contain both known bit values](/ComplementDetection/figures/F06-holes.svg)
 
-*Figure F06. Exact finite counterexample under complete exposure: $S=S_n=\{00,11\}$ and $T=\{01,10\}$. Squares identify observed known objects; diamonds identify targets. Both values occur in the known class at each position, leaving no absent one-bit pattern. The grid indexes complete objects and does not imply a distance metric. Joint observation can distinguish the classes; a truly tolerant one-bit repertoire cannot.*
+*Exact finite counterexample under complete exposure: $S=S_n=\{00,11\}$ and $T=\{01,10\}$. Squares identify observed known objects; diamonds identify targets. Both values occur in the known class at each position, leaving no absent one-bit pattern. The grid indexes complete objects and does not imply a distance metric. Joint observation can distinguish the classes; a truly tolerant one-bit repertoire cannot.*
 
 Read the left panel as four complete objects. Known objects have equal bits, while targets have different bits. Now examine the right panel, which records only the possible known values at each position separately.
 
@@ -84,7 +88,7 @@ $$
 
 The denominator is the target-class size, not the size of the entire object universe.
 
-For the complete-exposure three-bit example in Fig. F14, $T^*=\{010,110,111\}$. The maximum uniform-target sound coverage is therefore $3/5$, and the minimum miss probability is $2/5$.
+For the complete-exposure three-bit example in [Figure 2.1](02-formal-problem.md#f14), $T^*=\{010,110,111\}$. The maximum uniform-target sound coverage is therefore $3/5$, and the minimum miss probability is $2/5$.
 
 The same three recognized objects would not necessarily account for three fifths of real encounters. Uniform coverage counts every target object equally; coverage under $P_T$ instead weights each target by its encounter probability.
 
@@ -113,21 +117,17 @@ $$
 
 Here $P_m$ expresses detector support size as a fraction of the complete object universe. The coverage requirement, however, is conditional on target encounters. The factor $|T|/|X|$ reconciles those two populations under the uniform-target assumption.
 
-Replacing $|T|$ by $|X|$ gives a sparse-known-class approximation rather
-than a generally valid conditional bound. Appendix C, §C.3.1, examines
-the corresponding normalization issue in D'haeseleer et al. (1996)
-and distinguishes conditional nonself failure from probabilities
-defined over the full object universe.
+Replacing $|T|$ by $|X|$ gives a sparse-known-class approximation rather than a generally valid conditional bound. [Appendix C, §C.3.1](appendix-c-scientific-evidence.md#sec-c-3-1), examines the corresponding normalization issue in D'haeseleer et al. (1996) and distinguishes conditional nonself failure from probabilities defined over the full object universe.
 
 For example, let $X=\{00,01,10,11\}$, let $S=\{00,01,10\}$, and use exact full-string matching. The single detector matching $11$ provides perfect sound target recognition. Here $P_m=1/4$, but four detectors are not necessary.
 
 When evaluating recognition relative to the education set rather than the true known class, use $X\setminus S_n$ as the reference population. Such evaluation can establish sample-relative coverage but must not be reported as true target coverage when $S_n\neq S$.
 
-## 5.2 The probability of recognizing an object
+## 5.2 The probability of recognizing an object {#sec-5-2}
 
 ### Coverage from independently sampled survivors
 
-Fix the education sample, detector language and proposal distribution. Let $p=P_D(V_n)>0$ be the survival probability defined in §4.1.
+Fix the education sample, detector language and proposal distribution. Let $p=P_D(V_n)>0$ be the survival probability defined in [§4.1](04-construction.md#sec-4-1).
 
 Define the conditional per-object match probability
 
@@ -151,7 +151,7 @@ It is easier to calculate the probability of complete failure than to enumerate 
 
 This is a probability over possible constructed repertoires. Once a particular repertoire has been constructed and fixed, its raw recognition predicate is deterministic under the matching and availability assumptions used here.
 
-Under the binary match-as-target policy of Chapter 2, the expected class-conditional rates are
+Under the binary match-as-target policy of [Chapter 2](02-formal-problem.md), the expected class-conditional rates are
 
 $$
 \mathbb E_R[TPR]
@@ -171,9 +171,11 @@ Deduplication, adaptive proposals, coverage-oriented construction and incomplete
 
 ### Reading recognition probabilities from the running example
 
-Return to Panel B of Fig. F14. Under the uniform proposal law, conditioning on survival makes the two retained candidate identities, a and b, equally probable.
+Return to Panel B of [Figure 2.1](02-formal-problem.md#f14). Under the uniform proposal law, conditioning on survival makes the two retained candidate identities, a and b, equally probable.
 
-An object belonging to neither support has conditional match probability zero. An object belonging to just one support has probability one half. The object $110$, belonging to both supports, has probability one.
+An object belonging to neither support has conditional match probability zero. An object belonging to just one support has probability one half. The object $110$, belonging to both supports, has probability one, as summarized in [Table 5.2](#table-5-2).
+
+###### Table 5.2 — Recognition probabilities under complete exposure {#table-5-2}
 
 | Objects | True class under complete exposure | Matching valid identities | $q(x)$ | Recognition probability with two independent surviving draws |
 |---|---|---|---:|---:|
@@ -185,17 +187,17 @@ An object belonging to neither support has conditional match probability zero. A
 
 The overlapping supports make $110$ particularly easy to recognize under this sampling law: every surviving draw recognizes it. Recognizing $010$ or $111$ depends on whether the corresponding detector identity occurs in the repertoire.
 
-The two structural holes remain invisible regardless of repertoire size. The integrated calculation in §7.4 uses these same recognition capabilities to connect representation size, construction effort and expected target coverage.
+The two structural holes remain invisible regardless of repertoire size. The integrated calculation in [§7.4](07-conditions.md#sec-7-4) uses these same recognition capabilities to connect representation size, construction effort and expected target coverage.
 
-Now consider the explicitly incomplete-exposure variant in Panel C of Fig. F14. The true known class additionally contains $010$, but the education observations, candidate language and proposal law remain unchanged.
+Now consider the explicitly incomplete-exposure variant in Panel C of [Figure 2.1](02-formal-problem.md#f14). The true known class additionally contains $010$, but the education observations, candidate language and proposal law remain unchanged.
 
-Every value of $q(x)$ in the table remains exactly the same. What changes is the interpretation of recognition: matching $010$ now constitutes a false positive under the binary match-as-target policy.
+Every value of $q(x)$ in [Table 5.2](#table-5-2) remains exactly the same. What changes is the interpretation of recognition: matching $010$ now constitutes a false positive under the binary match-as-target policy.
 
 With two independent surviving draws and uniform encounters within each true class, the expected target recognition rate becomes $(0+0+1+3/4)/4=7/16$. The expected false-positive rate becomes $(3/4)/4=3/16$.
 
 The class denominators are now both four. These values differ from the complete-exposure example even though the learner's recognition mechanism is unchanged.
 
-This is an exact analytical illustration of the information limitation in Chapter 2. The available education information determines the constructed recognition behavior, but need not determine whether that behavior is correct.
+This is an exact analytical illustration of the information limitation in [Chapter 2](02-formal-problem.md). The available education information determines the constructed recognition behavior, but need not determine whether that behavior is correct.
 
 For a fixed class encounter distribution, let $F(M)$ denote its expected miss probability. Then
 
@@ -228,9 +230,13 @@ Saturation is not itself evidence of good recognition. A repertoire may saturate
 
 ### An exact incomplete-exposure example
 
-Return to the correlated-bit world in Fig. F06, with $S=\{00,11\}$, one-bit detectors and education restricted to $S_n=\{00\}$.
+Return to the correlated-bit world in [Figure 5.1](#f06), with $S=\{00,11\}$, one-bit detectors and education restricted to $S_n=\{00\}$.
 
 Uniform proposals conditioned on survival select either the detector matching 1 at the first position or the detector matching 1 at the second position.
+
+[Table 5.3](#table-5-3) gives the resulting conditional match probabilities for all four objects.
+
+###### Table 5.3 — Conditional recognition under incomplete exposure {#table-5-3}
 
 | Object | True class | Conditional match probability |
 |---|---|---:|
@@ -310,7 +316,9 @@ For example, change the true known class to $S=\{00,01\}$ while retaining unifor
 
 After education on $00$ alone, the two detectors matching value 1 survive. Only the detector matching 1 at the first position recognizes target $10$.
 
-After adding the known object $01$ to education, the detector matching 1 at the second position is eliminated. The first-position detector remains valid.
+After adding the known object $01$ to education, the detector matching 1 at the second position is eliminated. The first-position detector remains valid, producing the comparison in [Table 5.4](#table-5-4).
+
+###### Table 5.4 — Conditional match probabilities as education changes {#table-5-4}
 
 | Education observations | Surviving proposal mass $p$ | Surviving proposal mass recognizing $10$ | Conditional match probability $q(10)$ |
 |---|---:|---:|---:|
@@ -409,6 +417,10 @@ $$
 
 The second derivative is positive. Setting the first derivative to zero gives the unique minimum at $z=3/4$.
 
+[Table 5.5](#table-5-5) compares the resulting allocation with alternative allocations.
+
+###### Table 5.5 — Resource allocation and expected query counts {#table-5-5}
+
 | Allocation | Entries for frequent target | Entries for rare target | Expected tests |
 |---|---:|---:|---:|
 | Uniform | 10 | 10 | 2.0 |
@@ -425,7 +437,7 @@ All three repertoires have the same size, satisfy true tolerance and recognize t
 
 The result illustrates the square-root allocation described by Mayer et al. (2015, pp. 5951–5952 and Table 1). Allocating resources in proportion to threat frequency need not minimize recognition delay, because additional resources can provide diminishing improvements for already well-recognized targets.
 
-Appendix A, §A.6, derives the general square-root allocation for the corresponding non-cross-reactive computational model with continuously divisible querying resources. It also explains why that result cannot automatically be used for overlapping detector supports or discrete deployment constraints.
+[Appendix A, §A.6](appendix-a-mathematical-foundations.md#sec-a-6), derives the general square-root allocation for the corresponding non-cross-reactive computational model with continuously divisible querying resources. It also explains why that result cannot automatically be used for overlapping detector supports or discrete deployment constraints.
 
 Mayer et al. (2015) also show that the preferred allocation depends on the loss function. When the cost of delayed recognition saturates, or when recognition must occur before a specified threshold, the optimum can omit sufficiently low-priority threats.
 
@@ -439,9 +451,9 @@ The expected test count is conditional on target encounters; it is not a complet
 
 This is an analytical illustration, not an additional executable model or experimental result. It establishes that equal repertoire size and exhaustive recognition coverage need not imply equal recognition delay.
 
-Appendix C, §C.7.1, examines the broader allocation model, including its cross-reactivity assumptions, cost-function dependence and the distinction between an optimum and the ability of population dynamics to reach it.
+[Appendix C, §C.7.1](appendix-c-scientific-evidence.md#sec-c-7-1), examines the broader allocation model, including its cross-reactivity assumptions, cost-function dependence and the distinction between an optimum and the ability of population dynamics to reach it.
 
-## 5.3 Limits of replication and calibration
+## 5.3 Limits of replication and calibration {#sec-5-3}
 
 ### Independent repertoires
 
@@ -539,7 +551,7 @@ Even a classifier that never raises a false alarm could achieve this result simp
 
 The distinction is fundamental to the evaluation of both complementary and direct recognition methods. A target-performance claim requires information about the targets, or assumptions connecting their recognition-relevant properties to the available known-class information.
 
-Section 2.2 demonstrates the underlying information limitation through an exact indistinguishability example. The same limitation applies to direct one-class methods such as the method of Schölkopf et al. (1999) discussed in §2.5 of this book.
+[§2.2](02-formal-problem.md#sec-2-2) demonstrates the underlying information limitation through an exact indistinguishability example. The same limitation applies to direct one-class methods such as the method of Schölkopf et al. (1999) discussed in [§2.5](02-formal-problem.md#sec-2-5) of this book.
 
 Target examples used to choose a threshold, matching width, self-radius or detector language provide additional information, even when candidate education itself uses only known-class observations.
 
@@ -547,7 +559,7 @@ Separate normal-only fitting, parameter calibration and final evaluation. Target
 
 Without representative target data or justified structural assumptions, report normal-class calibration, the assumed recognition region and the remaining uncertainty about target performance separately.
 
-## 5.4 When does negative education generalize?
+## 5.4 When does negative education generalize? {#sec-5-4}
 
 A learning mechanism is useful when information obtained from examples improves behavior on other encounters. Negative education can produce such an effect even though it never explicitly teaches a detector which targets to recognize.
 
@@ -576,7 +588,7 @@ The second term is the proposal mass of detectors that recognize $x$ but were el
 
 Read the equation as an accounting identity. Start with all proposal probability assigned to detectors capable of recognizing $x$. Subtract the probability assigned to those matching detectors that failed education. The remainder is the unnormalized surviving recognition mass.
 
-This remainder cannot increase as a fixed candidate pool is subjected to additional education observations under the same proposal law. The conditional probability $q(x)$ can nevertheless increase because the total surviving mass $p$ may decrease more rapidly, as the counterexample in §5.2 demonstrates.
+This remainder cannot increase as a fixed candidate pool is subjected to additional education observations under the same proposal law. The conditional probability $q(x)$ can nevertheless increase because the total surviving mass $p$ may decrease more rapidly, as the counterexample in [§5.2](#sec-5-2) demonstrates.
 
 This identity identifies the mechanism of generalization. Exposure to a known object can reduce recognition of an unseen object if the two objects share detectors. Whether this is desirable depends on the true class of the unseen object.
 
@@ -612,7 +624,7 @@ This is not the binary any-match predicate $h_R(x)$. A score can discriminate be
 
 Successful ranking does not, by itself, establish a useful binary operating threshold, low false-alarm rate or complete target recognition.
 
-The distinction is already visible in the recognition map. In the complete-exposure example of Fig. F14, $110$ matches two valid detector identities, while $010$ and $111$ each match one. A recognition count distinguishes these objects even though the exhaustive binary any-match predicate assigns the same result to all three.
+The distinction is already visible in the recognition map. In the complete-exposure example of [Figure 2.1](02-formal-problem.md#f14), $110$ matches two valid detector identities, while $010$ and $111$ each match one. A recognition count distinguishes these objects even though the exhaustive binary any-match predicate assigns the same result to all three.
 
 A count-based decision rule and an any-match decision rule can therefore obtain different discrimination behavior from exactly the same detector repertoire. When comparing reported learning results, the decision rule must be treated as part of the mechanism being evaluated.
 
@@ -670,7 +682,7 @@ The paper also uses both target detection and false-alarm rates to select some r
 
 The appropriate conclusion is that radius and geometry require justification. The experiments do not establish that all negative-selection methods necessarily require target examples, nor that one-class SVMs universally outperform them.
 
-Appendix C, §§C.4.1 and C.5.3, provides the detailed methodological assessments of these sequence-learning and geometric-recognition studies, including their evaluation conditions, additional information requirements and unresolved source-specific qualifications.
+[Appendix C](appendix-c-scientific-evidence.md), [§C.4.1](appendix-c-scientific-evidence.md#sec-c-4-1) and [§C.5.3](appendix-c-scientific-evidence.md#sec-c-5-3), provides the detailed methodological assessments of these sequence-learning and geometric-recognition studies, including their evaluation conditions, additional information requirements and unresolved source-specific qualifications.
 
 ### What is attributable to negative education?
 
@@ -678,17 +690,19 @@ An observed learning effect must be distinguished from an advantage of the const
 
 The surviving match score can be computed from the pre-education recognition mass minus the mass removed by education, without necessarily instantiating every surviving detector. Symbolic or indexed computation of that score is a competing representation when the required structure is available.
 
-Constructively sampling the same conditional survivor law also reproduces the recognition behavior of independent rejection, as established in §4.2.
+Constructively sampling the same conditional survivor law also reproduces the recognition behavior of independent rejection, as established in [§4.2](04-construction.md#sec-4-2).
 
-For r-chunks, the exhaustive direct observed-pattern classifier reproduces the complementary any-match decisions exactly (§3.2).
+For r-chunks, the exhaustive direct observed-pattern classifier reproduces the complementary any-match decisions exactly ([§3.2](03-representation.md#sec-3-2)).
 
-Other direct one-class learners can exploit different geometric or statistical assumptions (§2.5). Their decisions need not agree with the negatively educated repertoire, so compare their actual errors and resource requirements under matched information.
+Other direct one-class learners can exploit different geometric or statistical assumptions ([§2.5](02-formal-problem.md#sec-2-5)). Their decisions need not agree with the negatively educated repertoire, so compare their actual errors and resource requirements under matched information.
 
 Negative education is therefore a viable learning mechanism under suitable conditions, but its learning capability does not establish a unique computational advantage.
 
-A favorable application requires independently justified class structure, useful detector supports, informative education, acceptable recognition performance and an economical construction and deployment arrangement. Chapter 6 examines the last of these requirements.
+A favorable application requires independently justified class structure, useful detector supports, informative education, acceptable recognition performance and an economical construction and deployment arrangement. [Chapter 6](06-architecture-economics.md) examines the last of these requirements.
 
-The appropriate explanation for a recognition improvement therefore depends on what changed.
+The appropriate explanation for a recognition improvement therefore depends on which component in [Table 5.6](#table-5-6) changed.
+
+###### Table 5.6 — Components contributing to recognition improvements {#table-5-6}
 
 | Changed component | Effect to investigate |
 |---|---|

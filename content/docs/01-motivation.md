@@ -5,7 +5,7 @@ weight: 10
 
 *What can the development of immune recognition teach us about constructing computational recognizers through selective elimination?*
 
-## 1.1 The original intuition
+## 1.1 The original intuition {#sec-1-1}
 
 Imagine designing a recognition system that must operate in a world containing objects it has never encountered. You can supply examples of ordinary behavior, but you cannot provide a complete catalogue of everything that might eventually require attention. How could such a system prepare itself for the unexpected?
 
@@ -19,7 +19,7 @@ For a computer scientist, this raises an intriguing possibility: could we constr
 
 These are related but distinct questions. The biological mechanism motivates them; it does not establish their computational answers.
 
-## 1.2 Biological inspiration and its limits
+## 1.2 Biological inspiration and its limits {#sec-1-2}
 
 ### A system that develops recognition capabilities
 
@@ -86,6 +86,8 @@ Thymic selection and subsequent immune response are consequently different proce
 
 Nor is nonself synonymous with harmful, or self with harmless. The immune system can respond to molecular features associated with the body's own altered cells, and immune responses themselves can cause tissue damage. The biological problem is richer than binary classification into safe and dangerous objects.
 
+[Figure 1.1](#f13) summarizes thymic selection and subsequent context-dependent immune responses.
+
 ###### Figure 1.1 — Thymic selection and peripheral response {#f13}
 
 ![Conceptual biological schematic showing diverse T-cell receptors, structured self-antigen exposure, alternative thymic selection outcomes and context-dependent peripheral responses](/ComplementDetection/figures/F13-thymic-selection.svg)
@@ -148,6 +150,8 @@ A candidate may recognize several different objects. This makes it possible for 
 
 The computational target is the mathematical complement of a specified known class. Membership in that complement is not itself a statement about biological danger, operational harm or the action a system should take.
 
+[Figure 1.2](#f01) illustrates the computational education process.
+
 ###### Figure 1.2 — Negative detector education {#f01}
 
 ![Candidate generation, education-sample testing, rejection and deployment](/ComplementDetection/figures/F01-education.svg)
@@ -156,9 +160,9 @@ The computational target is the mathematical complement of a specified known cla
 
 The appeal of this construction method is that individual candidates can potentially be evaluated through their behavior rather than through a complete analytical understanding of their recognition properties. Whether that makes construction easier, and whether the surviving repertoire is useful, remain engineering questions.
 
-[Appendix C, §C.1](appendix-c-scientific-evidence.md#sec-c-1), examines the experimental controls, biological mechanisms, source locators and limitations supporting this abstraction.
+[Appendix C](appendix-c-scientific-evidence.md), [§C.1.1](appendix-c-scientific-evidence.md#sec-c-1-1)–[§C.1.3](appendix-c-scientific-evidence.md#sec-c-1-3), examines the experimental controls, biological mechanisms, source locators and limitations supporting this abstraction.
 
-## 1.3 Three questions, not one
+## 1.3 Three questions, not one {#sec-1-3}
 
 1. Complementary recognition asks which class to represent.
 2. Negative education asks how to construct a recognition mechanism.
@@ -166,11 +170,11 @@ The appeal of this construction method is that individual candidates can potenti
 
 A system may use any one of these without the other two. The rest of the book treats their interaction as a conditional engineering question, not a single mechanism that automatically confers all the benefits.
 
-## 1.4 What counts as an answer?
+## 1.4 What counts as an answer? {#sec-1-4}
 
 A viable approach meets specified recognition requirements. An efficient approach does so within an explicit resource budget. A preferable approach offers a justified advantage over feasible alternatives. These are distinct claims. A working example is evidence of possibility, not proof of superiority.
 
-## 1.5 What the biological example establishes
+## 1.5 What the biological example establishes {#sec-1-5}
 
 The biological example establishes that selective elimination can contribute to the formation of a diverse recognition repertoire. It also illustrates why the resulting repertoire cannot be understood independently of how candidates are generated, what they encounter during education and how their later recognition events are regulated.
 

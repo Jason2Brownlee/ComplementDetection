@@ -5,13 +5,15 @@ weight: 30
 
 *When is representing the complement of a known class simpler than representing the class itself?*
 
-## 3.1 Description depends on the language
+## 3.1 Description depends on the language {#sec-3-1}
 
 Suppose a service must decide whether an input belongs to a known class. It could store a list of permitted inputs and reject everything else, or store a list of excluded inputs and accept everything else. If both lists describe the complete partition of the same universe, either representation can implement exactly the same decisions.
 
 Which list is preferable depends partly on what must be stored. In a finite universe of one hundred objects containing ninety-five known objects and five targets, an explicit target list requires only five entries, whereas an explicit known-class list requires ninety-five.
 
 This is the simplest possible representation advantage. It arises because we have required the system to enumerate individual objects. It is not an advantage inherent in logical negation.
+
+[Figure 3.1](#f03) illustrates the two explicit enumerations.
 
 ###### Figure 3.1 — Known-class and complementary enumeration {#f03}
 
@@ -45,7 +47,7 @@ A representation advantage requires a constraint that makes the distinction oper
 
 [Appendix C, §C.5.1](appendix-c-scientific-evidence.md#sec-c-5-1), examines these distinctions in the broader theory of representation languages, including the separation between representation size, efficient queries and efficient transformations.
 
-## 3.2 Position-specific detectors
+## 3.2 Position-specific detectors {#sec-3-2}
 
 The enumeration example assumes that complete objects must be stored individually. A recognition language can instead describe groups of objects that share particular features.
 
@@ -167,11 +169,11 @@ Consider $001$. Its first window, 00, is observed in $000$. Its second window, 0
 
 Panel B of [Figure 2.1](02-formal-problem.md#f14) makes this distinction visible. The five target diamonds include three objects carrying support tags and two carrying none. Because the example assumes complete exposure, those two untagged targets cannot be recognized by any truly tolerant detector in the language. Generating additional copies of the existing detectors cannot change that fact.
 
-Panel C of the same figure demonstrates a separate limitation. If $010$ is actually an unseen known object, the two explicit lists and their recognition predicates remain unchanged, but one retained detector is no longer truly tolerant. This is an incomplete-exposure variant, not a change to the complete-exposure control used here.
+Panel C of [Figure 2.1](02-formal-problem.md#f14) demonstrates a separate limitation. If $010$ is actually an unseen known object, the two explicit lists and their recognition predicates remain unchanged, but one retained detector is no longer truly tolerant. This is an incomplete-exposure variant, not a change to the complete-exposure control used here.
 
 The smaller complementary representation does not improve discrimination. It implements the same modeled boundary with fewer explicit entries. The economy is in the description, not in additional knowledge about the objects or improved recognition coverage.
 
-## 3.3 The detector-count crossover
+## 3.3 The detector-count crossover {#sec-3-3}
 
 The complete explicit observed and absent chunk lists have counts
 
@@ -247,6 +249,8 @@ This is the count relationship reported in Esponda et al. (2004, §V-A, Eqs. 1�
 Sampling distinct strings without replacement gives a different probability because previously selected objects cannot be selected again. The corresponding exact finite-population formula and its derivation are given in [Appendix A, §A.1](appendix-a-mathematical-foundations.md#sec-a-1). The independent-draw crossover above must not be treated as an exact crossover for that alternative sampling process.
 
 Window overlap introduces dependence between chunk occurrences, but linearity of expectation does not require independence between windows. Dependencies matter for the variance and joint distribution of the counts.
+
+[Figure 3.2](#f04) shows the expected entry counts under the stated assumptions.
 
 ###### Figure 3.2 — Expected representation-count crossover {#f04}
 
@@ -331,7 +335,7 @@ If some patterns have zero education probability, those patterns remain absent r
 
 These results explain why the size of the education sample alone is insufficient to predict the relative size of the representations.
 
-## 3.4 Full-length contiguous matching is a different language
+## 3.4 Full-length contiguous matching is a different language {#sec-3-4}
 
 So far, each detector has specified one pattern at one position. This allows the system to select and retain absent chunks independently.
 
@@ -374,7 +378,7 @@ In this subsection, $D$ denotes the complete detector language for the scheme be
 
 For a detector set $B\subseteq D$, let $M_i(B,x)$ be the proposition that some detector in $B$ matches object $x$ at window $i$.
 
-Using the paper's convention that each scheme describes the accepted known region:
+Using the paper's convention that each scheme describes the accepted known region, [Table 3.2](#table-3-2) compares the four schemes:
 
 ###### Table 3.2 — Positive and negative detector matching schemes {#table-3-2}
 
@@ -465,7 +469,7 @@ The r-chunk equivalence of Theorems 4.2–4.3 remains valid.
 
 [Appendix C, §C.2.1](appendix-c-scientific-evidence.md#sec-c-2-1), relates these counterexamples to the original theorem statements and distinguishes the valid r-chunk characterization from the unsupported full-length extension.
 
-## 3.5 Representation count is not implementation cost
+## 3.5 Representation count is not implementation cost {#sec-3-5}
 
 The explicit count comparison assumes that each position-specific pattern is represented separately.
 
@@ -479,7 +483,7 @@ For a fully observed object, either recognition scheme can use the same table, i
 
 The two implementations can therefore share the same representation and query mechanism. A smaller absent list does not imply an advantage over this comparator.
 
-The running example makes this particularly easy to see. In [Table 3.3](#table-3-3), one bit is assigned to each possible pattern at each of the two positions. A bit value of one indicates an observed pattern.
+The running example makes this particularly easy to see. Assign one bit to each possible pattern at each of the two positions. A bit value of one indicates an observed pattern. [Table 3.3](#table-3-3) shows the resulting bitmap.
 
 ###### Table 3.3 — Shared bitmap representation of observed patterns {#table-3-3}
 
