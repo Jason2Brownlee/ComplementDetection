@@ -13,6 +13,14 @@ Chapter 7 provides the assessment framework. Its application requires distinguis
 
 The following assessment examines a documented implementation rather than assuming a hypothetical system possesses every property favorable to negative education.
 
+Consider the three engineering decisions developed in Chapter 7. Should a system represent recognized normality or the regions outside it? Should it construct recognizers deliberately or obtain them through empirical screening? Should recognition occur centrally or at several local observation sites?
+
+A biological analogy might suggest all three choices together. The computational analysis shows why they must be considered separately.
+
+A network intrusion detection system provides a useful example. Normal behavior can be observed, unfamiliar behavior may deserve attention, and monitoring can occur at several locations. These properties make the immune-inspired approach understandable. They do not yet establish that complementary representation, negative education or distributed deployment is preferable to an alternative.
+
+The assessment begins with the actual recognition problem, examines the available evidence, and then asks which properties support each engineering choice.
+
 ## 10.2 Distributed network intrusion detection
 
 ### The recognition requirement
@@ -29,11 +37,23 @@ For example, a legitimate use of a service and a harmful use of the same service
 
 A complete security decision may therefore require additional observations, incident context or human judgment.
 
+Imagine that a monitoring system has repeatedly observed connections between a particular workstation and a particular service. A new connection descriptor arrives that differs from those encountered during education.
+
+A negatively educated detector might recognize a pattern within this unfamiliar descriptor. That match provides evidence about the descriptor relative to the detector's education, not an explanation of the user's intention or the security consequences of the connection.
+
+A legitimate change in service usage could produce such a match. Conversely, harmful activity might use a familiar connection descriptor and produce no match.
+
+This is the recognition-map distinction in an operational setting. The observable object, its membership in the modeled known class, and the appropriate response are not necessarily the same thing.
+
 ### Established system properties
 
 The original architecture assumes a broadcast local network and a common policy domain. Local monitors can observe the same traffic while retaining different detector collections. Initial detector generation occurs centrally before deployment (Hofmeyr, 1999, §4.1, p. 45).
 
 The implementation also uses secondary representations, temporal activation criteria and changing detector sensitivity. The later architecture introduces confirmation, local tolerization, detector replacement and memory (Hofmeyr, 1999, §§4.1.2–4.1.3 and 5.1.1–5.1.5).
+
+The architecture therefore combines several computational mechanisms. Education determines which detector candidates are retained. Deployment determines which detectors are available to each monitor. Temporal activation determines when accumulated matches justify an alert. Confirmation and renewal can subsequently change the recognition state.
+
+These mechanisms form a useful system, but their contributions must be distinguished. An improvement caused by retaining information about previous incidents, for example, is not automatically an improvement caused by the original detector construction procedure.
 
 The experiments described by Hofmeyr (1999, §4.2) used collected network traffic and simulated multiple computers on a single computer. Consequently, these experiments do not directly measure the communication, scheduling and failure behavior of an actual distributed deployment.
 
@@ -62,6 +82,12 @@ Table 4 summarizes 30 simulation repetitions:
 The reported 90 percent confidence intervals accompanying the two means are plus or minus 0.01 and 0.20, respectively.
 
 The authors also report detection of at least 44 percent of the nonself strings present in each incident. Incident-level detection therefore did not require recognition of every constituent anomalous observation.
+
+This distinction is important when interpreting the experiment. A security incident may generate several observable events, and recognizing a sufficient subset of them can be enough to initiate investigation.
+
+The reported recognition of all seven recorded incidents is therefore an incident-level result. It should not be read as complete recognition of every anomalous connection, or as evidence that every future incident would be detected.
+
+Similarly, the reported false positives per simulated day concern the behavior of the combined recognition and activation mechanisms under the simulated encounter process. They are not a direct measurement of the sample-validity probability of an individual detector.
 
 These results establish useful behavior of the combined architecture under the studied conditions. They are source-reported results, not measurements independently reproduced in this book.
 
@@ -174,6 +200,16 @@ Appendix C, §§C.6.1 and C.8.1, records the precise source evidence, inspected 
 
 ## 10.3 Application assessment record
 
+The network example can now be read as a practical application of the three decisions in §7.1.
+
+**Representation.** Complementary detectors provide one way of describing unfamiliar connection patterns. Whether this is preferable to direct constraints, a one-class recognition function or a compiled representation depends on the required recognition behavior and state.
+
+**Construction.** Screening provides an implemented route to valid detector candidates. However, the accessible symbolic matching structure also provides a rationale for constructive alternatives. The screening mechanism does not possess the exclusive access advantage modeled by the opaque oracle.
+
+**Deployment.** Local monitoring may exploit shared traffic visibility and avoid some centralized recognition work. Equivalent direct or compiled local mechanisms may exploit the same opportunity. Temporal accumulation and confirmation can improve decision behavior without being exclusive properties of negative education.
+
+Each decision remains constrained by the information available in the connection representation, incomplete normal exposure, the required operational decisions and the costs of maintaining the system.
+
 The documented system supports the following assessment under the diagnostics of Chapter 7.
 
 | Assessment dimension | Conclusion |
@@ -189,9 +225,9 @@ The existence of the historical implementation establishes practical possibility
 
 ### Smallest decision-changing assessment
 
-A further application investigation would first require a particular deployment with independently specified recognition requirements and resource budgets.
+A justified engineering preference requires more than demonstrating that one architecture can operate. It requires evidence that the architecture offers something consequential under the actual deployment requirements.
 
-The smallest useful comparative test would be a bounded paired replay of the same labeled operational trace, using the same observation access and an education period preceding evaluation.
+For this application, one possible source of decision-changing evidence would be a bounded paired replay of the same labeled operational trace, with independently specified recognition requirements, common observation access, explicit resource budgets and an education period preceding evaluation.
 
 Compare negative education with a feasible direct local recognizer and, for contiguous matching, a constructive alternative producing the same required repertoire distribution. Use compilation as an additional comparator when the required recognition and state contracts permit it.
 
@@ -221,7 +257,11 @@ Such a system could provide a stronger rationale for empirical education, partic
 
 ### Future application considerations
 
-The following candidates illustrate different possible applications of the suitability framework. They are preliminary conjectures, not completed application assessments.
+The same framework suggests several other settings in which complementary recognition or negative education might be worth considering. Each highlights a different property of the underlying computational problem.
+
+These examples are conditional engineering possibilities. They do not establish that the necessary recognition, construction or economic conditions hold in an existing implementation.
+
+For each example, the useful question is which property would make the mechanism advantageous, and which alternative could explain or achieve the same benefit.
 
 #### Molecular recognition through aptamer counter-selection
 
@@ -287,11 +327,15 @@ The following assessment concerns investigative relevance, not measured performa
 | Robotic and embedded fault detection | Local recognition and affordable maintenance | Locality and fault recovery are not unique to negative education | Architectural comparison |
 | Chemical sensor arrays | Individual tolerance versus collective recognition | Sensor fusion may exploit responses removed by individual screening | Recognition-geometry comparison |
 
-Molecular recognition is the most informative candidate for examining construction through empirical selection because it provides a potential contrast with the accessible symbolic structure of the documented network application.
+The candidates are informative for different reasons, rather than forming a ranking of likely application success.
 
-Configurable physical computing offers a related contrast within a more explicitly computational setting. Both require independent evidence about their actual recognition and construction properties before a comparative advantage can be claimed.
+Molecular recognition provides the most informative conceptual contrast with the documented network application when examining empirical construction. A molecular candidate may be easy to specify while its recognition behavior remains difficult to predict. If candidate generation and screening are sufficiently economical, this could provide a stronger rationale for empirical selection than the accessible symbolic matching structure of LISYS.
 
-The remaining candidates examine other boundaries of the framework: accessible constraint languages, distributed operating requirements and the relationship between individual and collective recognition.
+Configurable physical computing offers a related possibility in an explicitly computational setting. Its suitability would depend on the stability, predictability and deployment requirements of the physical configurations.
+
+Software invariant discovery illustrates how a negative education operation can correspond to a familiar symbolic filtering operation. Distributed fault detection separates the benefits of local evidence from the method used to construct the recognizer. Chemical sensor arrays expose a different limitation: individually rejecting reactive sensors might remove information that becomes useful when their responses are interpreted collectively.
+
+Each possibility tests a different part of the suitability argument. None establishes a comparative engineering advantage without the corresponding evidence.
 
 These candidates illustrate conditions under which negative education
 might be worth considering. They do not establish that those conditions
@@ -322,16 +366,15 @@ The exact models and retained computational experiments verify selected conseque
 
 The documented application assessment demonstrates how to transfer the framework while preserving its assumptions and limitations. No application-level comparative advantage has been established.
 
-The important question is therefore not whether a system can be made
-to resemble negative selection, but whether screening recognizers
-provides a consequential advantage under the actual information,
-recognition and deployment constraints.
+The important question is therefore not whether a system can be made to resemble negative selection, but whether screening recognizers provides a consequential advantage under the actual information, recognition and deployment constraints.
 
-Complementary recognition, negative education and distributed
-operation are separable design choices. A useful application may
-benefit from one without benefiting from the others.
+Complementary recognition, negative education and distributed operation are separable design choices. A useful application may benefit from one without benefiting from the others.
 
-The framework developed in this book provides a basis for deciding
-which of these choices deserves consideration, which alternatives must
-be compared, and what evidence would justify a preference.
+For the engineer, the resulting approach is practical: establish which distinctions the available information can support; examine the regions that the recognition language can express; compare the costs and outputs of feasible construction mechanisms; and account for the decisions, communication and maintenance required throughout the system's lifetime.
+
+The biological inspiration remains valuable because it draws attention to a remarkable possibility. Recognition mechanisms can be generated, tested, selected, retained and organized before encountering many of the objects to which they may eventually respond.
+
+That possibility is particularly interesting when the behavior of a candidate recognizer is easier to test than to predict or construct deliberately. It is less compelling when the same recognition behavior can be obtained more economically from accessible structure.
+
+Understanding these conditions gives the metaphor a more precise meaning. Rather than treating the immune system as a ready-made computational solution, we can use its mechanisms to discover distinct engineering questions and examine when their answers matter.
 

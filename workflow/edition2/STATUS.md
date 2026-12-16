@@ -11,10 +11,10 @@ Baseline: researcher reports the completed v1 manuscript is tagged. The supplied
 | ED03 | Complete — both bounded passes and the mathematical-core integration review; applied ED03b material confirmed in the ED04a snapshot |
 | ED03a | Complete — application of manuscript, Appendix A.1–A.4, glossary and handoff confirmed in the ED03b snapshot |
 | ED03b | Complete — applied §§4.4–4.5, Chapter 5, Appendix A.5–A.6 and completion handoff confirmed in the ED04a snapshot |
-| ED04 | Partial — ED04a complete upon application of manual edits; ED04b outstanding |
-| ED04a | Complete upon application of manual edits — Chapters 6–7, engineering explanation and integrated decision framework |
-| ED04b | Next eligible task after application of ED04a edits; Chapters 8–10, Appendix B, conditional Appendix D and bounded ED04 integration review |
-| ED05 | Pending completion of both ED04 passes |
+| ED04 | Complete upon application of ED04b manual edits — both bounded passes and the engineering/evidence integration review completed |
+| ED04a | Complete — applied Chapters 6–7 edits and STATUS handoff confirmed in the ED04b snapshot |
+| ED04b | Complete upon application of manual edits — Chapters 8–10, populated Appendix B, Appendix D decision and bounded preservation review |
+| ED05 | Next eligible task after application of ED04b manual edits |
 | EG1 | Pending ED05; explicit approval required |
 
 ## Baseline invariants
@@ -34,7 +34,7 @@ Ten chapters plus glossary and references; thirteen reviewed publications record
 - ED01 second-pass architecture and citation edits are present in the ED02 supplied snapshot. The original evidence ledger prefix remains intact. Whole-book preservation remains subject to ED05 and EG1.
 - ED02: applied biological orientation, bounded source strengthening and canonical recognition-map grammar confirmed in the ED03a snapshot. The L17 bibliography entry, Appendix C mappings, glossary additions, F13/F14 sources and figure ownership are present. The expanded snapshot inspection identified no consequential inconsistency requiring scientific reopening. The final whole-book preservation audit remains reserved for ED05 and EG1.
 - ED03 is divided into two sequential bounded passes to keep the manual editing responses manageable. ED03a covers Chapter 3 and §§4.1–4.3 and establishes Appendix A where useful. ED03b covers §§4.4–4.5 and Chapter 5, extends or establishes Appendix A as necessary, and completes the ED03 integration and mathematical preservation review. Record each pass's dispositions, canonical appendix homes, figure changes and verification independently. ED04 remains pending until both passes are complete.
-- ED04: develop Appendix B, decide whether Appendix D improves the application narrative, and record any additional Appendix A material. If split into ED04a and ED04b, record each pass before marking the task complete.
+- ED04: both bounded passes are complete upon application of ED04b edits. Appendix B is populated at weight 104 with executable contracts, extended verification controls, complete experiment comparisons and reproducibility material. Appendix D is deliberately omitted because the detailed application assessments and comparative table remain useful within Chapter 10. No additional Appendix A material is required. Confirm application and canonical cross-references in the ED05 snapshot.
 - ED05: resolve or narrow named evidence gaps and integrate the full reader experience, including all appendices and a preservation audit.
 - EG1: final independent reader/scientific review and explicit researcher approval. No second-edition release or tag before approval.
 
@@ -767,3 +767,142 @@ ED04b must retain the documented ARTIS/LISYS application evidence, strong direct
 ED04b must also perform the bounded integration and preservation review of Chapters 6–10 and their consequential appendix homes. ED05 remains ineligible until both ED04 passes are complete.
 
 Recommendation: continue the second-edition editorial workflow. No scientific reopening, additional experiment or new model family is justified. The v1.0 freeze remains intact and EG1 requires explicit researcher approval.
+
+## ED04b handoff and ED04 completion review — 2026-12-16
+
+### State and scope
+
+The authoritative ED04b ZIP contains the applied ED04a Chapter 6–7 edits and corresponding STATUS handoff. The recurring three-bit example, local-witness explanation, lifecycle walkthrough and practical Chapter 7 assessment sequence are present.
+
+ED04b completes the remaining editorial work on Chapters 8–10, establishes published Appendix B, resolves the conditional Appendix D decision and performs a bounded integration and preservation review of the complete ED04 scope.
+
+ED04 is complete upon application of the supplied ED04b manual edits. No scientific reopening or expansion of the experiment program is authorized or required.
+
+### Findings
+
+Chapter 8 already contains scientifically adequate reference-model and opaque-oracle contracts. The editorial changes introduce these mechanisms through the recurring finite recognition example, explain evaluator access and distinguish implementation equivalence from recognition accuracy.
+
+Chapter 9 retains the central predictions, essential methods, material assumptions, exact recognition controls, principal measured findings and uncertainty limitations. The complete E01 and E02 primary comparison tables and detailed conditional-construction counters relocate to Appendix B.
+
+The revised interpretation of F11 explains normalized absence counts, equal explicit list counts, exposure effects and prediction uncertainty. The revised interpretation of F12 explains completion reliability, partial output and the distinction between valid entries and useful detector diversity.
+
+Chapter 10 retains the documented ARTIS/LISYS architecture and reported findings, source locators, offline-simulation limitations, matched alternatives and conditional application assessments. The editorial changes connect these findings explicitly to the representation, construction and deployment decisions of Chapter 7.
+
+### Published dispositions
+
+| Original home | Material | ED04b disposition and canonical home |
+|---|---|---|
+| 8.1–8.2 | Finite string model, information boundaries and output contracts | Retained and enriched in Chapter 8; extended implementation interfaces in B.1 |
+| 8.2 | Logical counters, representation construction and reachable storage | Retained in Chapter 8; detailed counter definitions in B.2 |
+| 8.3 | Exact finite recognition and construction controls | Retained and explained in Chapter 8; detailed verification domains in B.3 |
+| 8.4 | Opaque validity-oracle search and termination contracts | Retained and enriched in 8.4; executable contract and exact verification in B.1.5 and B.3.5 |
+| 8.5 | Analytical controls outside the executable model | Retained in 8.5; scope summarized in B.8 |
+| 9.1 | Evidence-type distinctions | Retained and enriched in 9.1 |
+| 9.2 | E01 count identity, expected absence, exposure laws, fixed configurations and limitations | Retained in 9.2; complete configuration and recording details in B.5.1 |
+| 9.2 | All fourteen E01 primary comparison rows | Relocated to B.5.2 with original values, uncertainty statistics and explicit outcomes |
+| 9.2 | E01 principal reachable-storage comparison and limitations | Retained in 9.2; full configuration mean sizes transcribed from the retained summary in B.5.3 |
+| 9.3 | E02 stopped-count and matching-test predictions, fixed configurations and comparison contract | Retained in 9.3; complete configuration and recording details in B.6.1 |
+| 9.3 | All twelve E02 primary comparison rows | Relocated to B.6.2 with original values, uncertainty statistics and explicit outcomes |
+| 9.3 | E02 completion counts, principal measured outcomes and incomplete-output interpretation | Retained and enriched in 9.3 |
+| 9.3 | Conditional-construction counter table | Relocated to B.6.3; principal logical counters summarized in 9.3 |
+| Retained E02 summary | Three conditional output identities and descriptive output storage | Published in B.6.3–B.6.4 as retained measurements, not new experimental outcomes |
+| 9.4 | Four exact recognition-control results and probe totals | Retained and interpreted in 9.4; detailed case configurations and flagged objects in B.7.1 |
+| 9.5 | Seed schedules, metric bounds and extended protocol detail | Relocated to B.4; essential assumptions, simultaneous uncertainty equation and stopping rule remain in 9.5 |
+| 9.5 | Run provenance, exact predictions, 69,632 records, 26 outcomes, verification limitations | Retained in 9.5; detailed artifacts, commands, hashes and reproducibility in B.7 |
+| 10.1–10.3 | Property-based application transfer, documented network architecture, reported evidence and comparative assessment | Retained and enriched in Chapter 10; source-specific evidence remains C.6 and C.8.1 |
+| 10.3 | Smallest decision-changing assessment and matched alternatives | Retained as conditional evidence requirements, not an additional experiment task |
+| 10.4 | Five conditional application candidates, discriminating properties, exact invariant mapping and comparison table | Retained and enriched in Chapter 10 |
+| 10.5 | Five scientific conclusions and conditional engineering boundaries | Retained; practical interpretation and concluding biological motivation enriched |
+| Landing page | Computational reference navigation | Updated to identify the populated Appendix B |
+
+No scientifically valuable material is intentionally removed from publication. All original principal scientific conclusions, assumptions, counterexamples, source locators, controls, comparator obligations and uncertainty qualifications are retained.
+
+### Appendix architecture
+
+Appendix A remains at weight 102 with its existing sections A.1–A.6. No additional mathematical relocation is required for ED04.
+
+Appendix B is established as `content/docs/appendix-b-computational-methods.md`, weight 104, with the following canonical sections:
+
+- B.1 Reference implementation and information boundaries.
+- B.2 Resource accounting.
+- B.3 Exact implementation verification.
+- B.4 Experimental protocol and uncertainty.
+- B.5 E01 — Complete explicit representation counts.
+- B.6 E02 — Finite-budget screening and construction.
+- B.7 Reproducibility and execution provenance.
+- B.8 Scope of the computational evidence.
+
+Appendix C remains at weight 106 with the existing thematic source assessments. Its substantive scientific material and source locators are unchanged.
+
+Appendix D is deliberately omitted. The documented application assessment, five conditional future candidates and their comparative table remain in Chapter 10 because their separation would fragment the book's concluding argument without sufficient readability benefit.
+
+The glossary and bibliography retain weights 110 and 120.
+
+### Figure inventory and ownership
+
+| ID | Published home | Canonical ownership | ED04b disposition |
+|---|---|---|---|
+| F10 | 8.2 | models/generate_seed_figures.py | SVG unchanged; concrete information-flow walkthrough added |
+| F11 | 9.2 | models/generate_result_figures.py | SVG unchanged; measured count and uncertainty interpretation enriched |
+| F12 | 9.3 | models/generate_result_figures.py | SVG unchanged; measured completion interpretation enriched |
+| F14 | 2.1; reused throughout the book | static/figures/F14-recognition-map.svg | SVG unchanged; recurring recognition example reused in Chapter 8 |
+
+All fourteen figures remain. No SVG or generator change is required.
+
+The measured-result generator was executed in an isolated temporary directory using copies of the retained R-T10-01 records. Regenerated F11 and F12 matched the supplied SVG files byte for byte. The run artifacts were not altered.
+
+### Evidence and verification
+
+No additional source publication is admitted or independently reinspected. Application findings rely on the inherited recorded inspections and existing published Appendix C assessments.
+
+Verification performed:
+
+- Extracted the supplied ZIP and confirmed archive integrity.
+- Read all supplied active manuscript and edition2 workflow Markdown files from disk for readability; detailed editorial inspection was bounded to ED04b, the applied ED04a material and consequential references.
+- Confirmed the applied Chapter 6–7 changes and ED04a STATUS handoff.
+- Confirmed that the original 43,327-byte EVIDENCE.md prefix retains SHA-256 34355c40dfb5ec13c73cb2d8e5040acea15681d3e2437c2afafb5a35db73a957.
+- Confirmed that all three experimental source hashes match the R-T10-01 execution metadata.
+- Read the reference implementation, verification contracts, experiment runner, retained configuration and summary, metadata and relevant verification records.
+- Parsed all 69,632 compressed stochastic trial records: 57,344 E01 records and 12,288 E02 records.
+- Checked uniqueness of the recorded trial identifiers, repetition ranges and assigned seed schedules.
+- Reconstructed all 26 primary measured means and sample standard deviations from the retained records and confirmed agreement with their saved summaries.
+- Checked all 26 primary absolute prediction discrepancies against their recorded half-widths; all passed.
+- Confirmed the largest discrepancy-to-half-width ratio of approximately 0.60218 for intermediate-survival completion.
+- Inspected the three retained constructive outputs and exact recognition-control records.
+- Confirmed that the complete primary comparison tables and principal computational findings have published homes in Chapters 8–9 and Appendix B.
+- Parsed all fourteen SVG files as XML.
+- Regenerated F11 and F12 in isolation and confirmed byte-for-byte agreement.
+
+No new stochastic experiment, reference-model test-suite execution, original random-stream replay, original-runtime reproduction or Hugo check was performed in this pass.
+
+The previously recorded independent verification remains distinguished from the checks performed in ED04b.
+
+### Integration and preservation boundaries
+
+The combined ED04a and ED04b changes preserve the progression from local evidence and lifecycle costs through engineering suitability, executable models, computational evidence and conditional application transfer.
+
+The recurring three-bit recognition example connects Chapters 3–8 and the exact recognition and construction controls in Chapter 9.
+
+The four exact recognition controls remain in the main narrative. All 26 primary numerical outcomes have a canonical published home in Appendix B. Important assumptions, equations, findings, uncertainty and limitations remain visible in Chapters 8–9.
+
+The documented network evidence, reported numerical findings, source locators, stronger comparators and all five conditional future application candidates remain published.
+
+Original source-publication PDFs and Git metadata remain absent from the supplied snapshot. Consequently, the preservation assessment is against the supplied manuscript, inherited scientific inventory, evidence record and edition2 handoff, not an independently checked-out v1.0 tree.
+
+The original pre-run verification log remains empty. Original random streams, individual rejected candidate identities and original runtime storage behavior remain subject to their documented limitations.
+
+The proposed manual edits have not been applied to the researcher's working copy. Confirm application and canonical cross-references from the next authoritative ZIP.
+
+### Remaining work and recommendation
+
+Apply the ED04b manual edits.
+
+Next eligible task: ED05 — Targeted reading and integration, in a separate chat with a fresh authoritative ZIP.
+
+ED05 should confirm the applied Chapter 8–10 edits, populated Appendix B, complete relocated tables, navigation and cross-references. It should use the named evidence gaps and existing scientific record to determine whether bounded source strengthening is justified.
+
+ED05 should also reconcile the full reader experience, terminology, notation, repeated explanations and publication architecture before EG1.
+
+Recommendation: continue the second-edition editorial workflow. ED04 requires no further ordinary pass if the supplied edits are applied correctly. No new experiment, new model family, application investigation or scientific reopening is justified by this review.
+
+The v1.0 freeze remains intact. EG1 and any second-edition freeze require explicit researcher approval.

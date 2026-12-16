@@ -7,17 +7,19 @@ weight: 80
 
 ## 8.1 Purpose and constraints
 
-The model system consists of a finite string world connecting the
-preceding mathematics to executable behavior, and an opaque
-validity-oracle control isolating construction access.
+The preceding chapters develop mathematical arguments about recognition, construction and deployment. A useful next step is to turn selected arguments into small programs whose behavior can be inspected completely.
 
-The string world examines recognition languages, education,
-representation and repertoire construction. The opaque control
-examines search when candidate validity can be tested but its
-underlying structure is unavailable.
+The purpose is not to build a realistic artificial immune system. It is to create a computational world small enough that we know the correct answers, can account for the information available to each algorithm, and can identify precisely why two implementations agree or differ.
 
-These models isolate computational questions. They are not simulations
-of biological immune systems.
+Two complementary models serve this purpose.
+
+The finite string world asks whether different representations produce the same recognition decisions, how much information each representation retains, and how reliably screening constructs a requested repertoire. It brings together the recurring examples from Chapters 3–7.
+
+The opaque validity-oracle control removes accessible recognition structure. It asks how a construction algorithm should search when it can test candidate validity but cannot deliberately infer which candidates will survive.
+
+The first model gives the algorithm symbolic structure that it can exploit. The second deliberately withholds that structure. Together they illustrate why the appropriate construction mechanism depends on access, rather than on the appeal of negative education as a metaphor.
+
+Neither model simulates a biological immune system or establishes the performance of a real application.
 
 The environment owns $X=\{0,1\}^\ell$, the true known class $S$, the education law $P_E$ and the class-conditional encounter laws $P_S$ and $P_T$. The educator receives only $S_n$, declared feature and matching rules, and permitted construction access. The evaluator uses ground truth to compute recognition performance; full-information controls must be explicitly identified.
 
@@ -29,15 +31,39 @@ Evaluation enumerates the complete modeled object universe. Known-class and targ
 
 Neither the true class nor evaluation outcomes are used to select matching widths, repertoire sizes or construction policies.
 
+This separation is familiar in software testing: a test harness can know the expected result without giving that result to the code under test. Here the evaluator can enumerate the complete world and determine the correct class of every object, while the educator must work with its limited observations.
+
+The evaluator can therefore distinguish a representation that faithfully implements its recognition rule from a recognition rule that correctly classifies the world. These are different achievements.
+
 ## 8.2 State and algorithm interfaces
 
 ![Environment, educator, deployment and evaluator with access boundary](/ComplementDetection/figures/F10-model.svg)
 
 *Figure F10. Information flow for the finite string world. The educator receives known-class observations and declared recognition rules. The deployed recognizer receives encounter inputs without their true labels. Ground truth is reserved for evaluation unless an explicitly declared full-information control is used. The separate validity-oracle access boundary is defined in §8.4.*
 
+### Walking through one recognition problem
+
+Return to the three-bit world of §§3.2 and 7.4. The evaluator defines the eight possible objects and the true known class consisting of `000`, `011` and `101`. In this particular control, the educator receives all three known objects.
+
+Using position-specific two-bit chunks, the educator can construct a six-entry observed-pattern index, a two-entry absent-pattern index, or a shared table recording which of the eight possible chunks have been observed.
+
+Now present the object `010` to each exhaustive classifier. Its second window contains `10`, which was absent from that window during education. The observed index finds a missing entry, the absent index finds a matching entry, and the shared table finds a zero. All three identify the same target witness.
+
+Present `001` instead. Both of its windows contain patterns observed during education. None of the three exhaustive classifiers identifies a target witness, even though the evaluator knows that `001` belongs to the target class.
+
+The recognition map of Figure F14 explains these two outcomes: `010` lies within the recognizable target region, while `001` is a structural hole for this language.
+
+The experiment can therefore check two different things. First, do the three implementations agree on every object? Second, how much of the true target region does their shared recognition rule identify?
+
+Construction introduces a third question. If the educator must return two individually instantiated detector entries, rather than a complete recognition index, independent screening and direct conditional sampling provide different routes to the required output. Their completed output distributions can agree even when their construction effort and probability of completion differ.
+
+These distinctions determine the model's interfaces.
+
 The reference implementation separates environment sampling, education, representation construction, recognition and evaluation through explicit function interfaces. These interfaces model information access; they are not security boundaries.
 
 Two output contracts are retained.
+
+The distinction is important. A program that answers every possible recognition query need not contain a collection of individually instantiated detectors. Conversely, an application that requires a particular finite repertoire cannot necessarily substitute a Boolean classifier for that repertoire.
 
 ### Exhaustive recognition
 
@@ -67,7 +93,15 @@ The operation counters describe specified logical operations. They exclude inter
 
 The reference implementation is therefore suitable for verifying decisions, construction behavior and explicit accounting distinctions, not for establishing runtime or lifecycle superiority.
 
+For example, a membership probe into a set, a lookup into a byte table and a comparison against an education string are all recognizable operations in the implementation. They need not take the same amount of time or consume the same resources. Counting each accurately is useful; treating them as interchangeable units of work is not.
+
+Appendix B, §§B.1–B.2, specifies the executable interfaces, their termination states and the exact meaning of each counter.
+
 ## 8.3 Exact control cases
+
+A small example is particularly useful when it can distinguish competing explanations for failure. If a detector language cannot express the required distinction, constructing more detectors from that language will not solve the problem. If education is incomplete, additional observations may change what can be recognized soundly. If a construction method fails within its budget, valid detectors may nevertheless exist.
+
+The following controls separate these possibilities. Their correct outcomes can be determined independently of the implementation.
 
 For $\ell=2,r=1,S_n=S=\{00,11\}$, the observed sets at both positions contain both bits. There are zero valid r-chunks and the closure is all four objects. Both direct and complementary exhaustive decisions miss the two target objects. For $r=2$, there are two valid full-window chunks and the exhaustive classifier recognizes both targets. The comparison illustrates a language limitation rather than a construction problem.
 
@@ -91,7 +125,15 @@ The full-length language counterexample is verified by direct enumeration of its
 
 The actual verification output and source hashes are retained in `models/R-T08-V01.txt`. These are exact implementation checks, not executions of E01 or E02.
 
+Appendix B, §B.3, describes the enumeration domains and independent checking methods used by this verification suite, including the finite proposal paths, exposure distributions and opaque-oracle controls.
+
 ## 8.4 Opaque construction control
+
+In the string world, a constructive algorithm can inspect the education strings, derive the observed patterns and directly enumerate the survivors. Screening must compete with that accessible structure.
+
+What happens if candidate identities reveal nothing useful about their validity? Imagine a collection of numbered configurations and a testing service that returns only pass or fail. The algorithm cannot inspect the internal reason for either answer.
+
+This deliberately restricted interface isolates the search argument of §4.4. It provides a computational control for one condition under which empirical screening deserves consideration.
 
 Expose $N$ candidate IDs with a hidden validity subset of size $k$. The construction algorithm receives the candidate count, an attempt budget, random inputs and access to a deterministic Boolean validity oracle. It receives neither the validity subset nor its size.
 
@@ -119,4 +161,6 @@ The recognition-resource allocation example in §5.2 is also analytical. It assu
 
 The retained model system verifies selected recognition and construction results. It does not measure physical screening costs, network performance, biological behavior or comparative application-level lifecycle costs.
 
+Chapter 9 uses the finite string world to investigate two specific questions: how exposure changes the relative sizes of equivalent representations, and how candidate survival changes the effort and reliability of finite-budget construction. The opaque control and the other exact examples establish the relevant boundaries without requiring additional stochastic experiments.
 
+Appendix B provides the computational methods, full numerical comparisons and reproducibility records supporting these investigations.

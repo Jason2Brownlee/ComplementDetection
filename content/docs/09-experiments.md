@@ -7,6 +7,12 @@ weight: 90
 
 ## 9.1 Evidence types
 
+Suppose a mathematical model predicts that a particular education process will leave an average of five absent patterns. We can implement the process, repeat it and compare the measured average with the prediction.
+
+Agreement would tell us something useful about the relationship between the mathematics and the implemented process. It would not tell us that real network traffic, molecular binding or another application follows the assumed education law.
+
+The distinction between verifying a model and validating its applicability is central to the experiments in this chapter.
+
 A unit test checks an implementation against a known result. Mathematical reproduction independently implements a published or derived prediction. Sensitivity analysis changes assumptions to examine their consequences. Exploratory experiments seek relationships not already specified by the model.
 
 These activities provide different kinds of evidence. Agreement with an exact identity verifies an implementation; it does not independently establish the empirical usefulness of its assumptions.
@@ -20,6 +26,16 @@ Neither E01 nor E02 uses target labels to select parameters or construction poli
 ## 9.2 E01 — Explicit representation and closure
 
 **Question:** How do the expected size and variability of complete explicit r-chunk representations depend on education exposure?
+
+Imagine maintaining a catalogue of every pattern observed during education. An equivalent recognition mechanism could instead maintain a catalogue of the patterns that have never been observed. As education continues, the first catalogue generally grows and the second shrinks.
+
+The mathematical prediction from Chapter 3 is that their expected sizes depend on the distribution of education observations, not merely on the number of observations.
+
+E01 examines this prediction across fourteen exposure configurations, each using 4,096 independently generated education samples under its declared sampling law. All fourteen measured mean comparisons agree with their analytical predictions within the prespecified uncertainty tolerance.
+
+The experiment also demonstrates an important engineering qualification: a shared byte table can represent the same recognition information more economically than either explicit list in the reference implementation.
+
+Thus the question is not simply whether the complement becomes smaller. It is whether the resulting recognition information has a useful representation.
 
 ### Predictions
 
@@ -49,6 +65,10 @@ $$
 Window dependencies do not invalidate this expectation, but they affect count variability.
 
 Uniform chunk marginals minimize the expected absent count at a fixed sample size. The skewed-exposure comparison is a sensitivity analysis of this relationship.
+
+The underlying calculation treats each possible position-specific pattern as a separate question: what is the probability that education has never encountered it? Adding these absence probabilities gives the expected size of the complementary list.
+
+Patterns need not disappear from that list at the same rate. Under skewed exposure, common patterns are learned quickly while rare patterns can remain absent for much longer. Consequently, the complementary list can remain large even after many observations.
 
 ### Fixed configurations
 
@@ -97,28 +117,19 @@ with the recorded entry counts or logical construction counters.
 
 All 14 mean absent-count comparisons satisfied the prespecified simultaneous prediction tolerance in §9.5.
 
-| Width | Exposure | Sample size | Predicted mean | Measured mean | Sample SD | SE |
-|---:|---|---:|---:|---:|---:|---:|
-| 3 | Uniform | 1 | 14.0000 | 14.0000 | 0.0000 | 0.0000 |
-| 3 | Uniform | 5 | 8.2065 | 8.1880 | 1.2520 | 0.0196 |
-| 3 | Uniform | 6 | 7.1807 | 7.1643 | 1.3548 | 0.0212 |
-| 3 | Uniform | 12 | 3.2227 | 3.2537 | 1.4473 | 0.0226 |
-| 2 | Uniform | 2 | 6.7500 | 6.7278 | 0.8861 | 0.0138 |
-| 2 | Uniform | 3 | 5.0625 | 5.0688 | 1.2022 | 0.0188 |
-| 2 | Uniform | 6 | 2.1357 | 2.1404 | 1.2514 | 0.0196 |
-| 2 | Uniform | 7 | 1.6018 | 1.6096 | 1.1793 | 0.0184 |
-| 2 | Uniform | 12 | 0.3801 | 0.3840 | 0.6311 | 0.0099 |
-| 2 | Skewed | 2 | 8.0172 | 8.0088 | 1.0244 | 0.0160 |
-| 2 | Skewed | 3 | 7.4529 | 7.4663 | 1.2829 | 0.0200 |
-| 2 | Skewed | 6 | 6.2318 | 6.2256 | 1.5572 | 0.0243 |
-| 2 | Skewed | 7 | 5.8968 | 5.9329 | 1.5713 | 0.0246 |
-| 2 | Skewed | 12 | 4.5940 | 4.6189 | 1.5572 | 0.0243 |
-
-Table: E01 complete absent-pattern counts. Predictions are analytical expectations; measured means, sample standard deviations (SD), and standard errors (SE) are reconstructed from R-T10-01. Values are rounded for presentation. The prespecified simultaneous half-widths are approximately 0.4659 entries for width three and 0.3494 entries for width two.
+Appendix B, §B.5, reports all fourteen predicted and measured means, sample standard deviations, standard errors and prediction-check outcomes. Figure F11 presents the same primary results graphically.
 
 ![Measured normalized absent-pattern counts and analytical predictions for three exposure and width combinations](/ComplementDetection/figures/F11-e01-counts.svg)
 
 *Figure F11. E01 results from R-T10-01. Binary strings of length four, with 4,096 education samples per point. Counts are divided by the complete language size. Dashed segments connect analytical predictions at the tested sample sizes; symbols show measured means. Error bars show the prespecified simultaneous Hoeffding intervals, clipped to the valid range. The horizontal guide at one half marks equal explicit list counts.*
+
+Read the vertical axis as the fraction of possible detector identities that remain absent from education. Above the horizontal guide, the absent-pattern list is larger than the observed-pattern list. Below it, the absent-pattern list is smaller.
+
+The two width-two series show why exposure matters. They have the same complete recognition language, but the skewed distribution leaves more patterns unseen at the tested sample sizes. The complementary list consequently remains larger for longer.
+
+The symbols and dashed segments answer a different question: whether the measured averages agree with the predicted averages. The error bars indicate the prespecified uncertainty intervals for those comparisons, rather than the spread of individual education samples.
+
+Neither axis measures target recognition accuracy. In these configurations the education laws have full support on the entire object universe, so there is no target class against which to evaluate such accuracy.
 
 The measured means reproduce the predicted direction of the count crossover. For uniform exposure, the complementary list becomes smaller in expectation at six observations for width three and three observations for width two. The skewed two-bit exposure law delays this crossover to seven observations.
 
@@ -140,9 +151,23 @@ These sizes describe the particular Python implementation and runtime. They incl
 
 The count reproduction therefore supports the representation analysis in Chapter 3 while reinforcing its qualification: a smaller complementary list need not be preferable to a shared or compiled representation.
 
+An engineer encountering a favorable count crossover should first ask whether the application actually requires explicit detector identities. If the required output is an exhaustive recognition decision, an indexed, shared or compiled representation may avoid the cost of maintaining either explicit list.
+
+The result supports comparing representation choices. It does not support choosing complementary representation solely because the complement contains fewer entries.
+
 ## 9.3 E02 — Screening and construction
 
 **Question:** How do survival probability and finite construction budgets affect screening effort and construction reliability relative to direct conditional construction?
+
+Suppose a deployment requires four detector entries, but preparation can examine only sixteen candidate proposals. Even if valid detectors exist, screening might not produce the required output before the budget expires.
+
+E02 examines this problem at three survival probabilities. It compares the predicted and measured behavior of independent rejection with a constructive alternative that derives the valid detector list from the same education sample.
+
+The experiment contains 4,096 rejection trials for each survival probability. All twelve primary prediction comparisons satisfy the prespecified uncertainty tolerance. The measured probability of completing the requested repertoire falls substantially as survival becomes less likely.
+
+Direct conditional construction produces all four requested entries in each fixed configuration because it can exploit the accessible matching structure.
+
+This illustrates a distinction with practical consequences: the existence of a valid solution, the probability of obtaining it within a budget, and the cost of constructing it are separate properties.
 
 ### Predictions
 
@@ -177,6 +202,14 @@ $$
 $$
 
 These identities follow by expressing each stopped count as a sum of indicators.
+
+The three quantities answer different operational questions.
+
+- Completion probability asks whether enough valid candidates arrive before the budget expires.
+- Expected actual proposal count asks how much screening is performed, allowing successful construction to stop early.
+- Expected retained-entry count asks how much output is obtained, including partial repertoires from unsuccessful construction attempts.
+
+A construction method can have a high average proposal count without producing much useful output. Likewise, an incomplete repertoire may contain valid entries without satisfying the deployment contract.
 
 Let $c(d)$ be the number of education-observation matching tests required by candidate $d$, using the specified sample order and early rejection. Under uniform proposals, define
 
@@ -255,28 +288,25 @@ All retained detector entries were sample-valid. All recorded completion states,
 
 All 12 primary mean comparisons satisfied the prespecified simultaneous prediction tolerance in §9.5.
 
-| Survival | Metric | Predicted mean | Measured mean | Sample SD | SE |
-|---:|---|---:|---:|---:|---:|
-| 3/4 | Completion | 0.999996 | 1.000000 | 0.000000 | 0.000000 |
-| 3/4 | Proposals | 5.3333 | 5.3843 | 1.3731 | 0.0215 |
-| 3/4 | Matching tests | 5.3333 | 5.3843 | 1.3731 | 0.0215 |
-| 3/4 | Retained entries | 4.0000 | 4.0000 | 0.0000 | 0.0000 |
-| 1/4 | Completion | 0.595013 | 0.612549 | 0.487228 | 0.007613 |
-| 1/4 | Proposals | 13.2976 | 13.2817 | 3.1914 | 0.0499 |
-| 1/4 | Matching tests | 29.9196 | 30.0061 | 6.4289 | 0.1005 |
-| 1/4 | Retained entries | 3.3244 | 3.3638 | 0.9334 | 0.0146 |
-| 1/8 | Completion | 0.130159 | 0.141846 | 0.348934 | 0.005452 |
-| 1/8 | Proposals | 15.5766 | 15.5342 | 1.5216 | 0.0238 |
-| 1/8 | Matching tests | 48.6770 | 48.4695 | 6.3819 | 0.0997 |
-| 1/8 | Retained entries | 1.9471 | 1.9695 | 1.2184 | 0.0190 |
-
-Table: E02 finite-budget rejection results. Predictions follow from the exact stopped-count identities. Measured summaries use all 4,096 trials per configuration, including incomplete outputs. Values are rounded for presentation. In the high-survival configuration, the predicted retained-entry mean is approximately 3.999996 before rounding.
+Appendix B, §B.6, reports all twelve primary numerical comparisons, including means, sample standard deviations, standard errors and prediction-check outcomes. The completion results are particularly useful for understanding the consequences of a fixed proposal budget.
 
 ![Predicted and measured probabilities of completing the requested repertoire within 16 proposals](/ComplementDetection/figures/F12-e02-completion.svg)
 
 *Figure F12. E02 completion results from R-T10-01. Each configuration requests four retained entries within 16 independent proposals. Open diamonds show exact analytical probabilities; filled circles show measured completion fractions. Error bars show the prespecified simultaneous Hoeffding intervals, with half-width approximately 0.02912 before clipping to the probability range.*
 
-The numbers of completed rejection trials were 4,096, 2,509, and 581 for survival probabilities 3/4, 1/4, and 1/8, respectively.
+Figure F12 compares the predicted probability of completing construction with the observed fraction of completed trials. The open diamonds describe the mathematical prediction; the filled circles describe the retained experimental results.
+
+| Candidate survival | Predicted completion | Measured completion | Completed trials | Mean retained entries |
+|---:|---:|---:|---:|---:|
+| 3/4 | 99.9996% | 100.00% | 4,096 of 4,096 | 4.0000 |
+| 1/4 | 59.50% | 61.25% | 2,509 of 4,096 | 3.3638 |
+| 1/8 | 13.02% | 14.18% | 581 of 4,096 | 1.9695 |
+
+Table: Principal E02 construction outcomes from R-T10-01. Each trial requests four retained entries within sixteen proposals. Percentages are rounded; Appendix B, §B.6, provides the full comparison statistics and uncertainty checks.
+
+At high survival, screening usually terminates well before exhausting its budget: the measured mean proposal count is approximately 5.38. At intermediate and low survival, this rises to approximately 13.28 and 15.53 proposals.
+
+The low-survival method therefore uses nearly its entire proposal budget on average while returning fewer than two entries on average. This is a construction reliability problem, not evidence that valid candidates are absent.
 
 The low-survival configuration illustrates the distinction between feasibility and construction reliability. Exactly one valid detector identity exists, and repeated accepted entries are permitted, but most rejection trials fail to produce the requested four entries within the budget.
 
@@ -284,15 +314,9 @@ Every completed repertoire in this configuration contains four copies of the sam
 
 The high-survival configuration produced no incomplete repertoires. This observation is consistent with the small but nonzero predicted failure probability. Zero measured failures do not establish certain completion, and a zero empirical standard deviation does not establish zero underlying variability.
 
-The constructive comparator produced four valid entries in every configuration. Its deterministic logical counters were:
+The constructive comparator produced four valid entries in every configuration. It examined the eight candidate identities once when constructing each valid list, then made four survivor-rank draws. Its observed-pattern preprocessing required two, six or twelve window updates, depending on the education sample.
 
-| Survival | Window updates | Language tests | Observed workspace entries | Valid-list entries | Rank draws |
-|---:|---:|---:|---:|---:|---:|
-| 3/4 | 2 | 8 | 2 | 6 | 4 |
-| 1/4 | 6 | 8 | 6 | 2 | 4 |
-| 1/8 | 12 | 8 | 7 | 1 | 4 |
-
-Table: R-T10-01 conditional-construction counters. Each configuration is evaluated once because these counters are deterministic for its fixed education sample.
+Appendix B, §B.6, reports the complete deterministic counters and the retained constructive outputs.
 
 Unlike independent rejection, this construction method exploits the explicit structure of the matching language. It computes the valid list from the same education observations and requires no additional validity oracle or target labels.
 
@@ -302,7 +326,9 @@ The increase in rejection matching tests across the configurations reflects both
 
 The logical counters must not be combined into a single operation count without a justified cost model. Indexed or cached rejection could also change the screening costs.
 
-E02 verifies the construction predictions for the specified implementations. It does not establish a universal runtime, storage, recognition, or lifecycle ordering.
+The practical implication is that an unfavorable survival probability should prompt examination of the available construction access. If valid candidates can be derived directly, repeated screening may be unnecessary. If their behavior is genuinely opaque, the search mechanisms of §4.4 become more relevant.
+
+Even in the latter case, the costs of testing, retaining candidates, avoiding repeated queries and preparing the final deployment still require comparison.
 
 ## 9.4 Coverage and opaque-access controls
 
@@ -329,6 +355,17 @@ Table: Exact finite recognition controls recorded in R-T10-01. The complete obse
 
 These are exhaustive finite-population evaluations, not sampled operational performance estimates. They confirm that representation equivalence does not eliminate structural holes or false positives caused by incomplete education.
 
+Read the four rows as four deliberately different recognition situations.
+
+- The first correlated-bit control cannot recognize either target because neither individual bit provides a sound target witness.
+- The second control changes the matching width, making both targets recognizable without introducing known-class errors.
+- The incomplete-exposure control recognizes both targets but also incorrectly flags an unseen known object.
+- The integrated example recognizes three of five targets while preserving complete known-class tolerance.
+
+All three indexed representations agree within each row. The important differences are between the recognition problems, not between the equivalent representations.
+
+This is why computational agreement must not be confused with generalization: several implementations can agree perfectly on an inadequate recognition rule.
+
 The integrated example uses the complete valid detector set. Its target coverage is therefore 3/5, which must not be confused with the expected coverage of 1/2 for the two-entry sampled repertoire in §7.4.
 
 The opaque comparison retains the access contract in §8.4. Randomized enumeration avoids repeated candidate queries but requires an explicit candidate pool in the reference implementation. Independent rejection requires no such pool.
@@ -344,46 +381,31 @@ a distributed simulator or a stochastic coverage experiment.
 
 ## 9.5 Execution, uncertainty and stopping rule
 
-The experiments follow the prespecified protocol T09-v1, implemented
-in `models/run_experiments.py`. Reproduction instructions and artifact
-locations are recorded in `models/README.md`.
+E01 and E02 follow a fixed computational protocol, T09-v1, implemented in `models/run_experiments.py`. Each stochastic configuration uses 4,096 repetitions with declared sampling laws, parameters and deterministic seed schedules. The experiment does not change these choices in response to observed results.
 
-The deterministic plan mode verifies configured predictions and exact recognition controls without executing the stochastic experiments.
+The primary comparisons concern fourteen expected absent counts in E01 and twelve expected construction outcomes in E02. Their predictions are mathematical expectations, not fitted estimates.
 
-The protocol uses the following seed schedules, with zero-based configuration index $c$ and repetition index $j$:
+### How close should measurements be to predictions?
 
-| Procedure | Seed |
-|---|---|
-| E01 education sampling | 1000000 + 10000c + j |
-| E02 rejection | 2000000 + 10000c + j |
-| E02 constructive comparator | 3000000 + c |
+Even a correctly implemented stochastic process will not generally produce a sample mean identical to its mathematical expectation.
 
-These schedules allocate distinct deterministic seeds. Exact random-stream reproduction depends on the Python implementation and version. Statistical interpretation assumes independent sampling under the specified laws.
-
-There are 14 E01 primary comparisons and 12 E02 primary comparisons, the latter comprising four metrics for each of three configurations. Each stochastic configuration uses 4,096 repetitions.
-
-For a primary metric bounded between zero and $A$, the prespecified simultaneous Hoeffding half-width is
+For a primary metric bounded between zero and $A$, the protocol uses the simultaneous Hoeffding half-width
 
 $$
 A\sqrt{\frac{\ln(2K/\alpha)}{2R}},
 $$
 
-where $K=26$, $\alpha=0.05$ and $R=4096$.
+where $K=26$ is the number of primary comparisons, $\alpha=0.05$ is the permitted simultaneous error probability and $R=4096$ is the repetition count for each configuration.
 
-The normalized half-width is approximately 0.02912. The union bound gives simultaneous coverage of at least 95 percent under the independent-sampling assumptions.
+The normalized half-width is approximately 0.02912. The union bound gives simultaneous coverage of at least 95 percent under the specified independent-sampling assumptions.
 
-For E01, the metric bound is the complete language size. The E02 bounds are one for completion, the proposal budget for draws, the budget times sample length for matching tests, and the requested repertoire size for retained entries.
+In practical terms, the tolerance accounts for the fact that the experiment examines many predictions together. A measured mean is consistent with its prediction under this criterion when their absolute difference does not exceed the corresponding half-width.
 
-The retained summaries report empirical means, sample standard deviations and standard errors. The bounded-variable intervals provide the prespecified prediction checks; storage summaries are descriptive.
+The intervals concern expected values, not the variability of individual trials. Sample standard deviations and standard errors are additionally reported as descriptive statistics in Appendix B. A zero observed standard deviation does not prove that the underlying process is deterministic.
 
-Exact identities require zero disagreement. Numerical predictions are retained as exact rational values in the run configuration.
+Exact identities are checked differently: their acceptance tolerance is zero disagreement.
 
-The protocol specifies a single execution with fixed repetition counts
-and no changes to seeds, sample sizes or parameters in response to
-observed results. The original execution artifacts provide the record
-against which discrepancies and subsequent verification can be assessed.
-
-The archived run packet records its run ID, source hashes, Python version, platform, configuration, seeds, exact control outputs, raw trial records and summary statistics.
+Appendix B, §§B.4–B.7, specifies the complete configurations, seed schedules, metric bounds, numerical comparisons and reproducibility procedure.
 
 ### Executed run and verification
 
@@ -413,7 +435,7 @@ discrepancy was found.
 
 This later verification supports implementation correctness but does not establish that the verification suite passed immediately before the original execution. The original runtime and its memory measurements were not independently reproduced.
 
-The stochastic experiments were not rerun during assessment. No experimental repair was necessary.
+The retained stochastic measurements come from the original execution of R-T10-01. The subsequent verification uses its archived records and deterministic checks rather than an additional stochastic execution.
 
 F04 remains an analytical prediction figure. F11 and F12 distinguish the retained measurements from their corresponding predictions.
 
@@ -421,6 +443,11 @@ The retained experiments provide bounded computational reproduction and sensitiv
 
 Agreement with the predictions verifies selected consequences of the model and its implementation. It does not independently validate the modeling assumptions, establish useful operational generalization, or demonstrate superiority of negative education over the strongest feasible alternatives.
 
-The exact controls establish the relevant information, recognition-language, coverage and construction limitations. Together, these results are sufficient for the bounded model system's explanatory purpose. Application suitability must be assessed separately using Chapter 7.
+The computational evidence therefore supports a bounded set of conclusions. Equivalent exhaustive recognition can have different representations. Exposure changes their explicit entry counts. Survival probability affects the reliability and effort of finite-budget screening. Accessible construction structure can provide an alternative to repeated rejection.
+
+The exact controls also establish what these results do not resolve: missing information, structural recognition holes, incomplete education and application-specific operating costs.
+
+The next question is not whether these mechanisms can be implemented. They can. It is whether a particular application possesses the properties that make one mechanism preferable to another. Chapter 10 examines that question using a documented immune-inspired network recognition system.
+
 
 
