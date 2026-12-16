@@ -9,6 +9,8 @@ layout: landing
 
 December 17, 2026
 
+[![Cover of Complement Detection: Foundations and Model Systems](images/ComplementDetectionKindleSmall.png)](docs/)
+
 A study of complementary recognition, biological negative selection, and the foundations of immune-inspired computational systems.
 
 Inspired by the adaptive immune system, this book explores how we might recognize the unknown by learning about the known. It develops the mathematical foundations of complement detection, examines computational models and experimental evidence, and identifies the conditions under which these ideas may be useful in engineering practice.
@@ -17,13 +19,11 @@ Inspired by the adaptive immune system, this book explores how we might recogniz
 
 The complete book is freely available to read online or download for offline reading.
 
-- **[Read online](docs/)** — Read the complete book on this website.
-- **[Download PDF](downloads/complement-detection.pdf)** — Typeset edition for reading and printing.
-- **[Download EPUB](downloads/complement-detection.epub)** — Reflowable edition for ebook readers.
+- **[Read online](docs/)**
+- **[Download PDF](downloads/complement-detection.pdf)**
+- **[Download EPUB](downloads/complement-detection.epub)**
 
-## Other editions
-
-The book will also be available through Amazon.
+The book will also be available through Amazon:
 
 - **Kindle edition** — Coming soon.
 - **Paperback edition** — Coming soon.

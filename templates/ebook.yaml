@@ -4,6 +4,7 @@ standalone: true
 metadata-files: [templates/book.yaml]
 filters: [templates/layout.lua]
 css: templates/ebook.css
+epub-cover-image: static/images/ComplementDetectionKindle.jpg
 toc: true
 toc-depth: 2
 split-level: 1

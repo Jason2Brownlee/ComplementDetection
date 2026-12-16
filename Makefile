@@ -103,7 +103,9 @@ $(BOOK_PDF): build/paperback.tex $(BOOK_FIGURES)
 	@grep -E 'Overfull|Missing character|LaTeX Warning:|Package .* Warning:' build/paperback.log || true
 	@echo "Created $@"
 
-$(BOOK_EPUB): build/manuscript.md templates/book.yaml templates/ebook.yaml templates/ebook.css templates/layout.lua scripts/check_epub.py $(BOOK_SVGS)
+BOOK_COVER := static/images/ComplementDetectionKindle.jpg
+
+$(BOOK_EPUB): build/manuscript.md templates/book.yaml templates/ebook.yaml templates/ebook.css templates/layout.lua scripts/check_epub.py $(BOOK_SVGS) $(BOOK_COVER)
 	@echo "Building EPUB..."
 	@$(PANDOC) --defaults templates/ebook.yaml --fail-if-warnings $< -o $@
 	@$(PYTHON) scripts/check_epub.py $@
