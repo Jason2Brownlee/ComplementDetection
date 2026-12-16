@@ -24,4 +24,4 @@ theme = 'hugo-book'
   BookPortableLinks = true
   BookSearch = false
   BookBreadcrumbs = false
-  BookLogo = 'images/ComplementDetectionKindleSmall.png'
+  # BookLogo = 'images/ComplementDetectionKindleSmall.png'
