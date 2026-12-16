@@ -14,8 +14,8 @@ Baseline: researcher reports the completed v1 manuscript is tagged. The supplied
 | ED04 | Complete — applied ED04b material and publication architecture confirmed in the ED05 snapshot |
 | ED04a | Complete — applied Chapters 6–7 edits and STATUS handoff confirmed in the ED04b snapshot |
 | ED04b | Complete — applied Chapters 8–10, populated Appendix B, Appendix D decision and relocated numerical tables confirmed in the ED05 snapshot |
-| ED05 | Targeted evidence strengthening and bounded integration review complete upon application of manual edits; final sequential reader/reviewer and fine-grained preservation closure review outstanding |
-| EG1 | Pending completion of ED05 closure review; explicit approval required |
+| ED05 | Targeted evidence strengthening and preceding integration edits confirmed; fine-grained recorded evidence and result-home reconciliation completed; four minor editorial corrections proposed; separate uninterrupted whole-book reader and reviewer traversals remain outstanding |
+| EG1 | Pending resolution of the remaining ED05 sequential-reading requirement; explicit approval required |
 
 ## Baseline invariants
 
@@ -35,7 +35,7 @@ Ten chapters plus glossary and references; thirteen reviewed publications record
 - ED02: applied biological orientation, bounded source strengthening and canonical recognition-map grammar confirmed in the ED03a snapshot. The L17 bibliography entry, Appendix C mappings, glossary additions, F13/F14 sources and figure ownership are present. The expanded snapshot inspection identified no consequential inconsistency requiring scientific reopening. The final whole-book preservation audit remains reserved for ED05 and EG1.
 - ED03 is divided into two sequential bounded passes to keep the manual editing responses manageable. ED03a covers Chapter 3 and §§4.1–4.3 and establishes Appendix A where useful. ED03b covers §§4.4–4.5 and Chapter 5, extends or establishes Appendix A as necessary, and completes the ED03 integration and mathematical preservation review. Record each pass's dispositions, canonical appendix homes, figure changes and verification independently. ED04 remains pending until both passes are complete.
 - ED04: both bounded passes are complete. Applied Chapter 8–10 edits, Appendix B at weight 104, complete primary comparison tables, Appendix D omission and publication navigation were confirmed in the ED05 snapshot. The detailed application assessments and comparative table remain in Chapter 10. No additional Appendix A material is required.
-- ED05: named evidence investigation, targeted integration edits, broad result-home reconciliation, figure checks and retained numerical comparison checks completed. Apply the proposed edits and conduct one bounded closure review comprising the remaining sequential reader/reviewer inspection and fine-grained reconciliation of original ledger findings and scientific dispositions. No additional literature investigation or scientific expansion is presently justified. EG1 remains pending this closure.
+- ED05: named evidence investigation, applied integration edits, fine-grained reconciliation of recorded original ledger findings and v1 scientific dispositions, figure checks and retained numerical comparison checks completed. No confirmed consequential scientific omission was identified against the supplied preservation records. Apply the four minor closure-review corrections. The segmented reader and technical inspection did not satisfy the requirement for two separate uninterrupted paragraph-by-paragraph whole-book readings. Only that requirement remains outstanding unless the researcher explicitly accepts the completed segmented inspection as an alternative. Do not repeat the completed preservation, literature, numerical or figure checks without a relevant change or specific identified defect. EG1 remains pending resolution of the sequential-reading requirement.
 - EG1: final independent reader/scientific review and explicit researcher approval. No second-edition release or tag before approval.
 
 ## Result-home inventory
@@ -986,3 +986,73 @@ The closure review should confirm application of these edits, complete the remai
 No additional source admission, application expansion, model family, experiment or scientific reopening is presently justified.
 
 Recommendation: narrow ED05 to the remaining editorial closure check, then proceed to EG1 if no consequential defect remains. EG1 and any second-edition freeze require explicit researcher approval. Preserve the v1 tag.
+
+
+## ED05 — Closure review
+
+### Snapshot and preceding-edit confirmation
+
+The supplied ZIP was extracted and its archive integrity checked. The active ten chapters, landing page, glossary, bibliography, populated Appendices A–C, edition2 workflow, original evidence records, fourteen SVG figures and retained computational evidence were present. Appendix D remains deliberately omitted. The preceding ED05 manuscript, bibliography, L18 evidence and STATUS edits were confirmed in the supplied snapshot.
+
+The original publication PDFs and actual tagged v1 Git tree remain unavailable. Preservation was assessed against the supplied manuscript, inherited evidence ledger, recorded v1 scientific inventory, computational records and edition2 handoff.
+
+### Fine-grained scientific preservation
+
+The original thirteen substantive source assessments were reconciled against their published canonical homes. The reconciliation covered individual findings, mathematical derivations, source-specific corrections, experimental controls, methodological assumptions, edition-specific locators and inspection limitations. The L17 and L18 additions were also checked against their published homes and evidence records.
+
+| Evidence | Published canonical home | Preserved scientific content |
+|---|---|---|
+| L01 | §5.4 and §C.4.1 | Motif findings, score interpretation, education access, evaluation qualifications and graph-threshold discrepancy |
+| L02 | Chapter 3 and §C.2.1 | Crossover closure, r-chunk equivalence, full-length counterexamples, count assumptions, reduced-representation limitations and unreproduced predictions |
+| L03 | Chapters 6 and 10 and §C.6.1 | Distributed architecture, robustness assumptions, inequality caution, communication scope, confirmation, memory and renewal |
+| L04 | §5.4 and §C.5.3 | Geometric recognition comparisons, numerical findings, evaluation overlap, target-informed calibration and comparator qualifications |
+| L05 | Chapters 4–5 and §C.3.1 | Rejection and constructive generation, completion counting, greedy coverage scope, normalization derivation, exact counterexample and implementation qualifications |
+| L06 | Chapter 1 and §C.1.2 | Thymic selection mechanisms, structured incomplete exposure, regulatory outcomes and biological qualifications |
+| L07 | Chapter 1 and §C.1.1 | Population observations, genetic-cross and developmental controls, exact staining comparisons and inference limitations |
+| L08 | §5.2, §A.6 and §C.7.1 | Allocation objective, cross-reactivity, loss-dependent optimum, square-root special case, population dynamics and accessibility limitation |
+| L10 | §4.3 and §C.3.2 | Compiled recognition, counting and generation, complexity results, arithmetic qualifications, figure-caption correction and open optimality |
+| L11 | §§6.3 and 10.2–10.3 and §C.8.1 | ARTIS/LISYS architecture, reported simulation evidence, memory experiment, edition distinctions and nonreplication qualification |
+| L14 | §2.5 and §C.5.2 | Direct one-class learning, fitting bounds, conditional statistical guarantees and inspected-report edition |
+| L15 | §§3.1 and 3.5 and §C.5.1 | Representation languages, succinctness, query and transformation distinctions and exponential separation |
+| L16 | §6.1 and §C.6.2 | Convex safe-zone sufficient condition, synchronized-reference assumptions and communication qualifications |
+| L17 | §1.2 and §C.1.3 | Bounded biological orientation and recognition versus response |
+| L18 | §10.4 and §C.8.2 | Empirical molecular recognition combining target selection, counter-selection and amplification; cross-binding, heterogeneous target recognition and inspection limits |
+
+The recorded v1 result-home inventory was reconciled against the corresponding current chapters and appendices, including exact recognition worlds, representation identities and counterexamples, construction predictions, coverage boundaries, allocation examples, distributed controls, lifecycle and renewal derivations, computational model contracts, experimental findings, uncertainty, execution provenance and application assessments.
+
+No confirmed consequential scientific omission or substantive scientific finding retained only in internal workflow records was identified in these reconciliations. This finding is bounded to the supplied preservation records and is not an independent comparison against the actual tagged v1 tree.
+
+The complete historical ledger, administrative mappings, uninspected reading leads and raw executable evidence remain internal or accompanying research artifacts. Their substantive scientific conclusions, reproducibility information and material limitations remain published.
+
+### Editorial corrections
+
+| Published home | Disposition |
+|---|---|
+| §2.3 | Clarify predicted decision notation and introduce false-positive and false-negative rate abbreviations before their equations |
+| §3.2 | Explain inverse-image notation immediately after the crossover-closure equation |
+| §7.4 | Correct the expected proposal-count symbol to agree with Chapter 4 and the glossary; retain the original numerical result |
+| §B.1.3 | Distinguish proposal-budget exhaustion from elapsed-time timeout |
+| Other published content | Retain |
+| F01–F14, generators, model sources and run records | Retain unchanged |
+
+These are editorial corrections. No assumption, scientific result, source admission, experiment or application conclusion changes.
+
+### Verification and completion boundary
+
+The review inspected the active manuscript through chapter and section segments and performed separate detailed evidence and result-home cross-checks. It did not complete two uninterrupted paragraph-by-paragraph traversals of the full book in the reader and skeptical reviewer roles. The completed segmented review must not be described as satisfying that specific requirement without explicit researcher acceptance.
+
+The previous targeted literature investigation, source-hash verification, numerical comparisons, SVG rendering and regeneration were not repeated. No experiment, model verification suite, random-stream replay, new model family, Hugo check or scientific reopening was performed.
+
+The empty original pre-run verification log, later verification record, runtime-dependent storage qualifications, unavailable original source PDFs and L18 figure-panel inspection limitation remain documented.
+
+The four proposed editorial corrections have not been applied to the researcher's working copy.
+
+### Remaining work and recommendation
+
+Apply the four closure-review corrections. No further literature investigation, scientific expansion, appendix expansion or repeated preservation reconciliation is presently justified.
+
+The only outstanding ED05 requirement is the separate uninterrupted whole-book reader and skeptical reviewer inspection, unless the researcher explicitly accepts the completed segmented inspection as an alternative. No confirmed scientific release blocker has been identified.
+
+Recommendation: narrow the remaining work to that sequential-reading requirement. Do not mark ED05 complete or begin EG1 until the requirement is satisfied or explicitly resolved by the researcher.
+
+Preserve the v1 tag. EG1 and any second-edition freeze require explicit researcher approval.

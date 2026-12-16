@@ -231,7 +231,7 @@ $$
 Obtaining two retained entries by independent rejection with replacement requires
 
 $$
-\mathbb E[K]=\frac{2}{p}=8
+\mathbb E[Q]=\frac{2}{p}=8
 $$
 
 candidate draws in expectation, without a draw limit.

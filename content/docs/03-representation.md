@@ -110,7 +110,7 @@ $$
 
 The equivalence is an application of De Morgan's law. Saying that an object fails at least one required constraint is the same as saying that it does not satisfy all the constraints. The positive model checks the permitted patterns; the negative model looks for witnesses that a permitted-pattern constraint has been violated.
 
-Crossover closure is the collection of complete objects that pass every observed-pattern constraint. The intersection in the equation retains an object only if its pattern belongs to the observed set at every position.
+Crossover closure is the collection of complete objects that pass every observed-pattern constraint. Here $g_i^{-1}(P_i)$ denotes the inverse image of the observed-pattern set: all complete objects whose window at position $i$ belongs to $P_i$. This notation does not require $g_i$ to have an inverse function. The intersection retains an object only if it satisfies every window's constraint.
 
 The word closure is useful because the construction can admit combinations that were never present in the original education observations. Each individual pattern may be familiar even when their combination forms an unfamiliar complete object.
 

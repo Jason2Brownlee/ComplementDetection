@@ -308,7 +308,7 @@ These are different quantities. A system can recognize a large proportion of tar
 
 In the finite recognition map, counting equally weighted objects gives a class-conditional coverage rate only when encounters are uniform within that class. If some objects occur more frequently than others, their recognition outcomes contribute correspondingly more probability mass. Neither the size of a drawn region nor the number of education observations determines that mass.
 
-For a binary prediction $\widehat y(x)$, define
+Let $\widehat y(x)$ denote the final predicted decision: $0$ for known, $1$ for target, or $\bot$ for abstention when permitted. Define the false-positive rate (FPR) and false-negative rate (FNR) by
 
 $$
 FPR=\Pr_{x\sim P_S}(\widehat y(x)=1),

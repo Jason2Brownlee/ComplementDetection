@@ -77,7 +77,7 @@ The construction methods have the following termination contracts.
 | `budget` | Rejection has exhausted its proposal budget before completing the request. |
 | `no_valid` | Conditional construction has enumerated an empty valid set for a positive repertoire request. |
 
-A zero-entry request completes without constructing a valid list or drawing candidates. Rejection with a zero proposal budget cannot satisfy a positive request. A rejection timeout does not generally certify that the valid set is empty.
+A zero-entry request completes without constructing a valid list or drawing candidates. Rejection with a zero proposal budget cannot satisfy a positive request. Exhausting a rejection proposal budget does not generally certify that the valid set is empty.
 
 Under the assumptions of §4.2, conditional sampling matches the distribution of completed independent-rejection repertoires, including their ordering and repeated identities. This equality does not extend to completion probabilities, incomplete outputs, construction costs or Python object identity relationships.
 
