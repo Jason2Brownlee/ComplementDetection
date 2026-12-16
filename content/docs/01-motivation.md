@@ -152,7 +152,11 @@ Appendix C, §§C.1.1–C.1.3, examines the experimental controls, biological me
 
 ## 1.3 Three questions, not one
 
-Complementary recognition asks which class to represent. Negative education asks how to construct a recognition mechanism. Distributed recognition asks where and how to deploy it. A system may use any one of these without the other two. The rest of the book treats their interaction as a conditional engineering question, not a single mechanism that automatically confers all the benefits.
+1. Complementary recognition asks which class to represent.
+2. Negative education asks how to construct a recognition mechanism.
+3. Distributed recognition asks where and how to deploy it.
+
+A system may use any one of these without the other two. The rest of the book treats their interaction as a conditional engineering question, not a single mechanism that automatically confers all the benefits.
 
 ## 1.4 What counts as an answer?
 
