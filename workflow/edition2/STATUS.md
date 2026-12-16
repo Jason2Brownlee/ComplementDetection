@@ -1166,3 +1166,5 @@ No numbered chapter, section, table, figure, mathematical result, scientific evi
 The proposed publication metadata requires researcher confirmation. These editorial refinements do not establish EG1 approval, authorize a second-edition freeze, or reopen the v1 scientific investigation.
 
 Recommendation: accept this bounded publication refinement and retain the previously identified EG1 completion review as the next eligible scientific editorial gate.
+
+An unnumbered copyright page, content/docs/00-copyright.md, precedes the introduction and establishes authorship, copyright, publication information, accompanying material availability, and the educational and exploratory scope of the work. Separate licensing terms for the manuscript and computational materials remain subject to researcher confirmation. No scientific content or chapter numbering is changed.
