@@ -1,24 +1,41 @@
 # gitignore
 
-# mac
+# macOS & editors
 .DS_Store
+._*
+.vscode/
+.idea/
 
-# python
-.pytest_cache
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-.venv
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# hugo
-public
-tmp
-resources
-bin
+# Hugo
+public/
+tmp/
+resources/
+_vendor/
+bin/
 .hugo_build.lock
-dev
+dev/
 
-# artifacts
+# Environment & local data
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.db
+
+# Build & release artifacts
 /complement-detection.zip
-dist
-build
+dist/
+build/

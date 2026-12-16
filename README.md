@@ -21,3 +21,8 @@ This repository contains the book manuscript, scientific figures, accompanying P
 The accompanying models require Python 3.10 or later and use only the standard library.
 
 See the [computational model documentation](models/README.md) for instructions on verification, experiment reproduction, and figure generation.
+## Publication formats
+
+The book can also be assembled into a reflowable EPUB and a two-sided 6 × 9 inch paperback PDF using Pandoc and XeLaTeX. Run `make dist` to generate the downloadable EPUB, linked reading PDF, and separate noninteractive KDP interior in `dist/`.
+
+See the [publication pipeline guide](templates/README.md) for installation, configuration, preview targets, and release checks.

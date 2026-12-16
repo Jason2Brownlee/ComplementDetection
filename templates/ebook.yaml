@@ -1,0 +1,18 @@
+from: markdown-implicit_figures
+to: epub3
+standalone: true
+metadata-files: [templates/book.yaml]
+filters: [templates/layout.lua]
+css: templates/ebook.css
+toc: true
+toc-depth: 2
+split-level: 1
+syntax-highlighting: none
+
+html-math-method:
+  method: mathml
+metadata:
+  title: 'Complement Detection: Foundations and Model Systems'
+  subtitle: ''
+  toc-title: Contents
+  identifier: 'https://jasonbrownlee.me/ComplementDetection/'
