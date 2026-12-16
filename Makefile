@@ -121,11 +121,14 @@ epubcheck: epub
 	$(EPUBCHECK) $(BOOK_EPUB)
 
 dist: paperback epub kdp
-	@mkdir -p dist
+	@mkdir -p dist static/downloads
 	@cp $(BOOK_PDF) dist/complement-detection.pdf
 	@cp $(BOOK_EPUB) dist/complement-detection.epub
 	@cp $(BOOK_KDP) dist/complement-detection-kdp.pdf
+	@cp dist/complement-detection.pdf static/downloads/
+	@cp dist/complement-detection.epub static/downloads/
 	@echo "Publication files ready in dist/"
+	@echo "Website downloads ready in static/downloads/"
 
 dev: paperback
 	@$(OPEN_PDF) $(BOOK_PDF)
