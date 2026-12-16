@@ -306,9 +306,7 @@ Table: Principal E02 construction outcomes from R-T10-01. Each trial requests fo
 
 At high survival, screening usually terminates well before exhausting its budget: the measured mean proposal count is approximately 5.38. At intermediate and low survival, this rises to approximately 13.28 and 15.53 proposals.
 
-The low-survival method therefore uses nearly its entire proposal budget on average while returning fewer than two entries on average. This is a construction reliability problem, not evidence that valid candidates are absent.
-
-The low-survival configuration illustrates the distinction between feasibility and construction reliability. Exactly one valid detector identity exists, and repeated accepted entries are permitted, but most rejection trials fail to produce the requested four entries within the budget.
+In the low-survival configuration, rejection uses nearly its entire proposal budget on average yet returns fewer than two entries on average. Exactly one valid detector identity exists and repeated entries are permitted, so obtaining four entries is feasible; most trials nevertheless fail to complete within the budget. This is a construction reliability problem, not an absence of valid candidates.
 
 Every completed repertoire in this configuration contains four copies of the same detector identity. Completion therefore establishes satisfaction of the requested construction contract, not detector diversity, increased recognition coverage, or operational suitability. The distinction between repertoire size and recognition coverage is established in §§2.1 and 7.4.
 

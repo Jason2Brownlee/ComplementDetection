@@ -587,3 +587,15 @@ The reported results concern offline simulations using a limited set of recorded
 The original experimental data, source code and simulation outputs were not independently inspected or reproduced.
 
 The architecture illustrates several separable mechanisms: negative education, operational activation, confirmation, renewal, memory allocation and response. The performance of their combination cannot be attributed uniquely to negative education.
+
+### C.8.2 Empirical molecular recognition and counter-selection
+
+Shangguan et al. (2006) report a primary experimental study of cell-based DNA aptamer selection, considered in §10.4. The inspected edition is the published six-page PNAS article. The relevant introductory, results and methods text and associated figure captions were inspected; rendered figure panels were not available for independent inspection.
+
+The target and control cell lines were CCRF-CEM and Ramos, respectively. Successive rounds combined target binding, counter-selection and amplification, with counter-selection omitted in the first round (p. 11839, Fig. 1 caption; p. 11842, Experimental Procedures, SELEX Procedures). The authors report enrichment of target binding with little corresponding change in control binding (p. 11839, discussion of Fig. 2).
+
+Of 20 selected abundant sequences, 13 reportedly bound target cells. Three sequences, sgd2, sgc4 and sgc4a, also bound control cells (data not shown). The authors report that sgc3, sgc6 and sgd3 recognized approximately 20–40 percent of CCRF-CEM cells without recognizing Ramos cells (p. 11840, individual aptamer characterization and discussion of Fig. 4; p. 11841, Fig. 4 caption).
+
+These observations illustrate the distinction between empirical construction, sample-relative tolerance and coverage. Both cell lines are tumor-derived; the distinction between them should not be interpreted as a biological self/nonself classification. The measured binding responses also depend on the experimental conditions.
+
+Positive selection and amplification contribute to the outcome, so the findings do not isolate the contribution of negative education or demonstrate known-only recovery of target recognition. The study does not establish a deterministic validity oracle or provide a matched comparison of construction and lifecycle costs. The original experimental data were not independently inspected and the experiments were not reproduced. No clinical diagnostic performance or comparative engineering advantage is inferred here.

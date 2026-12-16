@@ -618,3 +618,38 @@ The original two-world indistinguishability control and matched-state identity r
 One additional publication, L17, is admitted for the named biological orientation gaps. L06 and L07 receive bounded reinspection records without replacing the inherited inspection scope. No broad immunology survey, new computational model family, new experiment, stochastic execution or new comparative performance claim is introduced.
 
 No unresolved biological background gap requires additional source admission for the present Chapter 1 abstraction. More detailed immunological claims would require further specific evidence and are outside ED02.
+
+
+## ED05 — Bounded application evidence strengthening
+
+### L18 — Shangguan et al. (2006): empirical molecular recognition and counter-selection
+
+Publication: Shangguan, D., Li, Y., Tang, Z., Cao, Z. C., Chen, H. W., Mallikaratchy, P., Sefah, K., Yang, C. J., and Tan, W. (2006). Aptamers evolved from live cells as effective molecular probes for cancer study. Proceedings of the National Academy of Sciences, 103(32), 11838–11843.
+
+Stable records: https://doi.org/10.1073/pnas.0602615103 ; https://pubmed.ncbi.nlm.nih.gov/16873550/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC1567664/.
+
+Named question EGAP-02: Does a documented physical recognition system demonstrate empirical counter-selection without prior identification of the molecular binding targets, and what limitations distinguish this mechanism from known-only negative education?
+
+Inspection: published six-page article, relevant introductory and results text, experimental procedures and figure captions. Bibliographic metadata checked against the publication and PubMed records. Retrieval of rendered publisher figure pages was unsuccessful. No independently extracted graphical measurements, supplementary-material findings or raw-data claims are admitted.
+
+Relevant locators:
+
+- P. 11838: motivation and molecular-recognition context.
+- P. 11839, Results and Discussion, Fig. 1 and Fig. 2 captions and associated text: selection architecture and reported enrichment.
+- P. 11840, individual aptamer characterization: retained control binding and incomplete target-cell recognition.
+- Pp. 11840–11841, Fig. 4 discussion and caption: reported recognition of a target-cell subpopulation.
+- Pp. 11842–11843, Experimental Procedures: selection, amplification and binding-measurement conditions.
+
+Admitted evidence: empirical physical recognition can be constructed using target selection, control counter-selection and amplification without prior identification of the particular molecular binding targets. The reported individual characterization provides examples of residual unwanted binding and incomplete target recognition.
+
+Interpretation: counter-selection is analogous to negative education at the component-mechanism level. The full procedure has positive target access and additional construction mechanisms. Its results do not resolve the known-only information limitation, establish strict true validity, isolate the contribution of counter-selection or demonstrate comparative engineering preference.
+
+Published homes: §10.4, Molecular recognition through aptamer counter-selection; §C.8.2, Empirical molecular recognition and counter-selection; alphabetical bibliography entry for Shangguan et al. (2006).
+
+Claim mapping: the main-text mechanism and reported limitations are supported by the inspected results and methods text. Appendix C contains the specific reported findings, source locators and inspection limitations. Engineering economics and generalization remain conditional rather than source-established.
+
+Disposition: the original aptamer reading lead is now admitted within this bounded inspection scope. Preserve the original reading-lead record as historical evidence of its earlier status. Other unreviewed application leads remain unadmitted and do not support manuscript claims.
+
+Further-reading decision: another reading is not required to support the proposed text. Direct visual inspection of the published figures would improve source-verification completeness but is not necessary for the text-supported claims admitted here. Comparative molecular-recognizer economics, alternative construction performance and clinical evaluation would require separate questions and evidence; they are outside the second-edition editorial task.
+
+No new stochastic experiment, computational model family, biological optimality claim or application-level comparative result is introduced.

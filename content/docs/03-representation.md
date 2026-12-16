@@ -41,6 +41,8 @@ These examples distinguish three questions:
 
 A representation advantage requires a constraint that makes the distinction operationally relevant. Logical complementation alone supplies no computational advantage.
 
+Appendix C, §C.5.1, examines these distinctions in the broader theory of representation languages, including the separation between representation size, efficient queries and efficient transformations.
+
 ## 3.2 Position-specific detectors
 
 The enumeration example assumes that complete objects must be stored individually. A recognition language can instead describe groups of objects that share particular features.

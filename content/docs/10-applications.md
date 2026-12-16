@@ -7,15 +7,9 @@ weight: 100
 
 ## 10.1 Transfer by properties, not analogy
 
-An application should share the relevant information, representation, construction and deployment constraints of the model, not merely resemble an immune system.
+To transfer an idea from the immune system to engineering, begin with the three separate decisions in Chapter 7: which region to represent, how to construct recognizers and where to deploy them. Match the information, representation, construction and deployment constraints of the model to independently justified properties of the application, rather than relying on biological resemblance.
 
-Chapter 7 provides the assessment framework. Its application requires distinguishing what the candidate system establishes from what the mathematical models predict under their own assumptions.
-
-The following assessment examines a documented implementation rather than assuming a hypothetical system possesses every property favorable to negative education.
-
-Consider the three engineering decisions developed in Chapter 7. Should a system represent recognized normality or the regions outside it? Should it construct recognizers deliberately or obtain them through empirical screening? Should recognition occur centrally or at several local observation sites?
-
-A biological analogy might suggest all three choices together. The computational analysis shows why they must be considered separately.
+The following assessment separates evidence from a documented system from predictions that follow only under the mathematical models' assumptions.
 
 A network intrusion detection system provides a useful example. Normal behavior can be observed, unfamiliar behavior may deserve attention, and monitoring can occur at several locations. These properties make the immune-inspired approach understandable. They do not yet establish that complementary representation, negative education or distributed deployment is preferable to an alternative.
 
@@ -259,19 +253,19 @@ Such a system could provide a stronger rationale for empirical education, partic
 
 The same framework suggests several other settings in which complementary recognition or negative education might be worth considering. Each highlights a different property of the underlying computational problem.
 
-These examples are conditional engineering possibilities. They do not establish that the necessary recognition, construction or economic conditions hold in an existing implementation.
+The proposed engineering uses remain conditional, even where a component mechanism has been demonstrated. Evidence for one mechanism does not establish that all necessary recognition, construction or lifecycle conditions hold.
 
 For each example, the useful question is which property would make the mechanism advantageous, and which alternative could explain or achieve the same benefit.
 
 #### Molecular recognition through aptamer counter-selection
 
-A candidate molecular recognizer can be specified by its sequence without necessarily possessing an accurate predictive description of its recognition behavior.
+Aptamers are nucleic acid molecules selected for their ability to bind particular molecular targets. Knowing a candidate's sequence does not by itself provide an accurate predictive description of its recognition behavior.
 
-An application of negative education would screen candidate molecules against a specified control population and retain those satisfying a binding or response criterion.
+Shangguan et al. (2006, pp. 11838–11840 and 11842) constructed DNA aptamers through empirical selection against two cultured cell lines without first identifying the particular molecular binding targets. The process combined selection for desired binding, removal of unwanted binders and amplification. Some selected molecules nevertheless bound both cell lines, while others recognized only subsets of the intended target cells.
 
-The relevant question is whether empirical counter-selection can economically construct useful physical recognizers when deliberate synthesis is difficult.
+The counter-selection step resembles negative education: candidate recognizers are rejected according to unwanted binding. It is only one component of the broader selection process, which also has access to positive target examples. Failure to bind the tested controls does not establish true tolerance or recognition coverage beyond the tested populations.
 
-A substantive assessment must distinguish counter-selection from positive selection, amplification and iterative enrichment. It must also account for condition-dependent binding, imperfect tolerance, candidate accessibility and structure-guided or machine-learning-assisted alternatives.
+The engineering question remains whether empirical counter-selection can economically construct useful physical recognizers when deliberate synthesis is difficult. A comparison must account for binding conditions, imperfect tolerance, candidate accessibility, positive selection, amplification, iterative enrichment and structure-guided or machine-learning-assisted alternatives. Appendix C, §C.8.2, examines the reported findings and their limitations.
 
 #### Configurable physical computing
 
@@ -335,15 +329,7 @@ Configurable physical computing offers a related possibility in an explicitly co
 
 Software invariant discovery illustrates how a negative education operation can correspond to a familiar symbolic filtering operation. Distributed fault detection separates the benefits of local evidence from the method used to construct the recognizer. Chemical sensor arrays expose a different limitation: individually rejecting reactive sensors might remove information that becomes useful when their responses are interpreted collectively.
 
-Each possibility tests a different part of the suitability argument. None establishes a comparative engineering advantage without the corresponding evidence.
-
-These candidates illustrate conditions under which negative education
-might be worth considering. They do not establish that those conditions
-hold in a particular implementation.
-
-Each application requires a defined recognition problem, independently
-justified system properties and comparison with feasible alternatives,
-as described in §7.5.
+Each possibility tests a different part of the suitability argument. Comparative preference requires a defined recognition problem, independently justified system properties and matched feasible alternatives, as described in §7.5.
 
 ## 10.5 Conclusions and boundaries
 
@@ -364,7 +350,7 @@ evidence and application assessment.
 
 The exact models and retained computational experiments verify selected consequences of these conclusions. They establish neither biological optimality nor universal computational superiority.
 
-The documented application assessment demonstrates how to transfer the framework while preserving its assumptions and limitations. No application-level comparative advantage has been established.
+The documented network assessment and molecular recognition example illustrate how to transfer the framework while preserving its assumptions and limitations. No application-level comparative advantage has been established.
 
 The important question is therefore not whether a system can be made to resemble negative selection, but whether screening recognizers provides a consequential advantage under the actual information, recognition and deployment constraints.
 

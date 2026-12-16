@@ -155,7 +155,7 @@ A candidate proposal law $P_D$ specifies how candidate detectors are generated. 
 
 ### From individual detectors to a repertoire
 
-A deployed repertoire is a finite collection of sample-valid detectors:
+A repertoire is a finite collection of sample-valid detector entries, whether it is being constructed or has already been installed for use:
 
 $$
 R=(d_1,\ldots,d_M).

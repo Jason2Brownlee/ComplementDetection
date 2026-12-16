@@ -128,6 +128,10 @@ Inspected edition: original 1999 technical report, not the later revised
 report or journal publication. Substantive citations use the 1999 date and
 the original report's printed pagination.
 
+Shangguan, D., Li, Y., Tang, Z., Cao, Z. C., Chen, H. W., Mallikaratchy, P., Sefah, K., Yang, C. J., and Tan, W. (2006). Aptamers evolved from live cells as effective molecular probes for cancer study. *Proceedings of the National Academy of Sciences*, 103(32), 11838–11843. [DOI](https://doi.org/10.1073/pnas.0602615103) · [Open-access full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC1567664/).
+
+Inspected edition: published main article; relevant text and figure captions inspected. Rendered figure panels and original experimental data were not independently inspected.
+
 Stibor, T., Mohr, P., Timmis, J., and Eckert, C. (2005).
 Is negative selection appropriate for anomaly detection?
 *Proceedings of the 2005 Conference on Genetic and Evolutionary

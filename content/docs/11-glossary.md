@@ -28,7 +28,7 @@ weight: 110
 | Representation language | Permitted form of a recognition description, including its available structures and operations |
 | Complete-list crossover | Point at which the complete absent-pattern list becomes smaller than the complete observed-pattern list; not necessarily a storage or runtime crossover |
 | Extendable pattern | Position-specific pattern occurring in at least one complete valid full-length detector |
-| Repertoire | Finite deployed detector collection $R$; order and multiplicity may matter operationally |
+| Repertoire | Finite collection $R$ of sample-valid detector entries, whether constructed or deployed; order and multiplicity may matter operationally |
 | Negative education / negative selection | In the computational model, construction by exposing candidate recognizers to known-class observations and rejecting those that violate a specified tolerance criterion; distinct from subsequent deployment and the fuller biological process of thymic selection |
 | Complementary recognition | Representing a modeled target region, regardless of construction route; the modeled region need not equal the true complement |
 | Direct recognition | Modeling known-class membership or constraints and deciding from that model |
@@ -89,7 +89,7 @@ weight: 110
 | $X,S,T,S_n$ | Object universe, true known class, target complement, education observations |
 | $y(x),\widehat y(x)$ | True binary label and predicted decision |
 | $P_E,P_S,P_T$ | Education distribution, known-class encounter distribution, target encounter distribution |
-| $D,V_n,V,R$ | Detector language, sample-valid set, truly valid set, deployed repertoire |
+| $D,V_n,V,R$ | Detector language, sample-valid set, truly valid set, repertoire |
 | $m(d,x),A_d,h_R$ | Match predicate, detector support, raw repertoire recognition predicate |
 | $g_i,P_i,t$ | Local/window projection, observed projection set, number of windows |
 | $\ell,r,\Sigma$ | String length, matching/window length, alphabet |

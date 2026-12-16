@@ -337,7 +337,7 @@ The framework provides a way to turn the biological inspiration into engineering
 
 The mathematical results establish several of these relationships exactly under specified assumptions. They do not establish comparative superiority in a consequential real application.
 
-The next two chapters examine selected parts of the framework computationally. A small finite string system allows the recognition outcomes of different representations and construction methods to be checked exactly. An opaque validity-oracle control isolates the different problem of finding useful candidates when their validity cannot be inferred from accessible structure.
+The next two chapters examine selected parts of the framework computationally. A small finite string system allows the recognition outcomes of different representations and construction methods to be checked exactly. An opaque validity-oracle control isolates the search for one verified valid candidate when candidate validity cannot be inferred from accessible structure.
 
 These models are deliberately limited. Their value is that the relevant mechanisms, predictions and outcomes can be separated clearly before considering the more complicated question of transferring them to an application.
 
