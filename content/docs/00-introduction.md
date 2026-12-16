@@ -67,13 +67,13 @@ These chapters present a finite recognition model, an opaque construction contro
 
 - [Chapter 8 — A minimal computational model system](08-model-system.md)
 - [Chapter 9 — Predictions, reproduction, and experiments](09-experiments.md)
-- [Chapter 10 — Application conjectures and conclusions](10-applications.md)
+- [Chapter 10 — Engineering applications and opportunities](10-applications.md)
 
 ## Technical and scientific reference
 
 [Appendix A](appendix-a-mathematical-foundations.md), Mathematical foundations and extended analysis, provides supporting derivations, exact counting arguments, and algorithmic details alongside the main mathematical chapters.
 
-[Appendix B](appendix-b-computational-methods.md), Computational methods and reproducibility, describes the reference models, correctness checks, experimental methods, and complete numerical results. It accompanies [Chapter 8](08-model-system.md) and [Chapter 9](09-experiments.md) and provides a route from their scientific interpretation to the underlying executable methods and results. The accompanying Python implementations, experimental data, and figure-generation scripts are available in the public [Complement Detection repository](https://github.com/Jason2Brownlee/ComplementDetection).
+[Appendix B](appendix-b-computational-methods.md), Computational methods and reproducibility, describes the reference models, correctness checks, experimental methods, and complete numerical results. It accompanies [Chapter 8](08-model-system.md) and [Chapter 9](09-experiments.md) and provides a route from their scientific interpretation to the underlying executable methods and results. Readers who wish to reproduce or extend the computations can obtain the accompanying materials as described in [§B.7](appendix-b-computational-methods.md#sec-b-7).
 
 [Appendix C](appendix-c-scientific-evidence.md), Scientific evidence and critical literature review, examines the supporting publications in greater detail. It identifies the precise source results, assumptions, inspected editions, limitations, and scientific qualifications behind the main argument.
 

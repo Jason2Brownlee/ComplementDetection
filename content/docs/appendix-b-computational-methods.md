@@ -3,9 +3,26 @@ title: "Appendix B — Computational methods and reproducibility"
 weight: 104
 ---
 
-[Chapter 8](08-model-system.md) and [Chapter 9](09-experiments.md) explain the computational models, their mathematical predictions and the interpretation of their results. This appendix specifies the executable contracts, verification procedures, experimental configurations, numerical comparisons and retained evidence needed to examine those results in greater detail.
+The complete reference implementation, test suite, experimental runner, recorded data, and figure-generation scripts accompany this book in the Complement Detection repository:
+
+<https://github.com/Jason2Brownlee/ComplementDetection>
+
+All software and data paths in this appendix are relative to the root of that repository. Readers can obtain a local copy of the repository to examine the files, execute the examples, or reproduce the computational experiments.
 
 The reference models use finite binary strings and a separate opaque validity oracle. They verify selected recognition and construction relationships; they do not simulate biological immune systems or establish application-level performance.
+
+###### Accompanying software and data
+
+| Repository location | Contents |
+|---|---|
+| `models/model.py` | Reference recognition and construction algorithms |
+| `models/test_model.py` | Independent implementation tests |
+| `models/run_experiments.py` | Computational experiment implementation |
+| `models/README.md` | Software interfaces and execution instructions |
+| `models/runs/R-T10-01/` | Original experimental configurations, data, summaries, and execution metadata |
+| `models/generate_seed_figures.py` | Generator for conceptual and analytical figures |
+| `models/generate_result_figures.py` | Generator for measured result figures |
+| `static/figures/` | Original scientific illustrations and plots |
 
 ## B.1 Reference implementation and information boundaries {#sec-b-1}
 
@@ -641,9 +658,9 @@ The conditional measurements are individual output sizes rather than estimates o
 
 ## B.7 Reproducibility and execution provenance {#sec-b-7}
 
-### B.7.1 Exact recognition controls in the experiment packet {#sec-b-7-1}
+### B.7.1 Exact recognition controls {#sec-b-7-1}
 
-The deterministic experiment plan includes four recognition controls in addition to the reference verification suite.
+The computational experiments include four deterministic recognition controls in addition to the reference verification suite.
 
 [Table B.16](#table-b-16) specifies the exact recognition control configurations.
 

@@ -19,5 +19,5 @@ Jason grew up in Melbourne, Australia, where his fascination with computers, pro
 
 Further information about his work, publications, and research projects is available at:
 
-- [Personal website](https://jasonbrownlee.me/)
-- [GitHub](https://github.com/Jason2Brownlee)
+- Personal website: <https://jasonbrownlee.me/>
+- GitHub: <https://github.com/Jason2Brownlee>

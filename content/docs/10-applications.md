@@ -1,5 +1,5 @@
 ---
-title: "Application conjectures and conclusions"
+title: "Engineering applications and opportunities"
 weight: 100
 ---
 
@@ -200,7 +200,7 @@ The comparative operating lifetime, communication requirements and resource budg
 
 [Appendix C](appendix-c-scientific-evidence.md), [§C.6.1](appendix-c-scientific-evidence.md#sec-c-6-1) and [§C.8.1](appendix-c-scientific-evidence.md#sec-c-8-1), records the precise source evidence, inspected editions, experimental limitations and relationship between the dissertation and article underlying this application assessment.
 
-## 10.3 Application assessment record {#sec-10-3}
+## 10.3 Assessing the suitability of negative selection {#sec-10-3}
 
 The network example can now be read as a practical application of the three decisions in [§7.1](07-conditions.md#sec-7-1).
 
@@ -227,7 +227,7 @@ The documented system supports the assessment in [Table 10.3](#table-10-3) under
 
 The existence of the historical implementation establishes practical possibility within its studied scope. It does not establish that a contemporary deployment should adopt the same architecture.
 
-### Smallest decision-changing assessment
+### How could we establish an engineering advantage?
 
 A justified engineering preference requires more than demonstrating that one architecture can operate. It requires evidence that the architecture offers something consequential under the actual deployment requirements.
 
@@ -259,7 +259,7 @@ The network intrusion detection assessment illustrates a system with accessible 
 
 Such a system could provide a stronger rationale for empirical education, particularly if deployment requires individually instantiated recognizers. The opaque search model explains one component of this rationale, but does not establish the necessary physical, statistical or economic premises.
 
-### Future application considerations
+### Promising directions for applications
 
 The same framework suggests several other settings in which complementary recognition or negative education might be worth considering. Each highlights a different property of the underlying computational problem.
 
@@ -319,7 +319,7 @@ Rejecting every individually reactive sensor could discard useful joint informat
 
 Multivariate classification, differential sensing, sensor fusion and adaptive baseline monitoring are substantive alternatives.
 
-#### Preliminary comparative assessment
+#### Comparing the opportunities
 
 The assessment in [Table 10.4](#table-10-4) concerns investigative relevance, not measured performance or the likelihood of application success.
 

@@ -23,7 +23,13 @@ The online edition of this book is available at:
 
 ## Accompanying materials
 
-The accompanying source code, computational models, experimental results, and scientific figures are available in the [Complement Detection repository](https://github.com/Jason2Brownlee/ComplementDetection). Any separately specified licensing terms for these materials apply independently of the copyright notice for this book.
+The source code, computational models, experimental results, and scientific figures accompanying this book are available in the Complement Detection repository:
+
+<https://github.com/Jason2Brownlee/ComplementDetection>
+
+The book is self-contained. Access to these materials is not required to follow its explanations, mathematical arguments, or conclusions. They are provided for readers who wish to examine the implementations, reproduce the computational experiments, or conduct their own investigations.
+
+Any separately specified licensing terms for these materials apply independently of the copyright notice for this book.
 
 ## Disclaimer
 

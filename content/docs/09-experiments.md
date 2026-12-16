@@ -23,6 +23,8 @@ The computational investigation combines exact finite checks of the reference im
 
 These experiments are computational reproductions and sensitivity analyses, rather than exploratory investigations or empirical studies of application performance.
 
+For reproducibility, the two experiments are identified as E01 and E02. Their recorded computational execution is identified as R-T10-01, and the reference implementation verification is identified as R-T08-V01. These identifiers allow the results presented in this chapter to be traced to the accompanying software, configurations, verification records, and experimental data described in [Appendix B](appendix-b-computational-methods.md).
+
 The reference implementation uses the information boundaries, matching language, binary decision policy and resource-accounting conventions of [Chapter 8](08-model-system.md). Equal-information comparisons share accessible observations and permitted queries. Equal-repertoire comparisons additionally match the required repertoire distribution or collection. Exhaustive-classifier comparisons match the modeled decision predicate.
 
 Neither E01 nor E02 uses target labels to select parameters or construction policies.

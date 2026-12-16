@@ -15,11 +15,7 @@ engineering interpretations.
 
 The bibliographic details and inspected editions are identified in the [bibliography](12-references.md). Page, section, equation, theorem and figure references concern those editions. Manuscript and technical-report pagination should not be assumed to correspond to the final published pagination.
 
-The assessments rely on documented inspections of the identified source
-editions, not a fresh independent inspection of every publication.
-Inspection of an algorithm or reported experiment is not equivalent to
-implementation, reproduction or independent empirical validation.
-Source-specific inspection and reproduction limitations are stated below.
+The assessments are based on examination of the source editions identified in the bibliography. The extent of examination varies by publication and is specified where relevant. Examination of a mathematical argument or reported experiment does not constitute independent implementation, reproduction, or empirical validation.
 
 ## C.1 Biological foundations {#sec-c-1}
 
@@ -34,7 +30,7 @@ which tolerance is acquired through binary rejection alone.
 
 Kappler et al. (1987) provide the primary experimental evidence considered in [Chapter 1](01-motivation.md).
 
-The recorded inspection covers the eight-page published article, including
+The assessment covers the eight-page published article, including
 the Results, Discussion, Experimental Procedures, Tables 1–2 and relevant
 figures. The accompanying study characterizing KJ23a was not separately
 inspected.
@@ -56,7 +52,7 @@ These observations provide experimental evidence for selective clonal eliminatio
 
 Klein et al. (2014) review the mechanisms of thymic selection, antigen presentation and central tolerance that motivate and constrain the abstraction in [§1.2](01-motivation.md#sec-1-2).
 
-The inspected edition is the 33-page PMC author manuscript. The relevant
+The edition examined is the 33-page PMC author manuscript. The relevant
 main text on manuscript pp. 1–15, glossary, Boxes 1–2 and Figs. 1 and 3 were
 inspected. The final typeset edition and the cited primary studies were
 not separately reviewed. Locators refer to the author manuscript.
@@ -93,7 +89,7 @@ These mechanisms explain why the existence of a receptor capable of recognizing 
 
 The computational abstraction retains a distinction between candidate generation, education and operational recognition. It deliberately omits most of the cellular mechanisms described in this review. The biological evidence therefore motivates the separation of these computational functions but supplies no comparative result about their engineering efficiency.
 
-The inspection is limited to relevant full-text sections of the author manuscript. The complete typeset article and the primary studies cited by the review were not independently inspected. No quantitative receptor-generation model, universal activation rule or claim of biological optimality is inferred from this source.
+The assessment is limited to relevant full-text sections of the author manuscript. The complete typeset article and the primary studies cited by the review were not independently inspected. No quantitative receptor-generation model, universal activation rule or claim of biological optimality is inferred from this source.
 
 ## C.2 Formal recognition theory {#sec-c-2}
 
@@ -107,7 +103,7 @@ the procedure used to construct individual detectors.
 
 Esponda et al. (2004) provide the principal formal framework considered in [Chapter 3](03-representation.md).
 
-Recorded inspection covers §§I–VIII of the 17-page published article,
+The assessment covers §§I–VIII of the 17-page published article,
 excluding biographies and references. Matching definitions, theorem
 statements, count equations and reduced-repertoire qualifications in
 §§III-A, IV, V, VI-B and VII-E were also checked against the typeset pages.
@@ -145,8 +141,8 @@ construction algorithm matters.
 
 D'haeseleer et al. (1996) examine the construction and use of contiguous string detectors. Their algorithms inform [§4.1](04-construction.md#sec-4-1)–[§4.2](04-construction.md#sec-4-2), while their coverage analysis motivates the bounds in [§5.1](05-coverage-learning.md#sec-5-1).
 
-The inspected edition is the ten-page author prepublication manuscript.
-The recorded inspection covers §§1–5, construction recurrences, complexity
+The edition examined is the ten-page author prepublication manuscript.
+The assessment covers §§1–5, construction recurrences, complexity
 expressions, coverage analysis, Table 1 and Fig. 2. The final proceedings
 edition and cited technical reports were not separately inspected.
 Locators refer to the manuscript's page sequence.
@@ -217,7 +213,7 @@ The original implementation, reported numerical experiments, technical-report pr
 
 Elberfeld and Textor (2011) establish construction and classification algorithms that avoid explicit generation of the complete valid detector repertoire. [§4.3](04-construction.md#sec-4-3) explains their relevance to alternative implementation contracts.
 
-The recorded inspection covers the nine-page published journal article,
+The assessment covers the nine-page published journal article,
 including §§1–5, definitions, theorem statements, construction proofs,
 figures and Table 1. Cited works and the preliminary conference edition
 were not separately inspected.
@@ -256,7 +252,7 @@ The recognition geometry, exposure policy and operational decision score all inf
 Wortel et al. (2020) investigate whether eliminating self-reactive
 recognizers can improve discrimination of unseen sequences.
 
-The recorded inspection covers the 20-page published article, §§1–4 and the article's own Appendix A, with particular attention to the model, recognition metric, education selection and Figs. 3–7. [§5.4](05-coverage-learning.md#sec-5-4) of this book relates these results to computational generalization.
+The assessment covers the 20-page published article, §§1–4 and the article's own Appendix A, with particular attention to the model, recognition metric, education selection and Figs. 3–7. [§5.4](05-coverage-learning.md#sec-5-4) of this book relates these results to computational generalization.
 
 The article's findings and methodological details are located as follows:
 
@@ -291,7 +287,7 @@ The relevant alternatives include compact representations, direct one-class fitt
 
 Darwiche and Marquis (2002) distinguish representation succinctness from the costs of constructing representations and performing operations on them. This distinction supports the reasoning in [§3.1](03-representation.md#sec-3-1).
 
-The inspected edition is the 36-page published article. Recorded selective inspection covers §§1–3, the query and transformation distinctions in §§4–5, Tables 3, 5 and 7, and the relevant succinctness example in the article's own Appendix A.
+The edition examined is the 36-page published article. The assessment focuses on §§1–3, the query and transformation distinctions in §§4–5, Tables 3, 5 and 7, and the relevant succinctness example in the article's own Appendix A.
 
 The relevant distinctions are developed in the following parts of the article:
 
@@ -311,9 +307,9 @@ The selective inspection does not establish the best compilation language for ne
 
 Schölkopf et al. (1999) develop a direct one-class recognition method that does not require negative detector education. [§2.5](02-formal-problem.md#sec-2-5) explains its role as a substantive comparator.
 
-The inspected edition is the original 27 November 1999 technical report,
+The edition examined is the original 27 November 1999 technical report,
 MSR-TR-99-87, inspected as a 28-page PDF converted from PostScript.
-The recorded inspection covers the abstract, §§1–3 and selected portions
+The assessment covers the abstract, §§1–3 and selected portions
 of §5, including Proposition 4 and Theorems 7 and 9. The principal
 algorithm equations on printed pp. 6–7 were checked against rendered pages.
 
@@ -339,7 +335,7 @@ The detailed statistical proofs, optimization implementation and empirical exper
 Stibor et al. (2005) critically examine negative selection for anomaly
 detection and compare it with direct recognition methods.
 
-The inspected edition is the eight-page conference manuscript. Its first
+The edition examined is the eight-page conference manuscript. Its first
 page lists Stibor, Mohr and Timmis; §10 identifies Eckert as an additional
 author. Locators refer to the manuscript's page sequence.
 
@@ -378,12 +374,12 @@ comparators.
 
 Hofmeyr (1999) develops the distributed immune-inspired architecture considered in [§6.1](06-architecture-economics.md#sec-6-1) and [§6.3](06-architecture-economics.md#sec-6-3) and the application assessment in [Chapter 10](10-applications.md).
 
-The inspected edition is the 135-page dissertation PDF. Recorded
+The edition examined is the 135-page dissertation PDF. Recorded
 inspection covers relevant portions of the abstract, §§3.1.1–3.1.6,
 5.1.1–5.1.5 and 7.3. The architectural assumptions, robustness discussion,
 detector renewal and Fig. 5.1 were checked against the typeset pages.
 
-The recorded application-specific inspection also covers rendered printed
+The assessment of the application also covers rendered printed
 pp. 30–31 and 45–50, establishing the representation, matching access and
 experimental deployment scope. Locators refer to printed dissertation
 pagination.
@@ -462,12 +458,11 @@ Mayer et al. (2015) investigate the organization of a finite receptor
 population under specified encounter distributions, recognition
 probabilities and loss functions.
 
-The recorded inspection covers the six-page published main article,
+The assessment covers the six-page published main article,
 pp. 5950–5955, including its mathematical development, Eqs. 1–3,
 Table 1, Figs. 1–5, numerical findings and discussion.
 
-The separately referenced supplementary appendices and supplementary
-figures were not supplied and were not independently inspected.
+The supplementary appendices and figures accompanying the article were not independently examined.
 
 [§5.2](05-coverage-learning.md#sec-5-2) develops a finite computational specialization of the allocation problem under an explicitly specified querying policy.
 
@@ -512,10 +507,9 @@ confirmation, memory and adaptation.
 
 Hofmeyr and Forrest (2000) provide architectural and application evidence complementing the dissertation examined in [§C.6.1](#sec-c-6-1).
 
-The recorded inspection covers the supplied 31-page typeset manuscript,
-including §§1–7, figures, experimental tables, limitations, discussion
-and references. Its machine-readable character encoding is defective;
-substantive inspection used the rendered typeset pages.
+The edition examined is a 31-page typeset manuscript. The assessment covers §§1–7, figures, experimental tables, limitations, discussion, and references. Because the machine-readable character encoding is defective, the substantive assessment is based on the rendered pages.
+
+This manuscript contains a journal footer inconsistent with the published bibliographic record. Page locators therefore refer to the manuscript's PDF page sequence, not the pagination of the final published article. The final publisher edition was not independently examined.
 
 The supplied version contains a journal footer inconsistent with the
 publication metadata. Locators refer to the supplied PDF's page sequence,
@@ -562,7 +556,7 @@ The architecture illustrates several separable mechanisms: negative education, o
 
 ### C.8.2 Empirical molecular recognition and counter-selection {#sec-c-8-2}
 
-Shangguan et al. (2006) report a primary experimental study of cell-based DNA aptamer selection, considered in [§10.4](10-applications.md#sec-10-4). The inspected edition is the published six-page PNAS article. The relevant introductory, results and methods text and associated figure captions were inspected; rendered figure panels were not available for independent inspection.
+Shangguan et al. (2006) report a primary experimental study of cell-based DNA aptamer selection, considered in [§10.4](10-applications.md#sec-10-4). The edition examined is the published six-page PNAS article. The relevant introductory, results and methods text and associated figure captions were inspected; rendered figure panels were not available for independent inspection.
 
 The target and control cell lines were CCRF-CEM and Ramos, respectively. Successive rounds combined target binding, counter-selection and amplification, with counter-selection omitted in the first round (p. 11839, Fig. 1 caption; p. 11842, Experimental Procedures, SELEX Procedures). The authors report enrichment of target binding with little corresponding change in control binding (p. 11839, discussion of Fig. 2).
 

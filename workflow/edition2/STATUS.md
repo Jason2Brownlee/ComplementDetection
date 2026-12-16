@@ -1190,3 +1190,19 @@ All existing scientific material remains in its original published location. No 
 No new experiment, model family, source investigation, or scientific reopening is required. Acceptance of this refinement does not resolve the outstanding EG1 verification requirements or authorize a second-edition freeze.
 
 Recommendation: accept the reader-experience refinement after checking its integration into the manuscript, then proceed to the previously identified bounded EG1 completion review.
+
+## Standalone publication readiness
+
+A publication-oriented review examined the manuscript's standalone narrative, residual project terminology, companion repository references, external URLs, and portability to printed and electronic book formats.
+
+The manuscript provides a coherent standalone exposition with front matter, ten numbered chapters, a closing synthesis, three substantive appendices, glossary, bibliography, and author biography. No substantial dependence on the original research workflow was identified in the main narrative.
+
+Minor editorial refinements are proposed for application assessment headings, experiment terminology, and source-inspection language. Scientific identifiers, mathematical results, evidence limitations, and computational provenance are to be preserved.
+
+Publication preparation should establish visible bibliographic DOI and source links, edition-specific companion repository references, portable figure paths, unique compiled-document anchors, appropriate figure and table captions, and format-specific typesetting and readability checks.
+
+The historical research and editorial workflows should be archived after explicit release approval. The complete evidence ledger, original status records, scientific artifacts, and verification history must remain available.
+
+The supplied manuscript's 508 internal Markdown links resolve at the source level. No publication-format conversion, new computational experiment, source reinspection, or scientific reopening was performed.
+
+The existing EG1 verification and approval requirements remain unresolved by this review.
