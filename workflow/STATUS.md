@@ -745,3 +745,23 @@ Unexplored possibilities, additional available publications and the absence of a
 | 2026-12-15 | Researcher explicitly approves G5. Version 1.0 is frozen. | All planned tasks and gates are complete. Close the investigation and retain the documented limitations and reopening criteria. |
 
 Replace this packet after each task. Append only consequential decisions; use Git for detailed changes.
+
+## Computational presentation and reproducibility refinement
+
+Refined the presentation of computational evidence to distinguish the scientific narrative, detailed methods, executable research materials and historical provenance records.
+
+Chapter 8 summarizes implementation correctness without listing verification artifacts. Chapter 9 emphasizes experimental design, quantitative agreement with predictions and scientific interpretation. Appendix B retains the detailed computational contracts, exact controls, complete numerical comparisons, uncertainty methods and consequential reproducibility limitations while consolidating the execution and evidence discussion.
+
+The public Complement Detection repository is identified as the computational companion to the book. The original R-T10-01 summary.json is designated as the canonical machine-readable experimental results, with supporting configurations, metadata, raw trial records, source code and generators retained unchanged.
+
+Appendix B tables B.18 and B.19 are removed from the published narrative; their substantive artifact and hash information remains available through the repository and original execution metadata. Table B.20 is condensed into prose in §B.7.4. The existing subsection anchors are preserved.
+
+Historical verification logs remain unchanged. The absence of recorded pre-run verification output is retained as a concise provenance qualification rather than a discussion of an empty file.
+
+Reader-facing documentation distinguishes repeating the experiments in a separate output directory from reopening or replacing the canonical scientific evidence. The proposed reproduction procedure must not overwrite the original run.
+
+No mathematical result, experimental configuration, measurement, uncertainty criterion, model source, figure or scientific conclusion is changed. No new stochastic execution or scientific reopening is authorized by this editorial refinement.
+
+At edition freeze, confirm a version-specific public repository reference and the availability of the accompanying computational materials.
+
+Recommendation: continue the bounded EG1 completion review after accepting this editorial refinement. Existing gate blockers and explicit approval requirements remain unchanged.

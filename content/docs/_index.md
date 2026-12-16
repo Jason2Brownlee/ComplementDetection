@@ -1,111 +1,36 @@
 ---
-title: "Introduction"
-weight: 1
+title: "Complement Detection"
 ---
 
-How can a system recognize unfamiliar objects when it knows something
-about what is normal, but cannot enumerate everything that might fall
-outside that knowledge?
+# Complement Detection: Foundations and Model Systems
 
-One possible strategy is to generate candidate recognizers, test them
-against known examples, reject those that respond inappropriately, and
-retain the survivors for future encounters.
+**Jason Brownlee**
 
-The adaptive immune system provides a biological inspiration for this
-idea. In computation, it raises a surprisingly rich set of questions
-about information, representation, learning, search and distributed
-systems.
+December 17, 2026
 
-Is it better to describe what is known or what lies outside it?
-Can useful recognition emerge from incomplete exposure? When is screening
-candidate recognizers preferable to constructing them directly? Could
-local recognition avoid unnecessary communication?
+*What if we could build recognition systems by teaching them what not to recognize?*
 
-The answers depend on the structure of the problem. A compact
-representation need not be inexpensive to construct. A detector that
-survives education need not recognize useful targets. A local alert
-need not justify a complete decision.
+The adaptive immune system offers a remarkable inspiration for computation. Rather than requiring a complete description of everything it may encounter, it develops diverse recognition capabilities through processes of generation, testing, and selection. Among these processes is the selective elimination of cells whose recognition behavior conflicts with tolerance requirements.
 
-This book develops the mathematical foundations of these distinctions,
-examines computational evidence, and considers when the underlying
-mechanisms might be useful in engineering.
+Could a similar principle be useful in the design of computational systems?
 
-## How to read this book
+*Complement Detection: Foundations and Model Systems* explores this possibility, developing a systematic account of complementary recognition and negative detector education. It investigates how recognition problems can be represented, how candidate recognizers can be constructed and selected, how incomplete knowledge limits learning, and how recognition capabilities might be organized into distributed systems.
 
-The intended reader is a curious computer scientist, software engineer
-or technically minded reader. No specialist background in immunology
-is assumed. Small finite examples connect the mathematical definitions
-to concrete recognition problems.
+Along the way, the book explores several surprising questions:
 
-### The idea and its foundations — Chapters 1–2
+- When is describing what lies outside a known class simpler than describing the class itself?
+- Can we construct useful recognizers without knowing in advance what they should recognize?
+- Why can a smaller set of valid recognizers be harder to discover?
+- What can exposure to known examples tell us about unfamiliar objects?
+- When might local recognition reduce the need for centralized computation and communication?
+- Under what conditions should we prefer immune-inspired mechanisms to conventional algorithms?
 
-What does biological negative selection establish, and what information
-does a computational recognizer actually possess?
+Drawing on immunology, computer science, probability, and algorithmic analysis, the book develops these ideas through intuitive explanations, visual illustrations, worked examples, mathematical derivations, and reproducible computational experiments.
 
-These chapters introduce the biological inspiration, the recognition
-problem and the distinction between exposure to known examples and
-knowledge of the complete known class.
+Rather than assuming that biological mechanisms provide superior engineering solutions, it examines their advantages, limitations, and alternatives. It develops a practical framework for identifying problems in which complementary representation, negative education, or distributed recognition may be worth considering.
 
-- [Chapter 1 — Motivation and biological abstraction](01-motivation.md)
-- [Chapter 2 — The recognition problem](02-formal-problem.md)
+The book concludes by examining a documented immune-inspired network intrusion detection system and exploring conditional possibilities for applying these ideas to other recognition problems.
 
-### How recognition works — Chapters 3–5
+Written for curious computer scientists, software engineers, and technically minded readers, the book requires no specialist background in immunology. Mathematical arguments are developed alongside concrete examples, with extended derivations, computational methods, and critical scientific literature assessments available in the appendices.
 
-When is the complement easier to represent? How can valid detectors be
-constructed? What determines whether they recognize anything useful?
-
-These chapters develop the representation, construction and learning
-results through exact examples and mathematical analysis.
-
-- [Chapter 3 — Positive and complementary representations](03-representation.md)
-- [Chapter 4 — Education, synthesis, and search](04-construction.md)
-- [Chapter 5 — Coverage, tolerance, and learning](05-coverage-learning.md)
-
-### When it makes engineering sense — Chapters 6–7
-
-Can recognition be performed locally? When are preparation and maintenance
-worth their costs? What would justify choosing negative education over
-another mechanism?
-
-These chapters connect the mathematical results to architecture and
-comparative engineering decisions.
-
-- [Chapter 6 — Architecture and lifecycle economics](06-architecture-economics.md)
-- [Chapter 7 — A framework of suitability conditions](07-conditions.md)
-
-### Evidence and possibilities — Chapters 8–10
-
-What do the computational models verify, and which properties might
-transfer to real applications?
-
-These chapters present a finite recognition model, an opaque construction
-control, bounded computational experiments and a critical assessment of
-a documented immune-inspired application. They also examine conditional
-possibilities for other applications.
-
-- [Chapter 8 — A minimal computational model system](08-model-system.md)
-- [Chapter 9 — Predictions, reproduction, and experiments](09-experiments.md)
-- [Chapter 10 — Application conjectures and conclusions](10-applications.md)
-
-## Technical and scientific reference
-
-[Appendix A](appendix-a-mathematical-foundations.md), Mathematical foundations and extended analysis, provides supporting derivations, exact counting arguments and algorithmic details alongside the main mathematical chapters.
-
-[Appendix B](appendix-b-computational-methods.md), Computational methods and reproducibility, specifies the reference models, extended verification controls, complete numerical experiment comparisons and retained computational evidence. It accompanies [Chapter 8](08-model-system.md) and [Chapter 9](09-experiments.md) and provides a route from their scientific interpretation to the underlying executable methods and results.
-
-[Appendix C](appendix-c-scientific-evidence.md), Scientific evidence and critical literature review, examines the supporting publications in greater detail. It identifies the precise source results, assumptions, inspected editions, limitations and scientific qualifications behind the main argument.
-
-The [glossary](11-glossary.md#terminology) defines recurring terminology and provides a reference for [mathematical notation](11-glossary.md#symbols). The [bibliography](12-references.md#references) provides a single reference list for the scientific sources.
-
-## What the argument establishes
-
-The book distinguishes biological observations, mathematical identities,
-independent derivations, computational measurements and engineering
-conjectures.
-
-Its purpose is not to establish that immune systems are computationally
-optimal or that negative education is generally superior to direct
-recognition. It is to understand which properties of a recognition
-problem make complementary representation, empirical construction
-or distributed recognition worth considering, and what evidence would
-justify preferring them to the available alternatives.
+**[Start reading — Introduction](00-introduction.md)**

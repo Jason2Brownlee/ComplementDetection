@@ -121,15 +121,11 @@ The full-length counterexample in [§3.4](03-representation.md#sec-3-4) is a sep
 
 The two-world example in [§2.2](02-formal-problem.md#sec-2-2) supplies a separate information control: the same education sample can admit different correct classifications of an unseen object. This is distinct from a structural hole caused by a restricted detector language. The former concerns unavailable information; the latter can persist even when the true known class is completely known.
 
-The standard-library reference implementation in `models/model.py` implements the retained recognition and construction contracts. Its independent verification suite in `models/test_model.py` includes all 804 education-subset and matching-width configurations for binary lengths 1–3, with evaluation of every object.
+The Python reference implementation provides executable versions of these recognition and construction models. Its ten-test verification suite includes all 804 education-subset and matching-width configurations for binary lengths one through three, evaluating every object in each configuration. All ten tests passed in the recorded reference verification (R-T08-V01).
 
-Run R-T08-V01 passed all ten tests under Python 3.13.5. The checks include exact representation equivalence, operation counters, structural holes, incomplete exposure, the integrated count-survival-coverage example, conditional sampling, finite construction budgets, declared exposure laws and opaque search.
+The checks cover exact representation equivalence, operation counts, structural holes, incomplete exposure, finite-repertoire coverage, conditional sampling, budgeted construction, exposure laws and opaque search. The full-length language counterexample is checked by direct enumeration of its eight candidate strings rather than by introducing another executable model.
 
-The full-length language counterexample is verified by direct enumeration of its eight candidate strings, not by introducing an additional executable model family.
-
-The actual verification output and source hashes are retained in `models/R-T08-V01.txt`. These are exact implementation checks, not executions of [E01](09-experiments.md#sec-9-2) or [E02](09-experiments.md#sec-9-3).
-
-[Appendix B, §B.3](appendix-b-computational-methods.md#sec-b-3), describes the enumeration domains and independent checking methods used by this verification suite, including the finite proposal paths, exposure distributions and opaque-oracle controls.
+These are exact implementation checks, distinct from the numerical experiments in [Chapter 9](09-experiments.md). [Appendix B, §B.3](appendix-b-computational-methods.md#sec-b-3) describes the verification methods and enumeration domains.
 
 ## 8.4 Opaque construction control {#sec-8-4}
 

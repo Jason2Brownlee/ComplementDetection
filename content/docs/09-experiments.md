@@ -17,7 +17,9 @@ A unit test checks an implementation against a known result. Mathematical reprod
 
 These activities provide different kinds of evidence. Agreement with an exact identity verifies an implementation; it does not independently establish the empirical usefulness of its assumptions.
 
-Run R-T08-V01 verifies the exact finite controls and reference implementation. Run R-T10-01 provides the retained numerical reproduction of exposure-dependent representation counts and finite-budget construction behavior. Neither run constitutes an exploratory experiment or an empirical application study.
+The computational investigation combines exact finite checks of the reference implementation with two systematic numerical experiments. E01 examines exposure-dependent representation counts, while E02 examines construction under finite proposal budgets. Both compare computed outcomes with mathematical predictions established independently of the measurements.
+
+These experiments are computational reproductions and sensitivity analyses, rather than exploratory investigations or empirical studies of application performance.
 
 The reference implementation uses the information boundaries, matching language, binary decision policy and resource-accounting conventions of [Chapter 8](08-model-system.md). Equal-information comparisons share accessible observations and permitted queries. Equal-repertoire comparisons additionally match the required repertoire distribution or collection. Exhaustive-classifier comparisons match the modeled decision predicate.
 
@@ -399,7 +401,7 @@ The analytical locality, communication and renewal controls are developed in [Ch
 
 ## 9.5 Execution, uncertainty and stopping rule {#sec-9-5}
 
-E01 and E02 follow a fixed computational protocol, T09-v1, implemented in `models/run_experiments.py`. Each stochastic configuration uses 4,096 repetitions with declared sampling laws, parameters and deterministic seed schedules. The experiment does not change these choices in response to observed results.
+Both experiments follow a fixed computational protocol established before execution. Each stochastic configuration uses 4,096 repetitions under a specified sampling law, with predetermined parameters and random seed schedules. Neither the experimental design nor the acceptance criteria are adjusted in response to the measured results.
 
 The primary comparisons concern fourteen expected absent counts in E01 and twelve expected construction outcomes in E02. Their predictions are mathematical expectations, not fitted estimates.
 
@@ -425,37 +427,15 @@ Exact identities are checked differently: their acceptance tolerance is zero dis
 
 [Appendix B](appendix-b-computational-methods.md), [§B.4](appendix-b-computational-methods.md#sec-b-4)–[§B.7](appendix-b-computational-methods.md#sec-b-7), specifies the complete configurations, seed schedules, metric bounds, numerical comparisons and reproducibility procedure.
 
-### Executed run and verification
+### Agreement with mathematical predictions
 
-Run R-T10-01 executed the prespecified protocol T09-v1. Its configuration,
-execution metadata, compressed raw trial records and summaries are
-retained in `models/runs/R-T10-01/`.
+The combined experiments comprise 69,632 stochastic trials across seventeen configurations, together with three constructive comparator executions and four exact recognition controls.
 
-The recorded runtime was CPython 3.15.2 on macOS 13.7.8, x86-64. The recorded SHA-256 hashes of the model, test suite, and experiment runner match the supplied source files.
+All 26 primary numerical comparisons agree with their mathematical predictions within the prespecified simultaneous uncertainty tolerance. The largest observed discrepancy is approximately 60 percent of its permitted tolerance. The exact recognition controls agree with their predicted outcomes without discrepancy.
 
-The packet contains exactly 69,632 stochastic trial records and three separately recorded conditional-construction outputs. Every trial identifier and seed conforms to the frozen schedule.
+Independent calculations reproduce the analytical predictions, and reconstruction of the recorded trial data reproduces the reported primary statistics. Exact implementation tests provide additional checks of the recognition and construction mechanisms.
 
-Independent weighted marginal calculations reproduced all 14 E01 rational predictions. Independent finite-state probability propagation reproduced all 12 E02 rational predictions.
-
-All primary statistics and descriptive storage summaries were reconstructed from the raw records. All 26 prespecified prediction comparisons passed. The largest absolute prediction discrepancy relative to its permitted half-width was approximately 0.602, for intermediate-survival completion probability.
-
-For E02, retained entries and stopping states were checked directly. Recorded matching-test totals were checked against attainable costs for the possible rejected candidates. Individual rejected candidate identities are not preserved in the raw records.
-
-The seed schedule and sampling implementation were inspected, but the original random-number streams were not replayed. Distinct seed identifiers do not by themselves prove statistical independence; the uncertainty interpretation retains the independent-sampling assumptions of the protocol.
-
-The pre-run verification log, `models/R-T10-01-verification.txt`, is empty. This is a provenance limitation. The later `models/R-T10-01-postrun-verification.txt` records ten successful tests and a deterministic plan identical to the saved run configuration.
-
-Separate deterministic verification passed all ten tests under
-Python 3.13.5. The regenerated plan agreed with the recorded
-configuration apart from seven implementation-dependent reachable-byte
-measurements. No logical prediction, exact decision or operation-count
-discrepancy was found.
-
-This later verification supports implementation correctness but does not establish that the verification suite passed immediately before the original execution. The original runtime and its memory measurements were not independently reproduced.
-
-The retained stochastic measurements come from the original execution of R-T10-01. The subsequent verification uses its archived records and deterministic checks rather than an additional stochastic execution.
-
-[Figure 3.2](03-representation.md#f04) remains an analytical prediction figure. [Figure 9.1](#f11) and [Figure 9.2](#f12) distinguish the retained measurements from their corresponding predictions.
+Together, these results provide consistent computational support for the mathematical relationships examined in this chapter. The complete numerical results, checking methods, reproducibility instructions and limitations of the recorded evidence are presented in [Appendix B](appendix-b-computational-methods.md), particularly [§B.7](appendix-b-computational-methods.md#sec-b-7).
 
 The retained experiments provide bounded computational reproduction and sensitivity analysis. E01 supports the exposure-dependent count analysis while illustrating the importance of stronger equivalent representations. E02 supports the finite-budget construction analysis while demonstrating why accessible symbolic structure provides a substantive alternative to rejection.
 

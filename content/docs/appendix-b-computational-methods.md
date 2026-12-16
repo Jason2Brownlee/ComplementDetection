@@ -9,7 +9,9 @@ The reference models use finite binary strings and a separate opaque validity or
 
 ## B.1 Reference implementation and information boundaries {#sec-b-1}
 
-The reference implementation uses the Python standard library and requires Python 3.10 or later. Its principal model and verification files are `models/model.py` and `models/test_model.py`.
+The reference implementation uses the Python standard library and requires Python 3.10 or later. It consists of a small recognition and construction model, an independent exact test suite and an experimental runner. The implementation is intended to make the mathematical relationships transparent rather than to provide an optimized detection system.
+
+The complete software and recorded experimental results accompany the book in the public repository described in [§B.7](#sec-b-7).
 
 ### B.1.1 Object and detector representation {#sec-b-1-1}
 
@@ -697,117 +699,65 @@ A successful plan contains fourteen E01 configurations, three E02 configurations
 
 Implementation-dependent reachable-byte measurements in the deterministic plan may differ across Python versions and runtime environments. Such differences must be distinguished from discrepancies in logical predictions, decisions or counts.
 
-### B.7.3 Original experimental execution {#sec-b-7-3}
+### B.7.3 Reproducing the experiments {#sec-b-7-3}
 
-Run R-T10-01 is the retained execution of protocol T09-v1.
+The experiments follow computational protocol T09-v1. The results presented in this book were obtained from execution R-T10-01 using CPython 3.15.2 on macOS 13.7.8, x86-64.
 
-The documented repository-level procedure for the original execution was:
+The experimental runner constructs the specified configurations, calculates the analytical predictions, generates the education samples and detector proposals using predetermined seed schedules, records individual trials and computes the reported statistics.
 
-```sh
-make run
-```
-
-The Makefile defines a verification step followed by execution of the experiment runner. It refuses to overwrite an existing run directory or verification log. The retained execution metadata establishes the runner's arguments, but does not independently record the parent invocation through the Makefile.
-
-The command recorded in the execution metadata, from the `models` directory, is:
+Readers can repeat the experiments in a separate working copy of the software. From the repository root, first execute the deterministic checks:
 
 ```sh
-python3 run_experiments.py --approved-run R-T10-01 --output runs/R-T10-01
+make verify
 ```
 
-The `python3` invocation represents the repository's default Python command; the recorded argument vector begins with `run_experiments.py`.
+Then execute the experimental protocol with a new run identifier and output directory:
 
-These commands document the original execution procedure. Reproducing the analysis of the retained measurements does not require another stochastic execution. Existing evidence must not be overwritten to repair missing provenance.
+```sh
+cd models
+python3 run_experiments.py --approved-run reproduction-01 --output runs/reproduction-01
+```
 
-The runner records configuration and execution metadata before generating trials. It refuses to overwrite an existing output directory. Its final exit status indicates whether all 26 primary comparisons satisfy the prespecified tolerance, provided execution completes successfully.
+The output directory must not already exist. The original experimental results are preserved separately and are not modified by this procedure.
 
-The recorded execution environment was CPython 3.15.2 on macOS 13.7.8, x86-64. The metadata platform string is `macOS-13.7.8-x86_64-i386-64bit-Mach-O`.
+The runner reports whether all 26 primary comparisons satisfy the specified prediction tolerances. Repeating the same seed schedule provides a means of reproducing the original computation, rather than an independent experiment using a new set of random samples. Implementation-dependent storage measurements may vary between runtime environments.
 
-The execution metadata records these source SHA-256 values:
+### B.7.4 Source code and experimental results {#sec-b-7-4}
 
-[Table B.18](#table-b-18) gives the source SHA-256 values recorded in the execution metadata.
+The complete reference implementation, test suite, experimental runner, recorded data and figure-generation scripts are available in the [Complement Detection repository](https://github.com/Jason2Brownlee/ComplementDetection).
 
-###### Table B.18 — Original execution source hashes {#table-b-18}
+The `models/README.md` file describes the software interfaces and execution procedures. The primary machine-readable experimental results for this book are contained in `models/runs/R-T10-01/summary.json`.
 
-| Source | SHA-256 |
-|---|---|
-| `model.py` | `dfe864048680b7d36f493f56966f96d808b9c5c94ee41d09124bc35b069b1d72` |
-| `test_model.py` | `70c06360d4e5720feec1aeed76f6efe082860cbc1f5a243c52e41415e4444d6e` |
-| `run_experiments.py` | `fd3bdb90065c60433acf5e8fd8c9ed676d5063ce1fffd68f90bf18387aa617cb` |
+The results include fourteen E01 configurations with 57,344 education trials and three E02 configurations with 12,288 rejection trials, for a total of 69,632 stochastic trial records. Three conditional-construction outputs are recorded separately.
 
-All three values match the retained source files. The model and test-suite hashes also match the earlier exact verification record R-T08-V01.
+Each stochastic trial identifies its experiment, configuration, repetition and random seed. E01 records include the ordered education observations, absent-pattern counts and representation measurements. E02 records include the retained repertoire, construction counters, termination state and output size.
 
-### B.7.4 Retained artifacts {#sec-b-7-4}
+The result summaries contain measured means, sample standard deviations, standard errors, exact analytical predictions, uncertainty intervals and prediction-check outcomes. Descriptive storage measurements are reported separately from the primary statistical comparisons.
 
-Paths in [Table B.19](#table-b-19) are relative to the repository root.
+The accompanying raw trial records, complete experimental configurations, seed schedules and execution metadata allow the results to be examined in greater detail. The execution metadata includes source hashes identifying the implementation used for the original experiments.
 
-###### Table B.19 — Retained computational evidence artifacts {#table-b-19}
+### B.7.5 Computational correctness checks {#sec-b-7-5}
 
-| Artifact | Contents |
-|---|---|
-| `models/model.py` | Executable reference recognition and construction models. |
-| `models/test_model.py` | Independent exact verification suite. |
-| `models/run_experiments.py` | Experimental configuration, prediction calculations, execution and summary generation. |
-| `models/R-T08-V01.txt` | Original exact reference verification output and source hashes. |
-| `models/R-T10-01-verification.txt` | Original pre-run verification log; empty in the retained evidence. |
-| `models/R-T10-01-postrun-verification.txt` | Later successful verification output and deterministic plan. |
-| `models/runs/R-T10-01/config.json` | Complete configuration grid, weights, seed bases, exact rational predictions, uncertainty specification and exact recognition controls. |
-| `models/runs/R-T10-01/metadata.json` | Run ID, execution arguments, Python version, platform and source hashes. |
-| `models/runs/R-T10-01/trials.jsonl.gz` | Compressed JSON Lines containing 69,632 stochastic trial records. |
-| `models/runs/R-T10-01/summary.json` | Primary statistics, prediction checks, descriptive storage summaries and three conditional-construction outputs. |
-| `models/generate_result_figures.py` | Deterministic generator of the measured-result SVG figures. |
+The computational results were checked independently at several levels.
 
-Every raw trial identifies its experiment, configuration index, repetition index and assigned seed.
+Weighted marginal calculations reproduce all fourteen E01 rational predictions, while finite-state probability propagation reproduces all twelve E02 rational predictions. Reconstruction from the recorded trial data reproduces the primary statistics and descriptive storage summaries. All trial identifiers and seeds conform to the specified schedules.
 
-E01 records additionally contain the ordered education sample, absent count and the three representation records.
+Independent reconstruction of the four exact recognition controls agrees with the recorded object-level decisions, evaluation counts and logical probe totals. The observed and absent pattern sets in E01 also agree with the recorded entry counts and logical construction counters.
 
-E02 records contain the ordered retained repertoire, including repeated and partial outputs, construction counters and reachable output size.
+For E02, checks of the recorded outputs establish sample validity, retained repertoire lengths, completion states and stopping counts. Recorded matching-test totals are consistent with the attainable costs of the possible rejected candidates.
 
-Primary summary records contain the repetition count, measured mean, sample standard deviation, standard error, exact rational prediction, half-width, clipped interval and prediction-check outcome.
+All 26 primary numerical comparisons satisfy the prespecified uncertainty tolerance. The largest absolute prediction discrepancy divided by its permitted half-width is approximately 0.602, for completion probability in the intermediate-survival configuration.
 
-Storage records contain descriptive statistics but do not constitute additional primary comparisons.
+### B.7.6 Reproducibility limitations {#sec-b-7-6}
 
-The expected and retained stochastic record counts are given in [Table B.20](#table-b-20).
+The recorded reference verification and later deterministic checks passed all ten implementation tests. The execution source hashes agree with the retained model, test suite and experimental runner, although successful verification immediately before the original stochastic execution cannot be established from the available records.
 
-###### Table B.20 — Retained stochastic trial record counts {#table-b-20}
+The published stochastic measurements come from the original execution, not from a subsequent independent rerun. The original random-number streams have not been replayed. The uncertainty interpretation therefore retains the independent-sampling assumptions of the experimental protocol.
 
-| Experiment | Configurations | Repetitions per configuration | Trial records |
-|---|---:|---:|---:|
-| E01 | 14 | 4,096 | 57,344 |
-| E02 | 3 | 4,096 | 12,288 |
-| Total | 17 | | 69,632 |
+Individual rejected candidate identities were not recorded, so complete proposal-by-proposal reconstruction is not possible from the trial records alone.
 
-The three separately retained conditional-construction outputs are not included in this count.
+Deterministic verification under Python 3.13.5 reproduced the logical configuration, predictions and exact recognition controls, with differences limited to seven implementation-dependent reachable-byte measurements. The original runtime environment and its storage measurements have not been independently reproduced. The storage results should therefore be interpreted as descriptive measurements of the reference implementation in its recorded environment.
 
-### B.7.5 Verification of the retained evidence {#sec-b-7-5}
-
-Independent weighted marginal calculations reproduce all fourteen E01 rational predictions. Independent finite-state probability propagation reproduces all twelve E02 rational predictions.
-
-The primary statistics and descriptive storage summaries have been reconstructed from the raw trial records. Every recorded trial identifier and seed conforms to the declared schedule. All 26 primary comparisons satisfy the prespecified uncertainty tolerance.
-
-The four exact recognition controls have also been independently reconstructed. Their object-level decisions, evaluation counts and logical probe totals agree exactly with the retained results.
-
-For E02, the retained detector entries, their sample validity, output lengths, completion states and stopping counts have been checked directly. Recorded matching-test totals have been checked against attainable costs for the possible rejected candidates.
-
-Individual rejected candidate identities are not preserved in the raw trial records. Complete proposal-by-proposal reconstruction is therefore unavailable from those records alone.
-
-The original random-number streams have not been replayed. Inspection of the seed schedule and sampling implementation does not independently establish the statistical independence of the realized streams.
-
-### B.7.6 Verification and runtime limitations {#sec-b-7-6}
-
-The original pre-run verification log, `models/R-T10-01-verification.txt`, is empty. This is a limitation of the retained execution provenance.
-
-The later `models/R-T10-01-postrun-verification.txt` records ten successful tests and a deterministic plan identical to the saved run configuration.
-
-Separate deterministic verification under Python 3.13.5 also passed all ten tests. Its regenerated plan agreed with the recorded configuration except for seven implementation-dependent reachable-byte measurements.
-
-No logical prediction, exact recognition decision or operation-count discrepancy was found in that verification.
-
-The later verification supports implementation correctness but does not establish that the verification suite passed immediately before the original stochastic execution.
-
-The original CPython 3.15.2 macOS runtime and its storage measurements have not been independently reproduced. The retained measurements belong to that recorded execution environment.
-
-The original stochastic experiments have not been rerun. Their retained artifacts provide the empirical computational evidence used throughout [Chapter 9](09-experiments.md).
 
 ### B.7.7 Reproducing the measured figures {#sec-b-7-7}
 
@@ -833,8 +783,6 @@ make figures
 This regenerates the generator-owned conceptual, analytical and measured figures without executing or modifying an experiment. [Figure 1.1](01-motivation.md#f13) (F13) and [Figure 2.1](02-formal-problem.md#f14) (F14) remain hand-authored figures.
 
 [Figure 3.2](03-representation.md#f04) presents analytical predictions, while [Figure 9.1](09-experiments.md#f11) and [Figure 9.2](09-experiments.md#f12) distinguish measured results from their corresponding analytical predictions and display the prespecified uncertainty intervals.
-
-The run configuration, execution metadata, raw records, summaries and measured-figure generator should remain together so that the plotted evidence can be traced to its retained numerical source.
 
 ## B.8 Scope of the computational evidence {#sec-b-8}
 

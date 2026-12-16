@@ -1146,3 +1146,23 @@ Deterministic source checks: 494 internal Markdown links resolve to existing man
 The original archive contains no Hugo configuration/render hooks or separate primary-source PDFs; rendered link behavior and caption visibility in the table of contents remain unverified, and no original-source claims were reopened. Earlier proposed textual replacements were reconciled to the actual snapshot; substantive explanatory sentences and precise section ranges were retained rather than shortened solely for formatting. Existing auto-generated heading fragments may differ from the new explicit IDs.
 
 Recommendation: continue with the bounded EG1 completion review already identified above, after accepting this formatting pass. This record does not resolve the previously recorded EG1 blockers, authorize a second-edition freeze or release, or reopen v1 science.
+
+## Public entry points and unnumbered introduction
+
+A bounded publication refinement separates the GitHub repository landing page, website homepage, book landing page, and manuscript introduction.
+
+The repository README is simplified to emphasize the online book and provide direct routes to the manuscript, computational documentation, retained experimental results, scientific figures, and editorial records. Detailed verification and reproduction instructions remain in models/README.md.
+
+A new content/_index.md provides the website title page, author and publication information, reading link, repository link, and recommended citation in human-readable and BibTeX formats.
+
+The existing introduction is relocated from content/docs/_index.md to content/docs/00-introduction.md. Its substantive explanatory material, chapter reading guide, appendix descriptions, and scientific posture are retained. A duplicated heading is removed and an explicit link to Chapter 1 is added.
+
+The replacement content/docs/_index.md provides a standalone book synopsis, publication information, and a link to the unnumbered introduction.
+
+The second-edition style guide records the distinct responsibilities of these public entry points and the manuscript introduction.
+
+No numbered chapter, section, table, figure, mathematical result, scientific evidence record, reference model, experimental artifact, or scientific conclusion is changed.
+
+The proposed publication metadata requires researcher confirmation. These editorial refinements do not establish EG1 approval, authorize a second-edition freeze, or reopen the v1 scientific investigation.
+
+Recommendation: accept this bounded publication refinement and retain the previously identified EG1 completion review as the next eligible scientific editorial gate.

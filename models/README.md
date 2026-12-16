@@ -1,5 +1,38 @@
 # Exact reference model and verification
 
+## Quick start for readers
+
+This directory contains the executable computational models accompanying *Complement Detection: Foundations and Model Systems*. The models illustrate the mathematical relationships developed in the book using small, explicitly defined recognition and construction problems.
+
+The implementation requires Python 3.10 or later and uses only the standard library.
+
+From the repository root, run the exact tests and inspect the experimental configuration:
+
+```sh
+make verify
+```
+
+The original experimental results reported in the book are available in [summary.json](runs/R-T10-01/summary.json). The same run directory contains the raw trial records, complete configuration and execution metadata.
+
+To reproduce the experiments in a separate working copy, use a new output directory:
+
+```sh
+cd models
+python3 run_experiments.py --approved-run reproduction-01 --output runs/reproduction-01
+```
+
+The runner will not overwrite an existing output directory. The execution flag selects the experimental execution mode; it is not an external approval mechanism.
+
+The reproduced results should be compared with the original analytical predictions and their specified tolerances. Storage measurements may differ between Python versions and platforms.
+
+To regenerate the figures from the original recorded results, return to the repository root and run:
+
+```sh
+make figures
+```
+
+Readers are free to explore the implementation and conduct their own experiments. Such executions are separate from the canonical experimental evidence reported in the book.
+
 Python 3.10+; standard library only. From the repository root:
 
 ```sh
@@ -59,27 +92,25 @@ Expected plan structure:
 
 ### Formal execution
 
-The following command records the original approved execution procedure for T09-v1. R-T10-01 has already been executed and assessed. Do not execute another stochastic run without an explicitly approved reopening decision.
+### Original experimental execution
+
+R-T10-01 is the original retained execution of computational protocol T09-v1. The documented repository-level execution procedure was:
 
 ```sh
 make run
 ```
 
-The Makefile runs the exact implementation tests before executing the approved packet. It preserves the verification log and refuses to overwrite an existing run directory or verification log.
+This maintenance target protects the original experiment against accidental repetition or overwriting. It is not the recommended entry point for readers wishing to reproduce the experiments.
 
-Use `make verify` for repeatable deterministic checks and `make zip` to package the results. Do not rerun an existing experiment to repair missing provenance.
+Readers should use the separate-output procedure described in the quick start. The canonical experimental evidence must remain unchanged. A new execution does not replace the original results or repair missing historical provenance.
 
-The run ID is reserved for the first approved execution of the combined E01/E02 packet.
-
-The runner refuses to overwrite an existing output directory. The command-line approval flag records the requested execution mode; it cannot independently establish researcher approval.
-
-Preserve unsuccessful runs and partial output. A nonzero exit status indicates a failed verification, execution error or prediction outside the prespecified tolerance. Investigate before rerunning.
+The runner refuses to overwrite an existing output directory. A nonzero exit status indicates an execution failure or a primary comparison outside its specified prediction tolerance.
 
 ### Output schema
 
 | File | Contents |
 |---|---|
-| `R-T10-01-verification.txt` | Exact reference test output preceding the run |
+| `R-T10-01-verification.txt` | Historical verification-log path; the retained file contains no recorded test output |
 | `runs/R-T10-01/config.json` | Protocol version, complete parameter grid, exposure weights, seed bases, rational predictions, uncertainty and exact recognition outputs |
 | `runs/R-T10-01/metadata.json` | Run ID, execution command, Python implementation and version, platform and source SHA-256 hashes |
 | `runs/R-T10-01/trials.jsonl.gz` | Gzip-compressed JSON Lines, one record per stochastic trial |

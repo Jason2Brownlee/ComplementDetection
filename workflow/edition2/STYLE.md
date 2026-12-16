@@ -65,6 +65,14 @@ Main chapters teach the ideas; appendices let the reader verify and explore them
 
 Use precise reader-facing cross-references naming the appendix section and explaining what the reader will find there. Avoid vague "see appendix" references. Preserve stable IDs and anchors, or map them explicitly and update links. One full treatment per result, proof, assessment or table; a short summary with essential context is not duplication. Classify retained/enriched, condensed, relocated or removed material in the internal inventory; do not publish that administrative inventory. Never substitute an internal audit file for published substantive support. Appendices are polished scientific prose, not project notes or a holding area for stale plans.
 
+### Computational results and reproducibility
+
+Main chapters explain experimental questions, designs, results, uncertainty, correctness checks and scientific implications. Appendix B specifies the executable methods, complete numerical comparisons, reproducibility procedures and consequential limitations. The public repository supplies the executable code, configurations, seeds, raw records, result summaries and figure generators.
+
+Identify one canonical machine-readable results summary and provide a clear reader-facing route to the accompanying software. Prefer version-specific repository links when an edition is frozen. Do not reproduce source hashes, verification-log inventories, missing-file discussions, execution history or administrative audit procedures in published prose unless they are essential to interpreting a result. Preserve those records in the repository and internal research documentation.
+
+Summarize verification evidence in terms of what was checked, how it was checked and what was established. Preserve scientifically consequential qualifications without narrating the research workflow. Distinguish reader-initiated reproduction in separate output directories from modification or reopening of the canonical experimental evidence.
+
 ## Figure numbering, table numbering and internal links
 
 Number published figures and tables independently within each chapter, in order of appearance: Figure 3.1, Figure 3.2, Table 3.1, Table 3.2. Use the corresponding appendix letter for appendix numbering, such as Table B.1, and G for glossary tables.
@@ -105,3 +113,17 @@ A paragraph earns its place if it motivates, explains, connects, interprets, sup
 - Apply these conventions to all manuscript content, workflow records and proposed manual edits.
 - Leave visual line wrapping to the editor or renderer.
 - Do not reformat unrelated existing content solely to enforce this convention.
+
+## Public entry points and book front matter
+
+Maintain separate responsibilities for the repository landing page, website homepage, book landing page, and introduction.
+
+- `README.md` is the public GitHub repository landing page. Lead with a prominent link to the online book, briefly describe its subject, and link to the manuscript, computational documentation, results, figures, and editorial records. Do not reproduce detailed computational procedures or internal project history.
+- `content/_index.md` is the website homepage and digital title page. Include the full book title, author, publication information, reading link, repository link, and recommended citation in human-readable and BibTeX formats.
+- `content/docs/_index.md` is the book landing page. Include the full book title, author, publication information, an engaging standalone synopsis suitable for a book catalog, and a link to begin reading.
+- `content/docs/00-introduction.md` is the unnumbered introduction and the beginning of the manuscript. Establish the central motivation, intended audience, reading guide, organization, scientific posture, and routes to technical supporting material.
+
+The website and book landing pages are promotional and navigational front matter, not manuscript chapters. The unnumbered introduction is part of the manuscript and should be retained in future book formats.
+
+Preserve the numbering of the ten main chapters and their existing scientific identifiers. Keep publication metadata and citation information consistent across the public entry points. Record only confirmed publication dates, editions, and identifiers.
+

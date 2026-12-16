@@ -16,9 +16,11 @@ theme = 'hugo-book'
 
 [menu]
   [[menu.before]]
-    name = "Introduction"
+    name = "Home"
     url = "/docs"
     weight = 10
 
 [params]
   BookPortableLinks = true
+  BookSearch = false
+  BookBreadcrumbs = true
