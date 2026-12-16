@@ -15,7 +15,7 @@ Survival establishes sample tolerance, not useful target recognition.
 
 It is useful to think of negative education as a candidate filter. The generator produces a candidate recognizer, the education procedure tests whether it violates tolerance, and the filter retains or rejects it.
 
-Panel D of Fig. F14 illustrates the finite set of candidate identities. The six crosses identify rejected detectors, not removed objects. The two retained identities still have supports in object space, shown separately in Panels A–C.
+Panel D of [Figure 2.1](02-formal-problem.md#f14) illustrates the finite set of candidate identities. The six crosses identify rejected detectors, not removed objects. The two retained identities still have supports in object space, shown separately in Panels A–C.
 
 This separation allows construction to be studied without immediately making assumptions about target encounters. We can ask how difficult it is to obtain surviving candidates before asking whether those candidates provide useful recognition.
 
@@ -59,7 +59,7 @@ With the uniform proposal law of the running example, one successful proposal re
 
 An expectation is a long-run average, not a construction deadline. The variance describes the spread in the number of draws around that average. As survival becomes less likely, the number of draws generally becomes both larger and less predictable.
 
-Repeated successful proposals count toward the requested number of entries under this contract. Two retained entries may therefore be two copies of the same detector, rather than the two distinct sample-valid detectors shown in Fig. F14.
+Repeated successful proposals count toward the requested number of entries under this contract. Two retained entries may therefore be two copies of the same detector, rather than the two distinct sample-valid detectors shown in [Figure 2.1](02-formal-problem.md#f14).
 
 For example, if $p=0.01$, obtaining 100 survivors requires 10,000 candidate draws in expectation. This is an illustrative calculation, not a biological estimate or measured construction cost.
 
@@ -83,7 +83,9 @@ An implementation may stop as soon as the requested repertoire is complete. Othe
 
 The binomial distribution counts the number of successes in a specified number of independent attempts. Here, construction completes if at least $M$ of the first $b$ potential proposals would survive education. Proposals after the stopping point need not actually be generated.
 
-Return to the eight-candidate example with $p=1/4$. Request two retained entries but allow only three candidate draws. The possible numbers of successful proposals have the following exact probabilities.
+Return to the eight-candidate example with $p=1/4$. Request two retained entries but allow only three candidate draws. [Table 4.1](#table-4-1) gives the exact probabilities of the possible numbers of successful proposals.
+
+###### Table 4.1 — Success counts under a finite proposal budget {#table-4-1}
 
 | Successful proposals in three potential draws | Probability |
 |---:|---:|
@@ -96,7 +98,7 @@ Construction completes if two or three of those potential proposals succeed. Its
 
 This is the probability of satisfying the requested entry count, not of obtaining both distinct valid detectors or recognizing every accessible target.
 
-The corresponding expected stopped draw count is $47/16$. Section 9.3 develops the stopped-count identities and records the exact verification of this construction control.
+The corresponding expected stopped draw count is $47/16$. [§9.3](09-experiments.md#sec-9-3) develops the stopped-count identities and records the exact verification of this construction control.
 
 A construction procedure that frequently fails to complete is not equivalent to one that always produces the requested output, even if their completed repertoires have identical distributions.
 
@@ -140,7 +142,7 @@ Rather than repeatedly discovering such dead ends, we can compute how many valid
 
 ### Counting valid full-length detectors
 
-Section 3.4 establishes that a binary full-length r-contiguous-bit detector is sample-valid precisely when all its aligned windows are absent from the corresponding observed projection sets $P_i$.
+[§3.4](03-representation.md#sec-3-4) establishes that a binary full-length r-contiguous-bit detector is sample-valid precisely when all its aligned windows are absent from the corresponding observed projection sets $P_i$.
 
 The overlapping windows impose compatibility constraints. Adjacent patterns must agree on their shared $r-1$ bits.
 
@@ -194,7 +196,7 @@ The recurrence counts valid full-length detectors without enumerating all $2^\el
 
 ### An exact example
 
-Reuse the language counterexample from §3.4:
+Reuse the language counterexample from [§3.4](03-representation.md#sec-3-4):
 
 $$
 \ell=3,\qquad r=2,\qquad S_n=\{000,001\}.
@@ -206,7 +208,9 @@ $$
 P_1=\{00\},\qquad P_2=\{00,01\}.
 $$
 
-The completion counts are:
+The completion counts are given in [Table 4.2](#table-4-2).
+
+###### Table 4.2 — Valid detector completion counts {#table-4-2}
 
 | Pattern $u$ | $C_2(u)$ | $C_1(u)$ |
 |---|---:|---:|
@@ -215,9 +219,12 @@ The completion counts are:
 | 10 | 1 | 0 |
 | 11 | 1 | 2 |
 
-Start with the middle column of the table. At the final window, only 10 and 11 are absent from the education observations, so these patterns have one valid completion each. The other two patterns have none.
+Start with the middle column of [Table 4.2](#table-4-2). At the final window, only 10 and 11 are absent from the education observations, so these patterns have one valid completion each. The other two patterns have none.
 
-The first-window counts can then be computed by following the shared-bit transitions.
+The first-window counts can then be computed by following the shared-bit transitions in [Table 4.3](#table-4-3).
+
+###### Table 4.3 — Compatible window transitions {#table-4-3}
+
 
 | First-window pattern | Compatible second-window patterns | Result |
 |---|---|---|
@@ -238,7 +245,7 @@ $$
 
 The pattern 10 is absent from the first observed window set but has no valid right completion. Absence alone therefore does not establish that a chunk can occur in a valid full-length detector.
 
-This is the same language restriction established in §3.4, now expressed as a construction constraint.
+This is the same language restriction established in [§3.4](03-representation.md#sec-3-4), now expressed as a construction constraint.
 
 ### Sampling by rank
 
@@ -254,7 +261,7 @@ The first-window pattern 01 accounts for the first two ranks, while 11 accounts 
 
 The other ranks are decoded in the same way. Because every valid detector has exactly one rank, uniformly sampling ranks produces a uniform distribution over the valid detector identities.
 
-This procedure is called unranking: it constructs an item from its position in an ordered collection without explicitly materializing that collection. Appendix A, §A.3, gives the general decoding procedure and explains why choosing among feasible branches uniformly would not generally be equivalent.
+This procedure is called unranking: it constructs an item from its position in an ordered collection without explicitly materializing that collection. [Appendix A, §A.3](appendix-a-mathematical-foundations.md#sec-a-3), gives the general decoding procedure and explains why choosing among feasible branches uniformly would not generally be equivalent.
 
 The method requires preprocessing, but thereafter produces valid detectors directly.
 
@@ -318,11 +325,11 @@ The distinction is important when interpreting construction measurements. Compar
 
 A direct sampler may always return the requested number of entries when valid candidates are accessible to its construction procedure. Rejection under a finite proposal budget may return fewer. Equivalent completed outputs do not establish equivalent construction reliability.
 
-Appendix A, §A.4, gives the short probability argument underlying the independence between accepted identities and acceptance waiting times.
+[Appendix A, §A.4](appendix-a-mathematical-foundations.md#sec-a-4), gives the short probability argument underlying the independence between accepted identities and acceptance waiting times.
 
-The E02 results in §9.3 verify the finite-budget construction predictions and compare independent rejection with explicit conditional sampling in the position-specific chunk language. The comparison retains incomplete outputs and separates preprocessing from sampling costs.
+The E02 results in [§9.3](09-experiments.md#sec-9-3) verify the finite-budget construction predictions and compare independent rejection with explicit conditional sampling in the position-specific chunk language. The comparison retains incomplete outputs and separates preprocessing from sampling costs.
 
-The matched-state identity of §2.4 specifies when equivalent repertoire distributions also imply equivalent downstream behavior.
+The matched-state identity of [§2.4](02-formal-problem.md#sec-2-4) specifies when equivalent repertoire distributions also imply equivalent downstream behavior.
 
 ### Constructing for coverage rather than sampling
 
@@ -330,7 +337,7 @@ D'haeseleer et al. (1996, §2.3, manuscript pp. 4–5) also develop a greedy con
 
 This changes the construction objective. It seeks useful recognition coverage rather than reproducing the distribution of a rejection-generated repertoire.
 
-Return to Fig. F14. A repertoire containing one copy of each retained detector recognizes three distinct objects. Two copies of either one recognize only two distinct objects, even though both repertoires contain two entries.
+Return to [Figure 2.1](02-formal-problem.md#f14). A repertoire containing one copy of each retained detector recognizes three distinct objects. Two copies of either one recognize only two distinct objects, even though both repertoires contain two entries.
 
 If the requirement is to reproduce the output of independent conditional sampling, repeated detector identities must remain possible. If the requirement is instead to maximize distinct recognition coverage under a two-entry budget, retaining both identities is preferable in this exact example.
 
@@ -340,7 +347,7 @@ A coverage-oriented constructor must therefore state which population or objecti
 
 Such a method is a relevant competitor when repertoire size or coverage is the requirement, but it is not a matched-distribution sampler. Its local greedy choices do not establish a globally minimum repertoire.
 
-The reported coverage results and their assumptions are considered in Chapter 5. Section 5.2 also distinguishes exhaustive recognition coverage from the allocation of recognition resources under restricted querying. Optimizing that allocation can require a target encounter law, loss function or operational feedback beyond the information needed to construct sample-valid detectors.
+The reported coverage results and their assumptions are considered in [Chapter 5](05-coverage-learning.md). [§5.2](05-coverage-learning.md#sec-5-2) also distinguishes exhaustive recognition coverage from the allocation of recognition resources under restricted querying. Optimizing that allocation can require a target encounter law, loss function or operational feedback beyond the information needed to construct sample-valid detectors.
 
 The general lesson is that expensive rejection can motivate a change of construction algorithm without requiring any change to the detector language or recognition architecture.
 
@@ -372,9 +379,9 @@ h_{V_n}(x)=
 \mathbf{1}[\exists i:\ g_i(x)\notin P_i].
 $$
 
-This is the direct constraint-violation predicate established in §3.2.
+This is the direct constraint-violation predicate established in [§3.2](03-representation.md#sec-3-2).
 
-In the canonical example, determining whether $110$ is recognized requires only checking whether either of its two window patterns is absent. The shared bitmap in §3.5 supplies that information directly.
+In the canonical example, determining whether $110$ is recognized requires only checking whether either of its two window patterns is absent. The shared bitmap in [§3.5](03-representation.md#sec-3-5) supplies that information directly.
 
 A system can consequently reproduce the complete complementary recognition predicate using only the observed-pattern representation. This is a particularly simple example of avoiding explicit detector generation.
 
@@ -417,9 +424,11 @@ $$
 
 and the inclusion can be strict.
 
-The construction example in §4.2 demonstrates why pruning nonextendable patterns is necessary. Substituting the complete absent-chunk classifier would change the recognition predicate.
+The construction example in [§4.2](#sec-4-2) demonstrates why pruning nonextendable patterns is necessary. Substituting the complete absent-chunk classifier would change the recognition predicate.
 
-In that example, the four valid full-length detectors are $010$, $011$, $110$ and $111$. Reading their windows gives the following distinction between absence and extendability.
+In that example, the four valid full-length detectors are $010$, $011$, $110$ and $111$. Reading their windows gives the distinction between absence and extendability shown in [Table 4.4](#table-4-4).
+
+###### Table 4.4 — Absent patterns and extendable detector patterns {#table-4-4}
 
 | Window | All absent patterns | Patterns occurring in valid full-length detectors |
 |---|---|---|
@@ -428,7 +437,7 @@ In that example, the four valid full-length detectors are $010$, $011$, $110$ an
 
 The first-window pattern 10 is absent but not extendable. The target object $100$ would be recognized by the complete absent-chunk classifier, yet neither of its windows belongs to the corresponding extendable-pattern set. The exhaustive full-length classifier therefore does not recognize it.
 
-This is precisely the structural limitation established in §3.4. Compilation must preserve it rather than silently replace the required language with another one.
+This is precisely the structural limitation established in [§3.4](03-representation.md#sec-3-4). Compilation must preserve it rather than silently replace the required language with another one.
 
 The extendable-pattern sets describe the information needed for exhaustive recognition. They can be computed from compatible detector paths without materializing every complete path. A pattern must have both a compatible valid prefix and a compatible valid suffix to occur in a complete valid detector.
 
@@ -438,7 +447,9 @@ Theorem 4.6 subsequently constructs a classifier using weighted failure links. I
 
 ### Scope of the complexity results
 
-For nonempty training samples, write $n$ for the number of observations and $|\Sigma|$ for alphabet size. The following bounds summarize the relevant results of Elberfeld and Textor (2011). The paper uses the cardinality of the distinct training set in its bounds; using the observation count $n$ gives a possibly looser upper bound.
+For nonempty training samples, write $n$ for the number of observations and $|\Sigma|$ for alphabet size. The bounds in [Table 4.5](#table-4-5) summarize the relevant results of Elberfeld and Textor (2011). The paper uses the cardinality of the distinct training set in its bounds; using the observation count $n$ gives a possibly looser upper bound.
+
+###### Table 4.5 — Training complexity of alternative constructions {#table-4-5}
 
 | Construction | Output | Training time |
 |---|---|---|
@@ -457,9 +468,9 @@ The difference can be expressed as two distinct computational interfaces. A dete
 
 Both procedures may receive strings of the same length, but the strings play different roles. In the first case the input belongs to detector space; in the second case it belongs to object space.
 
-In the complete-exposure example of §3.4, $100$ is neither a valid full-length detector nor a recognized target. By contrast, $010$ is a valid detector identity and is also recognized when interpreted as an encountered object. These outcomes follow from different predicates and should not be conflated.
+In the complete-exposure example of [§3.4](03-representation.md#sec-3-4), $100$ is neither a valid full-length detector nor a recognized target. By contrast, $010$ is a valid detector identity and is also recognized when interpreted as an encountered object. These outcomes follow from different predicates and should not be conflated.
 
-The training bounds in the table concern the construction of the specified representations or classifiers. They are not bounds on producing an arbitrarily large explicit repertoire, which would also require writing its entries.
+The training bounds in [Table 4.5](#table-4-5) concern the construction of the specified representations or classifiers. They are not bounds on producing an arbitrarily large explicit repertoire, which would also require writing its entries.
 
 Elberfeld and Textor (2011, Corollary 4.4, p. 540) also establish efficient counting of valid contiguous detectors through the compressed graph. Exact counts can be exponentially large in string length, so the arithmetic-operation bound should not be interpreted directly as a bit-complexity bound.
 
@@ -469,13 +480,15 @@ These are established algorithmic results for particular symbolic string languag
 
 ### Match the required output
 
+###### Figure 4.1 — Alternative construction routes {#f05}
+
 ![Three construction routes with different possible output contracts](/ComplementDetection/figures/F05-construction.svg)
 
-*Figure F05. Conceptual comparison of rejection, explicit synthesis and implicit compilation. All can produce a deployed recognition policy, but the common endpoint does not imply identical decisions or operational states. Compare explicit construction routes at matched repertoire distributions, and exhaustive classifiers at matched recognition predicates and decision policies.*
+*Conceptual comparison of rejection, explicit synthesis and implicit compilation. All can produce a deployed recognition policy, but the common endpoint does not imply identical decisions or operational states. Compare explicit construction routes at matched repertoire distributions, and exhaustive classifiers at matched recognition predicates and decision policies.*
 
-Figure F05 shows three ways of using the same education information. The upper route discovers surviving candidates by generating and testing them. The middle route uses available structure to construct valid candidates. The lower route constructs a representation of the required recognition decision without necessarily producing individual detector entries.
+[Figure 4.1](#f05) shows three ways of using the same education information. The upper route discovers surviving candidates by generating and testing them. The middle route uses available structure to construct valid candidates. The lower route constructs a representation of the required recognition decision without necessarily producing individual detector entries.
 
-The routes converge on a deployed decision policy in the diagram because each is a possible preparation mechanism. This does not mean that they necessarily produce the same intermediate state, recognition predicate or operational behavior.
+The routes converge on a deployed decision policy in [Figure 4.1](#f05) because each is a possible preparation mechanism. This does not mean that they necessarily produce the same intermediate state, recognition predicate or operational behavior.
 
 The first two routes can be compared by requiring the same repertoire distribution. The third is especially relevant when the actual requirement is an exhaustive recognition predicate rather than an explicit collection of detectors.
 
@@ -499,7 +512,7 @@ The practical choice may also be a hybrid. A system could retain explicit recogn
 
 Such an arrangement is an engineering possibility, not an established comparative advantage. Its suitability depends on the actual deployment contract, the cost of preparing and maintaining its components, and the recognition decisions they provide.
 
-Appendix C, §§C.3.1–C.3.2, examines the construction and compilation results in their original scientific context, including complexity assumptions, distinct output contracts and a source-caption inconsistency.
+[Appendix C, §C.3](appendix-c-scientific-evidence.md#sec-c-3), examines the construction and compilation results in their original scientific context, including complexity assumptions, distinct output contracts and a source-caption inconsistency.
 
 ## 4.4 Opaque access: a rationale for selection
 
@@ -525,7 +538,7 @@ Think of the oracle as a black-box validation interface. A system can submit a c
 
 The candidate pool belongs to detector space $D$, not object space $X$. The oracle answers a question about the validity of an individual recognizer; it supplies no information about the size, shape or usefulness of that recognizer's support.
 
-The quantities $N$ and $k$ describe the pool for analysis. The search procedure need not know $k$. In the computational control of §8.4, it receives the candidate count but not the valid count or the identities of the valid candidates.
+The quantities $N$ and $k$ describe the pool for analysis. The search procedure need not know $k$. In the computational control of [§8.4](08-model-system.md#sec-8-4), it receives the candidate count but not the valid count or the identities of the valid candidates.
 
 The uniform-subset assumption makes untested candidate identities exchangeable: exchanging their labels does not change the conditional probability law. After a failed test, we have learned something about the tested candidate and the remaining valid fraction, but have obtained no reason to prefer one particular untested identity over another.
 
@@ -567,7 +580,7 @@ Randomized enumeration without replacement attains the bound for every fixed val
 
 The first valid candidate returned by random enumeration is uniform among the valid candidates, conditional on success.
 
-These conclusions concern the discovery of one verified valid identity. They do not depend on the recognition behavior of that identity. Appendix A, §A.5, develops the average-case and worst-case arguments and the corresponding expected query count in more detail.
+These conclusions concern the discovery of one verified valid identity. They do not depend on the recognition behavior of that identity. [Appendix A, §A.5](appendix-a-mathematical-foundations.md#sec-a-5), develops the average-case and worst-case arguments and the corresponding expected query count in more detail.
 
 ### Expected first-success cost
 
@@ -613,7 +626,9 @@ For an illustrative model, let $N=6$, $k=2$ and $b=3$.
 
 Imagine six candidate IDs, labeled A through F, of which two are valid. These labels carry no useful information about validity. Under the uniform-subset model, any pair of IDs could be the valid pair.
 
-The following table tracks the remaining candidate pool along a path on which every distinct test so far has failed. The valid count is shown for explanation; the search procedure need not know it.
+[Table 4.6](#table-4-6) tracks the remaining candidate pool along a path on which every distinct test so far has failed. The valid count is shown for explanation; the search procedure need not know it.
+
+###### Table 4.6 — Remaining candidates during opaque search {#table-4-6}
 
 | Distinct failures so far | Untested candidates | Valid candidates remaining | Probability that the next distinct test succeeds |
 |---:|---:|---:|---:|
@@ -639,7 +654,9 @@ $$
 =\frac{19}{27}.
 $$
 
-The comparison is therefore:
+The resulting comparison is given in [Table 4.7](#table-4-7).
+
+###### Table 4.7 — Exact comparison of opaque search policies {#table-4-7}
 
 | Search policy | Probability of success within three attempts | Expected attempts to first success without a budget |
 |---|---:|---:|
@@ -654,7 +671,7 @@ Caching previous deterministic validity results can reduce repeated oracle tests
 
 If the assumption of at least one valid candidate is withdrawn, $k=0$ becomes possible. No method can then return a valid candidate. When the valid count is unknown, exhaustive testing can certify that the pool is empty of valid candidates in this opaque finite model, but an unsuccessful search that leaves candidates untested cannot generally provide that certificate.
 
-Section 8.4 describes the corresponding computational control, including the distinction between verified success, certified exhaustion and unsuccessful budget termination.
+[§8.4](08-model-system.md#sec-8-4) describes the corresponding computational control, including the distinction between verified success, certified exhaustion and unsuccessful budget termination.
 
 ### What the result establishes
 
@@ -672,6 +689,8 @@ D'haeseleer et al. (1996, §2.2) identify the broad applicability of generate-an
 
 The construction choice depends on what the system can access and what it must produce.
 
+###### Table 4.8 — Construction requirements and alternatives to rejection {#table-4-8}
+
 | Requirement or access condition | Relevant alternative to rejection |
 |---|---|
 | Accessible symbolic validity constraints | Direct construction or counting |
@@ -684,7 +703,7 @@ These are alternative mechanisms to assess, not universal rankings.
 
 A useful way to choose among these routes is to begin with the required output. If the requirement is one verified valid candidate, the opaque-search result addresses that objective directly. If the requirement is a collection drawn from a specified distribution, conditional sampling becomes relevant. If the requirement is broad target recognition under a storage budget, the supports of the constructed detectors must also enter the analysis.
 
-If only recognition decisions are required, an explicit detector repertoire may not be necessary at all. The direct and compiled alternatives of §4.3, including hybrid arrangements, remain relevant.
+If only recognition decisions are required, an explicit detector repertoire may not be necessary at all. The direct and compiled alternatives of [§4.3](#sec-4-3), including hybrid arrangements, remain relevant.
 
 These objectives are not interchangeable. A search policy that minimizes the number of queries needed to find the first valid candidate need not minimize the cost of constructing a useful collection of recognizers.
 
@@ -698,6 +717,6 @@ Establishing such an advantage requires evidence about the particular applicatio
 
 The construction problem ends with a description of which recognizers have been obtained, how they were obtained and what resources that required. It does not yet tell us what those recognizers will accomplish during encounters.
 
-Chapter 5 therefore returns from candidate space to object space. We will examine the supports of retained detectors, determine which targets they can recognize, and investigate how incomplete exposure and finite recognition resources affect that behavior. Chapter 6 then considers whether the complete construction and deployment arrangement is economical over its lifetime.
+[Chapter 5](05-coverage-learning.md) therefore returns from candidate space to object space. We will examine the supports of retained detectors, determine which targets they can recognize, and investigate how incomplete exposure and finite recognition resources affect that behavior. [Chapter 6](06-architecture-economics.md) then considers whether the complete construction and deployment arrangement is economical over its lifetime.
 
 

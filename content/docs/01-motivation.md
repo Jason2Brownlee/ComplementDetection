@@ -86,9 +86,11 @@ Thymic selection and subsequent immune response are consequently different proce
 
 Nor is nonself synonymous with harmful, or self with harmless. The immune system can respond to molecular features associated with the body's own altered cells, and immune responses themselves can cause tissue damage. The biological problem is richer than binary classification into safe and dangerous objects.
 
+###### Figure 1.1 — Thymic selection and peripheral response {#f13}
+
 ![Conceptual biological schematic showing diverse T-cell receptors, structured self-antigen exposure, alternative thymic selection outcomes and context-dependent peripheral responses](/ComplementDetection/figures/F13-thymic-selection.svg)
 
-*Figure F13. Conceptual biological schematic based on Klein et al. (2014, Fig. 1, Box 1 and Conclusions) and Chi et al. (2024, section on extrinsic signals). Positive selection supports maturation but does not by itself guarantee survival through further tolerance selection. The branches summarize possible developmental outcomes, not mutually exclusive affinity intervals, numerical probabilities or a complete anatomical pathway. Later recognition and regulation are distinct from thymic education.*
+*Conceptual biological schematic based on Klein et al. (2014, Fig. 1, Box 1 and Conclusions) and Chi et al. (2024, section on extrinsic signals). Positive selection supports maturation but does not by itself guarantee survival through further tolerance selection. The branches summarize possible developmental outcomes, not mutually exclusive affinity intervals, numerical probabilities or a complete anatomical pathway. Later recognition and regulation are distinct from thymic education.*
 
 ### Experimental evidence for negative selection
 
@@ -100,7 +102,9 @@ They used the monoclonal antibody KJ23a to identify T cells carrying the recepto
 
 The important experimental advantage was that the researchers could identify cells carrying this receptor segment independently of whether the cells produced a functional response to the antigen. This allowed comparisons between immature thymocytes, mature thymocytes and peripheral T cells.
 
-In the representative comparison in Kappler et al. (1987, Fig. 6, p. 277), the percentages of total thymocytes in the KJ23a-positive staining populations were as follows.
+In the representative comparison in Kappler et al. (1987, Fig. 6, p. 277), the percentages of total thymocytes in the KJ23a-positive staining populations are summarized in [Table 1.1](#table-1-1).
+
+###### Table 1.1 — Thymocyte staining populations {#table-1-1}
 
 | Population | SJL mice | I-E-expressing C57BR mice |
 |---|---:|---:|
@@ -125,7 +129,9 @@ Suppose, for example, that we have a collection of trusted software execution tr
 
 This is a proposed computational mechanism, not a claim that software execution traces and biological antigens have equivalent structures.
 
-The following mapping identifies what the abstraction retains and what it deliberately leaves out.
+[Table 1.2](#table-1-2) identifies what the abstraction retains and what it deliberately leaves out.
+
+###### Table 1.2 — Mapping biological mechanisms to computational abstractions {#table-1-2}
 
 | Biological counterpart | Computational abstraction | Important limitation |
 |---|---|---|
@@ -138,17 +144,19 @@ The following mapping identifies what the abstraction retains and what it delibe
 
 In the strict computational model, a candidate survives education if it matches none of the observed known-class examples. A match here means a response that violates the specified tolerance criterion, not merely any molecular binding.
 
-A candidate may recognize several different objects. This makes it possible for a detector that was never explicitly trained on a particular target object to recognize that object. It also creates the possibility of inappropriate recognition of unseen known objects and incomplete recognition of targets. Chapter 5 examines these consequences.
+A candidate may recognize several different objects. This makes it possible for a detector that was never explicitly trained on a particular target object to recognize that object. It also creates the possibility of inappropriate recognition of unseen known objects and incomplete recognition of targets. [Chapter 5](05-coverage-learning.md) examines these consequences.
 
 The computational target is the mathematical complement of a specified known class. Membership in that complement is not itself a statement about biological danger, operational harm or the action a system should take.
 
+###### Figure 1.2 — Negative detector education {#f01}
+
 ![Candidate generation, education-sample testing, rejection and deployment](/ComplementDetection/figures/F01-education.svg)
 
-*Figure F01. Conceptual abstraction of strict negative detector education. Candidates matching any education example are rejected. Survivors are retained for subsequent encounters. Passing education establishes sample tolerance only. This is not a biological pathway diagram.*
+*Conceptual abstraction of strict negative detector education. Candidates matching any education example are rejected. Survivors are retained for subsequent encounters. Passing education establishes sample tolerance only. This is not a biological pathway diagram.*
 
 The appeal of this construction method is that individual candidates can potentially be evaluated through their behavior rather than through a complete analytical understanding of their recognition properties. Whether that makes construction easier, and whether the surviving repertoire is useful, remain engineering questions.
 
-Appendix C, §§C.1.1–C.1.3, examines the experimental controls, biological mechanisms, source locators and limitations supporting this abstraction.
+[Appendix C, §C.1](appendix-c-scientific-evidence.md#sec-c-1), examines the experimental controls, biological mechanisms, source locators and limitations supporting this abstraction.
 
 ## 1.3 Three questions, not one
 
@@ -170,4 +178,4 @@ The computational question is whether we can exploit some of these properties un
 
 In particular, the ability to generate recognizers is not the same as the ability to generate useful recognizers. Tolerance to observed examples is not necessarily tolerance to the true known class. Recognition of an object is not necessarily sufficient evidence for a final decision.
 
-Chapter 2 develops a small recognition world in which these distinctions can be seen directly. That world will recur throughout the book, allowing us to examine representation, construction, coverage and deployment separately before considering how they interact.
+[Chapter 2](02-formal-problem.md) develops a small recognition world in which these distinctions can be seen directly. That world will recur throughout the book, allowing us to examine representation, construction, coverage and deployment separately before considering how they interact.

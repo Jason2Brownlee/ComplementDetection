@@ -89,11 +89,13 @@ $$
 
 A detector in this example examines either the first two bits or the last two bits of an object and tests whether those bits equal a specified pattern.
 
-The detector is identified by a pair $(i,u)$, where $i$ is the starting position of the window, numbered from one, and $u$ is the required two-bit pattern. There are two possible positions and four possible patterns per position, giving eight distinct candidate detectors. Chapter 3 develops this position-specific detector language formally.
+The detector is identified by a pair $(i,u)$, where $i$ is the starting position of the window, numbered from one, and $u$ is the required two-bit pattern. There are two possible positions and four possible patterns per position, giving eight distinct candidate detectors. [Chapter 3](03-representation.md) develops this position-specific detector language formally.
 
 Observation access is already relevant. A detector examining the first two bits sees the same observation, $00$, for objects $000$ and $001$. It cannot distinguish those complete objects by itself.
 
-Consider three candidates.
+Consider the three candidates in [Table 2.1](#table-2-1).
+
+###### Table 2.1 — Candidate supports and education outcomes {#table-2-1}
 
 | Candidate | Matching objects | Education result |
 |---|---|---|
@@ -101,19 +103,21 @@ Consider three candidates.
 | $(1,11)$ | $110,111$ | Retain: no observed match |
 | $(2,10)$ | $010,110$ | Retain: no observed match |
 
-The labels a and b in Fig. F14 identify the last two candidates, respectively.
+The labels a and b in [Figure 2.1](#f14) identify the last two candidates, respectively.
 
 Notice that rejecting the first candidate does not reject either of its matched objects from the universe. It removes a recognition mechanism because that mechanism responds to an education example.
 
 The two retained detectors have overlapping supports. Both recognize $110$, but each also recognizes a different additional object.
 
+###### Figure 2.1 — The finite recognition map {#f14}
+
 ![Recognition maps showing the same education observations and retained detector supports under complete and incomplete exposure, with a separate panel showing rejected and retained candidates](/ComplementDetection/figures/F14-recognition-map.svg)
 
-*Figure F14. Exact finite recognition map for the three-bit example of §3.2. Panel A shows the information available from the education observations and the declared matching language. Panels B and C reveal alternative true classes for evaluation; these labels are not additional information supplied to the learner. Panel D shows detector space, with rows identifying window positions and columns identifying candidate patterns. The retained detectors a and b have the same supports in both cases. Dashed tags identify support memberships, including overlap at $110$. The object-space rows encode the first bit and columns encode the remaining two bits. This indexing layout implies neither a distance metric nor probability proportional to area.*
+*Exact finite recognition map for the three-bit example of [§3.2](03-representation.md#sec-3-2). Panel A shows the information available from the education observations and the declared matching language. Panels B and C reveal alternative true classes for evaluation; these labels are not additional information supplied to the learner. Panel D shows detector space, with rows identifying window positions and columns identifying candidate patterns. The retained detectors a and b have the same supports in both cases. Dashed tags identify support memberships, including overlap at $110$. The object-space rows encode the first bit and columns encode the remaining two bits. This indexing layout implies neither a distance metric nor probability proportional to area.*
 
-In Panel B, suppose that the true known class consists of exactly the three observed objects. The two retained detectors match three of the five target objects, with no matches to known objects. Under uniform target encounters, this corresponds to target coverage of $3/5$.
+In Panel B of [Figure 2.1](#f14), suppose that the true known class consists of exactly the three observed objects. The two retained detectors match three of the five target objects, with no matches to known objects. Under uniform target encounters, this corresponds to target coverage of $3/5$.
 
-The targets $001$ and $100$ cannot be recognized by any detector satisfying the strict tolerance criterion in this language. This is a limitation of the available recognition mechanisms, not a shortage of candidate proposals. Chapter 5 calls these structural holes.
+The targets $001$ and $100$ cannot be recognized by any detector satisfying the strict tolerance criterion in this language. This is a limitation of the available recognition mechanisms, not a shortage of candidate proposals. [Chapter 5](05-coverage-learning.md) calls these structural holes.
 
 Panel C changes only the true known class: $010$ is now also a known object, but it has not been observed during education.
 
@@ -147,11 +151,11 @@ $$
 V\subseteq V_n.
 $$
 
-The reverse inclusion need not hold. In Panel C of Fig. F14, both a and b belong to $V_n$, but only a belongs to $V$.
+The reverse inclusion need not hold. In Panel C of [Figure 2.1](#f14), both a and b belong to $V_n$, but only a belongs to $V$.
 
 A passed education test is therefore evidence of sample tolerance, not a certificate of true tolerance.
 
-A candidate proposal law $P_D$ specifies how candidate detectors are generated. It is distinct from the available language $D$: some detectors in the language may have zero proposal probability. Chapter 4 examines the implications of this distinction for construction.
+A candidate proposal law $P_D$ specifies how candidate detectors are generated. It is distinct from the available language $D$: some detectors in the language may have zero proposal probability. [Chapter 4](04-construction.md) examines the implications of this distinction for construction.
 
 ### From individual detectors to a repertoire
 
@@ -183,18 +187,18 @@ The object $110$ is recognized by both detectors, but it occurs only once in the
 
 An empty repertoire has $h_R(x)=0$ everywhere. Repeated copies of a detector do not enlarge the recognized region, although they may affect storage, deployment, search order and operational availability.
 
-Under restricted deployment, the operational system may not have access to every detector or its required observation for every encounter. Chapter 6 examines how such restrictions affect recognition and decision costs.
+Under restricted deployment, the operational system may not have access to every detector or its required observation for every encounter. [Chapter 6](06-architecture-economics.md) examines how such restrictions affect recognition and decision costs.
 
-The expression $h_R(x)$ describes raw recognition, not necessarily a final classification. A policy may convert a match into a target prediction, request more information or leave a nonmatch unresolved. Section 2.3 separates these decisions from recognition itself.
+The expression $h_R(x)$ describes raw recognition, not necessarily a final classification. A policy may convert a match into a target prediction, request more information or leave a nonmatch unresolved. [§2.3](#sec-2-3) separates these decisions from recognition itself.
 
-This small world provides a recurring example. Chapter 3 uses it to compare explicit representations, Chapter 4 examines alternative construction mechanisms, Chapter 5 explains incomplete coverage, and §7.4 shows how favorable representation counts can coexist with construction effort and finite-repertoire uncertainty.
+This small world provides a recurring example. [Chapter 3](03-representation.md) uses it to compare explicit representations, [Chapter 4](04-construction.md) examines alternative construction mechanisms, [Chapter 5](05-coverage-learning.md) explains incomplete coverage, and [§7.4](07-conditions.md#sec-7-4) shows how favorable representation counts can coexist with construction effort and finite-repertoire uncertainty.
 
 
 ## 2.2 Information and access
 
 The information available to a recognition system determines which distinctions it can learn and which construction routes are feasible.
 
-Panels B and C of Fig. F14 illustrate two environments that are compatible with the same education observations. The learner can determine which candidates pass education, but cannot determine their true validity from those observations alone. Additional information might resolve this ambiguity, although obtaining that information can have a cost.
+Panels B and C of [Figure 2.1](#f14) illustrate two environments that are compatible with the same education observations. The learner can determine which candidates pass education, but cannot determine their true validity from those observations alone. Additional information might resolve this ambiguity, although obtaining that information can have a cost.
 
 In computer science, an oracle is an abstract interface that answers a specified question. Defining an oracle does not imply that an efficient implementation of that interface exists. Different oracle interfaces can expose fundamentally different information.
 
@@ -216,7 +220,9 @@ $$
 X=\{00,01,10,11\}.
 $$
 
-Two possible environments have different true known classes but provide the same education sample.
+[Table 2.2](#table-2-2) describes two possible environments with different true known classes but the same education sample.
+
+###### Table 2.2 — Indistinguishable education environments {#table-2-2}
 
 | Property | World A | World B |
 |---|---|---|
@@ -250,11 +256,15 @@ A fair comparison supplies methods with the same permissible information, includ
 
 ## 2.3 Separate comparison axes
 
+###### Figure 2.2 — Five axes of recognition-system comparison {#f02}
+
 ![Separate axes for information, representation, construction, deployment and decisions](/ComplementDetection/figures/F02-axes.svg)
 
-*Figure F02. Five analytically distinct comparison axes. Isolate an axis when testing a specific explanation; compare complete configurations when assessing system-level preference.*
+*Five analytically distinct comparison axes. Isolate an axis when testing a specific explanation; compare complete configurations when assessing system-level preference.*
 
-When comparing recognition systems, it is tempting to give each system a single name and attribute all its behavior to the named algorithm. A more useful approach is to ask five separate questions.
+When comparing recognition systems, it is tempting to give each system a single name and attribute all its behavior to the named algorithm. A more useful approach is to distinguish the five axes in [Figure 2.2](#f02) and ask the corresponding questions in [Table 2.3](#table-2-3).
+
+###### Table 2.3 — Questions for comparing recognition systems {#table-2-3}
 
 | Axis | Question to ask |
 |---|---|
@@ -290,7 +300,7 @@ An alert-only system may issue a target alert when a detector matches but leave 
 
 A nonmatch is not intrinsically evidence of known-class membership. A match is not intrinsically a correct target prediction.
 
-Return to Fig. F14. The object $001$ is a target in both truth panels, but neither retained detector recognizes it. A binary any-match classifier therefore assigns it label zero and makes an error. An alert-only system can instead leave it unresolved, but still has not recognized the target.
+Return to [Figure 2.1](#f14). The object $001$ is a target in both truth panels, but neither retained detector recognizes it. A binary any-match classifier therefore assigns it label zero and makes an error. An alert-only system can instead leave it unresolved, but still has not recognized the target.
 
 In Panel C, the object $010$ is a known-class object matched by detector b. A policy that converts every match into a final target prediction produces a false positive. A policy that treats the match as a request for further inspection need not make that final classification immediately.
 
@@ -328,7 +338,7 @@ For binary classification, $TPR=1-FNR$. When abstention is permitted, these two 
 
 The probabilities also average over decision randomness when applicable. A class-conditional rate is undefined when the corresponding class is empty.
 
-The subscripts on the probability expressions identify their denominators. The false-positive rate concerns known-class encounters, whereas the false-negative and true-positive rates concern target encounters. In Fig. F14, the target denominator changes from five objects in Panel B to four in Panel C because the evaluator's true class changes, not because a detector has been added or removed.
+The subscripts on the probability expressions identify their denominators. The false-positive rate concerns known-class encounters, whereas the false-negative and true-positive rates concern target encounters. In [Figure 2.1](#f14), the target denominator changes from five objects in Panel B to four in Panel C because the evaluator's true class changes, not because a detector has been added or removed.
 
 Under uniform encounters and binary any-match decisions, Panel B has $TPR=3/5$ and $FPR=0$. Panel C has $TPR=2/4$ and $FPR=1/4$. These are exact conditional rates for the specified worlds, not estimates obtained from the education observations.
 
@@ -338,7 +348,7 @@ Recognition coverage is the proportion or encounter probability of a specified c
 
 This correspondence does not require every nonmatch to receive a known-class prediction: a nonmatch may instead produce abstention. In general, recognition coverage and final decision rates must be reported separately when their underlying events differ.
 
-Equal recognition coverage does not necessarily imply equal false-positive rates, decisions, losses or costs. Chapter 6 develops the lifecycle comparison.
+Equal recognition coverage does not necessarily imply equal false-positive rates, decisions, losses or costs. [Chapter 6](06-architecture-economics.md) develops the lifecycle comparison.
 
 ## 2.4 A matched-state identity
 
@@ -370,7 +380,7 @@ For randomized construction, equality in distribution of the complete deployed s
 
 Construction costs are not included in this identity. Nor does it establish equality of renewal costs if the systems subsequently invoke different construction procedures.
 
-This is a conditional identity, not a claim that all negative-selection and direct-recognition systems are equivalent. Chapters 3 and 4 examine particular representation and construction equivalences drawing on Esponda et al. (2004), D'haeseleer et al. (1996), and Elberfeld and Textor (2011).
+This is a conditional identity, not a claim that all negative-selection and direct-recognition systems are equivalent. [Chapter 3](03-representation.md) and [Chapter 4](04-construction.md) examine particular representation and construction equivalences drawing on Esponda et al. (2004), D'haeseleer et al. (1996), and Elberfeld and Textor (2011).
 
 A comparison can therefore have several different strengths:
 
@@ -426,9 +436,9 @@ First, access to normal examples alone motivates one-class learning generally, r
 
 Second, a fair comparison must match information and decision requirements while identifying differences in representation, including the kernel or other structural prior.
 
-Third, learning a region that contains most normal probability mass does not establish its coverage of the target class. The indistinguishability example in §2.2 applies to both approaches.
+Third, learning a region that contains most normal probability mass does not establish its coverage of the target class. The indistinguishability example in [§2.2](#sec-2-2) applies to both approaches.
 
-The method of Schölkopf et al. (1999) establishes a substantive direct alternative, not a universal performance ranking. For the finite model in Chapter 8, exact direct constraint checks provide the primary matched-language comparator. A kernel-based model is relevant only when its additional representational flexibility addresses a specified comparison question.
+The method of Schölkopf et al. (1999) establishes a substantive direct alternative, not a universal performance ranking. For the finite model in [Chapter 8](08-model-system.md), exact direct constraint checks provide the primary matched-language comparator. A kernel-based model is relevant only when its additional representational flexibility addresses a specified comparison question.
 
-Appendix C, §C.5.2, identifies the statistical results and assumptions in the original technical report, including the limits of interpreting probability-coverage guarantees as operational recognition performance.
+[Appendix C, §C.5.2](appendix-c-scientific-evidence.md#sec-c-5-2), identifies the statistical results and assumptions in the original technical report, including the limits of interpreting probability-coverage guarantees as operational recognition performance.
 
