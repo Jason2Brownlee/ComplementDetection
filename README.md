@@ -6,6 +6,8 @@ A book by Jason Brownlee.
 
 Complement Detection explores how computational recognition systems can be constructed by learning what is known and selecting recognizers that respond outside that knowledge. Inspired by biological negative selection, the book develops the mathematical foundations, computational mechanisms, limitations, and potential engineering applications of this approach.
 
+> This book develops a unified mathematical and conceptual foundation for complement detection and negative detector education. It synthesizes, extends and critically examines established results concerning recognition, representation, construction, learning and distributed deployment. The resulting framework provides a principled basis for assessing candidate applications, identifying promising engineering opportunities and formulating questions for further research, supported by reproducible computational model systems.
+
 This repository contains the book manuscript, scientific figures, accompanying Python reference implementations, and experimental results.
 
 ## Repository contents
