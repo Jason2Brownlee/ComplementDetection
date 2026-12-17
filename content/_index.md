@@ -25,7 +25,7 @@ The complete book is freely available to read online or download for offline rea
 
 The book will also be available through Amazon:
 
-- **Kindle edition** — Coming soon.
+- **[Kindle edition](https://link.amazon/B0cOJp0NM)**
 - **Paperback edition** — Coming soon.
 
 ## Code and companion materials
