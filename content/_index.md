@@ -26,7 +26,7 @@ The complete book is freely available to read online or download for offline rea
 The book will also be available through Amazon:
 
 - **[Kindle edition](https://link.amazon/B0cOJp0NM)**
-- **Paperback edition** — Coming soon.
+- **[Paperback edition](https://link.amazon/B0anifi9z)**
 
 Also see on [Zenodo](https://zenodo.org/records/25315166), and [GoogleBooks](https://books.google.com/books/about?id=sItAEgAAQBAJ&redir_esc=y).
 
