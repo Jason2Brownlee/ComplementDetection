@@ -28,6 +28,8 @@ The book will also be available through Amazon:
 - **[Kindle edition](https://link.amazon/B0cOJp0NM)**
 - **Paperback edition** — Coming soon.
 
+Also see on [Zenodo](https://zenodo.org/records/25315166).
+
 ## Code and companion materials
 
 The accompanying source code, computational models, experimental results, and figures are available in the [GitHub repository](https://github.com/Jason2Brownlee/ComplementDetection).
