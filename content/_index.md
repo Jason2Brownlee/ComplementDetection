@@ -40,20 +40,23 @@ Follow a detector from education to its first encounter. Try seven guided scenar
 
 {{< chapter-toc >}}
 
-## Cite this book
+## Citing this book
 
-Brownlee, J. (2026). *Complement Detection: Foundations and Model Systems*. https://jasonbrownlee.me/ComplementDetection/
+If you use this book, its mathematical framework, or its accompanying computational models in your research, please cite:
+
+Brownlee, J. (2026). *Complement Detection: Foundations and Model Systems*. Monograph. https://doi.org/10.5281/zenodo.25315166
 
 ### BibTeX
 
 ```bibtex
-@misc{brownlee2026complement,
-  author       = {Brownlee, Jason},
-  title        = {{Complement Detection: Foundations and Model Systems}},
-  year         = {2026},
-  month        = dec,
-  howpublished = {Monograph},
-  url          = {https://jasonbrownlee.me/ComplementDetection/}
+@book{brownlee2026complement,
+  author    = {Brownlee, Jason},
+  title     = {{Complement Detection: Foundations and Model Systems}},
+  year      = {2026},
+  month     = dec,
+  publisher = {Self-published},
+  doi       = {10.5281/zenodo.25315166},
+  url       = {https://jasonbrownlee.me/ComplementDetection/}
 }
 ```
 
