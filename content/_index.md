@@ -28,7 +28,7 @@ The book will also be available through Amazon:
 - **[Kindle edition](https://link.amazon/B0cOJp0NM)**
 - **Paperback edition** — Coming soon.
 
-Also see on [Zenodo](https://zenodo.org/records/25315166).
+Also see on [Zenodo](https://zenodo.org/records/25315166), and [GoogleBooks](https://books.google.com/books/about?id=sItAEgAAQBAJ&redir_esc=y).
 
 ## Code and companion materials
 
