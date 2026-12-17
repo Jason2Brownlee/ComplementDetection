@@ -14,11 +14,23 @@ theme = 'hugo-book'
   [caches.images]
     dir = ':cacheDir/images'
 
-[menu]
-  [[menu.before]]
-    name = "Home"
-    url = "/docs"
-    weight = 10
+[[menu.before]]
+  name = "Home"
+  url = "/docs"
+  weight = 10
+[[menu.before]]
+  name = "Lab"
+  url = "/lab"
+  weight = 10
+
+# [[menu.after]]
+#   name = "Get on Kindle"
+#   url = "..."
+#   weight = 1
+# [[menu.after]]
+#   name = "Get the Paperback"
+#   url = "..."
+#   weight = 2
 
 [params]
   BookPortableLinks = true
