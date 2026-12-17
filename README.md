@@ -11,6 +11,7 @@ This repository contains the book manuscript, scientific figures, accompanying P
 ## Repository contents
 
 - [Book manuscript](content/docs/) — introduction, chapters, appendices, glossary, and bibliography.
+- [Interactive laboratory](lab/README.md) — seven guided scenarios, Free play, and deterministic checks. [Open the lab online](https://jasonbrownlee.me/ComplementDetection/lab/).
 - [Computational models](models/README.md) — Python implementations, exact tests, experimental methods, and reproducibility instructions.
 - [Experimental results](models/runs/R-T10-01/) — original recorded results, configuration, raw trial data, and execution metadata.
 - [Figures](static/figures/) — scientific illustrations and computational result plots used in the book.

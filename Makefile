@@ -6,10 +6,10 @@ PYTHON ?= python3
 SNAPSHOT_FILES = README.md .gitignore hugo.toml PROJECT-INSTRUCTIONS.txt \
 				 EDITION2-PROJECT-INSTRUCTIONS.txt Makefile \
                  content/_index.md content/docs workflow models static/figures \
-                 scripts templates \
+                 scripts templates static/lab lab
 
 
-.PHONY: zip server verify run figures
+.PHONY: zip server verify run figures lab-test
 
 # Create project snapshot for ChatGPT.
 zip:
@@ -28,6 +28,10 @@ zip:
 
 server:
 	@hugo server -D --disableFastRender --gc -p 8888
+
+# Independent JavaScript companion checks.
+lab-test:
+	node --test lab/verify.cjs
 
 # Repeatable deterministic verification.
 # Does not execute stochastic experiments.

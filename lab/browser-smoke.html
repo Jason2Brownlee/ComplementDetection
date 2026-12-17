@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratory browser checks</title>
+<style>
+body { background:#101c2c; color:#eff6ff; font:16px/1.5 system-ui }
+iframe { width:100%; height:950px; border:none }
+pre { white-space:pre-wrap }
+</style>
+<h1>Laboratory browser checks</h1>
+<p>Serve the project root over HTTP. This test runs against a fresh copy of the lab below.</p>
+<pre id="results">Loading…</pre>
+<iframe title="Laboratory under test" id="app"></iframe>
+<script>
+const result = document.getElementById('results');
+const app = document.getElementById('app');
+const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+function assert(ok, label) {
+  if (!ok) throw new Error(label);
+  result.textContent += 'PASS · ' + label + '\n';
+}
+app.onload = async () => {
+  result.textContent = '';
+  try {
+    const doc = app.contentDocument;
+    const el = id => doc.getElementById(id);
+    const click = id => el(id).click();
+    const update = (id, value) => {
+      el(id).value = value;
+      for (const type of ['input','change']) el(id).dispatchEvent(new Event(type, {bubbles:true}));
+    };
+    const jump = index => el('scenarios').querySelectorAll('button')[index].click();
+    const text = id => el(id).textContent;
+    if (el('play').title === 'Pause') click('play');
+    assert(text('title') === 'The impossible antigen','Deep link');
+    click('reset');
+    assert(text('exact-mini').startsWith('20 '),'Initial structural hole');
+    click('inject');
+    click('step');
+    assert(text('inspection').includes('Structural hole'),'Object explanation');
+    click('guide-tab');
+    doc.querySelector('[data-radius="9"]').click();
+    click('inject');
+    click('step');
+    assert(text('inspection').includes('Alerted'),'Reconstruct and recognize 270°');
+    jump(0);
+    click('inject');
+    click('step');
+    assert(text('inspection').includes('Alerted'),'Guided local recognition');
+    click('layers');
+    click('ranges');
+    click('layers');
+    assert(el('ranges').checked,'Encounter layer');
+    jump(2);
+    click('inject');
+    click('step');
+    assert(text('events-mini').includes('1 self alert'),'Withheld self');
+    jump(3);
+    update('main-radius',120);
+    assert(text('lesson-stat').includes('∞'),'Zero survival');
+    jump(4);
+    click('inject');
+    click('step');
+    assert(text('inspection').includes('Out of range'),'Waiting for local contact');
+    click('guide-tab');
+    update('main-global','true');
+    click('step');
+    click('inspect-tab');
+    assert(text('inspection').includes('Alerted'),'Global access');
+    jump(5);
+    update('main-rate',8);
+    assert(el('main-rate').value === '8','Renewal control');
+    jump(6);
+    update('main-method','direct');
+    click('step');
+    assert(text('comparison-body').includes('Disagreements'),'Construction comparison');
+    click('free');
+    click('settings');
+    update('more-law','half');
+    update('more-method','direct');
+    click('apply');
+    click('custom');
+    update('hue',270);
+    update('population',2);
+    click('confirm-inject');
+    assert(text('inspection').includes('Proposal hole'),'Restricted generator and custom injection');
+    click('reset');
+    for (const width of [390, 768, 1120, 1440]) {
+      app.style.width = width + 'px';
+      await frame();
+      assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1, width + ' px layout');
+      assert(el('world').width > 0 && el('strip').height > 0, 'Nonempty drawing surfaces');
+    }
+    app.style.width = '100%';
+    jump(0);
+    result.textContent += 'All browser checks passed.';
+  } catch (error) {
+    result.textContent += 'FAIL · ' + error.message;
+  }
+};
+app.src = '../static/lab/?scenario=structural-hole';
+</script>
+</html>

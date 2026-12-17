@@ -32,6 +32,10 @@ The book will also be available through Amazon:
 
 The accompanying source code, computational models, experimental results, and figures are available in the [GitHub repository](https://github.com/Jason2Brownlee/ComplementDetection).
 
+**[Open the Complement Detection Laboratory](lab/)**
+
+Follow a detector from education to its first encounter. Try seven guided scenarios, or build your own recognition world in Free play. The laboratory is an interactive worked example that accompanies the book.
+
 ## Table of Contents
 
 {{< chapter-toc >}}

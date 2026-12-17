@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1019">
+<title>Complement Detection Laboratory</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header>
+  <div class="page bar">
+    <div class="brand">
+      <svg viewBox="-22 -22 44 44" width="40" height="40" role="img" aria-label="Laboratory emblem">
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <ellipse rx="19" ry="8.5" transform="rotate(30)"/>
+          <ellipse rx="19" ry="8.5" transform="rotate(-30)"/>
+          <ellipse rx="19" ry="8.5" transform="rotate(90)"/>
+        </g>
+        <circle r="3.5" fill="currentColor"/>
+      </svg>
+      <div>Complement Detection<span>Laboratory</span></div>
+    </div>
+    <nav aria-label="Resources">
+      <button id="help" aria-label="Lab guide"><i data-icon="help"></i><span>Lab guide</span></button>
+      <a class="book" href="../docs/" target="_blank" rel="noopener" aria-label="Read the book"><i data-icon="book"></i><span>Read the book</span><i data-icon="out"></i></a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <div class="heading">
+    <div class="titles">
+      <div class="kicker" id="kicker"></div>
+      <h1><button id="choose" aria-haspopup="dialog"><span id="title"></span><i data-icon="down"></i></button></h1>
+    </div>
+    <nav id="scenarios" aria-label="Scenarios"></nav>
+  </div>
+  <div class="layout">
+    <section class="panel stage" id="stage" aria-label="Simulation">
+      <div id="field">
+        <canvas id="world" aria-label="Animated education and deployment areas. Use the Inspector tab to select an entity by name."></canvas>
+        <div class="area education"><i data-icon="flask"></i>Education</div>
+        <div class="area deployment"><i data-icon="radar"></i>Deployment</div>
+        <div class="view-tools">
+          <button id="layers" title="Display layers" aria-label="Display layers" aria-expanded="false"><i data-icon="layers"></i></button>
+          <button id="expand" title="Expand field" aria-label="Expand field"><i data-icon="expand"></i></button>
+        </div>
+        <div class="popover" id="overlays" hidden>
+          <label><input type="checkbox" checked id="truth"> Class shapes</label>
+          <label><input type="checkbox" checked id="flashes"> Recognition signals</label>
+          <label><input type="checkbox" checked id="trails"> Motion trails</label>
+          <label><input type="checkbox" id="ranges"> Encounter ranges</label>
+          <label><input type="checkbox" id="labels"> Hue labels</label>
+        </div>
+        <div id="build-state"></div>
+        <div class="tally">
+          <div><i data-icon="check"></i>Released <b id="released">0</b></div>
+          <div><i data-icon="cross"></i>Rejected <b id="rejected">0</b></div>
+        </div>
+        <div id="legend" class="legend"></div>
+        <div id="tip" hidden></div>
+        <div id="notice" role="status" hidden></div>
+      </div>
+      <div class="transport">
+        <button class="play" id="play" title="Pause" aria-label="Pause"><i data-icon="pause"></i></button>
+        <button id="step" title="Pause and advance one tick" aria-label="Single step"><i data-icon="step"></i></button>
+        <button id="reset" title="Reset scenario to its initial state" aria-label="Reset scenario"><i data-icon="reset"></i></button>
+        <div class="speed">
+          <select id="speed" aria-label="Playback speed">
+            <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option>
+            <option value="2">2×</option><option value="4">4×</option>
+          </select><i data-icon="down"></i>
+        </div>
+        <span class="clock"><b></b><span id="clock">00:00</span></span>
+        <div class="inject-group">
+          <button id="inject" aria-label="Inject object"><i data-icon="plus"></i><span>Inject<span class="object-word"> object</span></span></button>
+          <button id="custom" aria-label="Configure injection" title="Configure injection"><i data-icon="down"></i></button>
+        </div>
+      </div>
+    </section>
+    <aside class="panel sidebar">
+      <div class="tabs">
+        <button aria-pressed="true" id="guide-tab"><i data-icon="compass"></i>Guide</button>
+        <button aria-pressed="false" id="inspect-tab"><i data-icon="focus"></i>Inspector</button>
+      </div>
+      <div id="guide">
+        <p id="intro"></p>
+        <div class="try"><i data-icon="pointer"></i><div><b>Try this</b><p id="task"></p></div></div>
+        <div id="lesson-stat" hidden></div>
+        <div id="controls"></div>
+        <button class="more" id="settings"><i data-icon="tune"></i>More settings<i data-icon="right"></i></button>
+        <button id="why"><i data-icon="bulb"></i>Why it works<i data-icon="right"></i></button>
+      </div>
+      <div id="inspector" hidden>
+        <label for="entity">Select in the field or choose an entity</label>
+        <select id="entity"></select>
+        <div id="inspection"></div>
+      </div>
+    </aside>
+  </div>
+  <section class="panel spectrum">
+    <div class="spectrum-top">
+      <h2>Antigenic coverage <button class="tiny" id="coverage-help" aria-label="How to read antigenic coverage"><i data-icon="info"></i></button></h2>
+      <div class="coverage-counts"><span>Targets <b id="targets"></b></span><span>Self <b id="self"></b></span></div>
+    </div>
+    <div id="strip-wrap">
+      <canvas id="strip" tabindex="0" role="slider" aria-label="Explore an identity. Press Enter to configure an injection." aria-valuemin="0" aria-valuemax="359"></canvas>
+      <div id="strip-tip" hidden></div>
+    </div>
+    <div class="spectrum-bottom">
+      <div class="legend"><span><em class="key self"></em>Self</span><span><em class="key covered"></em>Covered</span><span><em class="key hole"></em>Structural hole</span></div>
+      <span id="active"></span>
+    </div>
+  </section>
+  <section class="panel details" aria-label="Analysis">
+    <details id="comparison" hidden><summary><i data-icon="compare"></i>Construction costs<i data-icon="down"></i></summary><div id="comparison-body"></div></details>
+    <details id="exact"><summary><i data-icon="math"></i>Exact diagnostics<span id="exact-mini"></span><i data-icon="down"></i></summary><div id="exact-body"></div></details>
+    <details id="events"><summary><i data-icon="activity"></i>Operational counts<span id="events-mini"></span><i data-icon="down"></i></summary><div id="events-body"></div></details>
+    <details id="assessment"><summary><i data-icon="list"></i>Suitability assessment<i data-icon="down"></i></summary><div id="assessment-body"></div></details>
+  </section>
+  <footer><span>Complement Detection <span>·</span> Jason Brownlee</span><a id="reference" class="book" target="_blank" rel="noopener"></a></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close"><i data-icon="cross"></i></button></div>
+  <div id="modal-body"></div>
+</dialog>
+<noscript>The laboratory needs JavaScript to run.</noscript>
+<script src="js/recognition.js"></script>
+<script src="js/education.js"></script>
+<script src="js/environment.js"></script>
+<script src="js/evaluator.js"></script>
+<script src="js/deployment.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/world.js"></script>
+<script src="js/field.js"></script>
+<script src="js/readouts.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
